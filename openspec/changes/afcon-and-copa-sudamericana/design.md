@@ -39,6 +39,7 @@
 
 - **2012–2024 from openfootball,** with `tz: America/Sao_Paulo` as for the Libertadores, and `wikipedia: "<year> Copa Sudamericana"` for verification.
 - **2025 from Wikipedia,** pinned, with `rounds: {First stage: Preliminary round}`, which matches the `PRELIMINARY` stage of 2021–2024.
+  - **`First stage` is a sub-article,** `2025 Copa Sudamericana first stage`, whose boxes sit under `Matches`. `rounds` also renames a sub-article's suffix, since it's the round's name there, as a section heading is elsewhere.
   - **Alternative: wait for openfootball 2025.** Rejected. The edition finished a year ago and the file has stopped.
 - **When openfootball completes 2025,** the season can move to it, as any Wikipedia season can.
 

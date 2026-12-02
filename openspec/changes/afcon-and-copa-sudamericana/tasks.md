@@ -2,11 +2,11 @@
 
 ## 1. Copa Sudamericana
 
-- [ ] 1.1 Add `final stages` to the wrapper headings (D2). Verify with a reader test for the spec scenario `Round under the final stages`. Sync every Wikipedia season before and after, and check that no stored stage changes.
-- [ ] 1.2 Add the competition (Q60585) and its 13 openfootball seasons, 2012 to 2024, with `wikipedia` references (D1). Draft the missing clubs with `tools/propose_teams.py`, review them, and add them to `teams.yaml` (D4). Verify that every season syncs, and that the 2016 final's legs are `CANCELLED`.
-- [ ] 1.3 Pin 2025 with `rounds: {First stage: Preliminary round}` (D1). Verify 157 matches with stages `PRELIMINARY`, `GROUP` (eight groups), `PLAYOFF`, `R16`, `QF`, `SF` and one `FINAL`.
-- [ ] 1.4 Add the standings eras, cited (D5). Verify with the openfootball seasons' standings verification, and compare 2025's group tables with Wikipedia's once. Record the result in the PR.
-- [ ] 1.5 Update the README (coverage row, sources, deferred note) and the OpenSpec context. Run `just typecheck`, `just test` and a full sync, and verify that mdformat leaves no changes.
+- [x] 1.1 Add `final stages` to the wrapper headings (D2). Verify with a reader test for the spec scenario `Round under the final stages`. Sync every Wikipedia season before and after, and check that no stored stage changes.
+- [x] 1.2 Add the competition (Q60585) and its 13 openfootball seasons, 2012 to 2024, with `wikipedia` references (D1). Draft the missing clubs with `tools/propose_teams.py`, review them, and add them to `teams.yaml` (D4). Verify that every season syncs, and that the 2016 final's legs are `CANCELLED`.
+- [x] 1.3 Pin 2025 with `rounds: {First stage: Preliminary round}` (D1). Verify 157 matches with stages `PRELIMINARY`, `GROUP` (eight groups), `PLAYOFF`, `R16`, `QF`, `SF` and one `FINAL`.
+- [x] 1.4 Add the standings eras, cited (D5). Verify with the openfootball seasons' standings verification, and compare 2025's group tables with Wikipedia's once. Record the result in the PR.
+- [x] 1.5 Update the README (coverage row, sources, deferred note) and the OpenSpec context. Run `just typecheck`, `just test` and a full sync, and verify that mdformat leaves no changes.
 
 ## 2. Africa Cup of Nations
 

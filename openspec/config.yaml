@@ -34,16 +34,18 @@ context: |
   verified against the Wikipedia match boxes (verify-domestic-cups).
   Competitions have a format: LEAGUE, CUP, LEAGUE_CUP, SUPER_CUP,
   TOURNAMENT. Super cups: no source data.
-  International competitions (9): every edition openfootball has with
+  International competitions (10): every edition openfootball has with
   a date for every match (change extend-international-history): UCL
   1955-56+ (1955-56 to 2010-11 from Wikipedia, unverified), UEL 1971-72+ (UEFA Cup; 1971-72 to 2019-20 from
   Wikipedia, unverified), Cup Winners' Cup 1960-61 to 1998-99 (Wikipedia,
   unverified; change cup-winners-cup-and-uefa-cup-from-wikipedia), UECL 2021-22+, Copa Libertadores 2012+, Club
   World Cup 2000+, World Cup 1930+, Euro 1960+ (1984 and 1992 from Wikipedia,
   unverified), Copa América 1916+ (1916 to 2019 from Wikipedia, unverified;
-  change euro-and-copa-america-from-wikipedia). Deferred: AFCON and FIFA
-  Intercontinental Cup 2024 (no source data), Copa Sudamericana
-  (incomplete source data).
+  change euro-and-copa-america-from-wikipedia), Copa Sudamericana
+  2012-2025 (2025 from Wikipedia, unverified; change
+  afcon-and-copa-sudamericana). Deferred: AFCON (no openfootball data;
+  next in afcon-and-copa-sudamericana) and FIFA Intercontinental Cup 2024
+  (no source data).
 
   Data depth: entities + schedule + final scores (incl. extra time and
   penalty shootouts); awarded matches flagged, with how much was played

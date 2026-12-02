@@ -2301,6 +2301,96 @@
       tz: America/Sao_Paulo
       wikipedia: "2026 Copa Libertadores"
 
+- name: CONMEBOL Copa Sudamericana
+  team_kind: CLUB
+  scope: CONTINENTAL
+  format: TOURNAMENT
+  wikidata: Q60585
+  standings:
+    # CONMEBOL Sudamericana regulations (Article 2.4.2, as Wikipedia quotes them for 2021-2025):
+    # goal difference, goals scored, away goals, then the CONMEBOL ranking. No groups before 2021.
+    - from: 2012
+      points: {win: 3, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for, away_goals_for]
+  # 2012-2024 from openfootball/south-america (Brasília time). 2025 from English Wikipedia, since
+  # openfootball's file stops in the group stage; its first stage is a preliminary round
+  # (afcon-and-copa-sudamericana D1). 2002-2011 are left out: Wikipedia has bracket tables, not match boxes.
+  seasons:
+    - label: "2012"
+      start_year: 2012
+      file: south-america/copa-libertadores/2012_copas.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2012 Copa Sudamericana"
+    - label: "2013"
+      start_year: 2013
+      file: south-america/copa-libertadores/2013_copas.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2013 Copa Sudamericana"
+    - label: "2014"
+      start_year: 2014
+      file: south-america/copa-libertadores/2014_copas.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2014 Copa Sudamericana"
+    - label: "2015"
+      start_year: 2015
+      file: south-america/copa-libertadores/2015_copas.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2015 Copa Sudamericana"
+    - label: "2016"
+      start_year: 2016
+      file: south-america/copa-libertadores/2016_copas.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2016 Copa Sudamericana"
+    - label: "2017"
+      start_year: 2017
+      file: south-america/copa-libertadores/2017_copas.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2017 Copa Sudamericana"
+    - label: "2018"
+      start_year: 2018
+      file: south-america/copa-libertadores/2018_copas.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2018 Copa Sudamericana"
+    - label: "2019"
+      start_year: 2019
+      file: south-america/copa-libertadores/2019_copas.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2019 Copa Sudamericana"
+    - label: "2020"
+      start_year: 2020
+      file: south-america/copa-libertadores/2020_copas.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2020 Copa Sudamericana"
+    - label: "2021"
+      start_year: 2021
+      file: south-america/copa-libertadores/2021_copas.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2021 Copa Sudamericana"
+    - label: "2022"
+      start_year: 2022
+      file: south-america/copa-libertadores/2022_copas.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2022 Copa Sudamericana"
+    - label: "2023"
+      start_year: 2023
+      file: south-america/copa-libertadores/2023_copas.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2023 Copa Sudamericana"
+    - label: "2024"
+      start_year: 2024
+      file: south-america/copa-libertadores/2024_copas.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2024 Copa Sudamericana"
+    - label: "2025"
+      start_year: 2025
+      rounds: {First stage: Preliminary round}
+      wikipedia_source:
+        - {title: "2025 Copa Sudamericana", revision: 1388628427}
+        - {title: "2025 Copa Sudamericana final", revision: 1382324154}
+        - {title: "2025 Copa Sudamericana first stage", revision: 1363263655}
+        - {title: "2025 Copa Sudamericana group stage", revision: 1363263672}
+        - {title: "2025 Copa Sudamericana final stages", revision: 1382293674}
+
 - name: FIFA Club World Cup
   team_kind: CLUB
   scope: INTERCONTINENTAL
