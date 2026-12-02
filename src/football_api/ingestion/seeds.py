@@ -120,7 +120,7 @@ class SeasonSource(_Seed):
         default=None,
         min_length=1,
         description="Headings a season reads as the round label given, such as `Results: Group stage` for a "
-        "tournament played as one round robin: a Wikipedia section heading, or a part of an openfootball round "
+        "tournament played as one round robin: a Wikipedia section heading or sub-article suffix, or a part of an openfootball round "
         "label (euro-and-copa-america-from-wikipedia D3, fix-world-cup-final-stages)",
     )
     wikipedia_abandoned: list[AbandonedMatch] | None = Field(

@@ -28,8 +28,9 @@ _NOT_A_STAGE = {
     "first leg", "second leg", "matches", "groups", "play-off", "play-offs", "replay", "replays",
     "tie-breaker", "tie-breakers", "knockout phase", "knockout stage", "summary",
     # Wrappers of rounds, never a round: `Final phase / Third round` is a third round, not a final
-    # (cup-winners-cup-and-uefa-cup-from-wikipedia D2).
-    "final phase", "tournament phase", "qualifying phase",
+    # (cup-winners-cup-and-uefa-cup-from-wikipedia D2), and `Final stages / Knockout round play-offs` is a
+    # play-off (afcon-and-copa-sudamericana D2).
+    "final phase", "final stages", "tournament phase", "qualifying phase",
 }
 
 
@@ -131,6 +132,9 @@ async def read_season(src: SeasonSource, store: RevisionStore, seeded: dict[str,
     labelled: list[list[tuple[MatchBox, WikipediaPin]]] = []
     for pin in pins:
         suffix = pin.title[len(main) :].strip() if pin.title.startswith(main + " ") else ""
+        if suffix.lower() in rounds:  # a sub-article named after its round, such as `… first stage`
+            renamed.add(suffix.lower())
+            suffix = rounds[suffix.lower()]
         boxes: list[MatchBox] = []
         for b in parse_match_boxes(await store.html(pin)):
             if hit := skip & {h.lower() for h in b.heading}:  # a section the season leaves out (D3)

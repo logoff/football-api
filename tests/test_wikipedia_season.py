@@ -124,6 +124,7 @@ def test_boxes_carry_their_section_headings() -> None:
         ("", ("Final phase", "Third round"), "Third round", Stage.ROUND, 3),
         ("", ("Tournament phase", "Semi-finals"), "Semi-finals", Stage.SF, None),
         ("", ("Qualifying phase", "Preliminary round"), "Preliminary round", Stage.PRELIMINARY, None),
+        ("", ("Final stages", "Knockout round play-offs"), "Knockout round play-offs", Stage.PLAYOFF, None),
     ],
 )
 def test_round_label_from_page_and_headings(suffix: str, heading: tuple[str, ...], label: str, stage: Stage, number: int | None) -> None:
@@ -604,6 +605,18 @@ async def test_final_round_renamed_to_a_second_group_stage(tmp_path: Path) -> No
     src = with_options(season((ROBIN, 300)), rounds={"Final round": "Second group stage"})
     read = await read_season(src, RevisionStore(tmp_path / "b", wiki), {})
     assert {m.round_label for m in read.matches} == {"Second group stage"}
+
+
+async def test_sub_article_suffix_renamed(tmp_path: Path) -> None:
+    """`2025 Copa Sudamericana first stage` holds its boxes under `Matches`, so the round is the page's suffix."""
+    first = f"{MAIN} first stage"
+    html = section("Matches", box("1960-08-01", "Alpha F.C.", "Delta F.C.", "1–0"))
+    wiki = FakeWikipedia({(MAIN, 100): MAIN_HTML, (first, 400): html}, QIDS)
+    src = with_options(season((MAIN, 100), (first, 400)), rounds={"First stage": "Preliminary round"})
+    read = await read_season(src, RevisionStore(tmp_path, wiki), {})
+    renamed = [m for m in read.matches if m.day == date(1960, 8, 1)]
+    assert [m.round_label for m in renamed] == ["Preliminary round"]
+    assert normalize_stage(renamed[0].round_label) == (Stage.PRELIMINARY, None)
 
 
 async def test_renamed_heading_that_isnt_there_fails(tmp_path: Path) -> None:

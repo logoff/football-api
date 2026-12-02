@@ -145,6 +145,13 @@
   openfootball:
     - "1. FSV Mainz 05"
 
+- name: "12 de Octubre de Itauguá"
+  kind: CLUB
+  country: "PY"
+  wikidata: Q1900225
+  openfootball:
+    - "12 de Octubre de Itauguá (PAR)"
+
 - name: "1899 Hoffenheim"
   kind: CLUB
   country: "DE"
@@ -153,6 +160,13 @@
     - "1899 Hoffenheim (GER)"
     - "TSG 1899 Hoffenheim"
     - "1899 Hoffenheim"
+
+- name: "9 de Octubre"
+  kind: CLUB
+  country: "EC"
+  wikidata: Q2760357
+  openfootball:
+    - "9 de Octubre (ECU)"
 
 - name: "AaB"
   kind: CLUB
@@ -333,6 +347,13 @@
   country: "ES"
   openfootball:
     - "AD Tardienta"
+
+- name: "AD Tarma"
+  kind: CLUB
+  country: "PE"
+  wikidata: Q4807509
+  openfootball:
+    - "AD Tarma (PER)"
 
 - name: "AD Unión Adarve Barrio del Pilar"
   kind: CLUB
@@ -595,6 +616,13 @@
   openfootball:
     - "Algeria"
 
+- name: "Alianza"
+  kind: CLUB
+  country: "CO"
+  wikidata: Q124310966
+  openfootball:
+    - "Alianza FC (COL)"
+
 - name: "Alki Larnaca"
   kind: CLUB
   country: "CY"
@@ -695,6 +723,13 @@
   openfootball:
     - "Antequera CF"
 
+- name: "Antofagasta"
+  kind: CLUB
+  country: "CL"
+  wikidata: Q2076979
+  openfootball:
+    - "Antofagasta (CHI)"
+
 - name: "APOEL"
   kind: CLUB
   country: "CY"
@@ -708,6 +743,13 @@
   wikidata: Q428047
   openfootball:
     - "Apollon Limassol (CYP)"
+
+- name: "Aragua"
+  kind: CLUB
+  country: "VE"
+  wikidata: Q625237
+  openfootball:
+    - "Aragua FC (VEN)"
 
 - name: "Ararat Yerevan"
   kind: CLUB
@@ -1080,6 +1122,20 @@
   openfootball:
     - "Atlético Espeleño"
 
+- name: "Atlético Goianiense"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q198034
+  openfootball:
+    - "Atlético Goianiense (BRA)"
+
+- name: "Atlético Grau"
+  kind: CLUB
+  country: "PE"
+  wikidata: Q3288724
+  openfootball:
+    - "Atlético Grau (PER)"
+
 - name: "Atlético Madrid"
   kind: CLUB
   country: "ES"
@@ -1109,6 +1165,13 @@
     - "CDC Atlético Nacional (COL)"
     - "Atlético Nacional (COL)"
 
+- name: "Atlético Palmaflor"
+  kind: CLUB
+  country: "BO"
+  wikidata: Q80722063
+  openfootball:
+    - "Atlético Palmaflor (BOL)"
+
 - name: "Atlético Saguntino"
   kind: CLUB
   country: "ES"
@@ -1134,6 +1197,13 @@
   wikidata: Q757470
   openfootball:
     - "Atlético Tucumán (ARG)"
+
+- name: "Atlético Venezuela"
+  kind: CLUB
+  country: "VE"
+  wikidata: Q757472
+  openfootball:
+    - "Atlético Venezuela (VEN)"
 
 - name: "Atromitos"
   kind: CLUB
@@ -1213,6 +1283,7 @@
   wikidata: Q602436
   openfootball:
     - "Ayacucho FC (PER)"
+    - "Inti Gas (PER)"
 
 - name: "AZ Alkmaar"
   kind: CLUB
@@ -1325,6 +1396,13 @@
   wikidata: Q166776
   openfootball:
     - "Belgium"
+
+- name: "Belgrano de Córdoba"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q59962
+  openfootball:
+    - "Belgrano de Córdoba (ARG)"
 
 - name: "Benevento Calcio"
   kind: CLUB
@@ -1559,6 +1637,7 @@
   wikidata: Q1022910
   openfootball:
     - "CA Boston River (URU)"
+    - "Boston River (URU)"
 
 - name: "Boston United"
   kind: CLUB
@@ -1616,6 +1695,13 @@
   wikidata: Q18508
   openfootball:
     - "Braintree Town"
+
+- name: "Brasília"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q2621788
+  openfootball:
+    - "Brasília FC DF (BRA)"
 
 - name: "Bray Wanderers"
   kind: CLUB
@@ -1847,6 +1933,7 @@
   wikidata: Q1773830
   openfootball:
     - "CA Patronato (ARG)"
+    - "Patronato de Paraná (ARG)"
 
 - name: "CA Peñarol"
   kind: CLUB
@@ -2170,6 +2257,7 @@
   wikidata: Q94571
   openfootball:
     - "CD Blooming (BOL)"
+    - "Blooming (BOL)"
 
 - name: "CD Boiro"
   kind: CLUB
@@ -2509,13 +2597,6 @@
   country: "PT"
   wikidata: Q216459
 
-- name: "CD Nublense"
-  kind: CLUB
-  country: "CL"
-  wikidata: Q2317539
-  openfootball:
-    - "CD Nublense (CHI)"
-
 - name: "CD Palestino"
   kind: CLUB
   country: "CL"
@@ -2718,6 +2799,13 @@
   wikidata: Q2696022
   openfootball:
     - "CE Manresa"
+
+- name: "Ceará"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q1052219
+  openfootball:
+    - "Ceará CE (BRA)"
 
 - name: "Celtic"
   kind: CLUB
@@ -2938,11 +3026,6 @@
   openfootball:
     - "CG Haubourdin"
 
-- name: "CIS"
-  kind: NATIONAL
-  country: null
-  wikidata: Q721418
-
 - name: "Chamois Niortais"
   kind: CLUB
   country: "FR"
@@ -3075,6 +3158,18 @@
   wikidata: Q18287
   openfootball:
     - "Chorley FC"
+
+- name: "Cienciano"
+  kind: CLUB
+  country: "PE"
+  wikidata: Q602482
+  openfootball:
+    - "Cienciano (PER)"
+
+- name: "CIS"
+  kind: NATIONAL
+  country: null
+  wikidata: Q721418
 
 - name: "Ciudad de Lucena"
   kind: CLUB
@@ -3252,6 +3347,7 @@
   wikidata: Q515425
   openfootball:
     - "Magallanes (CHI)"
+    - "CD Magallanes (CHI)"
 
 - name: "Club Deportivo Municipal"
   kind: CLUB
@@ -3414,6 +3510,13 @@
   openfootball:
     - "Coalville Town"
 
+- name: "Cobreloa"
+  kind: CLUB
+  country: "CL"
+  wikidata: Q643338
+  openfootball:
+    - "Cobreloa (CHI)"
+
 - name: "Cobresal"
   kind: CLUB
   country: "CL"
@@ -3447,6 +3550,13 @@
   openfootball:
     - "Colombia"
 
+- name: "Comerciantes Unidos"
+  kind: CLUB
+  country: "PE"
+  wikidata: Q5151530
+  openfootball:
+    - "Comerciantes Unidos (PER)"
+
 - name: "Como 1907"
   kind: CLUB
   country: "IT"
@@ -3468,6 +3578,14 @@
   wikidata: Q2407595
   openfootball:
     - "CD Coquimbo Unido (CHI)"
+    - "Coquimbo Unido (CHI)"
+
+- name: "Coritiba"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q478317
+  openfootball:
+    - "Coritiba PR (BRA)"
 
 - name: "Cork Celtic"
   kind: CLUB
@@ -3577,6 +3695,13 @@
   wikidata: Q19587
   openfootball:
     - "Crewe Alexandra"
+
+- name: "Criciúma"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q598834
+  openfootball:
+    - "Criciúma SC (BRA)"
 
 - name: "Croatia"
   kind: NATIONAL
@@ -3734,6 +3859,13 @@
   openfootball:
     - "Cuba"
 
+- name: "Cuiabá"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q2945011
+  openfootball:
+    - "Cuiabá MT (BRA)"
+
 - name: "Cultural Leonesa"
   kind: CLUB
   country: "ES"
@@ -3870,6 +4002,13 @@
   openfootball:
     - "Denmark"
 
+- name: "Deportes Temuco"
+  kind: CLUB
+  country: "CL"
+  wikidata: Q2742992
+  openfootball:
+    - "Deportes Temuco (CHI)"
+
 - name: "Deportivo Alavés"
   kind: CLUB
   country: "ES"
@@ -3891,6 +4030,20 @@
   wikidata: Q663400
   openfootball:
     - "Deportivo Cali (COL)"
+
+- name: "Deportivo Cuenca"
+  kind: CLUB
+  country: "EC"
+  wikidata: Q248765
+  openfootball:
+    - "Deportivo Cuenca (ECU)"
+
+- name: "Deportivo Garcilaso"
+  kind: CLUB
+  country: "PE"
+  wikidata: Q5136204
+  openfootball:
+    - "Deportivo Garcilaso (PER)"
 
 - name: "Deportivo Independiente Medellín"
   kind: CLUB
@@ -3937,12 +4090,26 @@
   openfootball:
     - "Deportivo Murcia"
 
+- name: "Deportivo Pasto"
+  kind: CLUB
+  country: "CO"
+  wikidata: Q332858
+  openfootball:
+    - "Deportivo Pasto (COL)"
+
 - name: "Deportivo Pereira"
   kind: CLUB
   country: "CO"
   wikidata: Q515178
   openfootball:
     - "Deportivo Pereira (COL)"
+
+- name: "Deportivo Santaní"
+  kind: CLUB
+  country: "PY"
+  wikidata: Q5260762
+  openfootball:
+    - "Deportivo Santaní (PAR)"
 
 - name: "Deportivo Saprissa"
   kind: CLUB
@@ -4201,6 +4368,7 @@
   wikidata: Q198032
   openfootball:
     - "EC Bahia (BRA)"
+    - "Bahia BA (BRA)"
 
 - name: "Ecuador"
   kind: NATIONAL
@@ -4260,6 +4428,13 @@
   openfootball:
     - "El Salvador"
 
+- name: "El Tanque Sisley"
+  kind: CLUB
+  country: "UY"
+  wikidata: Q1054290
+  openfootball:
+    - "El Tanque Sisley (URU)"
+
 - name: "Elbasani"
   kind: CLUB
   country: "AL"
@@ -4311,6 +4486,13 @@
   wikidata: Q2948398
   openfootball:
     - "Entente Feignies Aulnoye"
+
+- name: "Envigado"
+  kind: CLUB
+  country: "CO"
+  wikidata: Q332636
+  openfootball:
+    - "Envigado FC (COL)"
 
 - name: "EPA Larnaca"
   kind: CLUB
@@ -4410,6 +4592,13 @@
     - "Espérance de Tunisie (TUN)"
     - "ES Tunis (TUN)"
     - "Espérance Tunis (TUN)"
+
+- name: "Estudiantes de Caracas"
+  kind: CLUB
+  country: "VE"
+  wikidata: Q17631680
+  openfootball:
+    - "Estudiantes de Caracas (VEN)"
 
 - name: "Estudiantes de La Plata"
   kind: CLUB
@@ -5532,6 +5721,13 @@
   country: "IS"
   wikidata: Q97516218
 
+- name: "Figueirense"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q218334
+  openfootball:
+    - "Figueirense SC (BRA)"
+
 - name: "Finland"
   kind: NATIONAL
   country: "FI"
@@ -5861,6 +6057,13 @@
   country: "DE"
   wikidata: Q316896
 
+- name: "Fuerza Amarilla"
+  kind: CLUB
+  country: "EC"
+  wikidata: Q5870633
+  openfootball:
+    - "Fuerza Amarilla (ECU)"
+
 - name: "Fulham"
   kind: CLUB
   country: "GB-ENG"
@@ -5892,6 +6095,13 @@
   kind: CLUB
   country: "NO"
   wikidata: Q2168942
+
+- name: "Fénix"
+  kind: CLUB
+  country: "UY"
+  wikidata: Q978110
+  openfootball:
+    - "Fénix (URU)"
 
 - name: "Gabala"
   kind: CLUB
@@ -5970,6 +6180,20 @@
   country: "PT"
   wikidata: Q808788
 
+- name: "General Caballero JLM"
+  kind: CLUB
+  country: "PY"
+  wikidata: Q60853020
+  openfootball:
+    - "General Caballero DJLM (PAR)"
+
+- name: "General Díaz"
+  kind: CLUB
+  country: "PY"
+  wikidata: Q1102990
+  openfootball:
+    - "General Díaz (PAR)"
+
 - name: "Genoa"
   kind: CLUB
   country: "IT"
@@ -6032,6 +6256,13 @@
   wikidata: Q48943
   openfootball:
     - "Gillingham FC"
+
+- name: "Gimnasia de La Plata"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q18640
+  openfootball:
+    - "Gimnasia de La Plata (ARG)"
 
 - name: "Gimnàstic de Tarragona"
   kind: CLUB
@@ -6115,12 +6346,12 @@
     - "CD Godoy Cruz Antonio Tomba (ARG)"
     - "Godoy Cruz (ARG)"
 
-- name: "Gold Eagles"
+- name: "Goiás"
   kind: CLUB
-  country: "CO"
-  wikidata: Q332833
+  country: "BR"
+  wikidata: Q816779
   openfootball:
-    - "Rionegro Águilas (COL)"
+    - "Goiás GO (BRA)"
 
 - name: "Granada CF"
   kind: CLUB
@@ -6190,6 +6421,20 @@
   openfootball:
     - "GSD Ambrosiana"
 
+- name: "Guabirá"
+  kind: CLUB
+  country: "BO"
+  wikidata: Q128049
+  openfootball:
+    - "CD Guabirá (BOL)"
+
+- name: "Guaireña"
+  kind: CLUB
+  country: "PY"
+  wikidata: Q28663587
+  openfootball:
+    - "Guaireña FC (PAR)"
+
 - name: "Guangzhou"
   kind: CLUB
   country: "CN"
@@ -6197,12 +6442,24 @@
   openfootball:
     - "Guangzhou FC (CHN)"
 
+- name: "Guayaquil City"
+  kind: CLUB
+  country: "EC"
+  wikidata: Q5136217
+  openfootball:
+    - "Guayaquil City (ECU)"
+
 - name: "Guiseley"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q4132020
   openfootball:
     - "Guiseley AFC"
+
+- name: "GV San José"
+  kind: CLUB
+  country: "BO"
+  wikidata: Q111162309
 
 - name: "Gwardia Warsaw"
   kind: CLUB
@@ -6435,6 +6692,13 @@
   country: "DK"
   wikidata: Q289720
 
+- name: "Hermanos Colmenarez"
+  kind: CLUB
+  country: "VE"
+  wikidata: Q20165795
+  openfootball:
+    - "Hermanos Colmenarez (VEN)"
+
 - name: "Hertha BSC"
   kind: CLUB
   country: "DE"
@@ -6637,6 +6901,13 @@
     - "Club Social y Deportivo Independiente José Terán (ECU)"
     - "Independiente del Valle (ECU)"
 
+- name: "Independiente FBC"
+  kind: CLUB
+  country: "PY"
+  wikidata: Q602815
+  openfootball:
+    - "Independiente CG (PAR)"
+
 - name: "Independiente Rivadavia"
   kind: CLUB
   country: "AR"
@@ -6761,6 +7032,13 @@
   openfootball:
     - "Jagiellonia Białystok (POL)"
 
+- name: "Jaguares de Córdoba"
+  kind: CLUB
+  country: "CO"
+  wikidata: Q5924752
+  openfootball:
+    - "Jaguares de Córdoba (COL)"
+
 - name: "Jamaica"
   kind: NATIONAL
   country: "JM"
@@ -6793,6 +7071,13 @@
   wikidata: Q6189307
   openfootball:
     - "Jeunesse Evolution"
+
+- name: "Joinville"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q2035444
+  openfootball:
+    - "Joinville SC (BRA)"
 
 - name: "Jordan"
   kind: NATIONAL
@@ -7128,6 +7413,13 @@
   country: "CH"
   wikidata: Q669109
 
+- name: "La Equidad"
+  kind: CLUB
+  country: "CO"
+  wikidata: Q332668
+  openfootball:
+    - "La Equidad (COL)"
+
 - name: "La Roche VF"
   kind: CLUB
   country: "FR"
@@ -7197,6 +7489,13 @@
   openfootball:
     - "LDU de Quito (ECU)"
     - "LDU Quito (ECU)"
+
+- name: "LDU Loja"
+  kind: CLUB
+  country: "EC"
+  wikidata: Q249652
+  openfootball:
+    - "Liga de Loja (ECU)"
 
 - name: "Le Havre AC"
   kind: CLUB
@@ -7303,6 +7602,13 @@
   openfootball:
     - "Leyton Orient"
 
+- name: "León de Huánuco"
+  kind: CLUB
+  country: "PE"
+  wikidata: Q602607
+  openfootball:
+    - "León de Huánuco (PER)"
+
 - name: "Liancourt Clermont"
   kind: CLUB
   country: "FR"
@@ -7391,6 +7697,13 @@
   kind: CLUB
   country: "GB-SCT"
   wikidata: Q867921
+
+- name: "Llaneros de Guanare"
+  kind: CLUB
+  country: "VE"
+  wikidata: Q1306466
+  openfootball:
+    - "Llaneros de Guanare (VEN)"
 
 - name: "Lokomotiv 1929 Sofia"
   kind: CLUB
@@ -7540,6 +7853,13 @@
   wikidata: Q126960008
   openfootball:
     - "Manises CF"
+
+- name: "Mannucci"
+  kind: CLUB
+  country: "PE"
+  wikidata: Q3781174
+  openfootball:
+    - "Mannucci (PER)"
 
 - name: "Mansfield Town"
   kind: CLUB
@@ -7810,6 +8130,13 @@
   openfootball:
     - "MTV Eintracht Celle"
 
+- name: "Mushuc Runa"
+  kind: CLUB
+  country: "EC"
+  wikidata: Q6034679
+  openfootball:
+    - "Mushuc Runa (ECU)"
+
 - name: "MYPA"
   kind: CLUB
   country: "FI"
@@ -7853,6 +8180,7 @@
   wikidata: Q676897
   openfootball:
     - "Club Nacional Potosí (BOL)"
+    - "Nacional Potosí (BOL)"
 
 - name: "Nalón CF"
   kind: CLUB
@@ -8083,6 +8411,13 @@
   country: "DK"
   wikidata: Q635811
 
+- name: "Náutico"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q73971
+  openfootball:
+    - "Náutico PE (BRA)"
+
 - name: "Náxara CD"
   kind: CLUB
   country: "ES"
@@ -8240,6 +8575,11 @@
   country: "TR"
   wikidata: Q178180
 
+- name: "Orense"
+  kind: CLUB
+  country: "EC"
+  wikidata: Q6052286
+
 - name: "Oriente Petrolero"
   kind: CLUB
   country: "BO"
@@ -8383,6 +8723,13 @@
   country: "AL"
   wikidata: Q845772
 
+- name: "Patriotas"
+  kind: CLUB
+  country: "CO"
+  wikidata: Q391600
+  openfootball:
+    - "Patriotas FC (COL)"
+
 - name: "Pays de Cassel"
   kind: CLUB
   country: "FR"
@@ -8415,6 +8762,13 @@
   wikidata: Q19495
   openfootball:
     - "Peterborough United"
+
+- name: "Petrolero"
+  kind: CLUB
+  country: "BO"
+  wikidata: Q4361480
+  openfootball:
+    - "Petrolero de Yacuiba (BOL)"
 
 - name: "Petrolul Ploiești"
   kind: CLUB
@@ -8543,6 +8897,13 @@
   country: "PL"
   wikidata: Q262569
 
+- name: "Ponte Preta"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q219120
+  openfootball:
+    - "Ponte Preta (BRA)"
+
 - name: "Pontevedra CF"
   kind: CLUB
   country: "ES"
@@ -8594,6 +8955,13 @@
   wikidata: Q1458264
   openfootball:
     - "Portuguesa FC (VEN)"
+
+- name: "Portuguesa"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q204675
+  openfootball:
+    - "Portuguesa SP (BRA)"
 
 - name: "Potenza Calcio"
   kind: CLUB
@@ -8694,6 +9062,13 @@
   openfootball:
     - "Racing Ferrol"
 
+- name: "Racing Montevideo"
+  kind: CLUB
+  country: "UY"
+  wikidata: Q1417183
+  openfootball:
+    - "Racing (URU)"
+
 - name: "Racing Murcia"
   kind: CLUB
   country: "ES"
@@ -8740,6 +9115,13 @@
   openfootball:
     - "Raków Częstochowa (POL)"
 
+- name: "Rampla Juniors"
+  kind: CLUB
+  country: "UY"
+  wikidata: Q509801
+  openfootball:
+    - "Rampla Juniors (URU)"
+
 - name: "Ramsgate"
   kind: CLUB
   country: "GB-ENG"
@@ -8785,6 +9167,13 @@
   openfootball:
     - "Rayo Vallecano"
     - "Rayo Vallecano de Madrid"
+
+- name: "Rayo Zuliano"
+  kind: CLUB
+  country: "VE"
+  wikidata: Q116504962
+  openfootball:
+    - "Rayo Zuliano (VEN)"
 
 - name: "RB Leipzig"
   kind: CLUB
@@ -8975,6 +9364,13 @@
   openfootball:
     - "Real Titánico"
 
+- name: "Real Tomayapo"
+  kind: CLUB
+  country: "BO"
+  wikidata: Q104605993
+  openfootball:
+    - "Real Tomayapo (BOL)"
+
 - name: "Real Unión"
   kind: CLUB
   country: "ES"
@@ -9059,6 +9455,13 @@
   kind: CLUB
   country: "PT"
   wikidata: Q622432
+
+- name: "River Plate Asunción"
+  kind: CLUB
+  country: "PY"
+  wikidata: Q2030810
+  openfootball:
+    - "River Plate (PAR)"
 
 - name: "Rochdale"
   kind: CLUB
@@ -9290,6 +9693,13 @@
   wikidata: Q630279
   openfootball:
     - "Sanfrecce Hiroshima (JPN)"
+
+- name: "Santa Cruz"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q508440
+  openfootball:
+    - "Santa Cruz PE (BRA)"
 
 - name: "Santiago Wanderers"
   kind: CLUB
@@ -9872,6 +10282,7 @@
   wikidata: Q2476133
   openfootball:
     - "SD Aucas (ECU)"
+    - "Aucas (ECU)"
 
 - name: "Sociedad Deportiva Ponferradina"
   kind: CLUB
@@ -9879,6 +10290,13 @@
   wikidata: Q12168
   openfootball:
     - "SD Ponferradina"
+
+- name: "Sol de América"
+  kind: CLUB
+  country: "PY"
+  wikidata: Q605055
+  openfootball:
+    - "Sol de América (PAR)"
 
 - name: "Solihull Moors"
   kind: CLUB
@@ -9987,6 +10405,13 @@
   country: "LU"
   wikidata: Q2329903
 
+- name: "Sport Boys"
+  kind: CLUB
+  country: "PE"
+  wikidata: Q603060
+  openfootball:
+    - "Sport Boys (PER)"
+
 - name: "Sport Boys Warnes"
   kind: CLUB
   country: "BO"
@@ -10001,6 +10426,20 @@
   openfootball:
     - "CSD Sport Huancayo (PER)"
     - "Sport Huancayo (PER)"
+
+- name: "Sport Recife"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q219098
+  openfootball:
+    - "Sport Recife PE (BRA)"
+
+- name: "Sport Rosario"
+  kind: CLUB
+  country: "PE"
+  wikidata: Q18418676
+  openfootball:
+    - "Sport Rosario (PER)"
 
 - name: "Sportfreunde Lotte"
   kind: CLUB
@@ -10023,6 +10462,20 @@
   wikidata: Q12278
   openfootball:
     - "Sporting Gijón"
+
+- name: "Sportivo Ameliano"
+  kind: CLUB
+  country: "PY"
+  wikidata: Q15294976
+  openfootball:
+    - "Sportivo Ameliano (PAR)"
+
+- name: "Sportivo Luqueño"
+  kind: CLUB
+  country: "PY"
+  wikidata: Q602515
+  openfootball:
+    - "Sportivo Luqueño (PAR)"
 
 - name: "Sportivo Trinidense"
   kind: CLUB
@@ -10513,6 +10966,13 @@
     - "São Paulo FC (BRA)"
     - "São Paulo (BRA)"
 
+- name: "Tacuary"
+  kind: CLUB
+  country: "PY"
+  wikidata: Q603081
+  openfootball:
+    - "Tacuary (PAR)"
+
 - name: "Tampere United"
   kind: CLUB
   country: "FI"
@@ -10856,6 +11316,13 @@
   openfootball:
     - "Rot-Weiß Koblenz"
 
+- name: "Técnico Universitario"
+  kind: CLUB
+  country: "EC"
+  wikidata: Q332866
+  openfootball:
+    - "Técnico Universitario (ECU)"
+
 - name: "Türkgücü München"
   kind: CLUB
   country: "DE"
@@ -11189,12 +11656,33 @@
   openfootball:
     - "Universidad Central de Venezuela FC (VEN)"
 
+- name: "Universidad San Martín"
+  kind: CLUB
+  country: "PE"
+  wikidata: Q602582
+  openfootball:
+    - "Universidad San Martín (PER)"
+
+- name: "Universidad Técnica"
+  kind: CLUB
+  country: "PE"
+  wikidata: Q971843
+  openfootball:
+    - "Universidad Técnica (PER)"
+
 - name: "Universitario"
   kind: CLUB
   country: "ES"
   wikidata: Q115803908
   openfootball:
     - "Universitario FC"
+
+- name: "Universitario de Vinto"
+  kind: CLUB
+  country: "BO"
+  wikidata: Q110123008
+  openfootball:
+    - "Universitario de Vinto (BOL)"
 
 - name: "University College Dublin"
   kind: CLUB
@@ -11207,6 +11695,20 @@
   wikidata: Q4888003
   openfootball:
     - "UE Vic"
+
+- name: "Unión Comercio"
+  kind: CLUB
+  country: "PE"
+  wikidata: Q602800
+  openfootball:
+    - "Unión Comercio (PER)"
+
+- name: "Unión de Santa Fe"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q80899
+  openfootball:
+    - "Unión de Santa Fe (ARG)"
 
 - name: "Unión Española"
   kind: CLUB
@@ -11763,6 +12265,13 @@
   openfootball:
     - "Vitória Guimarães (POR)"
 
+- name: "Vitória"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q274465
+  openfootball:
+    - "Vitória BA (BRA)"
+
 - name: "Vitória de Setúbal"
   kind: CLUB
   country: "PT"
@@ -12133,6 +12642,16 @@
   openfootball:
     - "Águilas FC"
 
+- name: "Águilas Doradas"
+  kind: CLUB
+  country: "CO"
+  wikidata: Q332833
+  openfootball:
+    - "Rionegro Águilas (COL)"
+    - "Itagüi Ditaires (COL)"
+    - "Águilas Doradas (COL)"
+    - "Águilas Pereira (COL)"
+
 - name: "Åbo IFK"
   kind: CLUB
   country: "FI"
@@ -12177,6 +12696,14 @@
   kind: CLUB
   country: "IS"
   wikidata: Q291716
+
+- name: "Ñublense"
+  kind: CLUB
+  country: "CL"
+  wikidata: Q2317539
+  openfootball:
+    - "CD Nublense (CHI)"
+    - "Ñublense (CHI)"
 
 - name: "Örebro"
   kind: CLUB

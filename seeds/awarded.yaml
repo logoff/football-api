@@ -274,6 +274,15 @@ matches:
     reason: "Abandoned within the first minutes after Medellín supporters threw flares and objects onto the pitch"
     source: https://elgrafico.com.ar/articulo/conmebol-libertadores/100114/conmebol-le-dio-por-ganado-el-partido-cancelado-a-flamengo-ante-dim-el-panorama-de-estudiantes
 
+  # --- CONMEBOL Copa Sudamericana (Q60585) ------------------------------------------
+  - competition: Q60585
+    season: "2018"
+    home: Q218282 # San Lorenzo
+    away: Q2742992 # Deportes Temuco
+    played: FULL
+    reason: "Temuco won 1-2, then lost 3-0 for fielding the ineligible Jonathan Requena"
+    source: https://www.conmebol.com/es/tribunal-resuelve-hacer-lugar-al-reclamo-del-club-atletico-san-lorenzo
+
   # --- CONMEBOL Copa América (Q178750) ------------------------------------------------
   # No official CONMEBOL decisions found online; RSSSF's tournament pages. Wikipedia's 1942 box
   # gives the score without marking the match awarded: this entry flags it.
