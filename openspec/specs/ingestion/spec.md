@@ -365,7 +365,7 @@ A pinned revision SHALL be fetched from Wikipedia at most once and kept under `S
 
 ### Requirement: Stage from section headings
 
-Each match box SHALL take its stage, and its group or round number where there is one, from the section heading above it: preliminary round, numbered round, group, quarter-finals, semi-finals, third place (`Third place play-off`, `Third-place match`), final (`Final`, `Finals`), and their variants. A replay or play-off of a tie SHALL keep the stage of that tie. A heading that only wraps rounds (`Knockout phase`, `Final phase`, `Tournament phase`, `Qualifying phase`) SHALL name no stage, so the round under it decides. A box under a heading that maps to no stage SHALL fail the season.
+Each match box SHALL take its stage, and its group or round number where there is one, from the section heading above it: preliminary round, numbered round, group, quarter-finals, semi-finals, third place (`Third place play-off`, `Third-place match`), final (`Final`, `Finals`), and their variants. A replay or play-off of a tie SHALL keep the stage of that tie. A heading that only wraps rounds (`Knockout phase`, `Final phase`, `Final stages`, `Tournament phase`, `Qualifying phase`) SHALL name no stage, so the round under it decides. A box under a heading that maps to no stage SHALL fail the season.
 
 #### Scenario: Numbered rounds and groups
 
@@ -396,6 +396,12 @@ Each match box SHALL take its stage, and its group or round number where there i
 - **GIVEN** the 1993 Copa América box under `Knockout stage / Third-place match`
 - **WHEN** it is read
 - **THEN** its stage is `THIRD_PLACE`
+
+#### Scenario: Round under the final stages
+
+- **GIVEN** the 2025 Copa Sudamericana boxes under `Final stages / Knockout round play-offs`
+- **WHEN** they are read
+- **THEN** their stage is `PLAYOFF`, not `FINAL`
 
 ### Requirement: Teams resolved by Wikidata QID
 
@@ -513,7 +519,7 @@ A Wikipedia season seeded with `wikipedia_skip` SHALL read no box under a sectio
 
 ### Requirement: Headings renamed by the seed
 
-A season seeded with `rounds` SHALL read the matches under each listed heading as the round label given for it, and take their stage from that label. Matching is case-insensitive and on a whole heading. For a Wikipedia season a heading is a section heading above a match box. For an openfootball season it is a part of the round label, which joins the file's headings with `/`. A listed heading that no match has SHALL fail the season, so a moved pin or an edited file can't silently stop renaming a round. A season read from results grids SHALL reject the field.
+A season seeded with `rounds` SHALL read the matches under each listed heading as the round label given for it, and take their stage from that label. Matching is case-insensitive and on a whole heading. For a Wikipedia season a heading is a section heading above a match box, or the suffix of a sub-article named after its round, such as `first stage` in `2025 Copa Sudamericana first stage`. For an openfootball season it is a part of the round label, which joins the file's headings with `/`. A listed heading that no match has SHALL fail the season, so a moved pin or an edited file can't silently stop renaming a round. A season read from results grids SHALL reject the field.
 
 #### Scenario: Tournament played as one round robin
 
@@ -533,6 +539,12 @@ A season seeded with `rounds` SHALL read the matches under each listed heading a
 - **WHEN** it is synced
 - **THEN** its six final-round matches have stage `GROUP` in phase 2, and form one table of four teams
 - **AND** its first-round groups are unchanged
+
+#### Scenario: Sub-article named after its round
+
+- **GIVEN** the 2025 Copa Sudamericana, whose first-stage boxes sit in the sub-article `2025 Copa Sudamericana first stage` under `Matches`, seeded with `rounds: {First stage: Preliminary round}`
+- **WHEN** it is synced
+- **THEN** those 16 matches have stage `PRELIMINARY`
 
 #### Scenario: Heading that isn't there
 

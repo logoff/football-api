@@ -41,10 +41,12 @@ In-scope competitions are:
 | UEFA Conference League     | CLUB      | CONTINENTAL      | TOURNAMENT |
 | UEFA Cup Winners' Cup      | CLUB      | CONTINENTAL      | TOURNAMENT |
 | CONMEBOL Copa Libertadores | CLUB      | CONTINENTAL      | TOURNAMENT |
+| CONMEBOL Copa Sudamericana | CLUB      | CONTINENTAL      | TOURNAMENT |
 | FIFA Club World Cup        | CLUB      | INTERCONTINENTAL | TOURNAMENT |
 | FIFA World Cup             | NATIONAL  | INTERCONTINENTAL | TOURNAMENT |
 | UEFA European Championship | NATIONAL  | CONTINENTAL      | TOURNAMENT |
 | CONMEBOL Copa América      | NATIONAL  | CONTINENTAL      | TOURNAMENT |
+| CAF Africa Cup of Nations  | NATIONAL  | CONTINENTAL      | TOURNAMENT |
 
 #### Scenario: Listing competitions
 
@@ -81,7 +83,7 @@ The system SHALL track one or more seasons per competition. Each season has:
 - a start and end date, null for a season whose matches have no dates
 - a status: `SCHEDULED`, `IN_PROGRESS`, `COMPLETED`
 
-The seasons ingested for each competition are those listed in its seed. The five domestic leagues list every season their source provides: Premier League 1992-93, Bundesliga 2010-11, La Liga 1929 (up to 2011-12 from English Wikipedia, without match dates, see `season-sources`), Serie A 2013-14 and Ligue 1 2014-15, each up to 2026-27. Segunda División lists every season its source provides in full, 2012-13 to 2024-25. The domestic cups list every completed season their source provides in full: FA Cup, EFL Cup and DFB-Pokal 2018-19 to 2024-25, Copa del Rey and Coppa Italia 2020-21 to 2024-25, and Coupe de France 2024-25. The international competitions list every edition their source provides with a date for every match: UEFA Champions League 1955-56 to 2025-26 (the European Cup up to 1991-92; up to 2010-11 from English Wikipedia, see `season-sources`), UEFA Europa League 1971-72 to 2024-25 (the UEFA Cup up to 2008-09; up to 2019-20 from English Wikipedia), UEFA Cup Winners' Cup 1960-61 to 1998-99 (from English Wikipedia), UEFA Conference League 2021-22 to 2024-25, CONMEBOL Copa Libertadores 2012 to 2026, FIFA Club World Cup 2000 to 2025, FIFA World Cup 1930 to 2026, UEFA European Championship 1960 to 2024 (1984 and 1992 from English Wikipedia), and CONMEBOL Copa América 1916 to 2024 (every edition up to 2019 from English Wikipedia, except 2011). Editions in progress are included.
+The seasons ingested for each competition are those listed in its seed. The five domestic leagues list every season their source provides: Premier League 1992-93, Bundesliga 2010-11, La Liga 1929 (up to 2011-12 from English Wikipedia, without match dates, see `season-sources`), Serie A 2013-14 and Ligue 1 2014-15, each up to 2026-27. Segunda División lists every season its source provides in full, 2012-13 to 2024-25. The domestic cups list every completed season their source provides in full: FA Cup, EFL Cup and DFB-Pokal 2018-19 to 2024-25, Copa del Rey and Coppa Italia 2020-21 to 2024-25, and Coupe de France 2024-25. The international competitions list every edition their source provides with a date for every match: UEFA Champions League 1955-56 to 2025-26 (the European Cup up to 1991-92; up to 2010-11 from English Wikipedia, see `season-sources`), UEFA Europa League 1971-72 to 2024-25 (the UEFA Cup up to 2008-09; up to 2019-20 from English Wikipedia), UEFA Cup Winners' Cup 1960-61 to 1998-99 (from English Wikipedia), UEFA Conference League 2021-22 to 2024-25, CONMEBOL Copa Libertadores 2012 to 2026, FIFA Club World Cup 2000 to 2025, FIFA World Cup 1930 to 2026, UEFA European Championship 1960 to 2024 (1984 and 1992 from English Wikipedia), CONMEBOL Copa América 1916 to 2024 (every edition up to 2019 from English Wikipedia, except 2011), CONMEBOL Copa Sudamericana 2012 to 2025 (2025 from English Wikipedia), and CAF Africa Cup of Nations 1957 to 2025 (from English Wikipedia). Editions in progress are included.
 
 #### Scenario: Listing seasons for a competition
 
@@ -182,6 +184,20 @@ The seasons ingested for each competition are those listed in its seed. The five
 - **THEN** the response lists 48 seasons, from `1916` with 7 matches
 - **AND** the two editions played in 1959 are labelled `1959 Argentina` and `1959 Ecuador`
 - **AND** 1967 has no qualifying round
+
+#### Scenario: Africa Cup of Nations history
+
+- **GIVEN** the Africa Cup of Nations seeded with its 35 editions from 1957 to 2025, pinned to Wikipedia revisions
+- **WHEN** a client GETs `/v1/seasons?competition_id={afcon}` after a sync
+- **THEN** the response lists those 35 seasons, the 2021 edition labelled `2021` with its matches in January and February 2022
+- **AND** each season's `source` names English Wikipedia and `CC-BY-SA-4.0`
+
+#### Scenario: Copa Sudamericana from two sources
+
+- **GIVEN** the Copa Sudamericana seeded with 2012 to 2024 from openfootball and 2025 pinned to a Wikipedia revision
+- **WHEN** a client GETs `/v1/seasons?competition_id={sudamericana}` after a sync
+- **THEN** the response lists 14 seasons, 2012 to 2025
+- **AND** the 2016 final's two legs are `CANCELLED` without a score
 
 ### Requirement: Team catalog
 
