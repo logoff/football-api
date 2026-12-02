@@ -56,6 +56,10 @@
 - **1963:** the `… Final` sub-article is left out of the pins, so its copies of the tournament aren't read. The main article's boxes are used, and if they're missing, `wikipedia_skip` names the sections instead. Settled while pinning, with the box count as the check.
 - **2002:** the duplicate final is found while pinning: a different date or side order. It's resolved by leaving out that section or pin.
 - **Not played:** boxes without a score are already `CANCELLED` (`source-older-seasons-from-wikipedia` D4).
+- **Settled while pinning:**
+  - **1963:** `1963 African Cup of Nations final` redirects to the main article, at the same revision. A pin is kept once per revision, so the tournament is read once.
+  - **2002:** the final sub-article repeats the final under `Match details`, dated 13 February instead of the 10th. `wikipedia_skip: [Match details]` leaves it out.
+  - **1994:** Wikipedia's tables count three points for a win, so that era starts in 1994, not 1996.
 
 ### D4. Teams
 

@@ -3290,3 +3290,263 @@
       squads:
         style: per-team
         files: [copa-america/2024--usa/squads/*.txt]
+
+- name: CAF Africa Cup of Nations
+  team_kind: NATIONAL
+  scope: CONTINENTAL
+  format: TOURNAMENT
+  wikidata: Q83145
+  standings:
+    # Goal average, as Wikipedia quotes for 1963 and 1965; 1959 was a round robin of three.
+    - from: 1957
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_ratio]
+    # Goal difference, then goals scored (quoted for 1968 to 1988).
+    - from: 1968
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+    # Then head-to-head among the tied teams (quoted for 1990 to 1994).
+    - from: 1990
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for, h2h_points, h2h_goal_difference, h2h_goals_for]
+    # Three points for a win from 1994, as Wikipedia's 1994 tables count them, the same tie-breakers.
+    - from: 1994
+      points: {win: 3, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for, h2h_points, h2h_goal_difference, h2h_goals_for]
+    # CAF regulations Article 74 (quoted from 2004): head-to-head first, reapplied to a subset still
+    # tied, then overall goal difference and goals scored, then lots.
+    - from: 2004
+      points: {win: 3, draw: 1, loss: 0}
+      tiebreakers: [h2h_points, h2h_goal_difference, h2h_goals_for, h2h_reapply, goal_difference, goals_for]
+  # Every edition from 1957 to 2025 from English Wikipedia (CC BY-SA 4.0): match boxes of the pinned
+  # revisions, final tournament only (afcon-and-copa-sudamericana D3). Labels are the edition's name, as
+  # CAF gives it; start_year is the year of the first match (2021 was played in 2022, 2023 in 2024).
+  seasons:
+    - label: "1957"
+      start_year: 1957
+      wikipedia_source:
+        - {title: "1957 African Cup of Nations", revision: 1388581192}
+        - {title: "1957 African Cup of Nations final", revision: 1376618778}
+        - {title: "1957 African Cup of Nations knockout stage", revision: 1377809673}
+    - label: "1959"
+      start_year: 1959
+      rounds: {Final tournament: Group stage}
+      wikipedia_source:
+        - {title: "1959 African Cup of Nations", revision: 1388581204}
+    - label: "1962"
+      start_year: 1962
+      wikipedia_source:
+        - {title: "1962 African Cup of Nations", revision: 1388581215}
+        - {title: "1962 African Cup of Nations final", revision: 1377805009}
+    - label: "1963"
+      start_year: 1963
+      wikipedia_source:
+        - {title: "1963 African Cup of Nations", revision: 1388581231}
+    - label: "1965"
+      start_year: 1965
+      wikipedia_source:
+        - {title: "1965 African Cup of Nations", revision: 1388581252}
+    - label: "1968"
+      start_year: 1968
+      wikipedia_source:
+        - {title: "1968 African Cup of Nations", revision: 1388581262}
+        - {title: "1968 African Cup of Nations final", revision: 1382478329}
+    - label: "1970"
+      start_year: 1970
+      wikipedia_source:
+        - {title: "1970 African Cup of Nations", revision: 1388581276}
+        - {title: "1970 African Cup of Nations final", revision: 1342261689}
+    - label: "1972"
+      start_year: 1972
+      wikipedia_source:
+        - {title: "1972 African Cup of Nations", revision: 1388581293}
+        - {title: "1972 African Cup of Nations Final", revision: 1342261356}
+    - label: "1974"
+      start_year: 1974
+      wikipedia_source:
+        - {title: "1974 African Cup of Nations", revision: 1388581306}
+        - {title: "1974 African Cup of Nations final", revision: 1382478335}
+    - label: "1976"
+      start_year: 1976
+      rounds: {Final round: Second group stage}
+      wikipedia_source:
+        - {title: "1976 African Cup of Nations", revision: 1388581321}
+    - label: "1978"
+      start_year: 1978
+      wikipedia_source:
+        - {title: "1978 African Cup of Nations", revision: 1388581332}
+        - {title: "1978 African Cup of Nations final", revision: 1345501985}
+    - label: "1980"
+      start_year: 1980
+      wikipedia_source:
+        - {title: "1980 African Cup of Nations", revision: 1388581348}
+        - {title: "1980 African Cup of Nations final", revision: 1377817944}
+    - label: "1982"
+      start_year: 1982
+      wikipedia_source:
+        - {title: "1982 African Cup of Nations", revision: 1388581358}
+        - {title: "1982 African Cup of Nations final", revision: 1377810843}
+    - label: "1984"
+      start_year: 1984
+      wikipedia_source:
+        - {title: "1984 African Cup of Nations", revision: 1388581373}
+        - {title: "1984 African Cup of Nations final", revision: 1377817914}
+    - label: "1986"
+      start_year: 1986
+      wikipedia_source:
+        - {title: "1986 African Cup of Nations", revision: 1388581390}
+        - {title: "1986 African Cup of Nations final", revision: 1377811369}
+    - label: "1988"
+      start_year: 1988
+      wikipedia_source:
+        - {title: "1988 African Cup of Nations", revision: 1388581403}
+        - {title: "1988 African Cup of Nations final", revision: 1377812004}
+    - label: "1990"
+      start_year: 1990
+      wikipedia_source:
+        - {title: "1990 African Cup of Nations", revision: 1388581418}
+        - {title: "1990 African Cup of Nations final", revision: 1377814822}
+    - label: "1992"
+      start_year: 1992
+      wikipedia_source:
+        - {title: "1992 African Cup of Nations", revision: 1388581430}
+        - {title: "1992 African Cup of Nations final", revision: 1377815661}
+    - label: "1994"
+      start_year: 1994
+      wikipedia_source:
+        - {title: "1994 African Cup of Nations", revision: 1388581445}
+        - {title: "1994 African Cup of Nations final", revision: 1377817869}
+    - label: "1996"
+      start_year: 1996
+      wikipedia_source:
+        - {title: "1996 African Cup of Nations", revision: 1388581462}
+        - {title: "1996 African Cup of Nations final", revision: 1377819397}
+    - label: "1998"
+      start_year: 1998
+      wikipedia_source:
+        - {title: "1998 African Cup of Nations", revision: 1388581512}
+        - {title: "1998 African Cup of Nations final", revision: 1377819792}
+    - label: "2000"
+      start_year: 2000
+      wikipedia_source:
+        - {title: "2000 African Cup of Nations", revision: 1388581477}
+        - {title: "2000 African Cup of Nations final", revision: 1376618359}
+    - label: "2002"
+      start_year: 2002
+      wikipedia_skip: [Match details]
+      wikipedia_source:
+        - {title: "2002 African Cup of Nations", revision: 1388581495}
+        - {title: "2002 African Cup of Nations final", revision: 1376618371}
+    - label: "2004"
+      start_year: 2004
+      wikipedia_source:
+        - {title: "2004 African Cup of Nations", revision: 1388581536}
+        - {title: "2004 African Cup of Nations final", revision: 1383748929}
+    - label: "2006"
+      start_year: 2006
+      wikipedia_source:
+        - {title: "2006 Africa Cup of Nations", revision: 1388581523}
+        - {title: "2006 Africa Cup of Nations Final", revision: 1337571675}
+    - label: "2008"
+      start_year: 2008
+      wikipedia_source:
+        - {title: "2008 Africa Cup of Nations", revision: 1388584692}
+        - {title: "2008 Africa Cup of Nations Final", revision: 1342261491}
+    - label: "2010"
+      start_year: 2010
+      wikipedia_source:
+        - {title: "2010 Africa Cup of Nations", revision: 1388586456}
+        - {title: "2010 Africa Cup of Nations Group A", revision: 1334855737}
+        - {title: "2010 Africa Cup of Nations knockout stage", revision: 1371442476}
+        - {title: "2010 Africa Cup of Nations Group B", revision: 1371441872}
+        - {title: "2010 Africa Cup of Nations Group C", revision: 1371441906}
+        - {title: "2010 Africa Cup of Nations Group D", revision: 1371442385}
+        - {title: "2010 Africa Cup of Nations Final", revision: 1342259756}
+    - label: "2012"
+      start_year: 2012
+      wikipedia_source:
+        - {title: "2012 Africa Cup of Nations", revision: 1388587637}
+        - {title: "2012 Africa Cup of Nations Final", revision: 1345000844}
+        - {title: "2012 Africa Cup of Nations Group A", revision: 1364286021}
+        - {title: "2012 Africa Cup of Nations knockout stage", revision: 1360817026}
+        - {title: "2012 Africa Cup of Nations Group B", revision: 1364286048}
+        - {title: "2012 Africa Cup of Nations Group C", revision: 1348419700}
+        - {title: "2012 Africa Cup of Nations Group D", revision: 1349928683}
+    - label: "2013"
+      start_year: 2013
+      wikipedia_source:
+        - {title: "2013 Africa Cup of Nations", revision: 1388587624}
+        - {title: "2013 Africa Cup of Nations Final", revision: 1386781303}
+        - {title: "2013 Africa Cup of Nations Group A", revision: 1371434679}
+        - {title: "2013 Africa Cup of Nations knockout stage", revision: 1371436195}
+        - {title: "2013 Africa Cup of Nations Group B", revision: 1371434683}
+        - {title: "2013 Africa Cup of Nations Group C", revision: 1371434691}
+        - {title: "2013 Africa Cup of Nations Group D", revision: 1371434695}
+    - label: "2015"
+      start_year: 2015
+      wikipedia_source:
+        - {title: "2015 Africa Cup of Nations", revision: 1388603816}
+        - {title: "2015 Africa Cup of Nations Final", revision: 1383867180}
+        - {title: "2015 Africa Cup of Nations Group A", revision: 1309765815}
+        - {title: "2015 Africa Cup of Nations knockout stage", revision: 1371696714}
+        - {title: "2015 Africa Cup of Nations Group B", revision: 1320066780}
+        - {title: "2015 Africa Cup of Nations Group C", revision: 1371696762}
+        - {title: "2015 Africa Cup of Nations Group D", revision: 1371696949}
+    - label: "2017"
+      start_year: 2017
+      wikipedia_source:
+        - {title: "2017 Africa Cup of Nations", revision: 1388603841}
+        - {title: "2017 Africa Cup of Nations Final", revision: 1342261466}
+        - {title: "2017 Africa Cup of Nations Group A", revision: 1319900562}
+        - {title: "2017 Africa Cup of Nations Group B", revision: 1379938216}
+        - {title: "2017 Africa Cup of Nations Group C", revision: 1300666464}
+        - {title: "2017 Africa Cup of Nations Group D", revision: 1263779777}
+        - {title: "2017 Africa Cup of Nations knockout stage", revision: 1379938284}
+    - label: "2019"
+      start_year: 2019
+      wikipedia_source:
+        - {title: "2019 Africa Cup of Nations", revision: 1388610990}
+        - {title: "2019 Africa Cup of Nations Group A", revision: 1276449829}
+        - {title: "2019 Africa Cup of Nations knockout stage", revision: 1377824740}
+        - {title: "2019 Africa Cup of Nations Group B", revision: 1361504198}
+        - {title: "2019 Africa Cup of Nations Group C", revision: 1263779463}
+        - {title: "2019 Africa Cup of Nations Group D", revision: 1358894467}
+        - {title: "2019 Africa Cup of Nations Group E", revision: 1358894508}
+        - {title: "2019 Africa Cup of Nations Group F", revision: 1317141712}
+        - {title: "2019 Africa Cup of Nations Final", revision: 1383879389}
+    - label: "2021"
+      start_year: 2022
+      wikipedia_source:
+        - {title: "2021 Africa Cup of Nations", revision: 1388612864}
+        - {title: "2021 Africa Cup of Nations final", revision: 1386285406}
+        - {title: "2021 Africa Cup of Nations Group A", revision: 1377821420}
+        - {title: "2021 Africa Cup of Nations knockout stage", revision: 1383810464}
+        - {title: "2021 Africa Cup of Nations Group B", revision: 1377832686}
+        - {title: "2021 Africa Cup of Nations Group C", revision: 1377832779}
+        - {title: "2021 Africa Cup of Nations Group D", revision: 1377834234}
+        - {title: "2021 Africa Cup of Nations Group E", revision: 1377834363}
+        - {title: "2021 Africa Cup of Nations Group F", revision: 1377834447}
+    - label: "2023"
+      start_year: 2024
+      wikipedia_source:
+        - {title: "2023 Africa Cup of Nations", revision: 1388613861}
+        - {title: "2023 Africa Cup of Nations final", revision: 1377824504}
+        - {title: "2023 Africa Cup of Nations Group A", revision: 1377837811}
+        - {title: "2023 Africa Cup of Nations knockout stage", revision: 1377841028}
+        - {title: "2023 Africa Cup of Nations Group B", revision: 1377838041}
+        - {title: "2023 Africa Cup of Nations Group C", revision: 1377838268}
+        - {title: "2023 Africa Cup of Nations Group D", revision: 1377838780}
+        - {title: "2023 Africa Cup of Nations Group E", revision: 1377840273}
+        - {title: "2023 Africa Cup of Nations Group F", revision: 1377935887}
+    - label: "2025"
+      start_year: 2025
+      wikipedia_source:
+        - {title: "2025 Africa Cup of Nations", revision: 1388620175}
+        - {title: "2025 Africa Cup of Nations final", revision: 1389095603}
+        - {title: "2025 Africa Cup of Nations Group F", revision: 1377822276}
+        - {title: "2025 Africa Cup of Nations knockout stage", revision: 1387576818}
+        - {title: "2025 Africa Cup of Nations Group D", revision: 1377821997}
+        - {title: "2025 Africa Cup of Nations Group C", revision: 1377821869}
+        - {title: "2025 Africa Cup of Nations Group B", revision: 1377821791}
+        - {title: "2025 Africa Cup of Nations Group E", revision: 1377822188}
+        - {title: "2025 Africa Cup of Nations Group A", revision: 1377821705}

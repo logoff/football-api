@@ -1411,6 +1411,11 @@
   openfootball:
     - "Benevento Calcio"
 
+- name: "Benin"
+  kind: NATIONAL
+  country: "BJ"
+  wikidata: Q239535
+
 - name: "Bergantiños"
   kind: CLUB
   country: "ES"
@@ -1660,6 +1665,11 @@
   country: "BG"
   wikidata: Q597250
 
+- name: "Botswana"
+  kind: NATIONAL
+  country: "BW"
+  wikidata: Q119322
+
 - name: "Bowers & Pitsea"
   kind: CLUB
   country: "GB-ENG"
@@ -1832,6 +1842,11 @@
   wikidata: Q4998669
   # Founded 1936, dissolved 1983; today's Burgos CF is a different club.
 
+- name: "Burkina Faso"
+  kind: NATIONAL
+  country: "BF"
+  wikidata: Q44270
+
 - name: "Burnley"
   kind: CLUB
   country: "GB-ENG"
@@ -1851,6 +1866,11 @@
   wikidata: Q48929
   openfootball:
     - "Burton Albion"
+
+- name: "Burundi"
+  kind: NATIONAL
+  country: "BI"
+  wikidata: Q459110
 
 - name: "Bury"
   kind: CLUB
@@ -3565,12 +3585,22 @@
     - "Como 1907"
     - "Como"
 
+- name: "Comoros"
+  kind: NATIONAL
+  country: "KM"
+  wikidata: Q497637
+
 - name: "Concord Rangers"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q5158850
   openfootball:
     - "Concord Rangers"
+
+- name: "Congo"
+  kind: NATIONAL
+  country: "CG"
+  wikidata: Q330056
 
 - name: "Coquimbo Unido"
   kind: CLUB
@@ -4499,6 +4529,11 @@
   country: "CY"
   wikidata: Q2317850
 
+- name: "Equatorial Guinea"
+  kind: NATIONAL
+  country: "GQ"
+  wikidata: Q255771
+
 - name: "Erzgebirge Aue"
   kind: CLUB
   country: "DE"
@@ -4619,6 +4654,11 @@
   kind: CLUB
   country: "BG"
   wikidata: Q3655311
+
+- name: "Ethiopia"
+  kind: NATIONAL
+  country: "ET"
+  wikidata: Q257411
 
 - name: "Ethnikos Achna"
   kind: CLUB
@@ -6108,6 +6148,11 @@
   country: "AZ"
   wikidata: Q908477
 
+- name: "Gabon"
+  kind: NATIONAL
+  country: "GA"
+  wikidata: Q235416
+
 - name: "Gainsborough Trinity"
   kind: CLUB
   country: "GB-ENG"
@@ -6145,6 +6190,11 @@
   wikidata: Q738423
   openfootball:
     - "Gamba Osaka (JPN)"
+
+- name: "Gambia"
+  kind: NATIONAL
+  country: "GM"
+  wikidata: Q270181
 
 - name: "Gateshead"
   kind: CLUB
@@ -6448,6 +6498,16 @@
   wikidata: Q5136217
   openfootball:
     - "Guayaquil City (ECU)"
+
+- name: "Guinea"
+  kind: NATIONAL
+  country: "GN"
+  wikidata: Q235411
+
+- name: "Guinea-Bissau"
+  kind: NATIONAL
+  country: "GW"
+  wikidata: Q455123
 
 - name: "Guiseley"
   kind: CLUB
@@ -7214,6 +7274,11 @@
   country: "IS"
   wikidata: Q835853
 
+- name: "Kenya"
+  kind: NATIONAL
+  country: "KE"
+  wikidata: Q239520
+
 - name: "Kettering Town"
   kind: CLUB
   country: "GB-ENG"
@@ -7615,6 +7680,16 @@
   openfootball:
     - "Liancourt Clermont"
 
+- name: "Liberia"
+  kind: NATIONAL
+  country: "LR"
+  wikidata: Q387301
+
+- name: "Libya"
+  kind: NATIONAL
+  country: "LY"
+  wikidata: Q276089
+
 - name: "Lierse SK"
   kind: CLUB
   country: "BE"
@@ -7786,6 +7861,11 @@
   openfootball:
     - "Macclesfield Town"
 
+- name: "Madagascar"
+  kind: NATIONAL
+  country: "MG"
+  wikidata: Q477304
+
 - name: "Maidenhead United"
   kind: CLUB
   country: "GB-ENG"
@@ -7805,12 +7885,22 @@
   country: "TR"
   wikidata: Q1368064
 
+- name: "Malawi"
+  kind: NATIONAL
+  country: "MW"
+  wikidata: Q365548
+
 - name: "Maldon & Tiptree football club"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q5212954
   openfootball:
     - "Maldon & Tiptree FC"
+
+- name: "Mali"
+  kind: NATIONAL
+  country: "ML"
+  wikidata: Q211733
 
 - name: "Malmö FF"
   kind: CLUB
@@ -7886,6 +7976,16 @@
   kind: CLUB
   country: "MT"
   wikidata: Q32920
+
+- name: "Mauritania"
+  kind: NATIONAL
+  country: "MR"
+  wikidata: Q477067
+
+- name: "Mauritius"
+  kind: NATIONAL
+  country: "MU"
+  wikidata: Q477833
 
 - name: "Mechelen"
   kind: CLUB
@@ -8111,6 +8211,11 @@
   country: "GB-SCT"
   wikidata: Q216523
 
+- name: "Mozambique"
+  kind: NATIONAL
+  country: "MZ"
+  wikidata: Q254231
+
 - name: "MSV Duisburg"
   kind: CLUB
   country: "DE"
@@ -8188,6 +8293,11 @@
   openfootball:
     - "Nalón CF"
 
+- name: "Namibia"
+  kind: NATIONAL
+  country: "NA"
+  wikidata: Q328687
+
 - name: "Nantwich Town"
   kind: CLUB
   country: "GB-ENG"
@@ -8264,6 +8374,11 @@
   wikidata: Q18523
   openfootball:
     - "Newport County"
+
+- name: "Niger"
+  kind: NATIONAL
+  country: "NE"
+  wikidata: Q245153
 
 - name: "Nigeria"
   kind: NATIONAL
@@ -9601,6 +9716,11 @@
   openfootball:
     - "Russia"
 
+- name: "Rwanda"
+  kind: NATIONAL
+  country: "RW"
+  wikidata: Q319776
+
 - name: "RWD Molenbeek"
   kind: CLUB
   country: "BE"
@@ -10149,6 +10269,11 @@
   wikidata: Q19626
   openfootball:
     - "Shrewsbury Town"
+
+- name: "Sierra Leone"
+  kind: NATIONAL
+  country: "SL"
+  wikidata: Q330148
 
 - name: "Silkeborg IF"
   kind: CLUB
@@ -10778,6 +10903,11 @@
   openfootball:
     - "SU Dives Cabourg"
 
+- name: "Sudan"
+  kind: NATIONAL
+  country: "SD"
+  wikidata: Q270682
+
 - name: "Sunderland"
   kind: CLUB
   country: "GB-ENG"
@@ -10984,6 +11114,11 @@
   wikidata: Q18527
   openfootball:
     - "Tamworth FC"
+
+- name: "Tanzania"
+  kind: NATIONAL
+  country: "TZ"
+  wikidata: Q244728
 
 - name: "Tatabányai"
   kind: CLUB
@@ -11568,6 +11703,11 @@
   wikidata: Q3547180
   openfootball:
     - "UF Mâconnais"
+
+- name: "Uganda"
+  kind: NATIONAL
+  country: "UG"
+  wikidata: Q242845
 
 - name: "Ukraine"
   kind: NATIONAL
@@ -12609,6 +12749,11 @@
   country: "HU"
   wikidata: Q144952
 
+- name: "Zambia"
+  kind: NATIONAL
+  country: "ZM"
+  wikidata: Q206350
+
 - name: "Zamora"
   kind: CLUB
   country: "VE"
@@ -12622,6 +12767,11 @@
   wikidata: Q544120
   openfootball:
     - "Zamora CF"
+
+- name: "Zimbabwe"
+  kind: NATIONAL
+  country: "ZW"
+  wikidata: Q327100
 
 - name: "Zimbru Chișinău"
   kind: CLUB

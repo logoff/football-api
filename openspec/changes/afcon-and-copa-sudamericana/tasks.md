@@ -10,10 +10,10 @@
 
 ## 2. Africa Cup of Nations
 
-- [ ] 2.1 Add the competition (Q83145) and the 30 missing national teams by QID (D3, D4).
-- [ ] 2.2 Pin the 35 editions from 1957 to 2025. Use `rounds` for 1959 and 1976, settle 1963's `… Final` sub-article and 2002's duplicate final while pinning, and check each box count against the article (D3). Verify that `FINAL` holds only finals and their replays, and that the 1957 and 2010 matches without a score are `CANCELLED`.
-- [ ] 2.3 Add the standings eras, cited (D5). Compare every computed group table with Wikipedia's once, without storing anything, and record the result in the PR.
-- [ ] 2.4 Update the README and the OpenSpec context. Run a full sync from an empty Wikipedia cache, then a second one that skips every season. Verify that `just typecheck`, `just test` and `openspec validate afcon-and-copa-sudamericana --strict` pass.
+- [x] 2.1 Add the competition (Q83145) and the 30 missing national teams by QID (D3, D4).
+- [x] 2.2 Pin the 35 editions from 1957 to 2025. Use `rounds` for 1959 and 1976, settle 1963's `… Final` sub-article and 2002's duplicate final while pinning, and check each box count against the article (D3). Verify that `FINAL` holds only finals and their replays, and that the 1957 and 2010 matches without a score are `CANCELLED`.
+- [x] 2.3 Add the standings eras, cited (D5). Compare every computed group table with Wikipedia's once, without storing anything, and record the result in the PR.
+- [x] 2.4 Update the README and the OpenSpec context. Run a full sync from an empty Wikipedia cache, then a second one that skips every season. Verify that `just typecheck`, `just test` and `openspec validate afcon-and-copa-sudamericana --strict` pass.
 
 ## Workflow follow-up
 
