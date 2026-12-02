@@ -2597,14 +2597,6 @@
   country: "PT"
   wikidata: Q216459
 
-- name: "CD Nublense"
-  kind: CLUB
-  country: "CL"
-  wikidata: Q2317539
-  openfootball:
-    - "CD Nublense (CHI)"
-    - "Ñublense (CHI)"
-
 - name: "CD Palestino"
   kind: CLUB
   country: "CL"
@@ -6360,16 +6352,6 @@
   wikidata: Q816779
   openfootball:
     - "Goiás GO (BRA)"
-
-- name: "Gold Eagles"
-  kind: CLUB
-  country: "CO"
-  wikidata: Q332833
-  openfootball:
-    - "Rionegro Águilas (COL)"
-    - "Itagüi Ditaires (COL)"
-    - "Águilas Doradas (COL)"
-    - "Águilas Pereira (COL)"
 
 - name: "Granada CF"
   kind: CLUB
@@ -12660,6 +12642,16 @@
   openfootball:
     - "Águilas FC"
 
+- name: "Águilas Doradas"
+  kind: CLUB
+  country: "CO"
+  wikidata: Q332833
+  openfootball:
+    - "Rionegro Águilas (COL)"
+    - "Itagüi Ditaires (COL)"
+    - "Águilas Doradas (COL)"
+    - "Águilas Pereira (COL)"
+
 - name: "Åbo IFK"
   kind: CLUB
   country: "FI"
@@ -12704,6 +12696,14 @@
   kind: CLUB
   country: "IS"
   wikidata: Q291716
+
+- name: "Ñublense"
+  kind: CLUB
+  country: "CL"
+  wikidata: Q2317539
+  openfootball:
+    - "CD Nublense (CHI)"
+    - "Ñublense (CHI)"
 
 - name: "Örebro"
   kind: CLUB
