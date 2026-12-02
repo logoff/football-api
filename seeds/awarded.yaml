@@ -308,6 +308,16 @@ matches:
     reason: "Suspended after 66 minutes at 2-2 and awarded to Chile for unsportsmanlike behaviour by Bolivia"
     source: https://www.rsssf.org/tables/53safull.html
 
+  # --- CAF Africa Cup of Nations (Q83145) ----------------------------------------------
+  # No official CAF decision found online; RSSSF's tournament page.
+  - competition: Q83145
+    season: "1978"
+    home: Q181930 # Nigeria
+    away: Q27971 # Tunisia
+    played: PARTIAL
+    reason: "Third-place match abandoned at 1-1 after Tunisia walked off in the 42nd minute; awarded 2-0 to Nigeria"
+    source: https://www.rsssf.org/tables/78a.html
+
 teams:
   # --- Segunda División (Q35615) -------------------------------------------------------
   # LaLiga's results pages list Reus's second-half matches 1-0 to the opponent, with no referee.
