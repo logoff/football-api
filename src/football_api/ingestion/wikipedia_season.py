@@ -199,14 +199,18 @@ async def read_season(src: SeasonSource, store: RevisionStore, seeded: dict[str,
 
 # Headings that only wrap a league's grid; any other heading must name a group.
 _LEAGUE_HEADINGS = {"results", "results table", "regular season", "league", "season", "first phase", "first stage"}
-_NAMED_GROUP = re.compile(r"^[A-Z][\w-]* group$")
+_NAMED_GROUP = re.compile(r"^[A-Z][\w-]* group$|^Group [A-Z0-9]+$")
 _NO_RESULT = {"", "—", "–", "-"}
 
 
-def grid_label(heading: tuple[str, ...]) -> str | None:
+def grid_label(heading: tuple[str, ...], sections: list[str] | None = None) -> str | None:
     """`Results` or `Regular season / Results` → `League`; `Championship group / Results` →
-    `Championship group`; None for a heading that names neither."""
-    parts = [h for h in heading if h.lower() not in _LEAGUE_HEADINGS]
+    `Championship group`, `Results / Group A` → `Group A`; None for a heading that names neither.
+    A top-level section the season selects (`wikipedia_grids`) that names no group only wraps its
+    grid: with `First Division` selected, `First Division / Results` → `League`."""
+    selected = {s.lower() for s in sections or []}
+    wrapper = heading[0] if heading and heading[0].lower() in selected and not _NAMED_GROUP.match(heading[0]) else None
+    parts = [h for i, h in enumerate(heading) if h.lower() not in _LEAGUE_HEADINGS and not (i == 0 and h == wrapper)]
     if not parts:
         return "League"
     return parts[-1] if len(parts) == 1 and _NAMED_GROUP.match(parts[-1]) else None
@@ -241,7 +245,7 @@ async def read_grid_season(src: SeasonSource, store: RevisionStore, seeded: dict
     clubs: dict[str, str] = {}
     for grid, pin in _selected(found, src.wikipedia_grids):
         where = f"{pin.title} (revision {pin.revision})"
-        label = grid_label(grid.heading)
+        label = grid_label(grid.heading, src.wikipedia_grids)
         if label is None:
             raise WikipediaSourceError(f"{where}: heading {' / '.join(grid.heading)!r} names no league or group")
         qid_of = await store.qids(pin, set(grid.rows) | set(grid.columns))
@@ -265,7 +269,44 @@ async def read_grid_season(src: SeasonSource, store: RevisionStore, seeded: dict
                 matches.append(ParsedMatch(line_no, label, None, None, None, home, away, None, status=MatchStatus.CANCELLED))
             else:
                 raise WikipediaSourceError(f"{where}: {clubs[home]} v {clubs[away]} reads {cell.text!r}, not a score")
+    matches += await _grid_season_boxes(src, store, seeded, clubs, len(matches))
     return WikipediaSeason(matches, pins[0].title, clubs)
+
+
+async def _grid_season_boxes(
+    src: SeasonSource, store: RevisionStore, seeded: dict[str, str], clubs: dict[str, str], first_line: int
+) -> list[ParsedMatch]:
+    """The match boxes under the sections a grid season lists in `wikipedia_boxes`, each at its
+    heading's stage (historic-top-flights-from-wikipedia D3). Adds their clubs to `clubs`."""
+    wanted = {s.lower() for s in src.wikipedia_boxes or []}
+    if not wanted:
+        return []
+    matches: list[ParsedMatch] = []
+    found: set[str] = set()
+    for pin in src.wikipedia_source or []:
+        where = f"{pin.title} (revision {pin.revision})"
+        boxes = [b for b in parse_match_boxes(await store.html(pin)) if b.heading and b.heading[0].lower() in wanted]
+        qid_of = await store.qids(pin, {t for b in boxes for t in (b.home, b.away)}) if boxes else {}
+        for box in boxes:
+            found.add(box.heading[0].lower())
+            label = round_label("", box.heading)
+            try:
+                normalize_stage(label)
+            except ValueError:
+                raise WikipediaSourceError(f"{where}: heading {label!r} names no stage ({box.home} v {box.away})") from None
+            if box.day is None:
+                raise WikipediaSourceError(f"{where}: {box.home} v {box.away} has no date")
+            sides: list[str] = []
+            for title in (box.home, box.away):
+                if title not in qid_of:
+                    raise WikipediaSourceError(f"{where}: club article {title!r} has no Wikidata QID")
+                qid = seeded.get(qid_of[title], qid_of[title])
+                clubs.setdefault(qid, title)
+                sides.append(qid)
+            matches.append(_parsed(box, first_line + len(matches) + 1, label, *sides))
+    if missing := sorted(s for s in src.wikipedia_boxes or [] if s.lower() not in found):
+        raise WikipediaSourceError(f"{src.label}: no match boxes under the section(s) {', '.join(map(repr, missing))}")
+    return matches
 
 
 @dataclass(frozen=True)

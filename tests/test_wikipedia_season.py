@@ -365,10 +365,42 @@ def test_grids_carry_headings_and_positions() -> None:
         (("Championship group", "Results"), "Championship group"),
         (("Relegation play-off", "Results"), None),
         (("Trivia",), None),
+        (("Results", "Group A"), "Group A"),
+        (("First Division", "Results"), None),  # not selected: not a league heading
     ],
 )
 def test_grid_label(heading: tuple[str, ...], label: str | None) -> None:
     assert grid_label(heading) == label
+
+
+def test_a_selected_section_wraps_its_grid() -> None:
+    """Whole-Football-League articles: the season selects `First Division` (historic-top-flights D2)."""
+    assert grid_label(("First Division", "Results"), ["First Division"]) == "League"
+    assert grid_label(("Second Division", "Results"), ["First Division"]) is None
+
+
+async def test_group_grids_and_a_final_box(tmp_path: Path) -> None:
+    """Division 1 1932-33: two group grids, then a final read from its match box (historic-top-flights D3)."""
+    html = grid_page(
+        section("Results", section("Group A", grid(THREE[:2], [["", "2–1"], ["0–0", ""]]), level=3),
+                section("Group B", grid(["Gamma CF", "Delta CF"], [["", "1–0"], ["3–3", ""]]), level=3)),
+        section("Final", box("1933-05-14", "Alpha CF", "Gamma CF", "4–3")),
+        section("Relegation play-off", box("1933-05-21", "Beta CF", "Delta CF", "1–0")),
+    )
+    data: dict[str, object] = {
+        "label": "1979-80", "start_year": 1979, "wikipedia_source": [{"title": LIGA, "revision": 100}],
+        "wikipedia_grids": ["Results"], "wikipedia_boxes": ["Final"],
+    }
+    got = await read_grid_season(SeasonSource.model_validate(data), RevisionStore(tmp_path, grid_fake(html)), {})
+    labels = [(m.round_label, m.home, m.away, m.day) for m in got.matches]
+    assert labels[:2] == [("Group A", "Q1", "Q2", None), ("Group A", "Q2", "Q1", None)]
+    assert labels[-1] == ("Final", "Q1", "Q3", date(1933, 5, 14))
+    assert len(labels) == 5  # the relegation play-off's box isn't read
+
+    # A listed section without boxes fails.
+    data["wikipedia_boxes"] = ["Final", "Replay"]
+    with pytest.raises(WikipediaSourceError, match="Replay"):
+        await read_grid_season(SeasonSource.model_validate(data), RevisionStore(tmp_path, grid_fake(html)), {})
 
 
 def test_named_groups_map_to_their_group() -> None:

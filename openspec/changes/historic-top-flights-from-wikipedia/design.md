@@ -31,12 +31,12 @@ It gets its own QID, Q754839, as Wikidata has it, and its seasons are labelled `
 
 ### 2. English seasons from whole-league articles
 
-The `… Football League First Division` titles redirect to `… Football League` articles, which have a grid per division. The pins name the article the redirect points to, which is what `wikipedia-pins` prints. These seasons set `wikipedia_grids: [First Division]`. `grid_label` changes so that the section a season selects counts as a wrapper: `First Division / Results` reads as the league. Today it fails, because `First Division` isn't a league heading.
+The `… Football League First Division` titles redirect to `… Football League` articles, which have a grid per division. The pins name the article the redirect points to, which is what `wikipedia-pins` prints. These seasons set `wikipedia_grids: [First Division]`. `grid_label` changes so that a selected section that names no group counts as a wrapper: `First Division / Results` reads as the league. Today it fails, because `First Division` isn't a league heading. A selected section that names a group, such as La Liga's `Championship group`, stays that group.
 
 ### 3. Group grids and boxes in one season (Division 1 1932-33)
 
 - `grid_label` accepts `Group A`-style headings (`Group` plus a letter or number) as group names, so `Results / Group A` reads as group A.
-- `read_grid_season` also runs `parse_match_boxes` on the selected pages. Each box becomes a match at its heading's stage, through the same heading-to-stage rules match-box seasons use. Only 1932-33 has boxes among the spike's seasons. A season whose page has a box that the heading rules can't place fails, as it does for box seasons.
+- `read_grid_season` also reads the match boxes under the sections a season lists in a new option, `wikipedia_boxes`, such as `[Final]`. Each box becomes a match at its heading's stage, through the same heading-to-stage rules match-box seasons use. The option is opt-in because many league pages carry boxes that aren't part of the league: 13 pinned La Liga seasons have relegation play-offs against second-division clubs, early English seasons have test matches, and Italian ones have tie-breakers. A listed section without a box fails the season.
 
 *Alternative:* leave out the 1932-33 final. That would drop the match that decided the first professional title.
 

@@ -34,10 +34,22 @@ Criterion = Literal[
 ]
 
 
+class Bonus(_Seed):
+    """Extra points for a win by `margin` goals or more (historic-top-flights-from-wikipedia D4)."""
+
+    margin: int = Field(ge=2)
+    points: int = Field(ge=1)
+
+
 class Points(_Seed):
     win: int
     draw: int
     loss: int = 0
+    bonus: Bonus | None = None
+
+    def for_win(self, goals_for: int, goals_against: int) -> int:
+        bonus = self.bonus.points if self.bonus and goals_for - goals_against >= self.bonus.margin else 0
+        return self.win + bonus
 
 
 class StandingsEra(_Seed):
@@ -62,7 +74,7 @@ class WikipediaPin(_Seed):
 
 _OPENFOOTBALL_FIELDS = ("file", "tz", "json_file", "events", "squads")
 # Options of a Wikipedia season.
-WIKIPEDIA_OPTIONS = ("wikipedia_grids", "wikipedia_skip", "wikipedia_qids", "wikipedia_abandoned")
+WIKIPEDIA_OPTIONS = ("wikipedia_grids", "wikipedia_boxes", "wikipedia_skip", "wikipedia_qids", "wikipedia_abandoned")
 # Season options left out of the season fingerprint while unset, so adding one doesn't change every season's.
 OPTIONAL_FIELDS = (*WIKIPEDIA_OPTIONS, "rounds")
 
@@ -103,6 +115,12 @@ class SeasonSource(_Seed):
         min_length=1,
         description="Sections whose results grids a league season sourced from Wikipedia reads, when its pages "
         "have more than one grid (la-liga-history-from-wikipedia D4)",
+    )
+    wikipedia_boxes: list[str] | None = Field(
+        default=None,
+        min_length=1,
+        description="Sections whose match boxes a league season sourced from Wikipedia also reads, besides its "
+        "grids, such as a final after group grids (historic-top-flights-from-wikipedia D3)",
     )
     wikipedia_skip: list[str] | None = Field(
         default=None,
@@ -160,8 +178,8 @@ class CompetitionSeed(_Seed):
         labels = [s.label for s in self.seasons]
         if len(labels) != len(set(labels)):
             raise ValueError(f"{self.name}: duplicate season label")
-        if self.format is not CompetitionFormat.LEAGUE and any(s.wikipedia_grids for s in self.seasons):
-            raise ValueError(f"{self.name}: `wikipedia_grids` is only for leagues, which are read from results grids")
+        if self.format is not CompetitionFormat.LEAGUE and any(s.wikipedia_grids or s.wikipedia_boxes for s in self.seasons):
+            raise ValueError(f"{self.name}: `wikipedia_grids` and `wikipedia_boxes` are only for leagues, which are read from results grids")
         starts = [e.start for e in self.standings]
         if starts != sorted(set(starts)):
             raise ValueError(f"{self.name}: standings eras must have increasing `from` years")

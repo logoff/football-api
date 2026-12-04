@@ -43,7 +43,7 @@ None.
 
 - `catalog`: a new competition (the First Division) and the historic seasons of four leagues.
 - `standings`: the bonus point for a win by a margin.
-- `ingestion`: a grid season also reads its match boxes (Division 1 1932-33).
+- `ingestion`: a grid season also reads the match boxes of the sections it lists (Division 1 1932-33), and selected sections wrap their grid.
 
 ## Impact
 
