@@ -1236,12 +1236,209 @@
   format: LEAGUE
   wikidata: Q82595
   standings:
-    # DFL Spielordnung §6: goal difference, goals scored, head-to-head, away goals in it, away goals
-    - from: 1992
+    # Two points for a win, goal ratio (Torquotient) until 1969-70 (historic-top-flights-from-wikipedia D5)
+    - from: 1963
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_ratio]
+    # Goal difference from 1970-71
+    - from: 1970
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+    # Three points for a win from 1995-96; DFL Spielordnung §6: goal difference, goals scored, head-to-head, away goals in it, away goals
+    - from: 1995
       points: {win: 3, draw: 1, loss: 0}
       tiebreakers: [goal_difference, goals_for, h2h_points, h2h_away_goals_for, away_goals_for]
-  # Every season openfootball/deutschland has (2010-11 onwards).
+  # 1963-64 to 2009-10 from English Wikipedia's results grids (no dates), then every season
+  # openfootball/deutschland has (2010-11 onwards).
   seasons:
+    - label: 1963-64
+      start_year: 1963
+      wikipedia_source:
+        - {title: "1963–64 Bundesliga", revision: 1339292252}
+    - label: 1964-65
+      start_year: 1964
+      wikipedia_source:
+        - {title: "1964–65 Bundesliga", revision: 1139751429}
+    - label: 1965-66
+      start_year: 1965
+      wikipedia_source:
+        - {title: "1965–66 Bundesliga", revision: 1376664281}
+    - label: 1966-67
+      start_year: 1966
+      wikipedia_source:
+        - {title: "1966–67 Bundesliga", revision: 1376664610}
+    - label: 1967-68
+      start_year: 1967
+      wikipedia_source:
+        - {title: "1967–68 Bundesliga", revision: 1376664978}
+    - label: 1968-69
+      start_year: 1968
+      wikipedia_source:
+        - {title: "1968–69 Bundesliga", revision: 1370861021}
+    - label: 1969-70
+      start_year: 1969
+      wikipedia_source:
+        - {title: "1969–70 Bundesliga", revision: 1376665514}
+    - label: 1970-71
+      start_year: 1970
+      wikipedia_source:
+        - {title: "1970–71 Bundesliga", revision: 1386099507}
+    - label: 1971-72
+      start_year: 1971
+      wikipedia_source:
+        - {title: "1971–72 Bundesliga", revision: 1348626987}
+    - label: 1972-73
+      start_year: 1972
+      wikipedia_source:
+        - {title: "1972–73 Bundesliga", revision: 1362349709}
+    - label: 1973-74
+      start_year: 1973
+      wikipedia_source:
+        - {title: "1973–74 Bundesliga", revision: 1376657247}
+    - label: 1974-75
+      start_year: 1974
+      wikipedia_source:
+        - {title: "1974–75 Bundesliga", revision: 1368521503}
+    - label: 1975-76
+      start_year: 1975
+      wikipedia_source:
+        - {title: "1975–76 Bundesliga", revision: 1376657385}
+    - label: 1976-77
+      start_year: 1976
+      wikipedia_source:
+        - {title: "1976–77 Bundesliga", revision: 1377064590}
+    - label: 1977-78
+      start_year: 1977
+      wikipedia_source:
+        - {title: "1977–78 Bundesliga", revision: 1378573490}
+    - label: 1978-79
+      start_year: 1978
+      wikipedia_source:
+        - {title: "1978–79 Bundesliga", revision: 1376150062}
+    - label: 1979-80
+      start_year: 1979
+      wikipedia_source:
+        - {title: "1979–80 Bundesliga", revision: 1348627231}
+    - label: 1980-81
+      start_year: 1980
+      wikipedia_source:
+        - {title: "1980–81 Bundesliga", revision: 1348627261}
+    - label: 1981-82
+      start_year: 1981
+      wikipedia_source:
+        - {title: "1981–82 Bundesliga", revision: 1376657748}
+    - label: 1982-83
+      start_year: 1982
+      wikipedia_source:
+        - {title: "1982–83 Bundesliga", revision: 1348627315}
+    - label: 1983-84
+      start_year: 1983
+      wikipedia_source:
+        - {title: "1983–84 Bundesliga", revision: 1348727120}
+    - label: 1984-85
+      start_year: 1984
+      wikipedia_source:
+        - {title: "1984–85 Bundesliga", revision: 1348727522}
+    - label: 1985-86
+      start_year: 1985
+      wikipedia_source:
+        - {title: "1985–86 Bundesliga", revision: 1348602246}
+    - label: 1986-87
+      start_year: 1986
+      wikipedia_source:
+        - {title: "1986–87 Bundesliga", revision: 1348627351}
+    - label: 1987-88
+      start_year: 1987
+      wikipedia_source:
+        - {title: "1987–88 Bundesliga", revision: 1376690514}
+    - label: 1988-89
+      start_year: 1988
+      wikipedia_source:
+        - {title: "1988–89 Bundesliga", revision: 1366126902}
+    - label: 1989-90
+      start_year: 1989
+      wikipedia_source:
+        - {title: "1989–90 Bundesliga", revision: 1363459514}
+    - label: 1990-91
+      start_year: 1990
+      wikipedia_source:
+        - {title: "1990–91 Bundesliga", revision: 1383766240}
+    - label: 1991-92
+      start_year: 1991
+      wikipedia_source:
+        - {title: "1991–92 Bundesliga", revision: 1377238416}
+    - label: 1992-93
+      start_year: 1992
+      wikipedia_source:
+        - {title: "1992–93 Bundesliga", revision: 1367017444}
+    - label: 1993-94
+      start_year: 1993
+      wikipedia_source:
+        - {title: "1993–94 Bundesliga", revision: 1366127004}
+    - label: 1994-95
+      start_year: 1994
+      wikipedia_source:
+        - {title: "1994–95 Bundesliga", revision: 1370861131}
+    - label: 1995-96
+      start_year: 1995
+      wikipedia_source:
+        - {title: "1995–96 Bundesliga", revision: 1366127089}
+    - label: 1996-97
+      start_year: 1996
+      wikipedia_source:
+        - {title: "1996–97 Bundesliga", revision: 1381749371}
+    - label: 1997-98
+      start_year: 1997
+      wikipedia_source:
+        - {title: "1997–98 Bundesliga", revision: 1373042108}
+    - label: 1998-99
+      start_year: 1998
+      wikipedia_source:
+        - {title: "1998–99 Bundesliga", revision: 1366127382}
+    - label: 1999-00
+      start_year: 1999
+      wikipedia_source:
+        - {title: "1999–2000 Bundesliga", revision: 1361545389}
+    - label: 2000-01
+      start_year: 2000
+      wikipedia_source:
+        - {title: "2000–01 Bundesliga", revision: 1375700276}
+    - label: 2001-02
+      start_year: 2001
+      wikipedia_source:
+        - {title: "2001–02 Bundesliga", revision: 1359881187}
+    - label: 2002-03
+      start_year: 2002
+      wikipedia_source:
+        - {title: "2002–03 Bundesliga", revision: 1381749450}
+    - label: 2003-04
+      start_year: 2003
+      wikipedia_source:
+        - {title: "2003–04 Bundesliga", revision: 1381749479}
+    - label: 2004-05
+      start_year: 2004
+      wikipedia_source:
+        - {title: "2004–05 Bundesliga", revision: 1381749492}
+    - label: 2005-06
+      start_year: 2005
+      wikipedia_source:
+        - {title: "2005–06 Bundesliga", revision: 1382371007}
+    - label: 2006-07
+      start_year: 2006
+      wikipedia_source:
+        - {title: "2006–07 Bundesliga", revision: 1381749520}
+    - label: 2007-08
+      start_year: 2007
+      wikipedia_source:
+        - {title: "2007–08 Bundesliga", revision: 1381749532}
+    - label: 2008-09
+      start_year: 2008
+      wikipedia_source:
+        - {title: "2008–09 Bundesliga", revision: 1375007041}
+    - label: 2009-10
+      start_year: 2009
+      wikipedia_source:
+        - {title: "2009–10 Bundesliga", revision: 1386945741}
     - label: 2010-11
       start_year: 2010
       file: deutschland/2010-11/1-bundesliga.txt
