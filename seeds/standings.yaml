@@ -54,6 +54,25 @@ adjustments:
     reason: "Breach of the Profitability and Sustainability Rules (period to 2022-23); upheld on appeal"
     source: https://www.premierleague.com/en/news/3936397
 
+  # --- Football League First Division (Q754839) -------------------------------------------
+  - competition: Q754839
+    season: "1890-91"
+    team: Q18739 # Sunderland
+    points: -2
+    reason: "Fielded goalkeeper Ned Doig before his registration was complete"
+    source: https://en.wikipedia.org/wiki/1890%E2%80%9391_Football_League
+  - competition: Q754839
+    season: "1990-91"
+    team: Q9617 # Arsenal
+    points: -2
+    reason: "Brawl at Old Trafford on 20 October 1990"
+    source: https://en.wikipedia.org/wiki/1990%E2%80%9391_Football_League
+  - competition: Q754839
+    season: "1990-91"
+    team: Q18656 # Manchester United
+    points: -1
+    reason: "Brawl at Old Trafford on 20 October 1990"
+    source: https://en.wikipedia.org/wiki/1990%E2%80%9391_Football_League
   # --- La Liga (Q324867) --------------------------------------------------------------------
   - competition: Q324867
     season: "1979-80"

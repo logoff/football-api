@@ -292,3 +292,20 @@ def test_penalty_kick_lines_are_not_matches_and_trailing_shootout_is_read() -> N
     assert (m.home, m.away) == ("Czechoslovakia", "Italy")
     assert m.score == ParsedScore(1, 1, DecidedBy.PENALTIES, 9, 8)
 
+
+
+def test_league_file_without_matchday_headings_reads_as_the_league(tmp_path: Path) -> None:
+    """The Football League's first seasons list dates only (historic-top-flights-from-wikipedia)."""
+    from football_api.ingestion.seeds import CompetitionSeed, SeasonSource
+    from football_api.sync import read_matches
+
+    (tmp_path / "1888-89.txt").write_text(
+        "= English Football League 1888/89\n\nSat Sep 8\n  Bolton Wanderers FC       3-6  Derby County FC\n", encoding="utf-8"
+    )
+    src = SeasonSource(label="1888-89", start_year=1888, file="1888-89.txt", tz="Europe/London")
+    seed = CompetitionSeed.model_validate(
+        {"name": "First Division", "country": "GB-ENG", "team_kind": "CLUB", "scope": "DOMESTIC", "format": "LEAGUE",
+         "wikidata": "Q754839", "seasons": [src.model_dump(by_alias=True, exclude_unset=True)]}
+    )
+    [match], _ = read_matches(seed, src, tmp_path)
+    assert match.round_label == "League"

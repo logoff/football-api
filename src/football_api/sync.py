@@ -760,6 +760,10 @@ def read_matches(seed: CompetitionSeed, s: SeasonSource, sources: Path) -> tuple
         if is_current(json_matches, text_matches):
             return rename_rounds(json_matches, s, s.json_file), s.json_file
         log.info("%s %s: JSON mirror not current; using text file", seed.name, s.label)
+    if seed.format is CompetitionFormat.LEAGUE:
+        # League files without matchday headings, such as the Football League's first seasons:
+        # every match is the league's (historic-top-flights-from-wikipedia).
+        text_matches = [replace(m, round_label="League") if not m.round_label else m for m in text_matches]
     return rename_rounds(text_matches, s, s.file), s.file
 
 
