@@ -5,20 +5,14 @@ and cards are then compared by paired player (D2). Only differences come out, as
 log; nothing of the reference is kept.
 """
 
-import re
-import unicodedata
-from difflib import SequenceMatcher
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from football_api.domain.enums import CardKind
+from football_api.ingestion.openfootball.names import PARTICLES, SIMILAR, similarity, words
 from football_api.ingestion.wikipedia import LineupRow, Minute
 
 CARDS_FROM_YEAR = 1970  # the first World Cup with cards; earlier cautions are recorded unevenly
-# Words too common in names to pair two players on their own.
-_PARTICLES = frozenset(
-    "al el de da das do dos du van von der den di del della la le ben bin abu ibn jr junior filho neto mc mac".split()
-)
 _CARD_MARK = {CardKind.YELLOW: "Y", CardKind.SECOND_YELLOW: "2Y", CardKind.RED: "R"}
 
 
@@ -33,34 +27,8 @@ class StoredSide:
     numbers: dict[str, int] = field(default_factory=lambda: dict[str, int]())  # shirt numbers from the squad
 
 
-# Letters NFKD doesn't fold to ASCII.
-_LETTERS = str.maketrans({"ı": "i", "ł": "l", "Ł": "L", "ø": "o", "Ø": "O", "đ": "d", "Đ": "D", "ð": "d", "þ": "th", "æ": "ae", "Æ": "AE", "ß": "ss", "œ": "oe"})
-# German umlauts are also written with an `e`: Hügi, HUEGI.
-_UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue"})
-SIMILAR = 0.7  # least similarity of two names for a close spelling (`_similarity`)
-
-
-def words(name: str, *, umlauts: bool = False) -> list[str]:
-    """Lowercase ASCII words: accents folded, punctuation and the captain mark dropped."""
-    name = name.translate(_UMLAUTS) if umlauts else name
-    folded = unicodedata.normalize("NFKD", name.translate(_LETTERS)).encode("ascii", "ignore").decode().lower()
-    folded = re.sub(r"\(\s*c\s*\)|\[\s*c\s*\]", " ", folded)
-    return [w for w in re.split(r"[^a-z]+", folded) if w]
-
-
 def _spellings(name: str) -> set[str]:
     return {"".join(words(name)), "".join(words(name, umlauts=True))}
-
-
-def _similarity(a: str, b: str) -> float:
-    """How alike two names are: each word of the shorter name against its closest word in the
-    other, averaged (`Jose JOVEL` and `José Francisco Jovel` 1.0, `Oleg GUSEV` and `Oleh Husyev` 0.74)."""
-    wa = [w for w in words(a, umlauts=True) if w not in _PARTICLES]
-    wb = [w for w in words(b, umlauts=True) if w not in _PARTICLES]
-    if not wa or not wb:
-        return 0.0
-    short, long = sorted((wa, wb), key=len)
-    return sum(max(SequenceMatcher(None, x, y).ratio() for y in long) for x in short) / len(short)
 
 
 def _unique_pairs(left: Sequence[str], right: Sequence[int], key_l: dict[str, set[str]], key_r: dict[int, set[str]]) -> dict[str, int]:
@@ -87,15 +55,15 @@ def pair_players(names: Sequence[str], rows: Sequence[LineupRow], numbers: dict[
     full = {n: _spellings(n) for n in names}
     full_r = {i: _spellings(r.name) for i, r in enumerate(rows)}
     pairs |= _unique_pairs(*left(), full, full_r)
-    shared = {n: set(words(n)) - _PARTICLES for n in names}
-    shared_r = {i: set(words(r.name)) - _PARTICLES for i, r in enumerate(rows)}
+    shared = {n: set(words(n)) - PARTICLES for n in names}
+    shared_r = {i: set(words(r.name)) - PARTICLES for i, r in enumerate(rows)}
     pairs |= _unique_pairs(*left(), shared, shared_r)
     numbered = {n: {str(numbers[n])} if n in numbers else set[str]() for n in names}
     numbered_r = {i: {str(r.number)} if r.number is not None else set[str]() for i, r in enumerate(rows)}
     pairs |= _unique_pairs(*left(), numbered, numbered_r)
     # Then the closest spellings, each the other's closest, best first.
     rest, rest_r = left()
-    scores = sorted(((_similarity(n, rows[i].name), n, i) for n in rest for i in rest_r), reverse=True)
+    scores = sorted(((similarity(n, rows[i].name), n, i) for n in rest for i in rest_r), reverse=True)
     best_n = {n: max((sc for sc, m, _ in scores if m == n), default=0.0) for n in rest}
     best_r = {i: max((sc for sc, _, j in scores if j == i), default=0.0) for i in rest_r}
     taken: set[int] = set()

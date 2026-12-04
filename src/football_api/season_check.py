@@ -72,8 +72,8 @@ def season_inputs(src: SeasonSource, sources: Path) -> list[str]:
 def season_fingerprint(
     seed: CompetitionSeed, src: SeasonSource, teams: str, sources: Path, awarded: Sequence[BaseModel] = ()
 ) -> str:
-    """D1: code, seed entries, team seeds (`teams_fingerprint`), the season's awarded.yaml entries
-    and source files."""
+    """D1: code, seed entries, team seeds (`teams_fingerprint`), the season's seed entries (awarded.yaml,
+    players.yaml `names`) and source files."""
     parts = [
         code_fingerprint().encode(),
         _canonical(seed.model_dump(mode="json", exclude={"seasons"})),

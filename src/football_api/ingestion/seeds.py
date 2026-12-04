@@ -374,22 +374,34 @@ class PlayerOverride(_Seed):
     reason: str | None = None
 
 
+class NameOverride(EntryRef):
+    """A spelling goals and events use in one team-season (`name`) for the squad entry listed as `entry`."""
+
+    entry: str
+    source: str
+
+
 class PlayerSeeds(_Seed):
-    """`seeds/players.yaml`: corrections to the person identity rule (players-as-persons)."""
+    """`seeds/players.yaml`: corrections to the person identity rule (players-as-persons) and to
+    name resolution (resolve-player-names)."""
 
     same: list[PlayerOverride] = Field(default_factory=lambda: list[PlayerOverride]())
     distinct: list[PlayerOverride] = Field(default_factory=lambda: list[PlayerOverride]())
+    names: list[NameOverride] = Field(default_factory=lambda: list[NameOverride]())
+
+    def names_for(self, competition: str, season: str) -> list[NameOverride]:
+        return [n for n in self.names if (n.competition, n.season) == (competition, season)]
 
     def check(self, competitions: list[CompetitionSeed], teams: list[TeamSeed]) -> "PlayerSeeds":
-        """Every entry names a seeded competition season and team; `same` lists two or more."""
+        """Every entry and name names a seeded competition season and team; `same` lists two or more."""
         seasons = {(c.wikidata, s.label) for c in competitions for s in c.seasons}
         qids = {t.wikidata for t in teams if t.wikidata}
-        for override in self.same + self.distinct:
-            for e in override.entries:
-                if (e.competition, e.season) not in seasons:
-                    raise ValueError(f"players.yaml: no season {e.season!r} of competition {e.competition}")
-                if e.team not in qids:
-                    raise ValueError(f"players.yaml: team {e.team} is not in teams.yaml")
+        refs: list[EntryRef] = [e for o in self.same + self.distinct for e in o.entries]
+        for e in refs + list(self.names):
+            if (e.competition, e.season) not in seasons:
+                raise ValueError(f"players.yaml: no season {e.season!r} of competition {e.competition}")
+            if e.team not in qids:
+                raise ValueError(f"players.yaml: team {e.team} is not in teams.yaml")
         for override in self.same:
             if len(override.entries) < 2:
                 raise ValueError(f"players.yaml: same ({override.source}) lists fewer than two entries")
