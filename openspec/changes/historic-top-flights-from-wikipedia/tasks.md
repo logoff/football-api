@@ -19,7 +19,7 @@
 
 ## 4. Serie A 1929-30 to 2012-13
 
-- [ ] 4.1 Seasons (without 1945-46), clubs, eras, play-offs and deductions (1979-80, 2005-06, …) and the table check. README. PR.
+- [x] 4.1 Seasons (without 1945-46), clubs, eras, play-offs and deductions (1979-80, 2005-06, …) and the table check. README. PR.
 
 ## 5. Division 1 / Ligue 1 1932-33 to 2013-14
 

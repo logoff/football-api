@@ -73,6 +73,14 @@ def test_bonus_counts_in_head_to_head_points() -> None:
     assert not ranked[0].tied
 
 
+def test_teams_placed_last_whatever_their_points() -> None:
+    """Serie A 2005-06: Juventus, top on points, placed last (historic-top-flights-from-wikipedia)."""
+    results = [m(A, B, "2-0"), m(A, C, "3-0"), m(B, C, "1-0"), m(C, D, "1-0"), m(D, B, "0-0")]
+    ranked = rank([A, B, C, D], results, rules("goal_difference"), last=[A], name=NAMES.__getitem__)
+    assert order(ranked) == ["Beta", "Gamma", "Delta", "Alpha"]
+    assert ranked[-1].points == 6 and ranked[-1].position == 4
+
+
 def test_goal_difference_first_ignores_head_to_head() -> None:
     # A and B level on 6 points; B beat A, but A has the better goal difference.
     results = [m(A, C, "5-0"), m(A, D, "4-0"), m(B, A, "1-0"), m(B, C, "0-1"), m(B, D, "1-0"), m(C, D, "0-0")]

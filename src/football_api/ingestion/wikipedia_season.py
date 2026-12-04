@@ -247,12 +247,17 @@ async def read_grid_season(src: SeasonSource, store: RevisionStore, seeded: dict
     found = [(g, pin) for pin in pins for g in parse_season_grids(await store.html(pin))]
     matches: list[ParsedMatch] = []
     clubs: dict[str, str] = {}
-    for grid, pin in _selected(found, src.wikipedia_grids):
+    # Clubs a grid links to an article that doesn't exist take their QID from the seed, as in box seasons.
+    given = src.wikipedia_qids or {}
+    selected = _selected(found, src.wikipedia_grids)
+    if stale := sorted(set(given) - {t for g, _ in selected for t in g.rows + g.columns}):
+        raise WikipediaSourceError(f"{pins[0].title}: `wikipedia_qids` names {', '.join(map(repr, stale))}, which no grid links")
+    for grid, pin in selected:
         where = f"{pin.title} (revision {pin.revision})"
         label = grid_label(grid.heading, src.wikipedia_grids)
         if label is None:
             raise WikipediaSourceError(f"{where}: heading {' / '.join(grid.heading)!r} names no league or group")
-        qid_of = await store.qids(pin, set(grid.rows) | set(grid.columns))
+        qid_of = dict(given) | await store.qids(pin, (set(grid.rows) | set(grid.columns)) - given.keys())
         sides: list[str] = []
         for title in grid.rows + grid.columns:
             if title not in qid_of:

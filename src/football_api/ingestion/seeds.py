@@ -263,6 +263,17 @@ class TieOrder(_Seed):
     source: str
 
 
+class PlacedLast(_Seed):
+    """Teams a sporting judge placed at the bottom of the final table whatever their points, such
+    as Juventus in Serie A 2005-06 (historic-top-flights-from-wikipedia)."""
+
+    competition: str
+    season: str
+    teams: list[str] = Field(min_length=1, description="Team QIDs, in their final order at the bottom")
+    reason: str
+    source: str
+
+
 class AwardedWinner(_Seed):
     """An awarded match the source records with a level score (no goals awarded) that still has a
     winner: the win and the loss count, the goals stay as recorded."""
@@ -280,6 +291,7 @@ class StandingsSeeds(_Seed):
     adjustments: list[PointsAdjustment] = Field(default_factory=list[PointsAdjustment])
     orders: list[TieOrder] = Field(default_factory=list[TieOrder])
     awards: list[AwardedWinner] = Field(default_factory=list[AwardedWinner])
+    last: list[PlacedLast] = Field(default_factory=list[PlacedLast])
 
     def check(self, competitions: list[CompetitionSeed], teams: list[TeamSeed]) -> "StandingsSeeds":
         """Every entry must name a seeded competition, season and team (standings design D5)."""
@@ -288,6 +300,7 @@ class StandingsSeeds(_Seed):
         entries: list[tuple[str, str, list[str]]] = [(a.competition, a.season, [a.team]) for a in self.adjustments]
         entries += [(o.competition, o.season, o.order) for o in self.orders]
         entries += [(w.competition, w.season, [w.home, w.away]) for w in self.awards]
+        entries += [(p.competition, p.season, p.teams) for p in self.last]
         for competition, season, team_qids in entries:
             if (competition, season) not in seasons:
                 raise ValueError(f"standings.yaml: no season {season!r} of competition {competition}")
