@@ -11,6 +11,9 @@
 #
 # An entry is its competition and team (Wikidata QIDs, as in teams.yaml), the season label, and
 # the name as the squad file lists it (the `squads` list of a player shows it as `listed_name`).
+# names: a spelling goals and events use in one team-season (`name`) for the squad entry listed as
+#   `entry`, where name resolution can't decide (resolve-player-names). Same keys as an entry.
+#
 # Every override names a source.
 
 same:
@@ -21,3 +24,50 @@ same:
       - {competition: Q19317, season: "1938", team: Q43310, name: "Willibald Schmaus"} # Germany
 
 distinct: []
+
+names:
+  # --- FIFA World Cup (Q19317) --------------------------------------------------------
+  - competition: Q19317
+    season: "1970"
+    team: Q168397 # Romania
+    name: "Laszlo Gergely"
+    entry: "Vasile Gergeli"
+    source: https://en.wikipedia.org/wiki/1970_FIFA_World_Cup_squads#Romania
+  - competition: Q19317
+    season: "1990"
+    team: Q166776 # Belgium
+    name: "Marc Degryse"
+    entry: "Marc De Grijse"
+    source: https://en.wikipedia.org/wiki/Marc_Degryse
+  - competition: Q19317
+    season: "1990"
+    team: Q83459 # Brazil
+    name: "Renato Portaluppi"
+    entry: "Renato Gaucho"
+    source: https://en.wikipedia.org/wiki/Renato_Ga%C3%BAcho
+  - competition: Q19317
+    season: "1994"
+    team: Q166776 # Belgium
+    name: "Marc Degryse"
+    entry: "Marc De Grijse"
+    source: https://en.wikipedia.org/wiki/Marc_Degryse
+  - competition: Q19317
+    season: "2018"
+    team: Q189723 # Saudi Arabia
+    name: "Abdullah Almuaiouf"
+    entry: "Abdullah Al-Mayouf"
+    source: https://en.wikipedia.org/wiki/Abdullah_Al-Mayouf
+
+  # --- FIFA Club World Cup (Q223366) --------------------------------------------------
+  - competition: Q223366
+    season: "2009"
+    team: Q695340 # TP Mazembe
+    name: "Mulota Kabangu"
+    entry: "Patou Kabangu"
+    source: https://en.wikipedia.org/wiki/Patou_Kabangu
+  - competition: Q223366
+    season: "2010"
+    team: Q695340 # TP Mazembe
+    name: "Mulota Kabangu"
+    entry: "Patou Kabangu"
+    source: https://en.wikipedia.org/wiki/Patou_Kabangu

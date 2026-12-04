@@ -20,7 +20,7 @@ import logging
 import sys
 import uuid
 from collections import defaultdict
-from collections.abc import AsyncGenerator, Iterable
+from collections.abc import AsyncGenerator, Callable, Iterable, Mapping, Sequence
 from contextlib import AsyncExitStack, asynccontextmanager
 from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, time, timedelta
@@ -55,7 +55,7 @@ from football_api.people import IdentityError, assign_people
 from football_api.ingestion.countries import country_of
 from football_api.ingestion.openfootball.events import MatchEvents, SideEvents, parse_events_file
 from football_api.ingestion.openfootball.json_reader import is_current, read_json
-from football_api.ingestion.openfootball.names import fold, short_name_matches, split_capitalised
+from football_api.ingestion.openfootball.names import SIMILAR, fold, short_name_matches, similarity, split_capitalised, words
 from football_api.ingestion.openfootball.squads import SquadPlayer, parse_more_squads, parse_per_team_squad
 from football_api.ingestion.openfootball.text_parser import ParsedMatch, normalize_stage, parse_file
 from football_api.ingestion.seeds import (
@@ -280,6 +280,8 @@ class SeasonContext:
     ref_source: str = OPENFOOTBALL  # external_ref source of the season's matches: openfootball or wikipedia
     clubs: dict[str, str] = field(default_factory=lambda: dict[str, str]())  # Wikipedia: QID → club article
     seen: set[uuid.UUID] = field(default_factory=lambda: set[uuid.UUID]())  # matches this sync matched or created
+    # players.yaml `names`: team_id → folded source spelling → person id (resolve-player-names D4)
+    names: dict[uuid.UUID, dict[str, uuid.UUID]] = field(default_factory=lambda: dict[uuid.UUID, dict[str, uuid.UUID]]())
 
 
 async def resolve_team(session: AsyncSession, path: str, line_no: int, name: str, year: int) -> uuid.UUID:
@@ -426,30 +428,61 @@ async def squad_nationality(session: AsyncSession, ctx: SeasonContext, team_id: 
         raise SyncError(f"{sp.team}: {sp.name.display}: unknown FIFA code {sp.nationality_code!r}") from None
 
 
-def resolve_scorer[P](name: str, candidates: list[tuple[P, str]]) -> P | None:
-    exact = [p for p, display in candidates if fold(display) == fold(name)]
-    if len(exact) == 1:
-        return exact[0]
-    if exact:
-        return None
-    partial = [p for p, display in candidates if short_name_matches(name, display)]
-    if partial:
-        return partial[0] if len(partial) == 1 else None
-    # Files of one source split some names differently: `Park Jisung` and `PARK Ji Sung`.
-    joined = fold(name).replace(" ", "")
-    spaced = [p for p, display in candidates if fold(display).replace(" ", "") == joined]
-    return spaced[0] if len(spaced) == 1 else None
+CLEAR_LEAD = 0.1  # how much closer a close spelling must be than the runner-up (resolve-player-names D2)
+
+
+async def load_name_overrides(session: AsyncSession, ctx: SeasonContext, players: PlayerSeeds) -> None:
+    """The season's `names` overrides, each to the person of its squad entry; an entry the squad
+    doesn't list fails the season (resolve-player-names D4)."""
+    for override in players.names_for(ctx.seed.wikidata, ctx.src.label):
+        team_id = await lookup_ref(session, EntityType.TEAM, WIKIDATA, override.team)
+        person = next((pid for pid, listed in ctx.squads.get(team_id, []) if listed == override.entry), None) if team_id else None
+        if team_id is None or person is None:
+            raise SyncError(f"players.yaml names: no squad entry {override.entry!r} ({override.team}) for {override.name!r}")
+        ctx.names.setdefault(team_id, {})[fold(override.name)] = person
+
+
+def resolve_player[P](name: str, squad: Sequence[tuple[P, str]], overrides: Mapping[str, P] | None = None) -> P | None:
+    """The one squad member `name` names, or None (match-events spec, Event player resolution).
+
+    Steps in order; the first that finds exactly one member decides, and one that finds several
+    stops: an override, the same name (also without spaces), the same surname aligned from the
+    end, the same words in any order, a given name alone, a single clearly closest spelling.
+    """
+    if overrides and (found := overrides.get(fold(name))) is not None:
+        return found
+    key = fold(name)
+    joined = key.replace(" ", "")
+    name_words = sorted(words(name))
+    steps: list[Callable[[str], bool]] = [
+        lambda listed: fold(listed) == key or fold(listed).replace(" ", "") == joined,
+        lambda listed: short_name_matches(name, listed),
+        lambda listed: bool(name_words) and sorted(words(listed)) == name_words,
+        lambda listed: len(name_words) == 1 and len(words(listed)) > 1 and words(listed)[0] == name_words[0],
+    ]
+    for step in steps:
+        hits = [p for p, listed in squad if step(listed)]
+        if len(hits) == 1:
+            return hits[0]
+        if hits:
+            return None
+    scored = sorted(((similarity(name, listed), i) for i, (_, listed) in enumerate(squad)), reverse=True)
+    if scored and scored[0][0] >= SIMILAR and (len(scored) == 1 or scored[0][0] - scored[1][0] >= CLEAR_LEAD):
+        log.debug("close spelling: %s -> %s (%.2f)", name, squad[scored[0][1]][1], scored[0][0])
+        return squad[scored[0][1]][0]
+    return None
 
 
 async def sync_goals(session: AsyncSession, ctx: SeasonContext, match: Match, parsed: ParsedMatch) -> None:
-    candidates = ctx.squads.get(match.home_team_id, []) + ctx.squads.get(match.away_team_id, [])
     current = {g.ordinal: g for g in await session.scalars(select(Goal).where(Goal.match_id == match.id))}
     for ordinal, pg in enumerate(parsed.goals, 1):
         goal = current.get(ordinal)
         if goal is None:
             goal = Goal(match_id=match.id, ordinal=ordinal)
             session.add(goal)
-        scorer = resolve_scorer(pg.name, candidates)
+        # The scoring side's squad; an own goal is scored by a player of the other side.
+        team_id = match.home_team_id if (pg.side is Side.HOME) != pg.is_own_goal else match.away_team_id
+        scorer = resolve_player(pg.name, ctx.squads.get(team_id, []), ctx.names.get(team_id))
         source_name = split_capitalised(pg.name).display if ctx.scorer_names_capitalised else pg.name
         goal.side = pg.side
         goal.scorer_player_id = scorer
@@ -674,9 +707,10 @@ async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[Ma
             (Side.AWAY, match.away_team_id, events.away),
         ):
             squad = ctx.squads.get(team_id, [])
+            names = ctx.names.get(team_id)
 
             def player(raw: str) -> uuid.UUID | None:
-                return resolve_scorer(raw, squad)
+                return resolve_player(raw, squad, names)
 
             se = side_events or SideEvents()
             key = (match.id, side)
@@ -753,6 +787,7 @@ async def sync_season(
     sources: Path,
     awarded: AwardedSeeds | None = None,
     wikipedia: WikipediaSeasons | None = None,
+    players: PlayerSeeds | None = None,
 ) -> int:
     comp = await upsert_competition(session, seed)
     clubs: dict[str, str] = {}
@@ -809,6 +844,7 @@ async def sync_season(
         clubs=clubs,
     )
     await sync_squads(session, ctx)
+    await load_name_overrides(session, ctx, players or PlayerSeeds())
     synced: dict[MatchKey, list[Match]] = defaultdict(list)
     for m, occurrence in zip(matches, occurrences(matches, team_of), strict=True):
         match = await sync_match(session, ctx, m, path, occurrence)
@@ -932,7 +968,15 @@ async def run_sync(
                 # One transaction per competition-season: a bad file leaves no partial writes.
                 try:
                     fingerprint = season_fingerprint(
-                        comp_seed, src, teams_fp, sources, awarded.season_entries(comp_seed.wikidata, src.label)
+                        comp_seed,
+                        src,
+                        teams_fp,
+                        sources,
+                        # The season's seed entries: awarded.yaml, and players.yaml `names` (which change its links).
+                        [
+                            *awarded.season_entries(comp_seed.wikidata, src.label),
+                            *players.names_for(comp_seed.wikidata, src.label),
+                        ],
                     )
                     last = stored.get((comp_seed.wikidata, src.label))
                     if not full and last is not None and last.source_fingerprint == fingerprint:
@@ -941,7 +985,7 @@ async def run_sync(
                         targets.append((comp_seed, src))
                         continue
                     async with maker() as session, session.begin():
-                        count = await sync_season(session, comp_seed, src, sources, awarded, wiki_seasons)
+                        count = await sync_season(session, comp_seed, src, sources, awarded, wiki_seasons, players)
                         synced_id = await season_id(session, comp_seed, src)
                         assert synced_id is not None
                         await record_sync(session, synced_id, fingerprint, datetime.now(UTC))

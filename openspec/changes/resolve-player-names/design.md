@@ -46,7 +46,7 @@ The steps run in order, and each looks for exactly one match:
 
 A step that finds more than one candidate returns None at once, as today, so a later and looser step never overrides an ambiguity. *Example:* `Silva` matches two surnames at step 3 and stays unresolved. Step 6 can't pick one Silva.
 
-The `0.1` margin is a new constant, `CLEAR_LEAD`. Verification instead requires each name to be the other's best match, and it pairs whole line-ups. A scorer is one name against a squad, so a lead over the runner-up is the natural equivalent. On the 43 goals it accepts the close spellings listed in the proposal and rejects `Hamdou Elhouni` → `Hamdou Mohamed` (0.64).
+The `0.1` margin is a new constant, `CLEAR_LEAD`. Verification instead requires each name to be the other's best match, and it pairs whole line-ups. A scorer is one name against a squad, so a lead over the runner-up is the natural equivalent. On the local data it resolved 79 distinct spellings this way, and all of them were reviewed. Two looked doubtful but are right. `Gabriel Correa` → `Carlos Correa` is Uruguay 1990's No. 15, whom the squad file misnames. `Hamadi Agrebi` → `Agrebi Ben Rehaiem` works because Wikipedia links Agrebi to Mohamed Ben Rehaiem. It also resolved `Carlos Tenorio` → `Tenorio` and `Hamdou Elhouni` → `Hamdou Mohamed`, which the proposal expected to need overrides. Both are right. `Marc Degryse` → `Marc De Grijse` (0.81 against 0.73) misses the lead, because the two candidates share the given name, so it gets an override.
 
 ### 3. Candidates: one side
 
@@ -59,11 +59,15 @@ If the scoring side's squad is empty (a season without squads), the goal stays u
 
 ```yaml
 names:
-  - {competition: Q19317, season: "2006", team: Q987584, name: "Carlos Tenorio", entry: "Tenorio"} # Ecuador
-    source: https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads#Ecuador
+  - competition: Q19317
+    season: "1990"
+    team: Q166776 # Belgium
+    name: "Marc Degryse"
+    entry: "Marc De Grijse"
+    source: https://en.wikipedia.org/wiki/Marc_Degryse
 ```
 
-The seed model is `NameOverride(EntryRef + entry: str, source)`. At sync time `SeasonContext` gets `names: dict[team_id, dict[fold(name), person_id]]`, built after `sync_squads` from the overrides of that competition and season. `entry` has to be a listed name of that team-season, or the season fails, naming the override. The check runs in the season's own transaction, so a bad override costs only that season. `PlayerSeeds.check` checks QIDs and seasons like the other overrides.
+The seed model is `NameOverride(EntryRef + entry: str, source)`. At sync time `SeasonContext` gets `names: dict[team_id, dict[fold(name), person_id]]`, built after `sync_squads` from the overrides of that competition and season. `entry` has to be a listed name of that team-season, or the season fails, naming the override. The check runs in the season's own transaction, so a bad override costs only that season. `PlayerSeeds.check` checks QIDs and seasons like the other overrides. A season's overrides are part of its sync fingerprint, like its `awarded.yaml` entries, so editing one re-syncs that season.
 
 ### 5. What a resolved name stores
 

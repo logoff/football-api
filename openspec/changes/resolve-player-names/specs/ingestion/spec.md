@@ -17,6 +17,6 @@
 
 #### Scenario: A spelling the names don't decide
 
-- **GIVEN** World Cup 2006, whose Ecuador squad lists `Tenorio` and `Edwin Tenorio`, and a `names` override mapping `Carlos Tenorio` to `Tenorio`
-- **WHEN** the match Poland v Ecuador is ingested
-- **THEN** the goal by `Carlos Tenorio` references the squad entry `Tenorio`
+- **GIVEN** World Cup 1990, whose Belgium squad lists `Marc De Grijse` and `Marc Emmers`, and a `names` override mapping `Marc Degryse` to `Marc De Grijse`
+- **WHEN** the match Belgium v South Korea is ingested
+- **THEN** the goal by `Marc Degryse` references the squad entry `Marc De Grijse`
