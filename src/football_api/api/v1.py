@@ -25,6 +25,7 @@ from football_api.api.schemas import (
     Page,
     PlayerCoverage,
     PlayerOut,
+    PlayerSquadOut,
     PlayerPage,
     PlayerRef,
     SeasonCoverage,
@@ -52,7 +53,7 @@ from football_api.infra.models import (
     Competition,
     LineupEntry,
     MatchVerification,
-    Player,
+    Person,
     Season,
     StandingVerification,
     Team,
@@ -261,33 +262,62 @@ async def get_team(session: Session, id: uuid.UUID, expand: Expand = None) -> Te
 # --- players -----------------------------------------------------------------------
 
 
+async def _player_squads(session: AsyncSession, person_ids: Sequence[uuid.UUID]) -> dict[uuid.UUID, list[PlayerSquadOut]]:
+    return {
+        person_id: [
+            PlayerSquadOut(
+                team_id=e.team_id,
+                season_id=s.id,
+                competition_id=s.competition_id,
+                label=s.label,
+                listed_name=e.listed_name,
+                shirt_number=e.shirt_number,
+                position=e.position,
+                nationality=e.nationality,
+            )
+            for e, s in squads
+        ]
+        for person_id, squads in (await queries.player_squads(session, person_ids)).items()
+    }
+
+
 @router.get("/players", tags=["catalog"], summary="List players")
 async def list_players(
     session: Session,
     team_id: TeamId = None,
     season_id: SeasonId = None,
     competition_id: CompetitionId = None,
+    expand: Expand = None,
     limit: Limit = DEFAULT_LIMIT,
     cursor: Cursor = None,
 ) -> PlayerPage:
-    """Players exist only where openfootball publishes squads; see `coverage`."""
+    """Players exist only where openfootball publishes squads; see `coverage`. Each person is listed once."""
+    expands = parse_expand(expand, {"squads"})
     listing = await queries.players(
         session, team_id=team_id, season_id=season_id, competition_id=competition_id, limit=limit, cursor=cursor
     )
     coverage = (
         PlayerCoverage(players=await queries.squad_coverage(session, season_id)) if team_id and season_id else None
     )
-    return PlayerPage(
-        data=[PlayerOut.model_validate(p) for p in listing.items], next_cursor=listing.next_cursor, coverage=coverage
-    )
+    players = [PlayerOut.model_validate(p) for p in listing.items]
+    if "squads" in expands:
+        squads = await _player_squads(session, [p.id for p in players])
+        for p in players:
+            p.squads = squads.get(p.id, [])
+    return PlayerPage(data=players, next_cursor=listing.next_cursor, coverage=coverage)
 
 
 @router.get("/players/{id}", tags=["catalog"], summary="Get a player")
-async def get_player(session: Session, id: uuid.UUID) -> PlayerOut:
-    player = await session.get(Player, id)
+async def get_player(session: Session, id: uuid.UUID, expand: Expand = None) -> PlayerOut:
+    """A UUID merged into another player answers with that player, under its own `id`."""
+    expands = parse_expand(expand, {"squads"})
+    player = await queries.person(session, id)
     if player is None:
         raise not_found("player", id)
-    return PlayerOut.model_validate(player)
+    out = PlayerOut.model_validate(player)
+    if "squads" in expands:
+        out.squads = (await _player_squads(session, [player.id])).get(player.id, [])
+    return out
 
 
 # --- venues ------------------------------------------------------------------------
@@ -329,7 +359,7 @@ async def _matches_out(session: AsyncSession, rows: Sequence[MatchRow], expands:
     cards = await queries.cards(session, match_ids) if "cards" in expands else {}
     players = await queries.by_id(
         session,
-        Player,
+        Person,
         list(
             {e.player_id for es in entries.values() for e in es if e.player_id}
             | {i for ss in subs.values() for s in ss for i in (s.player_off_id, s.player_on_id) if i}

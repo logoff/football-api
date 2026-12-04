@@ -203,6 +203,9 @@ type Player {
   dob: Date
   nationality: String
   position: String
+
+  """Every team-season the player was in, oldest first"""
+  squads: [PlayerSquad!]!
 }
 
 type PlayerConnection {
@@ -222,6 +225,19 @@ type PlayerEdge {
   node: Player!
 }
 
+"""One team-season of a player, as that squad lists them"""
+type PlayerSquad {
+  """The name as this squad's source writes it"""
+  listedName: String!
+  shirtNumber: Int
+  position: String
+
+  """For a national team, its country"""
+  nationality: String
+  team: Team!
+  season: Season!
+}
+
 type Query {
   competition(id: UUID!): Competition
   competitions(format: CompetitionFormat = null, first: Int = null, after: String = null): CompetitionConnection
@@ -229,6 +245,10 @@ type Query {
   seasons(competitionId: UUID = null, first: Int = null, after: String = null): SeasonConnection
   team(id: UUID!): Team
   teams(competitionId: UUID = null, seasonId: UUID = null, kind: TeamKind = null, first: Int = null, after: String = null): TeamConnection
+
+  """
+  A UUID merged into another player answers with that player, under its own `id`
+  """
   player(id: UUID!): Player
 
   """Players exist only where the source publishes squads; see `coverage`"""

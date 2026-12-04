@@ -84,9 +84,12 @@ class Query:
             )
         return connection(listing, Team.of)
 
-    @strawberry.field
+    @strawberry.field(description="A UUID merged into another player answers with that player, under its own `id`")
     async def player(self, info: GInfo, id: uuid.UUID) -> Player | None:
         p = await info.context.loaders.player.load(id)
+        if p is None:
+            async with info.context.db() as s:
+                p = await queries.person(s, id)
         return Player.of(p) if p else None
 
     @strawberry.field(description="Players exist only where the source publishes squads; see `coverage`")

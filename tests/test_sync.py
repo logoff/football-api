@@ -12,7 +12,7 @@ from sqlalchemy import func, select, text
 
 from football_api.domain.enums import Coverage, DecidedBy, MatchStatus, Played, Stage, VerificationAspect, VerificationReference, VerificationStatus
 from football_api.infra.db import get_sessionmaker
-from football_api.infra.models import Competition, ExternalRef, Goal, Match, MatchVerification, Player, PlayerTeamSeason, Season, SeasonCheck, Team, TeamSeason
+from football_api.infra.models import Competition, ExternalRef, Goal, Match, MatchVerification, Person, PlayerTeamSeason, Season, SeasonCheck, Team, TeamSeason
 from football_api.ingestion.openfootball.squads import parse_more_squads, parse_per_team_squad
 from football_api.ingestion.seeds import AwardedSeeds, CompetitionSeed, ScopedSpelling, SeasonSource, TeamSeed
 from football_api.season_tables import season_tables
@@ -23,8 +23,8 @@ pytestmark = pytest.mark.db
 FIXTURE_SOURCES = Path(__file__).parent / "fixtures" / "sources"
 
 MANAGED_TABLES = [
-    "competition", "season", "team", "team_season", "venue", "player",
-    "player_team_season", "match", "goal", "lineup_entry", "substitution", "card", "external_ref",
+    "competition", "season", "team", "team_season", "venue", "person",
+    "person_alias", "player_team_season", "match", "goal", "lineup_entry", "substitution", "card", "external_ref",
 ]
 
 
@@ -78,10 +78,14 @@ async def test_first_sync_populates_everything(synced_db: str, fixture_competiti
     async with get_sessionmaker()() as session:
         counts = {
             model.__tablename__: await session.scalar(select(func.count()).select_from(model))
-            for model in (Competition, Season, Match, Goal, Player)
+            for model in (Competition, Season, Match, Goal, PlayerTeamSeason)
         }
-    players = published_squad_size(fixture_competitions, FIXTURE_SOURCES)
-    assert counts == {"competition": 8, "season": 8, "match": 84, "goal": 37, "player": players}
+        people = await session.scalar(select(func.count()).select_from(Person))
+        with_entries = await session.scalar(select(func.count(func.distinct(PlayerTeamSeason.player_id))))
+    entries = published_squad_size(fixture_competitions, FIXTURE_SOURCES)
+    assert counts == {"competition": 8, "season": 8, "match": 84, "goal": 37, "player_team_season": entries}
+    # One person per player, whatever the number of squads: every person has entries, and some have several.
+    assert people == with_entries and people is not None and people < entries
 
 
 async def test_reconciled_values(synced_db: str) -> None:
@@ -104,9 +108,9 @@ async def test_reconciled_values(synced_db: str) -> None:
     assert postponed.status is MatchStatus.POSTPONED and postponed.home_score is None
 
     async with get_sessionmaker()() as session:
-        messi = await session.scalar(select(Player).where(Player.display_name == "Lionel Messi"))
+        messi = await session.scalar(select(Person).where(Person.display_name == "Lionel Messi"))
         assert messi is not None and (messi.given_name, messi.family_name) == ("Lionel", "Messi")
-        assert await session.scalar(select(func.count()).select_from(Player).where(Player.display_name.contains("MESSI"))) == 0
+        assert await session.scalar(select(func.count()).select_from(Person).where(Person.display_name.contains("MESSI"))) == 0
         coverage = dict(
             (await session.execute(select(Competition.name, Season.scorers_coverage).join(Season))).all()
         )
@@ -474,7 +478,7 @@ async def test_year_scoped_spelling_moves_matches_to_the_team_of_those_years(
     await sync(wc, fixture_teams)
     async with get_sessionmaker()() as session:
         before = set(await session.scalars(select(Match.id)))
-        players_before = set(await session.scalars(select(Player.id)))
+        players_before = set(await session.scalars(select(Person.id)))
         old = await session.scalar(select(Team).where(Team.name == "Netherlands"))
         assert old is not None
 
@@ -494,7 +498,7 @@ async def test_year_scoped_spelling_moves_matches_to_the_team_of_those_years(
         assert await session.scalar(select(func.count()).select_from(Match).where(Match.home_team_id == new.id)) or 0
         assert not await session.scalar(select(func.count()).select_from(Match).where(Match.home_team_id == old.id))
         assert set(await session.scalars(select(Match.id))) == before  # the matches kept their UUIDs
-        assert set(await session.scalars(select(Player.id))) == players_before  # so did the squad players
+        assert set(await session.scalars(select(Person.id))) == players_before  # so did the squad players
         assert not await session.scalar(select(func.count()).select_from(PlayerTeamSeason).where(PlayerTeamSeason.team_id == old.id))
         refs = set(await session.scalars(select(ExternalRef.source_id).where(ExternalRef.entity_id == old.id, ExternalRef.source == "openfootball")))
     assert refs == {"Netherlands @-2021"}  # the plain spelling no longer names the old team

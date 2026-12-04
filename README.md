@@ -159,6 +159,12 @@ Line-ups, substitutions and cards come from openfootball's `-full` files, for ev
 - **Player links:** line-ups, substitutions, cards and goals link to players where squads are ingested: every World Cup and Club World Cup (about 99% of line-up entries link), and Euro and Copa América 2021 and 2024. Elsewhere they're names only. A name links only when it matches exactly one squad member, so spellings that differ between openfootball's files (`Bill` and `William Slater`) stay unlinked.
 - **Source errors kept as they are:** three line-ups list 10 starters (South Korea v Turkey, World Cup 1954; Palmeiras twice at the Club World Cup 2020), and the Club World Cup 2021 final splits `Hudson-Odoi` into two players.
 
+A player is a person, not a squad line: Lionel Messi is one player with twelve squads across the World Cup, the Copa América and the Club World Cup. After every sync, all squad entries are grouped into people. Two entries are one person when their names match ignoring case, accents and punctuation, their birth years are equal, and either their dates of birth are equal or one is unknown and their nationalities are equal. The date of birth tells homonyms apart (two Brazilian Danilos born in 1991), and Euro and Copa América squads, which give only the birth year, join through the nationality. An entry that could join more than one person stays its own. `seeds/players.yaml` joins spellings the rule misses (Willi and Willibald Schmaus) and keeps apart entries it wrongly joins, each with a source. The grouping doesn't depend on which competitions were synced or in what order.
+
+- **Name:** the spelling with diacritics when a player's squads differ only in accents (`Luka Modrić`, from the Euro, though the World Cup files write `Luka Modric`), otherwise the most recent squad's.
+- **Nationality and position:** from the most recent squad. Every squad's own values, with the shirt number and the name as that file lists it, are in `squads`: `GET /v1/players/{id}?expand=squads`, or `squads` on a GraphQL `Player`. Nationality belongs to the squad: Puskás has a Hungarian squad (1954) and a Spanish one (1962). Club players without a country code in the squad file have the club's country.
+- **Merged UUIDs:** when records are merged, the player keeps the UUID most of them had (the oldest on a tie). The others still answer `GET /v1/players/{id}` and GraphQL `player(id:)`, with the surviving `id`. Filters take only surviving UUIDs.
+
 The API reports all of this in a `coverage` field on seasons, matches, and player listings (`scorers`, `players`, `lineups`, `substitutions`, `cards`), so "no scorers" is never mistaken for "no goals", and "no cards" in a season with `cards: full` means there were none.
 
 ### Verification
@@ -206,13 +212,14 @@ Known gaps:
 - **Super cups and other league cups:** openfootball has no super cups (Supercopa, Community Shield, DFL-Supercup, Supercoppa, Trophée des Champions) and no league cup besides the EFL Cup.
 - **DFB-Pokal 2025-26:** openfootball's file stops after round 2, so the season isn't included yet.
 - **Unresolved scorers:** where a scorer's name matches no single squad member (e.g. two players called Rodríguez), the goal keeps the source name with no player link. About 1.6% of goals.
-- **Accents:** World Cup and Club World Cup sources strip accents (`Angel Di Maria`).
-- **Players are per team-season:** the same person at Euro 2024 and the Club World Cup is two player records for now.
+- **Accents:** World Cup and Club World Cup sources strip accents (`Angel Di Maria`). A player who is also in a Euro or Copa América 2021 or 2024 squad shows that squad's spelling (`Ángel Di María`).
+- **Spellings that don't fold equal** (`Willi` and `Willibald Schmaus`, transliterations) are two players unless `seeds/players.yaml` joins them.
 - **Standings tie-breakers needing cards or coefficients** (fair play, UEFA coefficient) aren't computed. Teams they would separate are marked `tied`, unless `seeds/standings.yaml` gives their order.
 
 ## How it works
 
 - `seeds/competitions.yaml`: the competitions, their source files, and each file's hand-verified time zone. A season taken from Wikipedia lists its pages instead, each pinned to a revision (`wikipedia_source`). `just wikipedia-pins "<article>"` prints the pins at the current revisions, and given the competition QID and season label it lists what moving them would change. Pinned revisions are fetched once and cached under `.cache/sources/wikipedia`. A season can read a heading as the round it stands for (`rounds`), such as the 1950 World Cup's `Final Round`, which was a round robin.
+- `seeds/players.yaml`: corrections to how squad entries are grouped into people (`same` and `distinct`), each with a source. An entry is named by competition and team QIDs, season label and listed name. One naming an entry missing from a synced season fails the sync.
 - `seeds/standings.yaml`: point deductions and off-the-table orders for standings, each with a source.
 - `seeds/teams.yaml`: canonical teams, each with its Wikidata QID and every openfootball spelling. A team that appears only in Wikipedia seasons has no spelling: the QID of the club article a match box links identifies it. A season whose file uses a team name not listed here fails to sync. A spelling can apply only from or until a year (`{name: "Yugoslavia", until: 1992}`), for a name that meant different teams over time. `reference_wikidata` lists other Wikidata items verification references use for the same side (the Dutch East Indies of 1938, linked as Indonesia). `tools/propose_teams.py` drafts entries for new sources; review them before committing.
 - `just sync` is idempotent: running it again with unchanged sources leaves the database byte-for-byte identical, UUIDs included.
@@ -234,13 +241,13 @@ just sync-competition Q324867 --verify                       # the same, after l
 
 Each season is synced in its own transaction, so a broken file costs only that season, and the log has one line per season. A season is skipped, and logged as `unchanged`, when nothing it reads has changed since its last successful sync: its source files, its entry in `seeds/competitions.yaml` (including its Wikipedia pins), `seeds/teams.yaml`, and the code. Any code change makes the next run a full one. The sync never runs migrations: the API container applies them on start.
 
-| Exit code | Meaning                                                                     |
-| --------- | --------------------------------------------------------------------------- |
-| 0         | every requested season synced; verification findings never fail a run       |
-| 1         | a season, or the seed step, failed (the other seasons are still committed)  |
-| 2         | usage error, e.g. an unknown QID; nothing was written                       |
-| 3         | the database schema isn't at the code's migration head; nothing was written |
-| 4         | another sync is running against the same database; nothing was written      |
+| Exit code | Meaning                                                                                            |
+| --------- | -------------------------------------------------------------------------------------------------- |
+| 0         | every requested season synced; verification findings never fail a run                              |
+| 1         | a season, the seed step or the person identity step failed (the other seasons are still committed) |
+| 2         | usage error, e.g. an unknown QID; nothing was written                                              |
+| 3         | the database schema isn't at the code's migration head; nothing was written                        |
+| 4         | another sync is running against the same database; nothing was written                             |
 
 ## Development
 

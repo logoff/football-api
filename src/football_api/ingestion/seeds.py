@@ -356,6 +356,46 @@ class AwardedSeeds(_Seed):
         return [e for e in [*self.matches, *self.teams] if (e.competition, e.season) == (competition, season)]
 
 
+class EntryRef(_Seed):
+    """A squad entry: competition and team by Wikidata QID, season label, and the name as listed."""
+
+    competition: str
+    season: str
+    team: str
+    name: str
+
+    def describe(self) -> str:
+        return f"{self.name} ({self.team}, {self.competition} {self.season})"
+
+
+class PlayerOverride(_Seed):
+    entries: list[EntryRef] = Field(min_length=1)
+    source: str
+    reason: str | None = None
+
+
+class PlayerSeeds(_Seed):
+    """`seeds/players.yaml`: corrections to the person identity rule (players-as-persons)."""
+
+    same: list[PlayerOverride] = Field(default_factory=lambda: list[PlayerOverride]())
+    distinct: list[PlayerOverride] = Field(default_factory=lambda: list[PlayerOverride]())
+
+    def check(self, competitions: list[CompetitionSeed], teams: list[TeamSeed]) -> "PlayerSeeds":
+        """Every entry names a seeded competition season and team; `same` lists two or more."""
+        seasons = {(c.wikidata, s.label) for c in competitions for s in c.seasons}
+        qids = {t.wikidata for t in teams if t.wikidata}
+        for override in self.same + self.distinct:
+            for e in override.entries:
+                if (e.competition, e.season) not in seasons:
+                    raise ValueError(f"players.yaml: no season {e.season!r} of competition {e.competition}")
+                if e.team not in qids:
+                    raise ValueError(f"players.yaml: team {e.team} is not in teams.yaml")
+        for override in self.same:
+            if len(override.entries) < 2:
+                raise ValueError(f"players.yaml: same ({override.source}) lists fewer than two entries")
+        return self
+
+
 def _load(path: Path) -> object:
     with path.open(encoding="utf-8") as fh:
         return yaml.safe_load(fh)
@@ -424,6 +464,19 @@ def load_awarded(
     path = path or get_settings().seeds_dir / "awarded.yaml"
     data: object = _load(path) if path.exists() else None
     seeds = AwardedSeeds.model_validate(data or {})
+    return seeds.check(
+        competitions if competitions is not None else load_competitions(),
+        teams if teams is not None else load_teams(),
+    )
+
+
+def load_players(
+    path: Path | None = None, competitions: list[CompetitionSeed] | None = None, teams: list[TeamSeed] | None = None
+) -> PlayerSeeds:
+    """`seeds/players.yaml`, checked against the competition and team seeds."""
+    path = path or get_settings().seeds_dir / "players.yaml"
+    data: object = _load(path) if path.exists() else None
+    seeds = PlayerSeeds.model_validate(data or {})
     return seeds.check(
         competitions if competitions is not None else load_competitions(),
         teams if teams is not None else load_teams(),

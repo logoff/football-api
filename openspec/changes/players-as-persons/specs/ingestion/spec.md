@@ -124,7 +124,7 @@ Each player the identity pass forms SHALL keep the UUID most of its entries alre
 
 ### Requirement: Player overrides from the seed
 
-`seeds/players.yaml` SHALL list corrections to the identity rule, each with a source: `same` joins squad entries the rule keeps apart (different spellings of one person), and `distinct` keeps apart entries the rule would join. A squad entry SHALL be named by its competition's Wikidata QID, season label, team and listed name. An override naming an entry that doesn't exist SHALL fail the sync.
+`seeds/players.yaml` SHALL list corrections to the identity rule, each with a source: `same` joins squad entries the rule keeps apart (different spellings of one person), and `distinct` keeps apart entries the rule would join. A squad entry SHALL be named by its competition's Wikidata QID, season label, team and listed name. An override naming an entry missing from a season that has squad entries SHALL fail the sync. An entry from a season not in the database is skipped.
 
 #### Scenario: Two spellings of one person
 
@@ -134,6 +134,6 @@ Each player the identity pass forms SHALL keep the UUID most of its entries alre
 
 #### Scenario: Override names a missing entry
 
-- **GIVEN** a `same` override naming a squad entry no squad file lists
+- **GIVEN** a `same` override naming a squad entry of a synced season that its squad file doesn't list
 - **WHEN** sync runs
 - **THEN** sync fails, naming the override

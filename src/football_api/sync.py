@@ -42,7 +42,7 @@ from football_api.infra.models import (
     Goal,
     LineupEntry,
     Match,
-    Player,
+    Person,
     PlayerTeamSeason,
     Season,
     Substitution,
@@ -51,6 +51,8 @@ from football_api.infra.models import (
     Venue,
 )
 from football_api.infra.settings import get_settings
+from football_api.people import IdentityError, assign_people
+from football_api.ingestion.countries import country_of
 from football_api.ingestion.openfootball.events import MatchEvents, SideEvents, parse_events_file
 from football_api.ingestion.openfootball.json_reader import is_current, read_json
 from football_api.ingestion.openfootball.names import fold, short_name_matches, split_capitalised
@@ -58,11 +60,13 @@ from football_api.ingestion.openfootball.squads import SquadPlayer, parse_more_s
 from football_api.ingestion.openfootball.text_parser import ParsedMatch, normalize_stage, parse_file
 from football_api.ingestion.seeds import (
     AwardedSeeds,
+    PlayerSeeds,
     CompetitionSeed,
     SeasonSource,
     TeamSeed,
     load_awarded,
     load_competitions,
+    load_players,
     load_teams,
     parse_scoped_key,
 )
@@ -141,6 +145,20 @@ async def lookup_ref(session: AsyncSession, entity_type: EntityType, source: str
             ExternalRef.source_id == source_id,
         )
     )
+
+
+async def point_ref(session: AsyncSession, entity_type: EntityType, entity_id: uuid.UUID, source: str, source_id: str) -> None:
+    """Like `ensure_ref`, but a reference to another entity is moved: a squad listing's person is
+    decided by the identity pass, so it can change between syncs."""
+    existing = await session.scalar(
+        select(ExternalRef).where(
+            ExternalRef.entity_type == entity_type, ExternalRef.source == source, ExternalRef.source_id == source_id
+        )
+    )
+    if existing is None:
+        session.add(ExternalRef(entity_type=entity_type, entity_id=entity_id, source=source, source_id=source_id))
+    elif existing.entity_id != entity_id:
+        existing.entity_id = entity_id
 
 
 # --- seeds -------------------------------------------------------------------------
@@ -257,7 +275,7 @@ class SeasonContext:
     season: Season
     sources: Path
     scorer_names_capitalised: bool
-    squads: dict[uuid.UUID, list[tuple[Player, str]]]  # team_id → [(player, display)]
+    squads: dict[uuid.UUID, list[tuple[uuid.UUID, str]]]  # team_id → [(person id, listed name)]
     awarded: AwardedSeeds = field(default_factory=AwardedSeeds)
     ref_source: str = OPENFOOTBALL  # external_ref source of the season's matches: openfootball or wikipedia
     clubs: dict[str, str] = field(default_factory=lambda: dict[str, str]())  # Wikipedia: QID → club article
@@ -351,48 +369,64 @@ async def sync_squads(session: AsyncSession, ctx: SeasonContext) -> None:
             text = path.read_text(encoding="utf-8")
             players += parse_more_squads(text) if squad_src.style == "more" else parse_per_team_squad(text)
 
-    existing_rows = await session.execute(
-        select(PlayerTeamSeason.team_id, Player)
-        .join(Player, Player.id == PlayerTeamSeason.player_id)
-        .where(PlayerTeamSeason.season_id == ctx.season.id)
-    )
-    existing: dict[tuple[uuid.UUID, str], Player] = {(team_id, p.display_name): p for team_id, p in existing_rows}
-
+    existing: dict[tuple[uuid.UUID, str], PlayerTeamSeason] = {
+        (e.team_id, e.listed_name): e
+        for e in await session.scalars(select(PlayerTeamSeason).where(PlayerTeamSeason.season_id == ctx.season.id))
+    }
+    kept: set[tuple[uuid.UUID, str]] = set()
     for sp in players:
         team_id = await resolve_team(session, squad_src.files[0], 0, sp.team, ctx.src.start_year)
-        key = f"{ctx.src.file}#{sp.team}#{sp.name.display}"
-        player = existing.get((team_id, sp.name.display))
-        if player is None and (listed := await lookup_ref(session, EntityType.PLAYER, OPENFOOTBALL, key)):
+        name = sp.name.display
+        key = f"{ctx.src.file}#{sp.team}#{name}"
+        entry = existing.get((team_id, name))
+        if entry is None and (listed := await lookup_ref(session, EntityType.PLAYER, OPENFOOTBALL, key)):
             # The same squad listing, now resolving to another team (a spelling scoped by years in
-            # teams.yaml): the player follows it, keeping its UUID.
-            player = await session.get(Player, listed)
-            if player is not None:
-                await session.execute(
-                    delete(PlayerTeamSeason).where(
-                        PlayerTeamSeason.player_id == player.id, PlayerTeamSeason.season_id == ctx.season.id
-                    )
-                )
-                session.add(PlayerTeamSeason(player_id=player.id, team_id=team_id, season_id=ctx.season.id))
-                existing[(team_id, sp.name.display)] = player
-        if player is None:
-            player = Player(display_name=sp.name.display)
-            session.add(player)
+            # teams.yaml): the entry follows it, keeping its person.
+            entry = next((e for e in existing.values() if e.player_id == listed and e.listed_name == name), None)
+            if entry is not None:
+                del existing[(entry.team_id, name)]
+                entry.team_id = team_id
+                existing[(team_id, name)] = entry
+        if entry is None:
+            # A provisional person of its own; the identity pass after the sync groups it (D2).
+            person = Person(
+                display_name=name,
+                given_name=sp.name.given,
+                family_name=sp.name.family,
+                birth_year=sp.birth_year,
+                dob=sp.dob,
+                position=sp.position,
+            )
+            session.add(person)
             await session.flush()
-            session.add(PlayerTeamSeason(player_id=player.id, team_id=team_id, season_id=ctx.season.id))
-            existing[(team_id, sp.name.display)] = player
-        player.given_name, player.family_name = sp.name.given, sp.name.family
-        if ctx.seed.team_kind is TeamKind.NATIONAL:
-            player.nationality = await session.scalar(select(Team.country).where(Team.id == team_id))
-        player.birth_year, player.dob, player.position = sp.birth_year, sp.dob, sp.position
-        pts = await session.get(PlayerTeamSeason, (player.id, team_id, ctx.season.id))
-        if pts is not None:
-            pts.shirt_number = sp.shirt_number
-        await ensure_ref(session, EntityType.PLAYER, player.id, OPENFOOTBALL, key)
-        ctx.squads.setdefault(team_id, []).append((player, sp.name.display))
+            entry = PlayerTeamSeason(team_id=team_id, season_id=ctx.season.id, listed_name=name, player_id=person.id)
+            session.add(entry)
+            existing[(team_id, name)] = entry
+        entry.given_name, entry.family_name = sp.name.given, sp.name.family
+        entry.birth_year, entry.dob, entry.position = sp.birth_year, sp.dob, sp.position
+        entry.nationality = await squad_nationality(session, ctx, team_id, sp)
+        entry.shirt_number = sp.shirt_number
+        kept.add((team_id, name))
+        await point_ref(session, EntityType.PLAYER, entry.player_id, OPENFOOTBALL, key)
+        ctx.squads.setdefault(team_id, []).append((entry.player_id, name))
+    for k, entry in existing.items():
+        if k not in kept:  # no longer listed; a person left without entries goes in the identity pass
+            await session.delete(entry)
     await session.flush()
 
 
-def resolve_scorer(name: str, candidates: list[tuple[Player, str]]) -> Player | None:
+async def squad_nationality(session: AsyncSession, ctx: SeasonContext, team_id: uuid.UUID, sp: SquadPlayer) -> str | None:
+    """A national team's country. For a club, the country of the squad line's FIFA trigram, or the
+    club's own country when the line has none (squad files write it only for foreign players)."""
+    if ctx.seed.team_kind is TeamKind.NATIONAL or sp.nationality_code is None:
+        return await session.scalar(select(Team.country).where(Team.id == team_id))
+    try:
+        return country_of(sp.nationality_code)
+    except KeyError:
+        raise SyncError(f"{sp.team}: {sp.name.display}: unknown FIFA code {sp.nationality_code!r}") from None
+
+
+def resolve_scorer[P](name: str, candidates: list[tuple[P, str]]) -> P | None:
     exact = [p for p, display in candidates if fold(display) == fold(name)]
     if len(exact) == 1:
         return exact[0]
@@ -418,7 +452,7 @@ async def sync_goals(session: AsyncSession, ctx: SeasonContext, match: Match, pa
         scorer = resolve_scorer(pg.name, candidates)
         source_name = split_capitalised(pg.name).display if ctx.scorer_names_capitalised else pg.name
         goal.side = pg.side
-        goal.scorer_player_id = scorer.id if scorer else None
+        goal.scorer_player_id = scorer
         goal.scorer_name = None if scorer else source_name
         goal.minute, goal.added_minute = pg.minute, pg.added_minute
         goal.is_penalty, goal.is_own_goal = pg.is_penalty, pg.is_own_goal
@@ -642,8 +676,7 @@ async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[Ma
             squad = ctx.squads.get(team_id, [])
 
             def player(raw: str) -> uuid.UUID | None:
-                found = resolve_scorer(raw, squad)
-                return found.id if found else None
+                return resolve_scorer(raw, squad)
 
             se = side_events or SideEvents()
             key = (match.id, side)
@@ -853,6 +886,7 @@ async def run_sync(
     competitions: list[CompetitionSeed] | None = None,
     teams: list[TeamSeed] | None = None,
     awarded: AwardedSeeds | None = None,
+    players: PlayerSeeds | None = None,
     refresh_sources: bool = True,
     verify: bool = False,
     full: bool = False,
@@ -872,6 +906,7 @@ async def run_sync(
     competitions = competitions if competitions is not None else load_competitions()
     teams = teams if teams is not None else load_teams()
     awarded = awarded if awarded is not None else load_awarded()
+    players = players if players is not None else load_players()
     sources = settings.sources_dir
     await check_schema()
     report = SyncReport()
@@ -917,6 +952,16 @@ async def run_sync(
                 log.info("%s %s: %d matches", comp_seed.name, src.label, count)
                 report.synced.append((comp_seed, src))
                 targets.append((comp_seed, src))
+        # People across every squad entry, whatever this run synced (players-as-persons D2).
+        try:
+            async with maker() as session, session.begin():
+                identity = await assign_people(session, players)
+        except IdentityError as exc:
+            raise SyncError(f"person identity: {exc}") from exc
+        log.info(
+            "people: %d (%d new, %d merged into others, %d squad entries moved)",
+            identity.people, identity.created, identity.merged, identity.moved,
+        )
         if verify and settings.wikipedia_enabled:
             changed = None if full else {(c.wikidata, s.label) for c, s in report.synced}
             if reference is not None:

@@ -105,6 +105,17 @@ class TeamOut(_Out):
     seasons: list[TeamSeasonOut] | None = Field(default=None, description="Present with `expand=seasons`")
 
 
+class PlayerSquadOut(BaseModel):
+    team_id: uuid.UUID
+    season_id: uuid.UUID
+    competition_id: uuid.UUID
+    label: str = Field(examples=["2022"], description="The season's label")
+    listed_name: str = Field(examples=["Luka Modric"], description="The name as this squad's source writes it")
+    shirt_number: int | None
+    position: str | None = Field(examples=["MF"])
+    nationality: str | None = Field(examples=["HR"], description="For a national team, its country")
+
+
 class PlayerOut(_Out):
     id: uuid.UUID
     display_name: str = Field(examples=["Lionel Messi"])
@@ -113,8 +124,11 @@ class PlayerOut(_Out):
     family_name: str | None
     birth_year: int | None
     dob: date | None
-    nationality: str | None
-    position: str | None = Field(examples=["FW"])
+    nationality: str | None = Field(description="From the player's most recent squad")
+    position: str | None = Field(examples=["FW"], description="From the player's most recent squad")
+    squads: list[PlayerSquadOut] | None = Field(
+        default=None, description="Present with `expand=squads`: every team-season, oldest first"
+    )
 
 
 class VenueOut(_Out):

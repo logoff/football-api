@@ -218,6 +218,11 @@ async def test_teams_parity(client: httpx.AsyncClient) -> None:
     assert data["team"] == team_with_seasons(united)
 
 
+def without_squads(rest_player: dict[str, Any]) -> dict[str, Any]:
+    """REST leaves `squads` null unless expanded; GraphQL has no such field unless selected."""
+    return camel({k: v for k, v in rest_player.items() if k != "squads"})
+
+
 async def test_players_parity(client: httpx.AsyncClient) -> None:
     spain, euro = (await find_team(client, "Spain"))["id"], await season_id(client, "UEFA European Championship")
     united, pl = (await find_team(client, "Manchester United"))["id"], await season_id(client, "Premier League")
@@ -231,13 +236,38 @@ async def test_players_parity(client: httpx.AsyncClient) -> None:
     for rest, args in filters:
         page = await get(client, f"/v1/players?limit=200{rest}")
         data = await gql(client, f"{{ players(first: 200 {args}) {{ coverage {{ players }} edges {{ node {{ {PLAYER} }} }} }} }}")
-        assert nodes(data["players"]) == camel(page["data"])
+        assert nodes(data["players"]) == [without_squads(p) for p in page["data"]]
         assert data["players"]["coverage"] == page.get("coverage")
     query = f'{{ team(id: "{spain}") {{ players(seasonId: "{euro}", first: 200) {{ coverage {{ players }} edges {{ node {{ id }} }} }} }} }}'
     squad = (await gql(client, query))["team"]["players"]
     assert squad["coverage"] == {"players": "full"} and len(squad["edges"]) == 26
-    one = camel((await get(client, f"/v1/players?team_id={spain}&season_id={euro}"))["data"][0])
+    one = without_squads((await get(client, f"/v1/players?team_id={spain}&season_id={euro}"))["data"][0])
     assert (await gql(client, f'{{ player(id: "{one["id"]}") {{ {PLAYER} }} }}'))["player"] == one
+
+
+async def test_player_squads_parity(client: httpx.AsyncClient) -> None:
+    """A player's squads: REST lists IDs, GraphQL links the team and season."""
+    wc = await competition_id(client, "FIFA World Cup")
+    players = (await get(client, f"/v1/players?competition_id={wc}&limit=200&expand=squads"))["data"]
+    several = [p for p in players if len(p["squads"]) > 1]
+    assert several, "the fixtures have players in more than one competition"
+    for p in several[:5]:
+        query = (
+            f'{{ player(id: "{p["id"]}") {{ squads {{ team {{ id }} season {{ id competitionId label }} '
+            "listedName shirtNumber position nationality } } }"
+        )
+        squads = (await gql(client, query))["player"]["squads"]
+        assert squads == [
+            {
+                "team": {"id": s["team_id"]},
+                "season": {"id": s["season_id"], "competitionId": s["competition_id"], "label": s["label"]},
+                "listedName": s["listed_name"],
+                "shirtNumber": s["shirt_number"],
+                "position": s["position"],
+                "nationality": s["nationality"],
+            }
+            for s in p["squads"]
+        ]
 
 
 async def test_venues_parity(client: httpx.AsyncClient) -> None:
