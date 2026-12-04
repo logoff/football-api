@@ -14,7 +14,8 @@ from football_api.infra.models import (
     Goal,
     LineupEntry,
     MatchVerification,
-    Player,
+    Person,
+    PlayerTeamSeason,
     Season,
     Substitution,
     Team,
@@ -39,15 +40,18 @@ class Loaders:
 
             return DataLoader(load_fn=load)
 
-        def by_id[M: (Competition, Season, Team, Player, Venue)](model: type[M]) -> DataLoader[uuid.UUID, M | None]:
+        def by_id[M: (Competition, Season, Team, Person, Venue)](model: type[M]) -> DataLoader[uuid.UUID, M | None]:
             return loader(lambda s, ids: queries.by_id(s, model, ids), lambda: None)
 
         self.competition = by_id(Competition)
         self.season = by_id(Season)
         self.team = by_id(Team)
-        self.player = by_id(Player)
+        self.player = by_id(Person)
         self.venue = by_id(Venue)
         self.team_seasons: DataLoader[uuid.UUID, list[Season]] = loader(queries.team_seasons, list)
+        self.player_squads: DataLoader[uuid.UUID, list[tuple[PlayerTeamSeason, Season]]] = loader(
+            queries.player_squads, list
+        )
         self.verifications: DataLoader[uuid.UUID, dict[VerificationAspect, MatchVerification]] = loader(
             _verifications, dict
         )

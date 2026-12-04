@@ -1,0 +1,23 @@
+# Corrections to the person identity rule (players-as-persons).
+#
+# The rule: two squad entries are one person when their names match ignoring case, accents and
+# punctuation, their birth years are equal, and either their dates of birth are equal or one is
+# unknown and their nationalities are equal.
+#
+# same: entries the rule keeps apart that are one person (different spellings). The people
+#   holding them are joined.
+# distinct: entries that are one person of their own, apart from anyone the rule would join
+#   them with.
+#
+# An entry is its competition and team (Wikidata QIDs, as in teams.yaml), the season label, and
+# the name as the squad file lists it (the `squads` list of a player shows it as `listed_name`).
+# Every override names a source.
+
+same:
+  - source: https://en.wikipedia.org/wiki/Willibald_Schmaus
+    reason: "Played for Austria at the 1934 World Cup and for Germany in 1938, after the Anschluss"
+    entries:
+      - {competition: Q19317, season: "1934", team: Q163534, name: "Willi Schmaus"} # Austria
+      - {competition: Q19317, season: "1938", team: Q43310, name: "Willibald Schmaus"} # Germany
+
+distinct: []

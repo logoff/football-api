@@ -33,7 +33,8 @@ from football_api.infra.models import (
     NO_KICKOFF_SQL,
     Match,
     MatchVerification,
-    Player,
+    Person,
+    PersonAlias,
     PlayerTeamSeason,
     Season,
     StandingVerification,
@@ -127,8 +128,8 @@ async def players(
     competition_id: uuid.UUID | None,
     limit: int,
     cursor: str | None,
-) -> Listing[Player]:
-    stmt = select(Player)
+) -> Listing[Person]:
+    stmt = select(Person)
     if team_id or season_id or competition_id:
         membership = select(PlayerTeamSeason.player_id).join(Season, Season.id == PlayerTeamSeason.season_id)
         if team_id:
@@ -137,9 +138,34 @@ async def players(
             membership = membership.where(PlayerTeamSeason.season_id == season_id)
         if competition_id:
             membership = membership.where(Season.competition_id == competition_id)
-        stmt = stmt.where(Player.id.in_(membership))
-    rows = (await session.scalars(apply_keyset(stmt, [Player.display_name, Player.id], limit, cursor))).all()
+        stmt = stmt.where(Person.id.in_(membership))
+    rows = (await session.scalars(apply_keyset(stmt, [Person.display_name, Person.id], limit, cursor))).all()
     return _listing(rows, limit, lambda p: (p.display_name, p.id))
+
+
+async def player_squads(
+    session: AsyncSession, person_ids: Sequence[uuid.UUID]
+) -> dict[uuid.UUID, list[tuple[PlayerTeamSeason, Season]]]:
+    """Each person's squad entries with their season, oldest first (season start, then label)."""
+    rows = await session.execute(
+        select(PlayerTeamSeason, Season)
+        .join(Season, Season.id == PlayerTeamSeason.season_id)
+        .where(PlayerTeamSeason.player_id.in_(person_ids))
+        .order_by(Season.starts_on.asc().nulls_first(), Season.label, Season.id)
+    )
+    out: dict[uuid.UUID, list[tuple[PlayerTeamSeason, Season]]] = {}
+    for entry, season in rows:
+        out.setdefault(entry.player_id, []).append((entry, season))
+    return out
+
+
+async def person(session: AsyncSession, id: uuid.UUID) -> Person | None:
+    """A person by UUID, or by a UUID merged into them (players-as-persons D4)."""
+    found = await session.get(Person, id)
+    if found is None:
+        target = await session.scalar(select(PersonAlias.person_id).where(PersonAlias.alias_id == id))
+        found = await session.get(Person, target) if target else None
+    return found
 
 
 async def squad_coverage(session: AsyncSession, season_id: uuid.UUID) -> Coverage:
@@ -236,8 +262,8 @@ async def verifications(
 async def goals(session: AsyncSession, match_ids: Sequence[uuid.UUID]) -> dict[uuid.UUID, list[tuple[Goal, str | None]]]:
     """Each match's goals in source order, with the resolved scorer's display name."""
     rows = await session.execute(
-        select(Goal, Player.display_name)
-        .outerjoin(Player, Player.id == Goal.scorer_player_id)
+        select(Goal, Person.display_name)
+        .outerjoin(Person, Person.id == Goal.scorer_player_id)
         .where(Goal.match_id.in_(match_ids))
         .order_by(Goal.match_id, Goal.ordinal)
     )
@@ -293,7 +319,7 @@ async def cards(session: AsyncSession, match_ids: Sequence[uuid.UUID]) -> dict[u
 # --- lookups by ID -----------------------------------------------------------------
 
 
-async def by_id[M: (Competition, Season, Team, Player, Venue)](
+async def by_id[M: (Competition, Season, Team, Person, Venue)](
     session: AsyncSession, model: type[M], ids: Sequence[uuid.UUID]
 ) -> dict[uuid.UUID, M]:
     if not ids:

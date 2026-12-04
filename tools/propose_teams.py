@@ -26,6 +26,7 @@ import httpx
 
 from football_api.domain.enums import TeamKind
 from football_api.infra.settings import get_settings
+from football_api.ingestion.countries import FIFA_TO_ISO
 from football_api.ingestion.openfootball.squads import parse_more_squads, parse_per_team_squad
 from football_api.ingestion.openfootball.text_parser import parse_file
 from football_api.ingestion.seeds import load_competitions
@@ -38,17 +39,6 @@ TYPES = {
 }
 EXCLUDE_RE = re.compile(r"women|under-|\bu-?\d\d\b|youth|futsal|beach|reserve|academy|olympic", re.IGNORECASE)
 SECOND_TEAM_RE = re.compile(r"\s(?:[BC]|II)$")
-# openfootball's 3-letter country suffixes → ISO 3166-1 alpha-2 (Wikidata P297).
-FIFA_TO_ISO = {
-    "ARG": "AR", "ARM": "AM", "AUT": "AT", "AZE": "AZ", "BEL": "BE", "BIH": "BA", "BLR": "BY", "BOL": "BO",
-    "BRA": "BR", "BUL": "BG", "CHI": "CL", "COL": "CO", "CRO": "HR", "CYP": "CY", "CZE": "CZ", "DEN": "DK",
-    "ECU": "EC", "EGY": "EG", "ENG": "GB", "ESP": "ES", "FIN": "FI", "FRA": "FR", "GER": "DE", "GRE": "GR",
-    "HUN": "HU", "IRL": "IE", "ISL": "IS", "ISR": "IL", "ITA": "IT", "JPN": "JP", "KAZ": "KZ", "KOR": "KR",
-    "KSA": "SA", "LVA": "LV", "MAR": "MA", "MCO": "MC", "MDA": "MD", "MEX": "MX", "NED": "NL", "NIR": "GB",
-    "NOR": "NO", "NZL": "NZ", "PAR": "PY", "PER": "PE", "POL": "PL", "POR": "PT", "ROU": "RO", "RSA": "ZA",
-    "SCO": "GB", "SRB": "RS", "SUI": "CH", "SVK": "SK", "SVN": "SI", "SWE": "SE", "TUN": "TN", "TUR": "TR",
-    "UAE": "AE", "UKR": "UA", "URU": "UY", "USA": "US", "VEN": "VE", "WAL": "GB",
-}
 UK_SUBDIVISIONS = {"ENG": "GB-ENG", "SCO": "GB-SCT", "WAL": "GB-WLS", "NIR": "GB-NIR"}
 UK_NATIONAL = {"England": "GB-ENG", "Scotland": "GB-SCT", "Wales": "GB-WLS", "Northern Ireland": "GB-NIR"}
 AFFIXES = re.compile(
@@ -177,7 +167,7 @@ def propose(groups: dict[str, Group]) -> None:
                 )
         for base in bases:
             group = groups[base]
-            expected = {FIFA_TO_ISO[c] for c in group.suffix_codes if c in FIFA_TO_ISO}
+            expected = {iso.split("-")[0] for c in group.suffix_codes if (iso := FIFA_TO_ISO.get(c))}
             expected |= {c.split("-")[0] for c in group.league_countries}
             ranked = sorted(
                 (

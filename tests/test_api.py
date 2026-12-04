@@ -230,7 +230,7 @@ async def test_match_expand_and_penalties(client: httpx.AsyncClient) -> None:
     assert [(g["name"], g["minute"], g["is_penalty"], g["side"]) for g in final["scorers"]] == [
         ("Lionel Messi", 23, True, "HOME"),
         ("Lionel Messi", 108, False, "HOME"),
-        ("Angel Di Maria", 36, False, "HOME"),
+        ("Ángel Di María", 36, False, "HOME"),  # the person's accented spelling, from Copa América 2024
         ("Kylian Mbappe", 80, True, "AWAY"),
         ("Kylian Mbappe", 81, False, "AWAY"),
         ("Kylian Mbappe", 118, True, "AWAY"),
@@ -265,7 +265,7 @@ async def test_match_events(client: httpx.AsyncClient) -> None:
     subs = final["substitutions"]
     assert [(s["minute"], s["side"]) for s in subs][:2] == [(58, "AWAY"), (61, "HOME")]
     assert (subs[1]["player_off_name"], subs[1]["player_on_name"]) == ("Enzo Fernandez", "Andrey Santos")
-    assert subs[1]["player_off"]["display_name"] == "Enzo Fernandez"
+    assert subs[1]["player_off"]["display_name"] == "Enzo Fernández"  # the person's accented spelling
 
     [plain] = (await get(client, url))["data"]
     assert plain["lineups"] is None and plain["substitutions"] is None and plain["cards"] is None

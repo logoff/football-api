@@ -256,6 +256,28 @@ class Team:
         return await _players(info, team_id=self.id, season_id=season_id, competition_id=None, first=first, after=after)
 
 
+@strawberry.type(description="One team-season of a player, as that squad lists them")
+class PlayerSquad:
+    team_id: strawberry.Private[uuid.UUID]
+    season_id: strawberry.Private[uuid.UUID]
+    listed_name: str = strawberry.field(description="The name as this squad's source writes it")
+    shirt_number: int | None
+    position: str | None
+    nationality: str | None = strawberry.field(description="For a national team, its country")
+
+    @strawberry.field
+    async def team(self, info: GInfo) -> "Team":
+        t = await info.context.loaders.team.load(self.team_id)
+        assert t is not None
+        return Team.of(t)
+
+    @strawberry.field
+    async def season(self, info: GInfo) -> "Season":
+        s = await info.context.loaders.season.load(self.season_id)
+        assert s is not None
+        return Season.of(s)
+
+
 @strawberry.type
 class Player:
     id: uuid.UUID
@@ -269,7 +291,7 @@ class Player:
     position: str | None
 
     @classmethod
-    def of(cls, p: m.Player) -> Self:
+    def of(cls, p: m.Person) -> Self:
         return cls(
             id=p.id,
             display_name=p.display_name,
@@ -281,6 +303,20 @@ class Player:
             nationality=p.nationality,
             position=p.position,
         )
+
+    @strawberry.field(description="Every team-season the player was in, oldest first")
+    async def squads(self, info: GInfo) -> list[PlayerSquad]:
+        return [
+            PlayerSquad(
+                team_id=e.team_id,
+                season_id=e.season_id,
+                listed_name=e.listed_name,
+                shirt_number=e.shirt_number,
+                position=e.position,
+                nationality=e.nationality,
+            )
+            for e, _ in await info.context.loaders.player_squads.load(self.id)
+        ]
 
 
 @strawberry.type

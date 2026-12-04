@@ -69,12 +69,12 @@ def test_more_squads_without_shirt_numbers() -> None:
 
 
 def test_names_that_differ_only_in_spacing_resolve_when_unique() -> None:
-    from football_api.infra.models import Player
+    import uuid
     from football_api.sync import resolve_scorer
 
-    park, lee = Player(display_name="Park Ji Sung"), Player(display_name="Lee Young Pyo")
+    park, lee = uuid.uuid4(), uuid.uuid4()
     squad = [(park, "Park Ji Sung"), (lee, "Lee Young Pyo")]
     assert resolve_scorer("Park Jisung", squad) is park
     assert resolve_scorer("Lee Youngpyo", squad) is lee
-    twins = [(Player(display_name="Kim Nam Il"), "Kim Nam Il"), (Player(display_name="Kim Namil"), "Kim Namil")]
+    twins = [(uuid.uuid4(), "Kim Nam Il"), (uuid.uuid4(), "Kim Namil")]
     assert resolve_scorer("Kimnam Il", twins) is None  # two candidates: no guess

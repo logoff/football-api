@@ -132,8 +132,14 @@ class Venue(Base):
     country: Mapped[str | None] = mapped_column(String(6))
 
 
-class Player(Base):
-    __tablename__ = "player"
+class Person(Base):
+    """A person: one row for every squad entry the identity pass finds to be the same person.
+
+    Names, birth year, date of birth, nationality and position are derived from the entries
+    (players-as-persons D2); a future coaching role will point here too (D7).
+    """
+
+    __tablename__ = "person"
 
     id: Mapped[uuid.UUID] = _uuid_pk()
     display_name: Mapped[str] = mapped_column(String(128))
@@ -146,15 +152,33 @@ class Player(Base):
     position: Mapped[str | None] = mapped_column(String(8))
 
 
+class PersonAlias(Base):
+    """A UUID merged into another person; looked up only by id (players-as-persons D4)."""
+
+    __tablename__ = "person_alias"
+
+    alias_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    person_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("person.id"), index=True)
+
+
 class PlayerTeamSeason(Base):
-    """Squad membership. Natural key of a player is (team, season, display_name)."""
+    """A squad entry: one person in one team-season, as that squad file lists them."""
 
     __tablename__ = "player_team_season"
-    __table_args__ = (UniqueConstraint("team_id", "season_id", "player_id"),)
+    __table_args__ = (
+        UniqueConstraint("player_id", "season_id", deferrable=True, initially="DEFERRED"),
+    )
 
-    player_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("player.id"), primary_key=True)
     team_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("team.id"), primary_key=True)
     season_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("season.id"), primary_key=True)
+    listed_name: Mapped[str] = mapped_column(String(128), primary_key=True)
+    player_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("person.id"), index=True)
+    given_name: Mapped[str | None] = mapped_column(String(128))
+    family_name: Mapped[str | None] = mapped_column(String(128))
+    birth_year: Mapped[int | None] = mapped_column(SmallInteger)
+    dob: Mapped[date | None] = mapped_column(Date)
+    position: Mapped[str | None] = mapped_column(String(8))
+    nationality: Mapped[str | None] = mapped_column(String(6))
     shirt_number: Mapped[int | None] = mapped_column(SmallInteger)
 
 
@@ -207,7 +231,7 @@ class Goal(Base):
     match_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("match.id", ondelete="CASCADE"))
     ordinal: Mapped[int] = mapped_column(SmallInteger)
     side: Mapped[Side] = mapped_column(_enum(Side, "side"))
-    scorer_player_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("player.id"))
+    scorer_player_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("person.id"))
     scorer_name: Mapped[str | None] = mapped_column(String(128))
     minute: Mapped[int | None] = mapped_column(SmallInteger)
     added_minute: Mapped[int | None] = mapped_column(SmallInteger)
@@ -225,7 +249,7 @@ class LineupEntry(Base):
     match_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("match.id", ondelete="CASCADE"))
     side: Mapped[Side] = mapped_column(_enum(Side, "side"))
     ordinal: Mapped[int] = mapped_column(SmallInteger)
-    player_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("player.id"))
+    player_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("person.id"))
     player_name: Mapped[str] = mapped_column(String(128))
     role: Mapped[LineupRole] = mapped_column(_enum(LineupRole, "lineup_role"))
     # 1-based source line group of a starter (`GK - DEF - MID - FWD`); null for substitutes.
@@ -243,9 +267,9 @@ class Substitution(Base):
     ordinal: Mapped[int] = mapped_column(SmallInteger)
     minute: Mapped[int] = mapped_column(SmallInteger)
     added_minute: Mapped[int | None] = mapped_column(SmallInteger)
-    player_off_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("player.id"))
+    player_off_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("person.id"))
     player_off_name: Mapped[str] = mapped_column(String(128))
-    player_on_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("player.id"))
+    player_on_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("person.id"))
     player_on_name: Mapped[str] = mapped_column(String(128))
 
 
@@ -259,7 +283,7 @@ class Card(Base):
     ordinal: Mapped[int] = mapped_column(SmallInteger)
     minute: Mapped[int] = mapped_column(SmallInteger)
     added_minute: Mapped[int | None] = mapped_column(SmallInteger)
-    player_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("player.id"))
+    player_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("person.id"))
     player_name: Mapped[str] = mapped_column(String(128))
     kind: Mapped[CardKind] = mapped_column(_enum(CardKind, "card_kind"))
 
