@@ -68,6 +68,12 @@ context: |
   source marks the surname or from Wikidata; never split by guessing.
   Name matching is case- and accent-insensitive. Minutes are
   minute + added_minute.
+  Players are persons (change players-as-persons): table `person`,
+  squad entries (`player_team_season`, keyed by team, season, listed
+  name) are the playing role; an identity pass after every sync groups
+  all entries by folded name + birth year + dob (or nationality when
+  dob is missing), with overrides in seeds/players.yaml; merged UUIDs
+  live on in `person_alias`. A future coaching role joins the same pass.
 
   Style: REST + OpenAPI under /v1, cursor pagination, ?expand= for
   nesting. UUIDs are the only identifiers, in paths and filters (*_id
