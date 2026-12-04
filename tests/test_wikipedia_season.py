@@ -380,6 +380,20 @@ def test_a_selected_section_wraps_its_grid() -> None:
     assert grid_label(("First Division", "First Division results"), ["First Division"]) == "League"  # 1983-84
 
 
+async def test_grid_club_without_an_article_takes_its_qid_from_the_seed(tmp_path: Path) -> None:
+    """Serie A 1946-47 links `F.BC Unione Venezia`, which has no article (historic-top-flights)."""
+    html = grid_page(section("Results", grid(["Alpha CF", "Nowhere CF"], [["", "2–1"], ["0–0", ""]])))
+    data: dict[str, object] = {
+        "label": "1979-80", "start_year": 1979, "wikipedia_source": [{"title": LIGA, "revision": 100}],
+        "wikipedia_qids": {"Nowhere CF": "Q9"},
+    }
+    got = await read_grid_season(SeasonSource.model_validate(data), RevisionStore(tmp_path, grid_fake(html)), {})
+    assert [(m.home, m.away) for m in got.matches] == [("Q1", "Q9"), ("Q9", "Q1")]
+    data["wikipedia_qids"] = {"Nowhere CF": "Q9", "Elsewhere CF": "Q8"}
+    with pytest.raises(WikipediaSourceError, match="Elsewhere CF"):
+        await read_grid_season(SeasonSource.model_validate(data), RevisionStore(tmp_path, grid_fake(html)), {})
+
+
 async def test_group_grids_and_a_final_box(tmp_path: Path) -> None:
     """Division 1 1932-33: two group grids, then a final read from its match box (historic-top-flights D3)."""
     html = grid_page(

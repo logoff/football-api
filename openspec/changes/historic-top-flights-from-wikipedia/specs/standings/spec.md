@@ -15,3 +15,15 @@ A table SHALL count each `COMPLETED` match with a score in its stage. Awarded ma
 - **GIVEN** Division 1's rules from 1973-74 to 1975-76 give two points for a win and one more for a win by three goals or more
 - **WHEN** a client GETs the standings of Ligue 1 1974-75
 - **THEN** a team's points are twice its wins, plus its draws, plus its wins by three goals or more
+
+## ADDED Requirements
+
+### Requirement: Teams placed last
+
+`seeds/standings.yaml` SHALL be able to place teams at the bottom of a season's final table whatever their points, in a given order, with a reason and a source, as a sporting judge did when relegating them. Their rows keep their results and points.
+
+#### Scenario: Relegated while top on points
+
+- **GIVEN** Serie A 2005-06, where Juventus finished with the most points and was placed last for Calciopoli
+- **WHEN** a client GETs the standings of Serie A 2005-06
+- **THEN** Juventus is 20th with its 91 points, and Inter, third on points, is 1st after the deductions of AC Milan and Fiorentina

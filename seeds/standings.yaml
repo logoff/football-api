@@ -6,6 +6,8 @@
 #   on (tables as of an earlier date leave them out). A decision later changed on appeal is a
 #   further entry, so a table on any date shows what applied then.
 # orders: the final order of teams level on every tie-breaker (a play-off, lots, fair play).
+# last: teams a sporting judge placed at the bottom of the final table whatever their points,
+#   in their final order there.
 #
 # Every entry names an official source where one exists. Teams are Wikidata QIDs, as in teams.yaml.
 
@@ -124,6 +126,144 @@ adjustments:
     reason: "Licensing violations: undisclosed payments in earlier seasons"
     source: https://en.wikipedia.org/wiki/2003%E2%80%9304_Bundesliga
   # --- Serie A (Q15804) ----------------------------------------------------------------------
+  - competition: Q15804
+    season: "1973-74"
+    team: Q139399 # Calcio Foggia
+    points: -6
+    reason: "FIGC points deduction"
+    source: https://en.wikipedia.org/wiki/1973%E2%80%9374_Serie_A
+  - competition: Q15804
+    season: "1973-74"
+    team: Q1457 # Sampdoria
+    points: -3
+    reason: "FIGC points deduction"
+    source: https://en.wikipedia.org/wiki/1973%E2%80%9374_Serie_A
+  - competition: Q15804
+    season: "1976-77"
+    team: Q2641 # Napoli
+    points: -1
+    reason: "FIGC points deduction"
+    source: https://en.wikipedia.org/wiki/1976%E2%80%9377_Serie_A
+  - competition: Q15804
+    season: "1980-81"
+    team: Q1893 # Bologna
+    points: -5
+    reason: "Totonero betting scandal of 1980"
+    source: https://en.wikipedia.org/wiki/1980%E2%80%9381_Serie_A
+  - competition: Q15804
+    season: "1980-81"
+    team: Q298217 # Avellino
+    points: -5
+    reason: "Totonero betting scandal of 1980"
+    source: https://en.wikipedia.org/wiki/1980%E2%80%9381_Serie_A
+  - competition: Q15804
+    season: "1980-81"
+    team: Q16344 # Perugia
+    points: -5
+    reason: "Totonero betting scandal of 1980"
+    source: https://en.wikipedia.org/wiki/1980%E2%80%9381_Serie_A
+  - competition: Q15804
+    season: "1986-87"
+    team: Q2798 # Udinese
+    points: -9
+    reason: "Totonero betting scandal of 1986"
+    source: https://en.wikipedia.org/wiki/1986%E2%80%9387_Serie_A
+  - competition: Q15804
+    season: "1987-88"
+    team: Q6703 # Empoli
+    points: -5
+    reason: "Totonero betting scandal of 1986"
+    source: https://en.wikipedia.org/wiki/1987%E2%80%9388_Serie_A
+  - competition: Q15804
+    season: "1998-99"
+    team: Q6703 # Empoli
+    points: -2
+    reason: "FIGC points deduction"
+    source: https://en.wikipedia.org/wiki/1998%E2%80%9399_Serie_A
+  - competition: Q15804
+    season: "2005-06"
+    team: Q1543 # AC Milan
+    points: -30
+    reason: "Calciopoli"
+    source: https://en.wikipedia.org/wiki/2005%E2%80%9306_Serie_A
+  - competition: Q15804
+    season: "2005-06"
+    team: Q2052 # Fiorentina
+    points: -30
+    reason: "Calciopoli"
+    source: https://en.wikipedia.org/wiki/2005%E2%80%9306_Serie_A
+  - competition: Q15804
+    season: "2005-06"
+    team: Q2609 # Lazio
+    points: -30
+    reason: "Calciopoli"
+    source: https://en.wikipedia.org/wiki/2005%E2%80%9306_Serie_A
+  - competition: Q15804
+    season: "2006-07"
+    team: Q2052 # Fiorentina
+    points: -15
+    reason: "Calciopoli"
+    source: https://en.wikipedia.org/wiki/2006%E2%80%9307_Serie_A
+  - competition: Q15804
+    season: "2006-07"
+    team: Q1543 # AC Milan
+    points: -8
+    reason: "Calciopoli"
+    source: https://en.wikipedia.org/wiki/2006%E2%80%9307_Serie_A
+  - competition: Q15804
+    season: "2006-07"
+    team: Q2609 # Lazio
+    points: -3
+    reason: "Calciopoli"
+    source: https://en.wikipedia.org/wiki/2006%E2%80%9307_Serie_A
+  - competition: Q15804
+    season: "2006-07"
+    team: Q8476 # Reggina
+    points: -11
+    reason: "Calciopoli"
+    source: https://en.wikipedia.org/wiki/2006%E2%80%9307_Serie_A
+  - competition: Q15804
+    season: "2006-07"
+    team: Q2756 # Siena
+    points: -1
+    reason: "FIGC points deduction"
+    source: https://en.wikipedia.org/wiki/2006%E2%80%9307_Serie_A
+  - competition: Q15804
+    season: "2010-11"
+    team: Q1893 # Bologna
+    points: -3
+    reason: "Unpaid taxes and contributions"
+    source: https://en.wikipedia.org/wiki/2010%E2%80%9311_Serie_A
+  - competition: Q15804
+    season: "2011-12"
+    team: Q1886 # Atalanta
+    points: -6
+    reason: "Calcioscommesse betting scandal of 2011"
+    source: https://en.wikipedia.org/wiki/2011%E2%80%9312_Serie_A
+  - competition: Q15804
+    season: "2012-13"
+    team: Q1457 # Sampdoria
+    points: -1
+    reason: "Calcioscommesse betting scandal"
+    source: https://en.wikipedia.org/wiki/2012%E2%80%9313_Serie_A
+  - competition: Q15804
+    season: "2012-13"
+    team: Q1886 # Atalanta
+    points: -2
+    reason: "Calcioscommesse betting scandal"
+    source: https://en.wikipedia.org/wiki/2012%E2%80%9313_Serie_A
+  - competition: Q15804
+    season: "2012-13"
+    team: Q2768 # Torino
+    points: -1
+    reason: "Calcioscommesse betting scandal"
+    source: https://en.wikipedia.org/wiki/2012%E2%80%9313_Serie_A
+  - competition: Q15804
+    season: "2012-13"
+    team: Q2756 # Siena
+    points: -6
+    reason: "Calcioscommesse betting scandal"
+    source: https://en.wikipedia.org/wiki/2012%E2%80%9313_Serie_A
   - competition: Q15804
     season: "2014-15"
     team: Q2693 # Parma
@@ -282,3 +422,26 @@ awards:
     winner: home
     reason: "Suspended after 66 minutes at 2-2 and awarded to Chile for unsportsmanlike behaviour by Bolivia"
     source: https://www.rsssf.org/tables/53safull.html
+
+last:
+  # --- Serie A (Q15804) ----------------------------------------------------------------------
+  - competition: Q15804
+    season: "1959-60"
+    teams: [Q2074] # Genoa
+    reason: "Placed last for illicit conduct (illecito sportivo)"
+    source: https://en.wikipedia.org/wiki/1959%E2%80%9360_Serie_A
+  - competition: Q15804
+    season: "1973-74"
+    teams: [Q8639] # Hellas Verona
+    reason: "Placed last for illicit conduct (illecito sportivo)"
+    source: https://en.wikipedia.org/wiki/1973%E2%80%9374_Serie_A
+  - competition: Q15804
+    season: "1979-80"
+    teams: [Q1543, Q2609] # AC Milan, Lazio
+    reason: "Relegated for the Totonero betting scandal"
+    source: https://en.wikipedia.org/wiki/1979%E2%80%9380_Serie_A
+  - competition: Q15804
+    season: "2005-06"
+    teams: [Q1422] # Juventus
+    reason: "Placed last and relegated for Calciopoli; the title was assigned to Inter"
+    source: https://en.wikipedia.org/wiki/2005%E2%80%9306_Serie_A

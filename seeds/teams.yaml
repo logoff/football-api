@@ -686,6 +686,13 @@
   openfootball:
     - "América MG (BRA)"
 
+- name: "Ancona"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q20706646
+  # The club of 1905, dissolved 2010. Wikipedia's 1992-93 table links the later US Ancona 1905.
+  reference_wikidata: [Q108749828]
+
 - name: "Angers SCO"
   kind: CLUB
   country: "FR"
@@ -1050,6 +1057,8 @@
   kind: CLUB
   country: "IT"
   wikidata: Q1886
+  # Serie A 1996-97's grid links the club's season article.
+  reference_wikidata: [Q3627831]
   openfootball:
     - "Atalanta BC"
     - "Atalanta BC (ITA)"
@@ -2175,6 +2184,11 @@
   wikidata: Q3657748
   openfootball:
     - "Carshalton Athletic"
+
+- name: "Casale"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q16334
 
 - name: "Casarano"
   kind: CLUB
@@ -7632,6 +7646,11 @@
   openfootball:
     - "Le Touquet-Paris-Plage AC"
 
+- name: "Lecco"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q944876
+
 - name: "Lech Poznań"
   kind: CLUB
   country: "PL"
@@ -7659,6 +7678,11 @@
   wikidata: Q193749
   openfootball:
     - "Legia Warszawa (POL)"
+
+- name: "Legnano"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q289289
 
 - name: "Leicester City"
   kind: CLUB
@@ -7846,6 +7870,11 @@
   wikidata: Q56542463
   openfootball:
     - "L.R. Vicenza Virtus"
+
+- name: "Lucchese"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q298333
 
 - name: "Luneville"
   kind: CLUB
@@ -8058,6 +8087,11 @@
   kind: CLUB
   country: "GB-WLS"
   wikidata: Q1519427
+
+- name: "Messina"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q29390
 
 - name: "Metropolitan Police"
   kind: CLUB
@@ -9009,6 +9043,11 @@
     - "AC Pisa"
     - "Pisa SC"
 
+- name: "Pistoiese"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1279917
+
 - name: "Playas de Sotavento"
   kind: CLUB
   country: "ES"
@@ -9136,6 +9175,11 @@
   openfootball:
     - "Preston North End"
     - "Preston North End FC"
+
+- name: "Pro Vercelli"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q8455
 
 - name: "Progrès Niederkorn"
   kind: CLUB
@@ -9823,6 +9867,12 @@
   openfootball:
     - "AS Samaritaine"
 
+- name: "Sampierdarenese"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2311455
+  # Merged into Sampdoria in 1946.
+
 - name: "San Antonio Bulo Bulo"
   kind: CLUB
   country: "BO"
@@ -10320,6 +10370,12 @@
   wikidata: Q19626
   openfootball:
     - "Shrewsbury Town"
+
+- name: "Siena"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2756
+  # AC Siena, dissolved 2014.
 
 - name: "Sierra Leone"
   kind: NATIONAL
@@ -11381,6 +11437,11 @@
   country: "SE"
   wikidata: Q818624
 
+- name: "Treviso"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q611222
+
 - name: "Trinidad and Tobago"
   kind: NATIONAL
   country: "TT"
@@ -12262,6 +12323,11 @@
   kind: CLUB
   country: "MK"
   wikidata: Q335190
+
+- name: "Varese"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q8633
 
 - name: "Vasas"
   kind: CLUB

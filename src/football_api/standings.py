@@ -207,6 +207,7 @@ def rank(
     *,
     adjustments: dict[TeamId, int] | None = None,
     settled: Sequence[Settled] = (),
+    last: Sequence[TeamId] = (),
     name: Callable[[TeamId], str] = str,
 ) -> list[Row]:
     """Rows of a table, ordered by points (or points per game) and then the era's tie-breakers.
@@ -214,7 +215,8 @@ def rank(
     Teams still level after the last tie-breaker are `tied`; a `Settled` order naming exactly
     those teams decides their order, otherwise they are listed by name. A `Settled` order naming
     exactly a set of teams level on points (a title or relegation play-off) applies before any
-    tie-breaker, and those teams are `tied` too.
+    tie-breaker, and those teams are `tied` too. Teams in `last` go to the bottom in that order,
+    whatever their points (relegated by a sporting judge).
     """
     played = [m for m in results if m.played]
     rows = {t: Row(t) for t in teams}
@@ -253,7 +255,8 @@ def rank(
         return Fraction(r.points)
 
     ordered: list[list[TeamId]] = []
-    for level in _buckets(list(rows), primary):
+    bottom = [t for t in last if t in rows]  # placed last by a sporting judge, whatever their points
+    for level in _buckets([t for t in rows if t not in bottom], primary):
         decided = next((s.teams for s in settled if set(s.teams) == set(level)), None)
         if decided and len(level) > 1:
             ordered.append(list(decided))  # a play-off between teams level on points beats the tie-breakers
@@ -267,6 +270,7 @@ def rank(
             for t in chunk:
                 rows[t].tied = True
         out += [rows[t] for t in chunk]
+    out += [rows[t] for t in bottom]
     for i, row in enumerate(out, start=1):
         row.position = i
     return out

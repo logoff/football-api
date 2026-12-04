@@ -116,6 +116,13 @@ async def season_tables(session: AsyncSession, season: Season, as_of: date | Non
         for o in curated.orders
         if o.competition == comp_qid and o.season == season.label and all(q in id_of_qid for q in o.order)
     ]
+    last = [
+        id_of_qid[q]
+        for p in curated.last
+        if p.competition == comp_qid and p.season == season.label
+        for q in p.teams
+        if q in id_of_qid
+    ]
     rules = Rules(era, points_per_game=src.ranking == "points_per_game")
     # Matches never played in a finished season (one stopped early) don't keep its tables open.
     over = season.status is SeasonStatus.COMPLETED and (as_of is None or (season.ends_on is not None and as_of >= season.ends_on))
@@ -133,6 +140,7 @@ async def season_tables(session: AsyncSession, season: Season, as_of: date | Non
             rules,
             adjustments={t: sum(a.points for a in adj) for t, adj in applied.items()},
             settled=settled,
+            last=last,
             name=lambda t: names.get(t, str(t)),
         )
         done = over or all(m.played for m in table.matches)

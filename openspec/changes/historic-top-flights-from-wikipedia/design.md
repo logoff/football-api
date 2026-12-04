@@ -48,7 +48,11 @@ The `… Football League First Division` titles redirect to `… Football League
 
 Each league's eras come from the rules its Wikipedia season articles quote. Every computed final table is then compared with the Wikipedia league table of its season, as was done for La Liga and the Copa América. That comparison uses `verify_standings` with the season's `wikipedia` set to the article, and the rows are deleted afterwards. A mismatch is fixed by an era, a deduction or an order in `standings.yaml` (with its source), or listed as a grid error. Known cases include English goal average until 1975-76, three points for a win from 1981-82, the 1990-91 deductions of Arsenal and Manchester United, Serie A 1979-80 and 2005-06, and the end-of-season play-offs. The counts go in each league's PR.
 
-### 6. One PR per league
+### 6. Teams placed last (added with Serie A)
+
+The table check found five Serie A teams that a sporting judge relegated to the bottom whatever their points: Genoa 1959-60, Verona 1973-74, Milan and Lazio 1979-80, and Juventus 2005-06. A deduction can't express that, since their rows keep their points, and `orders` only orders teams level on every criterion. So `standings.yaml` gains `last`: teams placed at the bottom of a season's final table in a given order, with a reason and a source. `rank` takes them out of the point buckets and appends them. Before 2005-06, Serie A eras have no tie-breakers: teams level on points share their position (`tied`), as Italian tables did.
+
+### 7. One PR per league
 
 The order is the code (decisions 2 to 4), then England, Germany, Italy and France. Each league PR carries its seasons, clubs, eras and standings entries, its README lines, and its table check results.
 
