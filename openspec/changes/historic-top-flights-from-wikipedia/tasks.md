@@ -15,7 +15,7 @@
 
 ## 3. Bundesliga 1963-64 to 2009-10
 
-- [ ] 3.1 Seasons, clubs, eras (two points until 1994-95; goal average until 1969-70) and the table check. README. PR.
+- [x] 3.1 Seasons, clubs, eras (two points until 1994-95; goal average until 1969-70) and the table check. README. PR.
 
 ## 4. Serie A 1929-30 to 2012-13
 

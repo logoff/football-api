@@ -104,6 +104,25 @@ adjustments:
     reason: "Expelled by LaLiga after the first half for unpaid wages; all points taken away, second-half matches awarded 1–0 to the opponents"
     source: https://www.bdfutbol.com/es/t/t2018-192a.html
 
+  # --- Bundesliga (Q82595) ------------------------------------------------------------------
+  - competition: Q82595
+    season: "1993-94"
+    team: Q141931 # Dynamo Dresden
+    points: -4
+    reason: "Licensing violations: false statements in the licence application"
+    source: https://en.wikipedia.org/wiki/1993%E2%80%9394_Bundesliga
+  - competition: Q82595
+    season: "1999-00"
+    team: Q38245 # Eintracht Frankfurt
+    points: -2
+    reason: "Licensing violations: irregularities in the licence documents"
+    source: https://en.wikipedia.org/wiki/1999%E2%80%932000_Bundesliga
+  - competition: Q82595
+    season: "2003-04"
+    team: Q8466 # 1. FC Kaiserslautern
+    points: -3
+    reason: "Licensing violations: undisclosed payments in earlier seasons"
+    source: https://en.wikipedia.org/wiki/2003%E2%80%9304_Bundesliga
   # --- Serie A (Q15804) ----------------------------------------------------------------------
   - competition: Q15804
     season: "2014-15"
