@@ -230,10 +230,10 @@ def rank(
                 won = m.winner == team
                 row.won += won
                 row.lost += not won
-                row.points += points.win if won else points.loss
+                row.points += points.for_win(gf, ga) if won else points.loss
             elif gf > ga:
                 row.won += 1
-                row.points += points.win
+                row.points += points.for_win(gf, ga)
             elif gf == ga:
                 row.drawn += 1
                 row.points += points.draw
@@ -355,9 +355,9 @@ def _mini_metric(ctx: _Context, what: str, team: TeamId, mini: list[TableMatch])
         home = m.home == team
         gf, ga = (m.home_score, m.away_score) if home else (m.away_score, m.home_score)
         if what == "points" and m.winner is not None:
-            total += points.win if m.winner == team else points.loss
+            total += points.for_win(gf, ga) if m.winner == team else points.loss
         elif what == "points":
-            total += points.win if gf > ga else points.draw if gf == ga else points.loss
+            total += points.for_win(gf, ga) if gf > ga else points.draw if gf == ga else points.loss
         elif what == "goal_difference":
             total += gf - ga
         elif what == "goals_for":

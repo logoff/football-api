@@ -2,9 +2,9 @@
 
 ## 1. Code
 
-- [ ] 1.1 `grid_label`: the selected section counts as a wrapper (`First Division / Results` → league), and `Group A`-style headings are groups. Tests.
-- [ ] 1.2 `read_grid_season` also reads the match boxes of its pages, each at its heading's stage. Tests with a 1932–33-shaped page.
-- [ ] 1.3 `Points.bonus` (`margin`, `points`), counted in tables and head-to-head points. Tests.
+- [x] 1.1 `grid_label`: the selected section counts as a wrapper (`First Division / Results` → league), and `Group A`-style headings are groups. Tests.
+- [x] 1.2 `read_grid_season` also reads the match boxes of the sections listed in `wikipedia_boxes`, each at its heading's stage. Tests with a 1932–33-shaped page.
+- [x] 1.3 `Points.bonus` (`margin`, `points`), counted in tables and head-to-head points. Tests.
 
 ## 2. England (Football League First Division)
 

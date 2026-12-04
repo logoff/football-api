@@ -53,6 +53,26 @@ def test_two_points_for_a_win() -> None:
     assert rows[0].points == 3
 
 
+def test_bonus_point_for_a_win_by_three_goals() -> None:
+    """Division 1 1973-74 to 1975-76 (historic-top-flights-from-wikipedia D4)."""
+    points = Points.model_validate({"win": 2, "draw": 1, "bonus": {"margin": 3, "points": 1}})
+    era = StandingsEra.model_validate({"from": 1973, "points": points, "tiebreakers": ["h2h_points"]})
+    results = [m(A, B, "3-0"), m(A, C, "2-1"), m(B, C, "4-1"), m(C, B, "1-1")]
+    rows = {r.team: r for r in rank([A, B, C], results, Rules(era), name=NAMES.__getitem__)}
+    assert (rows[A].points, rows[B].points, rows[C].points) == (5, 4, 1)  # 3+2, 3+1, 1
+
+
+def test_bonus_counts_in_head_to_head_points() -> None:
+    points = Points.model_validate({"win": 2, "draw": 1, "bonus": {"margin": 3, "points": 1}})
+    era = StandingsEra.model_validate({"from": 1973, "points": points, "tiebreakers": ["h2h_points"]})
+    # A and B level on 5 points. Between them A won 3-0 (2 + 1 bonus) and B won 1-0 (2): A is ahead
+    # only because of the bonus.
+    results = [m(A, B, "3-0"), m(B, A, "1-0"), m(A, C, "1-1"), m(C, A, "1-1"), m(B, C, "1-0"), m(C, B, "0-0")]
+    ranked = rank([A, B, C], results, Rules(era), name=NAMES.__getitem__)
+    assert [(NAMES[r.team], r.points) for r in ranked][:2] == [("Alpha", 5), ("Beta", 5)]
+    assert not ranked[0].tied
+
+
 def test_goal_difference_first_ignores_head_to_head() -> None:
     # A and B level on 6 points; B beat A, but A has the better goal difference.
     results = [m(A, C, "5-0"), m(A, D, "4-0"), m(B, A, "1-0"), m(B, C, "0-1"), m(B, D, "1-0"), m(C, D, "0-0")]
