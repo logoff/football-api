@@ -8,10 +8,10 @@
 
 ## 2. England (Football League First Division)
 
-- [ ] 2.1 The competition in `competitions.yaml`. 1888-89 to 1892-93 from openfootball `england/archive`, with `wikipedia:` for verification. 1893-94 to 1991-92 pinned with `wikipedia_grids: [First Division]`.
-- [ ] 2.2 New clubs in `teams.yaml`, by QID.
-- [ ] 2.3 Eras (two points for a win, then three from 1981-82; goal average until 1975-76, then goal difference). Run the table check, fix deductions and orders in `standings.yaml` with sources, and list the remaining grid errors.
-- [ ] 2.4 README coverage and known gaps. Sync, test, PR.
+- [x] 2.1 The competition in `competitions.yaml`. 1888-89 to 1892-93 from openfootball `england/archive`, with `wikipedia:` for verification. 1893-94 to 1991-92 pinned with `wikipedia_grids: [First Division]`.
+- [x] 2.2 New clubs in `teams.yaml`, by QID.
+- [x] 2.3 Eras (two points for a win, then three from 1981-82; goal average until 1975-76, then goal difference). Run the table check, fix deductions and orders in `standings.yaml` with sources, and list the remaining grid errors.
+- [x] 2.4 README coverage and known gaps. Sync, test, PR.
 
 ## 3. Bundesliga 1963-64 to 2009-10
 

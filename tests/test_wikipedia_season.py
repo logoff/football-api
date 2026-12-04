@@ -377,6 +377,7 @@ def test_a_selected_section_wraps_its_grid() -> None:
     """Whole-Football-League articles: the season selects `First Division` (historic-top-flights D2)."""
     assert grid_label(("First Division", "Results"), ["First Division"]) == "League"
     assert grid_label(("Second Division", "Results"), ["First Division"]) is None
+    assert grid_label(("First Division", "First Division results"), ["First Division"]) == "League"  # 1983-84
 
 
 async def test_group_grids_and_a_final_box(tmp_path: Path) -> None:

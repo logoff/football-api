@@ -210,7 +210,11 @@ def grid_label(heading: tuple[str, ...], sections: list[str] | None = None) -> s
     grid: with `First Division` selected, `First Division / Results` → `League`."""
     selected = {s.lower() for s in sections or []}
     wrapper = heading[0] if heading and heading[0].lower() in selected and not _NAMED_GROUP.match(heading[0]) else None
-    parts = [h for i, h in enumerate(heading) if h.lower() not in _LEAGUE_HEADINGS and not (i == 0 and h == wrapper)]
+    # Under a wrapper, `First Division results` is its results heading.
+    wrapped = {f"{wrapper.lower()} results"} if wrapper else set[str]()
+    parts = [
+        h for i, h in enumerate(heading) if h.lower() not in _LEAGUE_HEADINGS | wrapped and not (i == 0 and h == wrapper)
+    ]
     if not parts:
         return "League"
     return parts[-1] if len(parts) == 1 and _NAMED_GROUP.match(parts[-1]) else None

@@ -293,6 +293,14 @@
   country: "PT"
   wikidata: Q243235
 
+- name: "Accrington"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q580259
+  # A founder member of the Football League, dissolved 1896; not Accrington Stanley.
+  openfootball:
+    - "Accrington FC (1878-1896)"
+
 - name: "Accrington Stanley"
   kind: CLUB
   country: "GB-ENG"
@@ -1698,6 +1706,11 @@
   openfootball:
     - "Bradford"
     - "Bradford City"
+
+- name: "Bradford Park Avenue"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q896965
 
 - name: "Braintree Town"
   kind: CLUB
@@ -3980,6 +3993,14 @@
   wikidata: Q909189
   openfootball:
     - "Darlington FC"
+
+- name: "Darwen"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q14624027
+  # The club of 1870, dissolved 2009.
+  openfootball:
+    - "Darwen FC (1870-2009)"
 
 - name: "Debreceni VSC"
   kind: CLUB
@@ -6375,6 +6396,11 @@
   country: "RO"
   wikidata: Q377621
 
+- name: "Glossop North End"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q188278
+
 - name: "GNK Dinamo Zagreb"
   kind: CLUB
   country: "HR"
@@ -7931,11 +7957,13 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q18656
+  reference_wikidata: [Q5865418]
   openfootball:
     - "Manchester United (ENG)"
     - "Manchester United FC"
     - "Manchester United"
     - "Manchester United FC (ENG)"
+    - "Newton Heath FC"
 
 - name: "Manises CF"
   kind: CLUB
@@ -8513,6 +8541,7 @@
   wikidata: Q19598
   openfootball:
     - "Notts County"
+    - "Notts County FC"
 
 - name: "Novara Calcio"
   kind: CLUB
@@ -9091,6 +9120,7 @@
   wikidata: Q19612
   openfootball:
     - "Preston North End"
+    - "Preston North End FC"
 
 - name: "Progrès Niederkorn"
   kind: CLUB
@@ -10250,6 +10280,7 @@
     - "Sheffield Wed"
     - "Sheffield Wednesday"
     - "Sheffield Wednesday FC"
+    - "The Wednesday FC"
 
 - name: "Shelbourne"
   kind: CLUB
@@ -10869,6 +10900,7 @@
   wikidata: Q18736
   openfootball:
     - "Stoke City"
+    - "Stoke FC"
 
 - name: "Stourbridge"
   kind: CLUB
