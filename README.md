@@ -257,7 +257,7 @@ Each season is synced in its own transaction, so a broken file costs only that s
 ```sh
 just install     # uv sync
 just up          # start postgres (+ api)
-just test        # pytest; db tests create throwaway databases on that postgres
+just test        # pytest in parallel; db tests create throwaway databases on that postgres
 just typecheck   # pyright, strict
 just psql        # database shell
 ```
