@@ -36,9 +36,10 @@ sync-competition qid *flags: migrate
 psql:
     docker compose exec postgres psql -U football football
 
-# Run the test suite (needs `just up` for db-marked tests)
+# Run the test suite (needs `just up` for db-marked tests), in parallel: each test makes its own
+# database, so workers don't share state. `just test -n 0` runs it in one process.
 test *args:
-    uv run pytest {{args}}
+    uv run pytest -n auto {{args}}
 
 # Strict type check
 typecheck:
