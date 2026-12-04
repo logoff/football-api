@@ -21,6 +21,7 @@ Measured on the synced database on 2026-12-04:
 - **BREAKING: merged UUIDs.** A merged person keeps one of the UUIDs its records had: the oldest. The others become aliases, so `GET /v1/players/{old}` and GraphQL `player(id: old)` still return the person, but under the surviving `id`.
 - **BREAKING: `nationality` and `position` on a player.** Both now come from the person's most recent squad. Every squad's own values are in the new `squads` list.
 - **API: a player's squads.** `GET /v1/players/{id}?expand=squads` and GraphQL `Player.squads` list each team-season with shirt number, position, nationality and the name as listed. Listings filtered by team and season or by competition return each person once.
+- **A person, ready for coaches.** Many players later coach, and coaches will be added in a later change. So in storage the identity belongs to a `person`, and playing is one role (the squad entries). A future coaching role will join the same identity pass, and a coach who was a player keeps that player's UUID. The API still calls it `Player`.
 - **Events unchanged.** Scorers, line-ups, substitutions and cards still resolve against their team-season's squad names, and now point at the person.
 
 ## Capabilities
@@ -37,7 +38,7 @@ None.
 
 ## Impact
 
-- **Schema:** a migration moves shirt number, position, nationality and the listed name to `player_team_season`, and adds a `player_alias` table. The first sync after it merges the existing records.
+- **Schema:** a migration moves shirt number, position, nationality and the listed name to `player_team_season`, renames `player` to `person` and adds a `person_alias` table. The first sync after it merges the existing records.
 - **Code:** squad ingestion in `sync.py`, a new identity pass, the `players.yaml` seed loader, REST schemas and `v1.py`, GraphQL types and loaders, `schema.graphql`.
 - **Clients:** a player UUID they kept may now answer with another `id`. `nationality` and `position` may change for players who played for more than one country or in more than one position.
 - **Docs:** README (players and known gaps: "Players are per team-season" goes away).
