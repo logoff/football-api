@@ -857,12 +857,22 @@
   openfootball:
     - "Arsenal de Sarandí (ARG)"
 
+- name: "AS Aix"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q298188
+
 - name: "AS Beauvais Oise"
   kind: CLUB
   country: "FR"
   wikidata: Q298235
   openfootball:
     - "AS Beauvais"
+
+- name: "AS Béziers"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3000537
 
 - name: "AS Cannes"
   kind: CLUB
@@ -951,6 +961,11 @@
   wikidata: Q19521
   openfootball:
     - "AS Saint-Étienne"
+
+- name: "AS Troyes-Savinienne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2868069
 
 - name: "AS Valence"
   kind: CLUB
@@ -1978,6 +1993,11 @@
   wikidata: Q10286
   openfootball:
     - "CA Osasuna"
+
+- name: "CA Paris-Charenton"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1022931
 
 - name: "CA Patronato"
   kind: CLUB
@@ -3428,6 +3448,11 @@
     - "CD Universidad Católica (CHI)"
     - "Universidad Católica (CHI)"
 
+- name: "Club Français"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q959103
+
 - name: "Club Guaraní"
   kind: CLUB
   country: "PY"
@@ -3559,6 +3584,11 @@
   wikidata: Q5013557
   openfootball:
     - "CO Les Ulis"
+
+- name: "CO Roubaix-Tourcoing"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1024190
 
 - name: "Coalville Town"
   kind: CLUB
@@ -4738,6 +4768,11 @@
   openfootball:
     - "Évian Thonon Gaillard"
 
+- name: "Excelsior AC Roubaix"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1383478
+
 - name: "Exeter City"
   kind: CLUB
   country: "GB-ENG"
@@ -4831,6 +4866,11 @@
   wikidata: Q1140695
   openfootball:
     - "FC Annecy"
+
+- name: "FC Antibes"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q590144
 
 - name: "FC Anzhi Makhachkala"
   kind: CLUB
@@ -5318,6 +5358,16 @@
   country: "RU"
   wikidata: Q392115
 
+- name: "FC Mulhouse"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q640726
+
+- name: "FC Nancy"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1387406
+
 - name: "FC Nantes"
   kind: CLUB
   country: "FR"
@@ -5581,6 +5631,11 @@
   kind: CLUB
   country: "LU"
   wikidata: Q1542781
+
+- name: "FC Sète"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q940001
 
 - name: "FC Südtirol"
   kind: CLUB
@@ -6944,6 +6999,11 @@
   country: "DK"
   wikidata: Q843097
 
+- name: "Hyères FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q605100
+
 - name: "Hércules CF"
   kind: CLUB
   country: "ES"
@@ -7778,6 +7838,11 @@
   kind: CLUB
   country: "IE"
   wikidata: Q1552212
+
+- name: "Limoges FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1387308
 
 - name: "Linares Deportivo"
   kind: CLUB
@@ -8717,6 +8782,11 @@
   openfootball:
     - "Olympique Alès"
 
+- name: "Olympique Avignonnais"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q790969
+
 - name: "Olympique Charleville Prix Ardenne Métropole"
   kind: CLUB
   country: "FR"
@@ -8733,6 +8803,11 @@
     - "Olympique Marseille"
     - "Olympique Marseille (FRA)"
     - "Olympique de Marseille (FRA)"
+
+- name: "Olympique Lillois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2338486
 
 - name: "Olympique Lyonnais"
   kind: CLUB
@@ -9265,6 +9340,11 @@
   wikidata: Q843396
   openfootball:
     - "Racing Ferrol"
+
+- name: "Racing Club de France"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q982889
 
 - name: "Racing Montevideo"
   kind: CLUB
@@ -10033,6 +10113,11 @@
   country: "PT"
   wikidata: Q744353
 
+- name: "SC Fives"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1514915
+
 - name: "SC Freiburg"
   kind: CLUB
   country: "DE"
@@ -10695,6 +10780,11 @@
   openfootball:
     - "Sporting Gijón"
 
+- name: "Sporting Toulon Var"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1056987
+
 - name: "Sportivo Ameliano"
   kind: CLUB
   country: "PY"
@@ -10907,6 +10997,11 @@
   kind: CLUB
   country: "LU"
   wikidata: Q2617045
+
+- name: "Stade Français"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1474354
 
 - name: "Stade Lavallois"
   kind: CLUB
@@ -11384,6 +11479,11 @@
   openfootball:
     - "Toulouse FC"
     - "Toulouse FC (FRA)"
+
+- name: "Toulouse FC (1937)"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2422417
 
 - name: "Tour d'Auvergne de Rennes"
   kind: CLUB

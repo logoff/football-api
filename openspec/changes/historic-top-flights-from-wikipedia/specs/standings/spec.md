@@ -2,7 +2,7 @@
 
 ### Requirement: Matches counted
 
-A table SHALL count each `COMPLETED` match with a score in its stage. Awarded matches count with the score the source records. Each team's points come from the competition's points per win, draw and loss for that season, plus, where that season's rules give one, a bonus point for a win by a given margin or more.
+A table SHALL count each `COMPLETED` match with a score in its stage. Awarded matches count with the score the source records. Each team's points come from the competition's points per win, draw and loss for that season, plus, where that season's rules give one, a bonus point for a win by a given margin or more, or for scoring a given number of goals or more whatever the result.
 
 #### Scenario: Two points for a win
 
@@ -12,9 +12,15 @@ A table SHALL count each `COMPLETED` match with a score in its stage. Awarded ma
 
 #### Scenario: Bonus point for a wide win
 
-- **GIVEN** Division 1's rules from 1973-74 to 1975-76 give two points for a win and one more for a win by three goals or more
+- **GIVEN** Division 1's rules in 1974-75 and 1975-76 give two points for a win and one more for a win by three goals or more
 - **WHEN** a client GETs the standings of Ligue 1 1974-75
 - **THEN** a team's points are twice its wins, plus its draws, plus its wins by three goals or more
+
+#### Scenario: Bonus point for scoring three
+
+- **GIVEN** Division 1's rules in 1973-74 give two points for a win and one more for scoring three goals or more in a match, whatever the result
+- **WHEN** a client GETs the standings of Ligue 1 1973-74
+- **THEN** a team's points are twice its wins, plus its draws, plus its matches with three goals or more scored
 
 ## ADDED Requirements
 

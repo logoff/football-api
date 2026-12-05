@@ -42,7 +42,9 @@ The `… Football League First Division` titles redirect to `… Football League
 
 ### 4. Bonus point
 
-`Points` gains `bonus: Bonus | None`, where `Bonus(margin: int, points: int)` means a win by `margin` goals or more earns `points` more. Both the table and the head-to-head points use it. Division 1 1973-74 to 1975-76 is the only era with one: `{win: 2, draw: 1, bonus: {margin: 3, points: 1}}`.
+`Points` gains `bonus: Bonus | None`, where `Bonus(margin: int, points: int)` means a win by `margin` goals or more earns `points` more. Both the table and the head-to-head points use it. Division 1 1974-75 and 1975-76 have one: `{win: 2, draw: 1, bonus: {margin: 3, points: 1}}`.
+
+*Added with France:* the table check showed that 1973-74 gave the point for scoring three goals or more in any match, won, drawn or lost, which is what that season's article says and what its table adds up to. So `Bonus` takes exactly one of `margin` or `goals`: `{win: 2, draw: 1, bonus: {goals: 3, points: 1}}`.
 
 ### 5. Standings eras and the table check
 
