@@ -847,7 +847,9 @@ def test_a_standings_table_is_no_results_table() -> None:
 @pytest.mark.parametrize(
     ("label", "expected"),
     [("Results / First round proper", "First round"), ("Sixth round proper", "Round 6"), ("Final / Match details", "Final"), ("Ties / Semi-finals", "Semi-finals"), ("Third round / 2nd Replays", "Third round"),
-     ("First round / Northern section", "First round"), ("Last 32", "Round of 32")],
+     ("First round / Northern section", "First round"), ("Last 32", "Round of 32"),
+     ("Bracket / Elimination rounds / Section 1 / First round", "First round"), ("First round / Zone A", "First round"),
+     ("First round / North-East", "First round"), ("Final stage / Round of 16", "Round of 16")],
 )
 def test_cup_labels(label: str, expected: str) -> None:
     assert cup_label(label) == expected

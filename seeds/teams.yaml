@@ -191,6 +191,11 @@
     - "TSG 1899 Hoffenheim"
     - "1899 Hoffenheim"
 
+- name: "1913 Seregno Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1637277
+
 - name: "1st Surrey Rifles"
   kind: CLUB
   country: "GB-ENG"
@@ -473,6 +478,11 @@
   country: "NL"
   wikidata: Q24904
 
+- name: "Adriese"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q4004936
+
 - name: "AE Prat"
   kind: CLUB
   country: "ES"
@@ -594,6 +604,11 @@
   country: "TR"
   wikidata: Q417685
 
+- name: "Akragas Città dei Templi"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3607383
+
 - name: "Al Ahly"
   kind: CLUB
   country: "EG"
@@ -672,6 +687,11 @@
   openfootball:
     - "Albacete"
 
+- name: "Albalonga"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q4647293
+
 - name: "Albania"
   kind: NATIONAL
   country: "AL"
@@ -746,6 +766,11 @@
   country: "LU"
   wikidata: Q2366827
 
+- name: "Alma Juventus Fano 1906"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1052316
+
 - name: "Altay"
   kind: CLUB
   country: "TR"
@@ -761,6 +786,11 @@
   country: "DE"
   wikidata: Q444031
 
+- name: "Altovicentino"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q17509881
+
 - name: "Altrincham"
   kind: CLUB
   country: "GB-ENG"
@@ -774,6 +804,11 @@
   wikidata: Q4737928
   openfootball:
     - "Alvechurch FC"
+
+- name: "AlzanoCene 1909"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1153687
 
 - name: "Amica Wronki"
   kind: CLUB
@@ -1197,6 +1232,11 @@
   openfootball:
     - "Mineros de Guayana (VEN)"
 
+- name: "Associazione Calcio Chioggia Sottomarina"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3625861
+
 - name: "Associazione Sportiva Cittadella"
   kind: CLUB
   country: "IT"
@@ -1313,6 +1353,11 @@
   wikidata: Q757170
   openfootball:
     - "Atlas Delmenhorst"
+
+- name: "Atletico Roma"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q433529
 
 - name: "Atlético Astorga"
   kind: CLUB
@@ -1539,6 +1584,11 @@
   country: "FO"
   wikidata: Q516425
 
+- name: "Bacoli Sibilla Flegrea"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q4647300
+
 - name: "Bahlinger"
   kind: CLUB
   country: "DE"
@@ -1590,6 +1640,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q4861033
+
+- name: "Barletta Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2095185
 
 - name: "Barnes"
   kind: CLUB
@@ -1646,6 +1701,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q2551669
+
+- name: "Bassano Virtus 55 S.T."
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2312334
 
 - name: "Bath City"
   kind: CLUB
@@ -1784,6 +1844,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q4904095
+
+- name: "Biellese 1902"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q297416
 
 - name: "Biggleswade Town"
   kind: CLUB
@@ -2570,6 +2635,16 @@
   openfootball:
     - "Calais Beau Marais"
 
+- name: "Calcio Chieri 1955"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q4647304
+
+- name: "Calcio Delta Porto Tolle"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q7863009
+
 - name: "Calcio Foggia 1920"
   kind: CLUB
   country: "IT"
@@ -2583,6 +2658,11 @@
   wikidata: Q8428
   openfootball:
     - "Calcio Padova"
+
+- name: "Calcio Portogruaro-Summaga"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q913041
 
 - name: "Camberley Town"
   kind: CLUB
@@ -2612,6 +2692,11 @@
   wikidata: Q175309
   openfootball:
     - "Cameroon"
+
+- name: "Campodarsego"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q20990733
 
 - name: "Canada"
   kind: NATIONAL
@@ -2722,6 +2807,31 @@
   openfootball:
     - "Casarano"
 
+- name: "Casertana"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1886341
+
+- name: "Castel di Sangro Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q297431
+
+- name: "Castel Rigone"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q4647368
+
+- name: "Castellarano"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q7116974
+
+- name: "Castelsardo"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3663022
+
 - name: "Castleford Town"
   kind: CLUB
   country: "GB-ENG"
@@ -2743,6 +2853,16 @@
   kind: CLUB
   country: "ES"
   wikidata: Q864963
+
+- name: "Cavenago Fanfulla"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q289186
+
+- name: "Cavese 1919"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1520422
 
 - name: "Cazaux Olympique"
   kind: CLUB
@@ -3559,6 +3679,11 @@
   openfootball:
     - "Ceará CE (BRA)"
 
+- name: "Celano F.C. Olimpia"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1083334
+
 - name: "Celtic"
   kind: CLUB
   country: "GB-SCT"
@@ -3926,6 +4051,11 @@
   openfootball:
     - "Chiclana CF"
 
+- name: "Chieti Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1026324
+
 - name: "Chievo Verona"
   kind: CLUB
   country: "IT"
@@ -3983,6 +4113,11 @@
   openfootball:
     - "Cienciano (PER)"
 
+- name: "Ciliverghe di Mazzano"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q18207714
+
 - name: "Cinderford Town"
   kind: CLUB
   country: "GB-ENG"
@@ -3992,6 +4127,16 @@
   kind: NATIONAL
   country: null
   wikidata: Q721418
+
+- name: "Città di Fasano"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3626798
+
+- name: "Città di Marino"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q4647311
 
 - name: "Ciudad de Lucena"
   kind: CLUB
@@ -4534,6 +4679,11 @@
   country: "IE"
   wikidata: Q659110
 
+- name: "Correggese Calcio 1948"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q16837921
+
 - name: "Coruxo"
   kind: CLUB
   country: "ES"
@@ -4547,6 +4697,11 @@
   wikidata: Q1136016
   openfootball:
     - "Cosenza Calcio"
+
+- name: "Cosenza Calcio 1914"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q5775768
 
 - name: "Costa Rica"
   kind: NATIONAL
@@ -4840,6 +4995,11 @@
   openfootball:
     - "CD Leonesa"
     - "Cultural Leonesa"
+
+- name: "Cuneo 1905"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q609554
 
 - name: "Curaçao"
   kind: NATIONAL
@@ -5719,6 +5879,11 @@
   openfootball:
     - "ESOF La Roche"
 
+- name: "Esperia Viareggio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1380971
+
 - name: "Espérance de Tunisie"
   kind: CLUB
   country: "TN"
@@ -5727,6 +5892,11 @@
     - "Espérance de Tunisie (TUN)"
     - "ES Tunis (TUN)"
     - "Espérance Tunis (TUN)"
+
+- name: "Este"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3391323
 
 - name: "Estudiantes de Caracas"
   kind: CLUB
@@ -6980,6 +7150,11 @@
   openfootball:
     - "Ferencvárosi TC (HUN)"
 
+- name: "Fermana"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2095117
+
 - name: "Ferryhill Athletic"
   kind: CLUB
   country: "GB-ENG"
@@ -6997,6 +7172,16 @@
   kind: CLUB
   country: "IS"
   wikidata: Q97516218
+
+- name: "Fidelis Andria 1928"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q287695
+
+- name: "Figline"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q297360
 
 - name: "Figueirense"
   kind: CLUB
@@ -7022,6 +7207,11 @@
   country: "IE"
   wikidata: Q1352136
 
+- name: "Fiorenzuola 1922"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1512790
+
 - name: "First Vienna"
   kind: CLUB
   country: "AT"
@@ -7031,6 +7221,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q376118
+
+- name: "Fiumana"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1328077
 
 - name: "FK Apolonia"
   kind: CLUB
@@ -7251,6 +7446,11 @@
     - "Fluminense FC (BRA)"
     - "Fluminense RJ (BRA)"
 
+- name: "Foligno Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1435421
+
 - name: "Folkestone & Shepway"
   kind: CLUB
   country: "GB-ENG"
@@ -7291,6 +7491,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q21181136
+
+- name: "Forlì"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3077308
 
 - name: "Formby"
   kind: CLUB
@@ -7486,6 +7691,11 @@
   openfootball:
     - "Gallia Lucciana"
 
+- name: "Gallipoli Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q994918
+
 - name: "Galway United"
   kind: CLUB
   country: "IE"
@@ -7536,6 +7746,11 @@
   kind: CLUB
   country: "PT"
   wikidata: Q808788
+
+- name: "Gela Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q582310
 
 - name: "General Caballero JLM"
   kind: CLUB
@@ -7612,6 +7827,16 @@
   openfootball:
     - "Ghana"
 
+- name: "Giana Erminio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q16735576
+
+- name: "Giarre Calcio 1946"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3763940
+
 - name: "Gillingham"
   kind: CLUB
   country: "GB-ENG"
@@ -7661,6 +7886,11 @@
   openfootball:
     - "Girona FC"
     - "Girona FC (ESP)"
+
+- name: "Giulianova Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q339596
 
 - name: "GKS Katowice"
   kind: CLUB
@@ -7848,6 +8078,11 @@
   openfootball:
     - "Grimsby Town"
 
+- name: "Grosseto"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q6721
+
 - name: "Grêmio FBPA"
   kind: CLUB
   country: "BR"
@@ -7882,6 +8117,11 @@
   openfootball:
     - "Guaireña FC (PAR)"
 
+- name: "Gualdo Casacastalda"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q4647305
+
 - name: "Guangzhou"
   kind: CLUB
   country: "CN"
@@ -7895,6 +8135,16 @@
   wikidata: Q5136217
   openfootball:
     - "Guayaquil City (ECU)"
+
+- name: "Gubbio 1910"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q298314
+
+- name: "Guidonia Montecelio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3625875
 
 - name: "Guildford City"
   kind: CLUB
@@ -8544,6 +8794,11 @@
   country: "FI"
   wikidata: Q2608062
 
+- name: "Imolese Calcio 1919"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3149156
+
 - name: "Imperio"
   kind: CLUB
   country: "ES"
@@ -9123,6 +9378,11 @@
   country: "DK"
   wikidata: Q1048007
 
+- name: "L'Aquila Calcio 1927"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1570559
+
 - name: "L'Union-Saint-Jean"
   kind: CLUB
   country: "FR"
@@ -9191,6 +9451,11 @@
   wikidata: Q392310
   openfootball:
     - "LASK (AUT)"
+
+- name: "Latina Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2118510
 
 - name: "Latvia"
   kind: NATIONAL
@@ -9557,6 +9822,11 @@
   country: "GB-ENG"
   wikidata: Q18126593
 
+- name: "Lodigiani"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3626885
+
 - name: "Lokomotiv 1929 Sofia"
   kind: CLUB
   country: "BG"
@@ -9628,6 +9898,11 @@
   country: "DE"
   wikidata: Q479301
 
+- name: "Lumezzane V.G.Z. A.S.D."
+  kind: CLUB
+  country: "IT"
+  wikidata: Q63994855
+
 - name: "Luneville"
   kind: CLUB
   country: "FR"
@@ -9692,6 +9967,11 @@
   wikidata: Q18521
   openfootball:
     - "Macclesfield Town"
+
+- name: "Maceratese 1922"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q39604
 
 - name: "Madagascar"
   kind: NATIONAL
@@ -9841,6 +10121,26 @@
   country: "MT"
   wikidata: Q32920
 
+- name: "Marzotto Valdagno"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q16836858
+
+- name: "Massese"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1968424
+
+- name: "Matelica Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q16844756
+
+- name: "Matera Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1082290
+
 - name: "Matlock Town"
   kind: CLUB
   country: "GB-ENG"
@@ -9860,6 +10160,11 @@
   kind: CLUB
   country: "BE"
   wikidata: Q113000
+
+- name: "Melfi"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2031462
 
 - name: "Melilla"
   kind: CLUB
@@ -9925,6 +10230,11 @@
   wikidata: Q164089
   openfootball:
     - "Mexico"
+
+- name: "Mezzocorona"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2254067
 
 - name: "MFK Ružomberok"
   kind: CLUB
@@ -10425,6 +10735,16 @@
   country: "BA"
   wikidata: Q263258
 
+- name: "Nocerina 1910"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q56387165
+
+- name: "AG Nocerina 1910"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q297680
+
 - name: "Norma Tallinn"
   kind: CLUB
   country: "EE"
@@ -10530,6 +10850,11 @@
   kind: CLUB
   country: "ES"
   wikidata: Q652008
+
+- name: "Novese"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q16339
 
 - name: "Nuneaton Borough"
   kind: CLUB
@@ -10661,6 +10986,11 @@
   openfootball:
     - "Oldham Athletic"
     - "Oldham Athletic AFC"
+
+- name: "Olginatese"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2355346
 
 - name: "Olimpija Ljubljana"
   kind: CLUB
@@ -10837,6 +11167,11 @@
   openfootball:
     - "Paphos FC (CYP)"
 
+- name: "Paganese Calcio 1926"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q521360
+
 - name: "Palamós"
   kind: CLUB
   country: "ES"
@@ -10955,6 +11290,11 @@
   country: "GB-ENG"
   wikidata: Q7155379
 
+- name: "Pavia"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q289521
+
 - name: "Pays de Cassel"
   kind: CLUB
   country: "FR"
@@ -10979,12 +11319,22 @@
   openfootball:
     - "Penya Independent"
 
+- name: "Pergocrema 1932"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1968070
+
 - name: "Peru"
   kind: NATIONAL
   country: "PE"
   wikidata: Q212166
   openfootball:
     - "Peru"
+
+- name: "Pescina Valle del Giovenco"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q298392
 
 - name: "Peterborough & Fletton United"
   kind: CLUB
@@ -11120,6 +11470,11 @@
   country: "BG"
   wikidata: Q634701
 
+- name: "Poggibonsi"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1854811
+
 - name: "Pogoń Szczecin"
   kind: CLUB
   country: "PL"
@@ -11147,12 +11502,27 @@
   country: "PL"
   wikidata: Q262569
 
+- name: "Pomezia Calcio S.S.D."
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3907799
+
+- name: "Ponsacco 1920 S.S.D."
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2650690
+
 - name: "Ponte Preta"
   kind: CLUB
   country: "BR"
   wikidata: Q219120
   openfootball:
     - "Ponte Preta (BRA)"
+
+- name: "Ponte San Pietro Isola S.S.D."
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1131416
 
 - name: "Pontevedra CF"
   kind: CLUB
@@ -11230,6 +11600,11 @@
   openfootball:
     - "Potenza"
 
+- name: "Prato"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q289656
+
 - name: "Prescot Cables"
   kind: CLUB
   country: "GB-ENG"
@@ -11242,6 +11617,16 @@
   openfootball:
     - "Preston North End"
     - "Preston North End FC"
+
+- name: "Pro Piacenza 1919"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3659590
+
+- name: "Pro Sesto 2013"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2703612
 
 - name: "Pro Vercelli"
   kind: CLUB
@@ -11449,6 +11834,11 @@
   openfootball:
     - "Rangers FC (SCO)"
 
+- name: "RapalloBogliasco"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3867402
+
 - name: "Rapid București"
   kind: CLUB
   country: "RO"
@@ -11460,6 +11850,11 @@
   wikidata: Q131215
   openfootball:
     - "Rapid Wien (AUT)"
+
+- name: "Ravenna Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1349814
 
 - name: "Rawmarsh Welfare"
   kind: CLUB
@@ -11652,6 +12047,11 @@
   openfootball:
     - "Real Madrid Castilla"
 
+- name: "Real Marcianise Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2541580
+
 - name: "Real Murcia"
   kind: CLUB
   country: "ES"
@@ -11798,6 +12198,16 @@
   country: "FI"
   wikidata: Q11834079
 
+- name: "Renato Curi Angolana"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3932646
+
+- name: "Rende Calcio 1968"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q732844
+
 - name: "Republic of Ireland"
   kind: NATIONAL
   country: "IE"
@@ -11826,6 +12236,11 @@
   wikidata: Q18544877
   openfootball:
     - "CD Ribadumia"
+
+- name: "Rimini Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q289713
 
 - name: "Ringmer"
   kind: CLUB
@@ -12147,6 +12562,11 @@
     - "CA San Lorenzo de Almagro (ARG)"
     - "San Lorenzo (ARG)"
 
+- name: "San Marino Calcio"
+  kind: CLUB
+  country: "SM"
+  wikidata: Q742685
+
 - name: "San Tirso SD"
   kind: CLUB
   country: "ES"
@@ -12161,12 +12581,32 @@
   openfootball:
     - "Sanfrecce Hiroshima (JPN)"
 
+- name: "Sansepolcro Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1923699
+
 - name: "Santa Cruz"
   kind: CLUB
   country: "BR"
   wikidata: Q508440
   openfootball:
     - "Santa Cruz PE (BRA)"
+
+- name: "Santarcangelo Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q969912
+
+- name: "Santegidiese Calcio 1948 S.S.D."
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3963566
+
+- name: "Santhià Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q4647350
 
 - name: "Santiago Wanderers"
   kind: CLUB
@@ -12194,6 +12634,11 @@
   kind: CLUB
   country: "BA"
   wikidata: Q239663
+
+- name: "Sarnese 1926"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q21211131
 
 - name: "Sarpsborg 08 FF"
   kind: CLUB
@@ -12225,6 +12670,16 @@
   country: "FR"
   openfootball:
     - "Sauveteurs Brivois"
+
+- name: "Savoia 1908"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2158769
+
+- name: "Savona F.B.C."
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1681805
 
 - name: "SBV Vitesse"
   kind: CLUB
@@ -12614,6 +13069,16 @@
   country: "ES"
   wikidata: Q1032444
 
+- name: "Sestese Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2452000
+
+- name: "Sestri Levante 1919"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1064102
+
 - name: "Sevilla"
   kind: CLUB
   country: "ES"
@@ -12758,6 +13223,11 @@
   country: "GB-ENG"
   wikidata: Q7504276
 
+- name: "Sicula Leonzio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3626882
+
 - name: "Siena"
   kind: CLUB
   country: "IT"
@@ -12780,6 +13250,16 @@
   kind: CLUB
   country: "CH"
   wikidata: Q321061
+
+- name: "Siracusa"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q28195113
+
+- name: "Siracusa Calcio (2013 club)"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q89498813
 
 - name: "Sittingbourne"
   kind: CLUB
@@ -12938,6 +13418,11 @@
   wikidata: Q2975959
   openfootball:
     - "Solihull Moors"
+
+- name: "Sorrento Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1508747
 
 - name: "South Africa"
   kind: NATIONAL
@@ -13332,6 +13817,11 @@
     - "SSC Napoli"
     - "Napoli"
     - "SSC Napoli (ITA)"
+
+- name: "SSD Acireale Calcio 1946"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1052365
 
 - name: "SSD Città di Teramo"
   kind: CLUB
@@ -13935,6 +14425,11 @@
   country: "TZ"
   wikidata: Q244728
 
+- name: "Taranto F.C. 1927"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q29400
+
 - name: "Tasmania Berlin"
   kind: CLUB
   country: "DE"
@@ -13974,12 +14469,27 @@
   country: "DE"
   wikidata: Q639560
 
+- name: "Teramo Calcio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2524107
+
+- name: "Termoli Calcio 1920"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q4005456
+
 - name: "Ternana Calcio"
   kind: CLUB
   country: "IT"
   wikidata: Q8623
   openfootball:
     - "Ternana Calcio"
+
+- name: "Terracina Calcio 1925"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3627186
 
 - name: "Terrassa"
   kind: CLUB
@@ -14347,6 +14857,16 @@
     - "Turkey"
     - "Türkiye"
 
+- name: "Turris 1944"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q591456
+
+- name: "Turris Neapolis 1944"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2213699
+
 - name: "Turégano CF"
   kind: CLUB
   country: "ES"
@@ -14405,6 +14925,11 @@
   wikidata: Q24037912
   openfootball:
     - "Rot-Weiß Koblenz"
+
+- name: "Tuttocuoio 1957 San Miniato"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q4647348
 
 - name: "Técnico Universitario"
   kind: CLUB
@@ -14744,6 +15269,11 @@
   openfootball:
     - "Union Saint-Gilloise (BEL)"
     - "Royale Union Saint-Gilloise (BEL)"
+
+- name: "Unione Sanremo"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1899815
 
 - name: "Unione Sportiva Catanzaro"
   kind: CLUB
@@ -15162,6 +15692,11 @@
   openfootball:
     - "Uzbekistan"
 
+- name: "Vado"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q949799
+
 - name: "Valence FC"
   kind: CLUB
   country: "FR"
@@ -15422,6 +15957,11 @@
   openfootball:
     - "L.R. Vicenza"
 
+- name: "Vico Equense"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2660146
+
 - name: "Victoria București"
   kind: CLUB
   country: "RO"
@@ -15497,6 +16037,16 @@
   wikidata: Q24035133
   openfootball:
     - "Virtus Francavilla"
+
+- name: "Virtus Lanciano 1924"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q8648
+
+- name: "Viterbese Castrense"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q655036
 
 - name: "Vitória"
   kind: CLUB
