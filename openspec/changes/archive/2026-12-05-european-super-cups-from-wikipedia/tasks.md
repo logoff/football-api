@@ -14,4 +14,4 @@
 
 ## 3. Close
 
-- [ ] 3.1 `openspec/config.yaml` context: the six super cups.
+- [x] 3.1 `openspec/config.yaml` context: the six super cups.

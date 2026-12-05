@@ -371,7 +371,7 @@ A pinned revision SHALL be fetched from Wikipedia at most once and kept under `S
 
 ### Requirement: Stage from section headings
 
-Each match box SHALL take its stage, and its group or round number where there is one, from the section heading above it: preliminary round, numbered round, group, quarter-finals, semi-finals, third place (`Third place play-off`, `Third-place match`), final (`Final`, `Finals`), and their variants. A replay or play-off of a tie SHALL keep the stage of that tie. A heading that only wraps rounds (`Knockout phase`, `Final phase`, `Final stages`, `Tournament phase`, `Qualifying phase`) SHALL name no stage, so the round under it decides. A box under a heading that maps to no stage SHALL fail the season.
+Each match box SHALL take its stage, and its group or round number where there is one, from the section heading above it: preliminary round, numbered round, group, quarter-finals, semi-finals, third place (`Third place play-off`, `Third-place match`), final (`Final`, `Finals`), and their variants. A replay or play-off of a tie SHALL keep the stage of that tie. A heading that only wraps rounds (`Knockout phase`, `Final phase`, `Final stages`, `Tournament phase`, `Qualifying phase`) SHALL name no stage, so the round under it decides. In a `SUPER_CUP` competition, a box whose headings name no stage once those are set aside (none left, or only `Match`, `Match details` or `Details`) SHALL be the final, at stage `FINAL`. Elsewhere, a box under a heading that maps to no stage SHALL fail the season.
 
 #### Scenario: Numbered rounds and groups
 
@@ -408,6 +408,24 @@ Each match box SHALL take its stage, and its group or round number where there i
 - **GIVEN** the 2025 Copa Sudamericana boxes under `Final stages / Knockout round play-offs`
 - **WHEN** they are read
 - **THEN** their stage is `PLAYOFF`, not `FINAL`
+
+#### Scenario: Super cup final under a details heading
+
+- **GIVEN** the 2023 UEFA Super Cup box under `Match / Details`, and the 1987 European Super Cup boxes under `Match details / First leg` and `Match details / Second leg`
+- **WHEN** they are read
+- **THEN** all three have stage `FINAL`
+
+#### Scenario: Four-team super cup
+
+- **GIVEN** the 2026 Supercopa de España boxes under `Matches / Semi-finals` and `Matches / Final`
+- **WHEN** they are read
+- **THEN** two have stage `SF` and one `FINAL`
+
+#### Scenario: Details heading outside a super cup
+
+- **GIVEN** a cup season's article with a box under `Match details`
+- **WHEN** the season is read
+- **THEN** the season fails with an error naming the heading
 
 ### Requirement: Teams resolved by Wikidata QID
 
