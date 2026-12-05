@@ -5809,6 +5809,8 @@
   kind: CLUB
   country: "RO"
   wikidata: Q179658
+  # The 1986 UEFA Super Cup links the army club's football article.
+  reference_wikidata: [Q39487082]
   openfootball:
     - "FCSB (ROU)"
     - "FC Steaua Bucureşti (ROU)"

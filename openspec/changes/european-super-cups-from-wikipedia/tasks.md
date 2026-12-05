@@ -2,9 +2,9 @@
 
 ## 1. Code and the UEFA Super Cup
 
-- [ ] 1.1 In a `SUPER_CUP` competition, a box whose headings name no stage (none left, or only `Match`, `Match details`, `Details`) reads as `Final` (D2). Reader tests for one match, two legs, a replay and a four-team final round, and for a league box under `Match details` still failing.
-- [ ] 1.2 The UEFA Super Cup (Q484028) with its 50 editions, 1973 to 2025, pinned (D3, D4). FCSB's `reference_wikidata` (D5). Check every two-legged aggregate against the article.
-- [ ] 1.3 README row and sources. Sync, test, PR.
+- [x] 1.1 In a `SUPER_CUP` competition, a box whose headings name no stage (none left, or only `Match`, `Match details`, `Details`) reads as `Final` (D2). Reader tests for one match, two legs, a replay and a four-team final round, and for a league box under `Match details` still failing.
+- [x] 1.2 The UEFA Super Cup (Q484028) with its 50 editions, 1973 to 2025, pinned (D3, D4). FCSB's `reference_wikidata` (D5). Check every two-legged aggregate against the article.
+- [x] 1.3 README row and sources. Sync, test, PR.
 
 ## 2. National super cups
 
