@@ -7,7 +7,7 @@
 
 ## 2. England
 
-- [ ] 2.1 FA Cup 1871-72 to 2017-18 and EFL Cup 1960-61 to 2017-18, pinned, with `wikipedia_from`. New clubs. Sync, and list the seasons left out. README. PR.
+- [x] 2.1 FA Cup 1871-72 to 2017-18 and EFL Cup 1960-61 to 2017-18, pinned, with `wikipedia_from`. New clubs. Sync, and list the seasons left out. README. PR.
 
 ## 3. Spain
 

@@ -145,6 +145,11 @@
   openfootball:
     - "1. FSV Mainz 05"
 
+- name: "105th Regiment"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4546611
+
 - name: "12 de Octubre de Itauguá"
   kind: CLUB
   country: "PY"
@@ -161,12 +166,32 @@
     - "TSG 1899 Hoffenheim"
     - "1899 Hoffenheim"
 
+- name: "1st Surrey Rifles"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q19576741
+
 - name: "9 de Octubre"
   kind: CLUB
   country: "EC"
   wikidata: Q2760357
   openfootball:
     - "9 de Octubre (ECU)"
+
+- name: "A.F.C. Hornchurch"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4500008
+
+- name: "A.F.C. Telford United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18505
+
+- name: "A.F.C. Totton"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4390395
 
 - name: "AaB"
   kind: CLUB
@@ -182,6 +207,11 @@
   kind: CLUB
   country: "DK"
   wikidata: Q301431
+
+- name: "Aberdare Athletic"
+  kind: CLUB
+  country: "GB-WLS"
+  wikidata: Q2045510
 
 - name: "Aberdeen"
   kind: CLUB
@@ -308,6 +338,11 @@
   openfootball:
     - "Accrington Stanley"
 
+- name: "Accrington Stanley (1891)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q3290087
+
 - name: "ACF Fiorentina"
   kind: CLUB
   country: "IT"
@@ -375,6 +410,11 @@
   kind: CLUB
   country: "TR"
   wikidata: Q352270
+
+- name: "Addlestone & Weybridge Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4681355
 
 - name: "Adelaide United Football Club"
   kind: CLUB
@@ -589,6 +629,11 @@
   country: "AL"
   wikidata: Q1645452
 
+- name: "Aldershot"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2300305
+
 - name: "Aldershot Town"
   kind: CLUB
   country: "GB-ENG"
@@ -646,6 +691,11 @@
   country: "TR"
   wikidata: Q434929
 
+- name: "Alton Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4736911
+
 - name: "Altrincham"
   kind: CLUB
   country: "GB-ENG"
@@ -693,6 +743,11 @@
   # The club of 1905, dissolved 2010. Wikipedia's 1992-93 table links the later US Ancona 1905.
   reference_wikidata: [Q108749828]
 
+- name: "Andover"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4754611
+
 - name: "Angers SCO"
   kind: CLUB
   country: "FR"
@@ -718,6 +773,11 @@
   kind: CLUB
   country: "TR"
   wikidata: Q556570
+
+- name: "Annfield Plain"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4769152
 
 - name: "Anorthosis Famagusta"
   kind: CLUB
@@ -820,12 +880,22 @@
   country: "GR"
   wikidata: Q219926
 
+- name: "Arlesey Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4792207
+
 - name: "Arminia Bielefeld"
   kind: CLUB
   country: "DE"
   wikidata: Q105844
   openfootball:
     - "Arminia Bielefeld"
+
+- name: "Arnold"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q19568874
 
 - name: "Arosa SC"
   kind: CLUB
@@ -1014,6 +1084,21 @@
   openfootball:
     - "ASD Pineto Calcio"
 
+- name: "Ashford Town (Kent)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4805012
+
+- name: "Ashington"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2047845
+
+- name: "Ashton United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18283
+
 - name: "ASJR Football"
   kind: CLUB
   country: "FR"
@@ -1086,6 +1171,11 @@
   wikidata: Q55639226
   openfootball:
     - "Atarfe Industrial CF"
+
+- name: "Atherstone Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4813581
 
 - name: "Athinaikos"
   kind: CLUB
@@ -1291,6 +1381,11 @@
   openfootball:
     - "Austria"
 
+- name: "Aveley"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4827991
+
 - name: "Avenir Beggen"
   kind: CLUB
   country: "LU"
@@ -1316,6 +1411,11 @@
   openfootball:
     - "Ayacucho FC (PER)"
     - "Inti Gas (PER)"
+
+- name: "Aylesbury United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4831369
 
 - name: "AZ Alkmaar"
   kind: CLUB
@@ -1376,6 +1476,16 @@
     - "Barcelona SC (ECU)"
     - "Barcelona (ECU)"
 
+- name: "Barking"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4861033
+
+- name: "Barnes"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q56276372
+
 - name: "Barnet"
   kind: CLUB
   country: "GB-ENG"
@@ -1390,6 +1500,11 @@
   openfootball:
     - "Barnsley FC"
 
+- name: "Barnstaple Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4861968
+
 - name: "Barrow"
   kind: CLUB
   country: "GB-ENG"
@@ -1402,6 +1517,31 @@
   country: "GB-WLS"
   wikidata: Q809114
 
+- name: "Barton Rovers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4865680
+
+- name: "Barwell"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4865958
+
+- name: "Bashley"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4866891
+
+- name: "Basingstoke Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2551669
+
+- name: "Bath City"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q368500
+
 - name: "Bayer 04 Leverkusen"
   kind: CLUB
   country: "DE"
@@ -1412,10 +1552,30 @@
     - "Bayer Leverkusen"
     - "Bayer Leverkusen (GER)"
 
+- name: "Bedford Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1909532
+
+- name: "Bedlington Terriers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4879300
+
+- name: "Bedlington United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16836642
+
 - name: "Beerschot AC"
   kind: CLUB
   country: "BE"
   wikidata: Q646079
+
+- name: "Beighton Miners Welfare"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16836649
 
 - name: "Beitar Jerusalem"
   kind: CLUB
@@ -1460,6 +1620,11 @@
   country: "BG"
   wikidata: Q374254
 
+- name: "Bexley United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4899804
+
 - name: "Beşiktaş"
   kind: CLUB
   country: "TR"
@@ -1485,12 +1650,32 @@
   openfootball:
     - "Biars-Bretenoux"
 
+- name: "Bideford"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4904095
+
+- name: "Biggleswade Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4906935
+
 - name: "Billericay Town"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q4086727
   openfootball:
     - "Billericay Town"
+
+- name: "Billingham Synthonia"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4911929
+
+- name: "Bilston Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4913614
 
 - name: "Birkirkara"
   kind: CLUB
@@ -1503,6 +1688,21 @@
   wikidata: Q19444
   openfootball:
     - "Birmingham City"
+
+- name: "Birmingham Corporation Tramways"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16823296
+
+- name: "Birmingham St George's"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2965005
+
+- name: "Bishop Auckland"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4917491
 
 - name: "Bishop's Stortford"
   kind: CLUB
@@ -1518,6 +1718,11 @@
   openfootball:
     - "BK Häcken (SWE)"
 
+- name: "Blackburn Olympic"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q880772
+
 - name: "Blackburn Rovers"
   kind: CLUB
   country: "GB-ENG"
@@ -1525,6 +1730,11 @@
   openfootball:
     - "Blackburn Rovers"
     - "Blackburn Rovers FC"
+
+- name: "Blackhall Colliery Welfare"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16836839
 
 - name: "Blackpool"
   kind: CLUB
@@ -1545,6 +1755,11 @@
   openfootball:
     - "Blau-Weiß Lohne"
 
+- name: "Blyth Spartans"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18284
+
 - name: "Bnei Sakhnin"
   kind: CLUB
   country: "IL"
@@ -1562,6 +1777,11 @@
   openfootball:
     - "CA Boca Juniors (ARG)"
     - "Boca Juniors (ARG)"
+
+- name: "Bognor Regis Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2450822
 
 - name: "Bohemian"
   kind: CLUB
@@ -1628,6 +1848,16 @@
   country: "TR"
   wikidata: Q891679
 
+- name: "Bootle"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1917556
+
+- name: "Bootle (1879)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4943972
+
 - name: "Borac Banja Luka"
   kind: CLUB
   country: "BA"
@@ -1685,6 +1915,11 @@
   openfootball:
     - "CA Boston River (URU)"
     - "Boston River (URU)"
+
+- name: "Boston Town (1920s)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q22098286
 
 - name: "Boston United"
   kind: CLUB
@@ -1753,6 +1988,11 @@
   openfootball:
     - "Braintree Town"
 
+- name: "Brandon United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4957105
+
 - name: "Brasília"
   kind: CLUB
   country: "BR"
@@ -1794,12 +2034,42 @@
     - "Brentford FC"
     - "Brentford"
 
+- name: "Brentwood (1877)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q111914603
+
+- name: "Brentwood Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4961799
+
 - name: "Brescia Calcio"
   kind: CLUB
   country: "IT"
   wikidata: Q6651
   openfootball:
     - "Brescia Calcio"
+
+- name: "Bridgwater Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4966932
+
+- name: "Bridlington Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4966973
+
+- name: "Brierley Hill Alliance"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4967087
+
+- name: "Brigg Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18468
 
 - name: "Brighton & Hove Albion"
   kind: CLUB
@@ -1830,6 +2100,16 @@
   wikidata: Q1584552
   openfootball:
     - "Bromley FC"
+
+- name: "Bromsgrove Rovers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2583235
+
+- name: "Brush Sports"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16837057
 
 - name: "Bryne"
   kind: CLUB
@@ -1864,6 +2144,11 @@
   openfootball:
     - "BSG Chemie Leipzig"
 
+- name: "Buckingham Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4983239
+
 - name: "Budapesti VSC"
   kind: CLUB
   country: "HU"
@@ -1894,6 +2179,11 @@
   country: "BF"
   wikidata: Q44270
 
+- name: "Burnham"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4085153
+
 - name: "Burnley"
   kind: CLUB
   country: "GB-ENG"
@@ -1907,12 +2197,37 @@
   country: "TR"
   wikidata: Q203573
 
+- name: "Burscough"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18310
+
 - name: "Burton Albion"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q48929
   openfootball:
     - "Burton Albion"
+
+- name: "Burton Swifts"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2453321
+
+- name: "Burton Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5000923
+
+- name: "Burton United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5000933
+
+- name: "Burton Wanderers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1790836
 
 - name: "Burundi"
   kind: NATIONAL
@@ -1925,6 +2240,11 @@
   wikidata: Q19573
   openfootball:
     - "Bury FC"
+
+- name: "Bury Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q3647488
 
 - name: "Buxton"
   kind: CLUB
@@ -2081,6 +2401,16 @@
     - "CA Vélez Sarsfield (ARG)"
     - "Vélez Sarsfield (ARG)"
 
+- name: "Caernarfon Town"
+  kind: CLUB
+  country: "GB-WLS"
+  wikidata: Q950480
+
+- name: "Caernarvon Athletic"
+  kind: CLUB
+  country: "GB-WLS"
+  wikidata: Q21030572
+
 - name: "Cagliari Calcio"
   kind: CLUB
   country: "IT"
@@ -2109,12 +2439,27 @@
   openfootball:
     - "Calcio Padova"
 
+- name: "Camberley Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5025044
+
+- name: "Cambridge City"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2526204
+
 - name: "Cambridge United"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q18509
   openfootball:
     - "Cambridge United"
+
+- name: "Cambridge University"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5025573
 
 - name: "Cameroon"
   kind: NATIONAL
@@ -2136,6 +2481,11 @@
   wikidata: Q674263
   openfootball:
     - "Canet Roussillon"
+
+- name: "Canterbury City"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5033634
 
 - name: "Canvey Island"
   kind: CLUB
@@ -2216,6 +2566,16 @@
   wikidata: Q4014613
   openfootball:
     - "Casarano"
+
+- name: "Castleford Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5050507
+
+- name: "Casuals"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2941543
 
 - name: "Catania"
   kind: CLUB
@@ -3118,6 +3478,16 @@
     - "Charlton Athletic"
     - "Charlton Athletic FC"
 
+- name: "Chasetown"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18470
+
+- name: "Chatham"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5087699
+
 - name: "Chaumont"
   kind: CLUB
   country: "FR"
@@ -3175,6 +3545,11 @@
   openfootball:
     - "Chester FC"
 
+- name: "Chester City"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1070732
+
 - name: "Chesterfield"
   kind: CLUB
   country: "GB-ENG"
@@ -3188,6 +3563,11 @@
   wikidata: Q5095988
   openfootball:
     - "Chichester City FC"
+
+- name: "Chichester City (1873)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q28452992
 
 - name: "Chiclana CF"
   kind: CLUB
@@ -3210,6 +3590,11 @@
   openfootball:
     - "Chile"
 
+- name: "Chilton Colliery Recreation"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16837442
+
 - name: "Chimia Râmnicu Vâlcea"
   kind: CLUB
   country: "RO"
@@ -3229,6 +3614,11 @@
   openfootball:
     - "Chippenham Town"
 
+- name: "Chirk AAA"
+  kind: CLUB
+  country: "GB-WLS"
+  wikidata: Q1100462
+
 - name: "Chorley"
   kind: CLUB
   country: "GB-ENG"
@@ -3243,6 +3633,11 @@
   openfootball:
     - "Cienciano (PER)"
 
+- name: "Cinderford Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5120452
+
 - name: "CIS"
   kind: NATIONAL
   country: null
@@ -3255,12 +3650,42 @@
   openfootball:
     - "Ciudad de Lucena"
 
+- name: "Civil Service"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2974876
+
+- name: "Clacton Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5423680
+
+- name: "Clapham Rovers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2074788
+
+- name: "Clapton"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5125914
+
+- name: "Cleator Moor Celtic"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5130982
+
 - name: "Clermont Foot 63"
   kind: CLUB
   country: "FR"
   wikidata: Q870182
   openfootball:
     - "Clermont Foot 63"
+
+- name: "Clevedon Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5132019
 
 - name: "Club Alianza Lima"
   kind: CLUB
@@ -3578,6 +4003,11 @@
   openfootball:
     - "Cluses-Scionzier FC"
 
+- name: "Clydesdale"
+  kind: CLUB
+  country: "GB-SCT"
+  wikidata: Q737876
+
 - name: "CO Les Ulis"
   kind: CLUB
   country: "FR"
@@ -3637,6 +4067,11 @@
   openfootball:
     - "Colombia"
 
+- name: "Colwyn Bay"
+  kind: CLUB
+  country: "GB-WLS"
+  wikidata: Q2479641
+
 - name: "Comerciantes Unidos"
   kind: CLUB
   country: "PE"
@@ -3664,10 +4099,20 @@
   openfootball:
     - "Concord Rangers"
 
+- name: "Congleton Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5160479
+
 - name: "Congo"
   kind: NATIONAL
   country: "CG"
   wikidata: Q330056
+
+- name: "Consett"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5163172
 
 - name: "Coquimbo Unido"
   kind: CLUB
@@ -3677,10 +4122,20 @@
     - "CD Coquimbo Unido (CHI)"
     - "Coquimbo Unido (CHI)"
 
+- name: "Corby Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4232689
+
 - name: "Corinthian"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q1132931
+
+- name: "Corinthian-Casuals"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1971221
 
 - name: "Coritiba"
   kind: CLUB
@@ -3733,6 +4188,11 @@
     - "Coventry"
     - "Coventry City"
     - "Coventry City FC"
+
+- name: "Coventry Sporting"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16837952
 
 - name: "CP Cacereño"
   kind: CLUB
@@ -3791,6 +4251,11 @@
   openfootball:
     - "Cray Valley PM"
 
+- name: "Creswell Colliery"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16837966
+
 - name: "Crewe Alexandra"
   kind: CLUB
   country: "GB-ENG"
@@ -3811,6 +4276,16 @@
   wikidata: Q134479
   openfootball:
     - "Croatia"
+
+- name: "Crook Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5187774
+
+- name: "Croydon Common"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5189655
 
 - name: "Crusaders"
   kind: CLUB
@@ -3839,6 +4314,11 @@
   openfootball:
     - "Crystal Palace FC"
     - "Crystal Palace"
+
+- name: "Crystal Palace (1861)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2494372
 
 - name: "CS Blénod"
   kind: CLUB
@@ -4032,6 +4512,11 @@
   openfootball:
     - "Córdoba CF"
 
+- name: "Dagenham"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5208484
+
 - name: "Dagenham & Redbridge"
   kind: CLUB
   country: "GB-ENG"
@@ -4053,6 +4538,11 @@
   openfootball:
     - "Darlington FC"
 
+- name: "Dartford"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18510
+
 - name: "Darwen"
   kind: CLUB
   country: "GB-ENG"
@@ -4060,6 +4550,11 @@
   # The club of 1870, dissolved 2009.
   openfootball:
     - "Darwen FC (1870-2009)"
+
+- name: "Daventry Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5230301
 
 - name: "Debreceni VSC"
   kind: CLUB
@@ -4099,6 +4594,11 @@
   wikidata: Q5253709
   openfootball:
     - "Delfín SC (ECU)"
+
+- name: "Denaby United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5256553
 
 - name: "Denizlispor"
   kind: CLUB
@@ -4245,10 +4745,25 @@
     - "Derby County"
     - "Derby County FC"
 
+- name: "Derby Junction"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5261480
+
+- name: "Derby Midland"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5261486
+
 - name: "Derry City"
   kind: CLUB
   country: "GB-NIR"
   wikidata: Q459622
+
+- name: "Desborough Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5263658
 
 - name: "DHSC"
   kind: CLUB
@@ -4261,6 +4776,11 @@
   wikidata: Q108420100
   openfootball:
     - "Diables Noirs"
+
+- name: "Didcot Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5274092
 
 - name: "Digenis Akritas Morphou"
   kind: CLUB
@@ -4324,6 +4844,11 @@
   openfootball:
     - "Dinan Léhon"
 
+- name: "Dinnington Athletic"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16838351
+
 - name: "Diósgyőri VTK"
   kind: CLUB
   country: "HU"
@@ -4348,6 +4873,21 @@
   openfootball:
     - "Doncaster Rovers"
 
+- name: "Dorchester Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2975925
+
+- name: "Dorking"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5298044
+
+- name: "Dover"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5302484
+
 - name: "Dover Athletic"
   kind: CLUB
   country: "GB-ENG"
@@ -4367,6 +4907,16 @@
   kind: CLUB
   country: "IE"
   wikidata: Q761498
+
+- name: "Droylsden"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q661543
+
+- name: "Druids"
+  kind: CLUB
+  country: "GB-WLS"
+  wikidata: Q3583363
 
 - name: "Drumcondra"
   kind: CLUB
@@ -4412,6 +4962,16 @@
   country: "GB-SCT"
   wikidata: Q390256
 
+- name: "Dunstable Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5315710
+
+- name: "Durham City"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2340967
+
 - name: "Dutch East Indies"
   kind: NATIONAL
   country: "ID"
@@ -4444,12 +5004,27 @@
   country: "PL"
   wikidata: Q189932
 
+- name: "Eagley (1875)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q134514075
+
+- name: "Easington Colliery"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5327522
+
 - name: "East Germany"
   kind: NATIONAL
   country: null
   wikidata: Q152424
   openfootball:
     - "East Germany"
+
+- name: "East Thurrock United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5329527
 
 - name: "Eastbourne Borough"
   kind: CLUB
@@ -4465,6 +5040,11 @@
   openfootball:
     - "Eastleigh FC"
 
+- name: "Eastwood Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18289
+
 - name: "Ebbsfleet United"
   kind: CLUB
   country: "GB-ENG"
@@ -4479,6 +5059,11 @@
   openfootball:
     - "EC Bahia (BRA)"
     - "Bahia BA (BRA)"
+
+- name: "Eccles United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16838584
 
 - name: "Ecuador"
   kind: NATIONAL
@@ -4557,6 +5142,16 @@
   openfootball:
     - "Elche CF"
 
+- name: "Ellesmere Port Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5365253
+
+- name: "Ely City"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5368403
+
 - name: "Emirates"
   kind: NATIONAL
   country: "AE"
@@ -4577,6 +5172,21 @@
   wikidata: Q459148
   openfootball:
     - "EA Guingamp"
+
+- name: "Enderby Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6519242
+
+- name: "Enfield"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q19654407
+
+- name: "Enfield Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5212656
 
 - name: "England"
   kind: NATIONAL
@@ -4608,6 +5218,11 @@
   kind: CLUB
   country: "CY"
   wikidata: Q2317850
+
+- name: "Epsom & Ewell"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5327706
 
 - name: "Equatorial Guinea"
   kind: NATIONAL
@@ -4766,6 +5381,11 @@
   openfootball:
     - "Everton (CHI)"
 
+- name: "Evesham United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5418208
+
 - name: "Evian Thonon Gaillard"
   kind: CLUB
   country: "FR"
@@ -4809,12 +5429,32 @@
   country: "LU"
   wikidata: Q2298234
 
+- name: "Falmouth Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5432598
+
+- name: "Fareham Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5434966
+
 - name: "Farnborough"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q2978308
   openfootball:
     - "Farnborough FC"
+
+- name: "Farnham United Breweries"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16838972
+
+- name: "Farsley Celtic"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18316
 
 - name: "FBC Melgar"
   kind: CLUB
@@ -5855,6 +6495,11 @@
   openfootball:
     - "Ferencvárosi TC (HUN)"
 
+- name: "Ferryhill Athletic"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16838243
+
 - name: "Feyenoord Rotterdam"
   kind: CLUB
   country: "NL"
@@ -5875,6 +6520,11 @@
   openfootball:
     - "Figueirense SC (BRA)"
 
+- name: "Finchley"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5449839
+
 - name: "Finland"
   kind: NATIONAL
   country: "FI"
@@ -5891,6 +6541,11 @@
   kind: CLUB
   country: "AT"
   wikidata: Q686826
+
+- name: "Fisher Athletic"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q376118
 
 - name: "FK Apolonia"
   kind: CLUB
@@ -6106,6 +6761,16 @@
     - "Fluminense FC (BRA)"
     - "Fluminense RJ (BRA)"
 
+- name: "Folkestone & Shepway"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5464521
+
+- name: "Folkestone Invicta"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5212680
+
 - name: "Foot club de Pau"
   kind: CLUB
   country: "FR"
@@ -6120,12 +6785,27 @@
   openfootball:
     - "FC Villefranche Beaujolais"
 
+- name: "Ford United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2962908
+
 - name: "Forest Green Rovers"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q18512
   openfootball:
     - "Forest Green Rovers"
+
+- name: "Forest School"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q21181136
+
+- name: "Formby"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5290382
 
 - name: "Fortaleza"
   kind: CLUB
@@ -6168,6 +6848,16 @@
   kind: CLUB
   country: "NO"
   wikidata: Q216131
+
+- name: "Frickley Athletic"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18291
+
+- name: "Frome Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5505739
 
 - name: "Frosinone Calcio"
   kind: CLUB
@@ -6472,6 +7162,11 @@
   country: "PL"
   wikidata: Q1198939
 
+- name: "Glastonbury"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5567231
+
 - name: "Glenavon"
   kind: CLUB
   country: "GB-NIR"
@@ -6491,6 +7186,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q188278
+
+- name: "Gloucester City"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4140000
 
 - name: "GNK Dinamo Zagreb"
   kind: CLUB
@@ -6520,6 +7220,26 @@
   openfootball:
     - "Goiás GO (BRA)"
 
+- name: "Goole"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18320
+
+- name: "Goole Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q19654499
+
+- name: "Gorleston"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5586588
+
+- name: "Gosport Borough"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5587433
+
 - name: "Granada CF"
   kind: CLUB
   country: "ES"
@@ -6535,15 +7255,40 @@
   openfootball:
     - "GOAL FC"
 
+- name: "Grantham Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18292
+
 - name: "Grasshopper Club Zürich"
   kind: CLUB
   country: "CH"
   wikidata: Q201360
 
+- name: "Grays Athletic"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q625130
+
 - name: "Grazer AK"
   kind: CLUB
   country: "AT"
   wikidata: Q659780
+
+- name: "Great Bridge Unity"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q21181177
+
+- name: "Great Harwood"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5599299
+
+- name: "Great Yarmouth Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5600307
 
 - name: "Greece"
   kind: NATIONAL
@@ -6565,6 +7310,16 @@
   wikidata: Q209509
   openfootball:
     - "Grenoble Foot 38"
+
+- name: "Gresley Rovers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18472
+
+- name: "Gretna"
+  kind: CLUB
+  country: "GB-SCT"
+  wikidata: Q738158
 
 - name: "Grimsby Town"
   kind: CLUB
@@ -6616,6 +7371,11 @@
   openfootball:
     - "Guayaquil City (ECU)"
 
+- name: "Guildford City"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5615797
+
 - name: "Guinea"
   kind: NATIONAL
   country: "GN"
@@ -6625,6 +7385,11 @@
   kind: NATIONAL
   country: "GW"
   wikidata: Q455123
+
+- name: "Guisborough Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5616667
 
 - name: "Guiseley"
   kind: CLUB
@@ -6680,12 +7445,27 @@
   country: "FI"
   wikidata: Q275138
 
+- name: "Halesowen Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18474
+
+- name: "Halifax Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1571078
+
 - name: "Hallescher"
   kind: CLUB
   country: "DE"
   wikidata: Q316855
   openfootball:
     - "Hallescher FC"
+
+- name: "Halliwell"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q19568918
 
 - name: "Halmstads BK"
   kind: CLUB
@@ -6759,12 +7539,22 @@
   openfootball:
     - "Haringey Borough"
 
+- name: "Harlow Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5212694
+
 - name: "Haro Deportivo"
   kind: CLUB
   country: "ES"
   wikidata: Q3127566
   openfootball:
     - "Haro Deportivo"
+
+- name: "Harrogate Railway Athletic"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18322
 
 - name: "Harrogate Town"
   kind: CLUB
@@ -6780,12 +7570,37 @@
   openfootball:
     - "Harrow Borough"
 
+- name: "Harrow Chequers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5666512
+
 - name: "Hartlepool United"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q19592
   openfootball:
     - "Hartlepool United"
+
+- name: "Harwich & Parkeston"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q3623680
+
+- name: "Hastings & St Leonards United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q28401367
+
+- name: "Hastings United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5212948
+
+- name: "Hastings United (1948–85)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5680457
 
 - name: "Hauts Lyonnais"
   kind: CLUB
@@ -6806,12 +7621,22 @@
   country: "FO"
   wikidata: Q369420
 
+- name: "Hayes"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1140139
+
 - name: "Hayes & Yeading United"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q1591915
   openfootball:
     - "Hayes & Yeading United"
+
+- name: "Heanor Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5691497
 
 - name: "Heart of Midlothian"
   kind: CLUB
@@ -6857,12 +7682,32 @@
   country: "FI"
   wikidata: Q670817
 
+- name: "Hemel Hempstead Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5212629
+
+- name: "Hendon"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4497224
+
+- name: "Hendon (1876)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16840557
+
 - name: "Hereford"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q18711379
   openfootball:
     - "Hereford FC"
+
+- name: "Hereford United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18516
 
 - name: "Herfølge Boldklub"
   kind: CLUB
@@ -6876,12 +7721,22 @@
   openfootball:
     - "Hermanos Colmenarez (VEN)"
 
+- name: "Hertfordshire Rangers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5744790
+
 - name: "Hertha BSC"
   kind: CLUB
   country: "DE"
   wikidata: Q102720
   openfootball:
     - "Hertha BSC"
+
+- name: "Heybridge Swifts"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4118930
 
 - name: "HFC Haarlem"
   kind: CLUB
@@ -6910,6 +7765,31 @@
   country: "FI"
   wikidata: Q11336634
 
+- name: "High Wycombe"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q21181214
+
+- name: "Hillingdon Borough"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5212669
+
+- name: "Hinckley United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2579105
+
+- name: "Histon"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1387175
+
+- name: "Hitchin"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2494021
+
 - name: "Hitchin Town"
   kind: CLUB
   country: "GB-ENG"
@@ -6931,6 +7811,11 @@
   openfootball:
     - "HNK Rijeka (CRO)"
 
+- name: "Holbeach United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5330526
+
 - name: "Holbæk B&I"
   kind: CLUB
   country: "DK"
@@ -6950,6 +7835,16 @@
   openfootball:
     - "Honduras"
 
+- name: "Horden Colliery Welfare"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q60738831
+
+- name: "Horncastle Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q112811401
+
 - name: "Horsham"
   kind: CLUB
   country: "GB-ENG"
@@ -6963,10 +7858,20 @@
   openfootball:
     - "Houilles AC"
 
+- name: "Hounslow"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5913291
+
 - name: "Hradec Králové"
   kind: CLUB
   country: "CZ"
   wikidata: Q581423
+
+- name: "Hucknall St Johns"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16824756
 
 - name: "Huddersfield Town"
   kind: CLUB
@@ -7005,6 +7910,16 @@
   kind: CLUB
   country: "DK"
   wikidata: Q843097
+
+- name: "Hyde United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18517
+
+- name: "Hythe Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5290967
 
 - name: "Hyères FC"
   kind: CLUB
@@ -7068,6 +7983,16 @@
   kind: CLUB
   country: "DK"
   wikidata: Q1084463
+
+- name: "Ilford"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2193898
+
+- name: "Ilkeston Town (1945)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q21061470
 
 - name: "Ilves"
   kind: CLUB
@@ -7172,6 +8097,11 @@
   country: "IL"
   wikidata: Q907321
 
+- name: "Irthlingborough Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16841748
+
 - name: "Israel"
   kind: NATIONAL
   country: "IL"
@@ -7234,6 +8164,16 @@
   wikidata: Q170566
   openfootball:
     - "Japan"
+
+- name: "Jarrow"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16842214
+
+- name: "Jarrow (1894)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q137756901
 
 - name: "Jeonbuk Hyundai Motors"
   kind: CLUB
@@ -7396,6 +8336,16 @@
   country: "IS"
   wikidata: Q835853
 
+- name: "Kells United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q19874804
+
+- name: "Kendal Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18296
+
 - name: "Kenya"
   kind: NATIONAL
   country: "KE"
@@ -7479,6 +8429,11 @@
   kind: CLUB
   country: "DK"
   wikidata: Q1359341
+
+- name: "Knowsley United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6423493
 
 - name: "Kocaelispor"
   kind: CLUB
@@ -7626,6 +8581,11 @@
   country: "FI"
   wikidata: Q476880
 
+- name: "Lancaster City"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18323
+
 - name: "Landskrona BoIS"
   kind: CLUB
   country: "SE"
@@ -7713,6 +8673,16 @@
   openfootball:
     - "Le Touquet-Paris-Plage AC"
 
+- name: "Leamington"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2944694
+
+- name: "Leatherhead"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5212701
+
 - name: "Lecco"
   kind: CLUB
   country: "IT"
@@ -7730,6 +8700,11 @@
   country: "PL"
   wikidata: Q734785
 
+- name: "Leeds City"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2321200
+
 - name: "Leeds United"
   kind: CLUB
   country: "GB-ENG"
@@ -7738,6 +8713,16 @@
     - "Leeds"
     - "Leeds United"
     - "Leeds United FC"
+
+- name: "Leek"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q22097909
+
+- name: "Leek Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18478
 
 - name: "Legia Warsaw"
   kind: CLUB
@@ -7760,6 +8745,16 @@
     - "Leicester City"
     - "Leicester City FC"
     - "Leicester City (ENG)"
+
+- name: "Leigh Genesis"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2082915
+
+- name: "Leiston"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6416901
 
 - name: "Leixões"
   kind: CLUB
@@ -7792,12 +8787,27 @@
   country: "BG"
   wikidata: Q144190
 
+- name: "Lewes"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1927145
+
+- name: "Leyton"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6538141
+
 - name: "Leyton Orient"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q19595
   openfootball:
     - "Leyton Orient"
+
+- name: "Leytonstone"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6538163
 
 - name: "León de Huánuco"
   kind: CLUB
@@ -7858,6 +8868,11 @@
   openfootball:
     - "Linares Deportivo"
 
+- name: "Linby Colliery"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6550309
+
 - name: "Lincoln City"
   kind: CLUB
   country: "GB-ENG"
@@ -7871,6 +8886,11 @@
   wikidata: Q3241301
   openfootball:
     - "Lincoln Red Imps (GIB)"
+
+- name: "Lincoln United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18479
 
 - name: "Linfield"
   kind: CLUB
@@ -7887,6 +8907,11 @@
   country: "GB-NIR"
   wikidata: Q312360
 
+- name: "Littlehampton Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6652995
+
 - name: "Liverpool"
   kind: CLUB
   country: "GB-ENG"
@@ -7897,7 +8922,7 @@
     - "Liverpool"
     - "Liverpool (ENG)"
 
-- name: "Liverpool F.C. (Montevideo)"
+- name: "Liverpool (Montevideo)"
   kind: CLUB
   country: "UY"
   wikidata: Q1131189
@@ -7910,6 +8935,11 @@
   country: "GB-SCT"
   wikidata: Q867921
 
+- name: "Llanelli"
+  kind: CLUB
+  country: "GB-WLS"
+  wikidata: Q291848
+
 - name: "Llaneros de Guanare"
   kind: CLUB
   country: "VE"
@@ -7917,10 +8947,35 @@
   openfootball:
     - "Llaneros de Guanare (VEN)"
 
+- name: "Lloyds (Sittingbourne)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16843999
+
+- name: "Lockwood Brothers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18126593
+
 - name: "Lokomotiv 1929 Sofia"
   kind: CLUB
   country: "BG"
   wikidata: Q309025
+
+- name: "London Caledonians"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q10319637
+
+- name: "London Paper Mills"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16844031
+
+- name: "Long Eaton Rangers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6672536
 
 - name: "Lorca"
   kind: CLUB
@@ -7935,6 +8990,21 @@
   wikidata: Q239049
   openfootball:
     - "Lorca Deportiva"
+
+- name: "Loughborough"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1387317
+
+- name: "Lovells Athletic"
+  kind: CLUB
+  country: "GB-WLS"
+  wikidata: Q6692209
+
+- name: "Lowestoft Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6416849
 
 - name: "LR Vicenza"
   kind: CLUB
@@ -7976,6 +9046,11 @@
   kind: CLUB
   country: "DK"
   wikidata: Q635654
+
+- name: "Lytham"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18679
 
 - name: "Maccabi Haifa"
   kind: CLUB
@@ -8022,6 +9097,11 @@
   openfootball:
     - "Maidstone United"
 
+- name: "Maidstone United (1897)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16844365
+
 - name: "Malatyaspor"
   kind: CLUB
   country: "TR"
@@ -8058,6 +9138,11 @@
   openfootball:
     - "Mamelodi Sundowns FC (RSA)"
     - "Mamelodi Sundowns (RSA)"
+
+- name: "Manchester Central"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6747305
 
 - name: "Manchester City"
   kind: CLUB
@@ -8109,6 +9194,16 @@
   openfootball:
     - "Mantova 1911 SSD"
 
+- name: "March Town United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6416984
+
+- name: "Margate"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q891692
+
 - name: "Marine"
   kind: CLUB
   country: "GB-ENG"
@@ -8116,10 +9211,20 @@
   openfootball:
     - "Marine AFC"
 
+- name: "Marlow"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4992493
+
 - name: "Marsa"
   kind: CLUB
   country: "MT"
   wikidata: Q32920
+
+- name: "Matlock Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18298
 
 - name: "Mauritania"
   kind: NATIONAL
@@ -8147,6 +9252,11 @@
   kind: CLUB
   country: "TR"
   wikidata: Q929360
+
+- name: "Merstham"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6417067
 
 - name: "Merthyr Town"
   kind: CLUB
@@ -8179,6 +9289,11 @@
   openfootball:
     - "Metropolitanos FC (VEN)"
 
+- name: "Mexborough Athletic"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18344249
+
 - name: "Mexico"
   kind: NATIONAL
   country: "MX"
@@ -8203,6 +9318,11 @@
   openfootball:
     - "Middlesbrough"
     - "Middlesbrough FC"
+
+- name: "Middlesbrough Ironopolis"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2154562
 
 - name: "Miedź Legnica"
   kind: CLUB
@@ -8248,6 +9368,11 @@
   country: "RO"
   wikidata: Q135627364
 
+- name: "Minehead"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6864154
+
 - name: "Mirassol Futebol Clube"
   kind: CLUB
   country: "BR"
@@ -8279,12 +9404,22 @@
   openfootball:
     - "Moghreb Tétouan (MAR)"
 
+- name: "Mold"
+  kind: CLUB
+  country: "GB-WLS"
+  wikidata: Q16845198
+
 - name: "Molde"
   kind: CLUB
   country: "NO"
   wikidata: Q208552
   openfootball:
     - "Molde FK (NOR)"
+
+- name: "Molesey"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5212894
 
 - name: "Monagas"
   kind: CLUB
@@ -8323,6 +9458,11 @@
     - "Montpellier HSC"
     - "Montpellier HSC (FRA)"
 
+- name: "Moor Green"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q3165634
+
 - name: "Mora CF"
   kind: CLUB
   country: "ES"
@@ -8354,6 +9494,11 @@
   kind: CLUB
   country: "NO"
   wikidata: Q291163
+
+- name: "Mossley"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18324
 
 - name: "Motherwell"
   kind: CLUB
@@ -8481,6 +9626,11 @@
   country: "AZ"
   wikidata: Q218074
 
+- name: "Nelson"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2649979
+
 - name: "Netherlands"
   kind: NATIONAL
   country: "NL"
@@ -8493,12 +9643,47 @@
   country: "CH"
   wikidata: Q335195
 
+- name: "New Brighton"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q291833
+
+- name: "New Brighton Tower"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4365736
+
+- name: "New Crusaders"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16845859
+
 - name: "New Zealand"
   kind: NATIONAL
   country: "NZ"
   wikidata: Q175315
   openfootball:
     - "New Zealand"
+
+- name: "Newark Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7016764
+
+- name: "Newcastle Blue Star"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2676799
+
+- name: "Newcastle East End"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7017405
+
+- name: "Newcastle Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18485
 
 - name: "Newcastle United"
   kind: CLUB
@@ -8516,6 +9701,11 @@
   wikidata: Q221882
   openfootball:
     - "Newell's Old Boys (ARG)"
+
+- name: "Newport (IW)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6417384
 
 - name: "Newport County"
   kind: CLUB
@@ -8619,6 +9809,11 @@
   openfootball:
     - "North Macedonia"
 
+- name: "North Shields"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7056634
+
 - name: "Northampton Town"
   kind: CLUB
   country: "GB-ENG"
@@ -8632,6 +9827,26 @@
   wikidata: Q190978
   openfootball:
     - "Northern Ireland"
+
+- name: "Northern Nomads"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7058794
+
+- name: "Northfleet United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7059418
+
+- name: "Northwich Victoria"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18486
+
+- name: "Norton United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5213229
 
 - name: "Norway"
   kind: NATIONAL
@@ -8664,12 +9879,27 @@
     - "Notts County"
     - "Notts County FC"
 
+- name: "Notts Rangers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q730213
+
 - name: "Novara Calcio"
   kind: CLUB
   country: "IT"
   wikidata: Q8416
   openfootball:
     - "Novara Calcio"
+
+- name: "Nuneaton Borough"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18524
+
+- name: "Nunhead"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7069837
 
 - name: "Nykøbing"
   kind: CLUB
@@ -8748,6 +9978,36 @@
   openfootball:
     - "OGC Nice"
     - "OGC Nice (FRA)"
+
+- name: "Old Carthusians"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q535647
+
+- name: "Old Etonians"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1430983
+
+- name: "Old Foresters"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7084010
+
+- name: "Old Harrovians"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q131685513
+
+- name: "Old Westminsters"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q8992334
+
+- name: "Old Wykehamists"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q112205896
 
 - name: "Oldham Athletic"
   kind: CLUB
@@ -8869,6 +10129,16 @@
   openfootball:
     - "Orihuela CF"
 
+- name: "Oswestry (1875)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q136335084
+
+- name: "Oswestry Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1751307
+
 - name: "Oulun Palloseura"
   kind: CLUB
   country: "FI"
@@ -8894,6 +10164,16 @@
   wikidata: Q48946
   openfootball:
     - "Oxford United"
+
+- name: "Oxford University"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1808487
+
+- name: "Padiham (1878)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q134044384
 
 - name: "Pafos"
   kind: CLUB
@@ -9005,6 +10285,11 @@
   openfootball:
     - "Patriotas FC (COL)"
 
+- name: "Paulton Rovers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7155379
+
 - name: "Pays de Cassel"
   kind: CLUB
   country: "FR"
@@ -9018,6 +10303,11 @@
   openfootball:
     - "Peña Deportiva"
 
+- name: "Penrith"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7164602
+
 - name: "Penya Independent"
   kind: CLUB
   country: "ES"
@@ -9030,6 +10320,11 @@
   wikidata: Q212166
   openfootball:
     - "Peru"
+
+- name: "Peterborough & Fletton United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7177988
 
 - name: "Peterborough United"
   kind: CLUB
@@ -9115,6 +10410,11 @@
   openfootball:
     - "Piacenza Calcio"
 
+- name: "Pilgrims"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q22097770
+
 - name: "Pisa"
   kind: CLUB
   country: "IT"
@@ -9191,6 +10491,11 @@
   openfootball:
     - "Pontevedra CF"
 
+- name: "Poole Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6418070
+
 - name: "Pordenone"
   kind: CLUB
   country: "IT"
@@ -9249,6 +10554,11 @@
   wikidata: Q2457991
   openfootball:
     - "Potenza"
+
+- name: "Prescot Cables"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18329
 
 - name: "Preston North End"
   kind: CLUB
@@ -9309,6 +10619,11 @@
   wikidata: Q232731
   openfootball:
     - "Qatar"
+
+- name: "Queen's Park"
+  kind: CLUB
+  country: "GB-SCT"
+  wikidata: Q852753
 
 - name: "Queens Park Rangers"
   kind: CLUB
@@ -9382,6 +10697,11 @@
     - "Real Racing Club de Santander"
     - "Racing Santander"
 
+- name: "Radcliffe Borough"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18330
+
 - name: "RAF Jelgava"
   kind: CLUB
   country: "LV"
@@ -9405,6 +10725,11 @@
   wikidata: Q287236
   openfootball:
     - "Raków Częstochowa (POL)"
+
+- name: "Ramblers (England)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q22097957
 
 - name: "Rampla Juniors"
   kind: CLUB
@@ -9450,6 +10775,11 @@
   wikidata: Q131215
   openfootball:
     - "Rapid Wien (AUT)"
+
+- name: "Rawmarsh Welfare"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18691
 
 - name: "Rayo Vallecano"
   kind: CLUB
@@ -9713,6 +11043,31 @@
   openfootball:
     - "Red Star FC"
 
+- name: "Redbridge Forest"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2136147
+
+- name: "Redcar and Coatham"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q109967309
+
+- name: "Redditch United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q639349
+
+- name: "Redhill"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6414763
+
+- name: "Reigate Priory"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q3423791
+
 - name: "Reipas Lahti"
   kind: CLUB
   country: "FI"
@@ -9735,12 +11090,22 @@
   country: "BE"
   wikidata: Q967104
 
+- name: "Rhyl"
+  kind: CLUB
+  country: "GB-WLS"
+  wikidata: Q595516
+
 - name: "Ribadumia CF"
   kind: CLUB
   country: "ES"
   wikidata: Q18544877
   openfootball:
     - "CD Ribadumia"
+
+- name: "Ringmer"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7334937
 
 - name: "Rio Ave"
   kind: CLUB
@@ -9761,6 +11126,11 @@
   openfootball:
     - "Rochdale AFC"
 
+- name: "Rochester"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q22098127
+
 - name: "Roda JC Kerkrade"
   kind: CLUB
   country: "NL"
@@ -9780,6 +11150,11 @@
   openfootball:
     - "Romania"
 
+- name: "Romford"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5424636
+
 - name: "RoPS"
   kind: CLUB
   country: "FI"
@@ -9789,6 +11164,11 @@
   kind: CLUB
   country: "NO"
   wikidata: Q186785
+
+- name: "Rossendale United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5290448
 
 - name: "Rostocker"
   kind: CLUB
@@ -9810,6 +11190,16 @@
   wikidata: Q157020
   openfootball:
     - "Rot-Weiß Oberhausen"
+
+- name: "Rotherham County"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2612665
+
+- name: "Rotherham Town (1899)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18217171
 
 - name: "Rotherham United"
   kind: CLUB
@@ -9835,6 +11225,11 @@
   kind: CLUB
   country: "BE"
   wikidata: Q19585
+
+- name: "Royal Engineers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1418905
 
 - name: "Royal Pari"
   kind: CLUB
@@ -9878,12 +11273,27 @@
   openfootball:
     - "Ruffiac Malestroit Foot"
 
+- name: "Rugby Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7378249
+
+- name: "Runcorn F.C. Halton"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4389931
+
 - name: "Rushall Olympic"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q18303
   openfootball:
     - "Rushall Olympic"
+
+- name: "Rushden & Diamonds"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1138515
 
 - name: "Russia"
   kind: NATIONAL
@@ -9901,6 +11311,16 @@
   kind: CLUB
   country: "BE"
   wikidata: Q2312558
+
+- name: "Ryde Sports"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7384886
+
+- name: "Ryhope Colliery Welfare"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7385071
 
 - name: "SA Mérignac"
   kind: CLUB
@@ -9946,6 +11366,11 @@
   kind: CLUB
   country: "HU"
   wikidata: Q732885
+
+- name: "Salisbury City"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2118564
 
 - name: "Samaritaine"
   kind: CLUB
@@ -10186,6 +11611,11 @@
   country: "AT"
   wikidata: Q134073
 
+- name: "Scarborough"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1237961
+
 - name: "Scarborough Athletic"
   kind: CLUB
   country: "GB-ENG"
@@ -10333,6 +11763,11 @@
   openfootball:
     - "Selaya FC"
 
+- name: "Selby Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7447562
+
 - name: "Senegal"
   kind: NATIONAL
   country: "SN"
@@ -10426,6 +11861,21 @@
   openfootball:
     - "Shamrock Rovers (IRL)"
 
+- name: "Shankhouse"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q21008604
+
+- name: "Shaw Lane"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q15277039
+
+- name: "Sheffield"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18491
+
 - name: "Sheffield United"
   kind: CLUB
   country: "GB-ENG"
@@ -10456,12 +11906,37 @@
   openfootball:
     - "Sheppey United"
 
+- name: "Shepshed Albion"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5330596
+
+- name: "Shildon"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7496635
+
+- name: "Shirebrook Miners Welfare"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18162260
+
+- name: "Shortwood United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7502270
+
 - name: "Shrewsbury Town"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q19626
   openfootball:
     - "Shrewsbury Town"
+
+- name: "Shropshire Wanderers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7504276
 
 - name: "Siena"
   kind: CLUB
@@ -10485,6 +11960,11 @@
   kind: CLUB
   country: "CH"
   wikidata: Q321061
+
+- name: "Sittingbourne"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5213294
 
 - name: "Sivasspor"
   kind: CLUB
@@ -10515,6 +11995,11 @@
   openfootball:
     - "SK Sturm Graz (AUT)"
     - "Sturm Graz (AUT)"
+
+- name: "Skegness Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q8992805
 
 - name: "Skeid"
   kind: CLUB
@@ -10622,6 +12107,11 @@
   openfootball:
     - "Sol de América (PAR)"
 
+- name: "Solihull Borough"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2936311
+
 - name: "Solihull Moors"
   kind: CLUB
   country: "GB-ENG"
@@ -10636,12 +12126,27 @@
   openfootball:
     - "South Africa"
 
+- name: "South Bank"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7566234
+
+- name: "South Bank St Peters"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16850446
+
 - name: "South Korea"
   kind: NATIONAL
   country: "KR"
   wikidata: Q543842
   openfootball:
     - "South Korea"
+
+- name: "South Liverpool"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7567831
 
 - name: "South Melbourne Football Club"
   kind: CLUB
@@ -10650,12 +12155,37 @@
   openfootball:
     - "South Melbourne (AUS)"
 
+- name: "South Norwood"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7568042
+
 - name: "South Shields"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q17021739
   openfootball:
     - "South Shields FC"
+
+- name: "South Shields (1889)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q22098386
+
+- name: "South Shields (1936)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q21834565
+
+- name: "South Shore"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q22097902
+
+- name: "Southall"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5213477
 
 - name: "Southampton"
   kind: CLUB
@@ -10679,6 +12209,11 @@
   openfootball:
     - "Southport FC"
 
+- name: "Southwick"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6414993
+
 - name: "Soviet Union"
   kind: NATIONAL
   country: null
@@ -10700,6 +12235,11 @@
   openfootball:
     - "SPAL 2013 Ferrara"
 
+- name: "Spalding United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5330540
+
 - name: "Sparta Rotterdam"
   kind: CLUB
   country: "NL"
@@ -10716,6 +12256,16 @@
   kind: CLUB
   country: "BG"
   wikidata: Q654407
+
+- name: "Spennymoor Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7576302
+
+- name: "Spennymoor United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7576303
 
 - name: "Spezia Calcio"
   kind: CLUB
@@ -10947,6 +12497,11 @@
   country: "GB-SCT"
   wikidata: Q319136
 
+- name: "St Neots Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5214292
+
 - name: "St Patrick's Athletic"
   kind: CLUB
   country: "IE"
@@ -11041,6 +12596,16 @@
     - "Stade Rennais"
     - "Stade Rennais (FRA)"
 
+- name: "Stafford Rangers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18304
+
+- name: "Staines Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2511419
+
 - name: "Stal Mielec"
   kind: CLUB
   country: "PL"
@@ -11051,12 +12616,37 @@
   country: "PL"
   wikidata: Q2329203
 
+- name: "Stalybridge Celtic"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1849964
+
+- name: "Stamford"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18492
+
 - name: "Standard Liège"
   kind: CLUB
   country: "BE"
   wikidata: Q190561
   openfootball:
     - "Standard Liège (BEL)"
+
+- name: "Stanley United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16850798
+
+- name: "Staple Hill"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7600446
+
+- name: "Staveley"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7604805
 
 - name: "Stevenage"
   kind: CLUB
@@ -11071,6 +12661,11 @@
   wikidata: Q18526
   openfootball:
     - "Stockport County"
+
+- name: "Stockton"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7618228
 
 - name: "Stoke City"
   kind: CLUB
@@ -11094,10 +12689,20 @@
   openfootball:
     - "Stratford Town"
 
+- name: "Street"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7622826
+
 - name: "Strømsgodset"
   kind: CLUB
   country: "NO"
   wikidata: Q7482049
+
+- name: "Sturminster Newton United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7629112
 
 - name: "Stuttgarter Kickers"
   kind: CLUB
@@ -11118,6 +12723,11 @@
   country: "SD"
   wikidata: Q270682
 
+- name: "Sudbury Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7633536
+
 - name: "Sunderland"
   kind: CLUB
   country: "GB-ENG"
@@ -11125,6 +12735,21 @@
   openfootball:
     - "Sunderland"
     - "Sunderland AFC"
+
+- name: "Sunderland Albion"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2061987
+
+- name: "Sutton Coldfield Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18493
+
+- name: "Sutton Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7650326
 
 - name: "Sutton United"
   kind: CLUB
@@ -11266,6 +12891,16 @@
   openfootball:
     - "Sweden"
 
+- name: "Swifts"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7656136
+
+- name: "Swindon Supermarine"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7658448
+
 - name: "Swindon Town"
   kind: CLUB
   country: "GB-ENG"
@@ -11352,6 +12987,11 @@
   country: "UA"
   wikidata: Q326156
 
+- name: "Team Bath"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4384416
+
 - name: "Team Wellington"
   kind: CLUB
   country: "NZ"
@@ -11378,6 +13018,11 @@
   openfootball:
     - "Terrassa FC"
 
+- name: "Thames"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q2608562
+
 - name: "The New Saints"
   kind: CLUB
   country: "GB-WLS"
@@ -11400,6 +13045,11 @@
   openfootball:
     - "US Thionville-Lusitanos"
 
+- name: "Thornycrofts (Woolston)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7796606
+
 - name: "Thouars Foot 79"
   kind: CLUB
   country: "FR"
@@ -11411,6 +13061,11 @@
   kind: CLUB
   country: "CH"
   wikidata: Q464775
+
+- name: "Thurrock"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4384426
 
 - name: "Tigres UANL"
   kind: CLUB
@@ -11427,6 +13082,21 @@
   openfootball:
     - "Club Tijuana (MEX)"
 
+- name: "Tilbury"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5214041
+
+- name: "Tipton Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7809016
+
+- name: "Tiverton Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5213324
+
 - name: "Togo"
   kind: NATIONAL
   country: "TG"
@@ -11441,12 +13111,22 @@
   openfootball:
     - "Deportivo Toluca (MEX)"
 
+- name: "Ton Pentre"
+  kind: CLUB
+  country: "GB-WLS"
+  wikidata: Q2610953
+
 - name: "Tonbridge Angels"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q2564389
   openfootball:
     - "Tonbridge Angels"
+
+- name: "Tooting & Mitcham United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5213308
 
 - name: "Torino"
   kind: CLUB
@@ -11505,6 +13185,11 @@
   wikidata: Q822021
   openfootball:
     - "Tours FC"
+
+- name: "Tow Law Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7829512
 
 - name: "TP Mazembe"
   kind: CLUB
@@ -11568,12 +13253,22 @@
   country: "NO"
   wikidata: Q212490
 
+- name: "Trowbridge Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7846685
+
 - name: "Trujillanos"
   kind: CLUB
   country: "VE"
   wikidata: Q1879895
   openfootball:
     - "Trujillanos FC (VEN)"
+
+- name: "Truro City"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q4392059
 
 - name: "TSG Balingen"
   kind: CLUB
@@ -11616,6 +13311,11 @@
   wikidata: Q16743331
   openfootball:
     - "TSV Steinbach Haiger"
+
+- name: "Tunbridge Wells Rangers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5291139
 
 - name: "Tunisia"
   kind: NATIONAL
@@ -12101,6 +13801,11 @@
   openfootball:
     - "UP Langreo"
 
+- name: "Upton Park"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1734002
+
 - name: "Urawa Red Diamonds"
   kind: CLUB
   country: "JP"
@@ -12441,6 +14146,16 @@
   country: "HU"
   wikidata: Q255296
 
+- name: "Vauxhall Motors"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q264952
+
+- name: "Vauxhall Motors (Luton)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q133579146
+
 - name: "Vejle Boldklub"
   kind: CLUB
   country: "DK"
@@ -12710,12 +14425,22 @@
   openfootball:
     - "Waitakere United (NZL)"
 
+- name: "Wakefield"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18464
+
 - name: "Wales"
   kind: NATIONAL
   country: "GB-WLS"
   wikidata: Q180857
   openfootball:
     - "Wales"
+
+- name: "Walker Celtic"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7962231
 
 - name: "Walsall"
   kind: CLUB
@@ -12724,10 +14449,40 @@
   openfootball:
     - "Walsall FC"
 
+- name: "Walthamstow Avenue"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7966626
+
+- name: "Walton & Hersham"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5213670
+
+- name: "Wanderers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q841201
+
+- name: "Ware"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6138755
+
+- name: "Warrington Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18466
+
 - name: "Waterford"
   kind: CLUB
   country: "IE"
   wikidata: Q394466
+
+- name: "Waterlooville"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7974318
 
 - name: "Watford"
   kind: CLUB
@@ -12737,6 +14492,11 @@
     - "Watford"
     - "Watford FC"
 
+- name: "Wath Athletic"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7974642
+
 - name: "Wealdstone"
   kind: CLUB
   country: "GB-ENG"
@@ -12744,11 +14504,51 @@
   openfootball:
     - "Wealdstone FC"
 
+- name: "Wednesbury Old Athletic"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q12341463
+
+- name: "Wednesbury Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q9209352
+
 - name: "Weiche Flensburg 08"
   kind: CLUB
   country: "DE"
   openfootball:
     - "Weiche Flensburg 08"
+
+- name: "Welling United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q955872
+
+- name: "Wellingborough Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5330625
+
+- name: "Wellington Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q3283867
+
+- name: "Welton Rovers"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6417684
+
+- name: "Wembley"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q890769
+
+- name: "West Auckland Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7984345
 
 - name: "West Bromwich Albion"
   kind: CLUB
@@ -12768,12 +14568,27 @@
     - "West Ham United FC"
     - "West Ham United (ENG)"
 
+- name: "West Stanley"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7986580
+
+- name: "Westbury United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7987213
+
 - name: "Western Sydney Wanderers"
   kind: CLUB
   country: "AU"
   wikidata: Q999035
   openfootball:
     - "Western Sydney Wanderers (AUS)"
+
+- name: "Westfields"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q7988786
 
 - name: "Weston-super-Mare"
   kind: CLUB
@@ -12796,6 +14611,16 @@
   openfootball:
     - "Whitby Town"
 
+- name: "Whitehawk"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6417617
+
+- name: "Whitley Bay"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6417782
+
 - name: "Widzew Łódź"
   kind: CLUB
   country: "PL"
@@ -12813,10 +14638,30 @@
   openfootball:
     - "Wigan Athletic"
 
+- name: "Wigan Borough"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1783104
+
+- name: "Wigan County"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16967556
+
 - name: "Willem II"
   kind: CLUB
   country: "NL"
   wikidata: Q332664
+
+- name: "Willenhall Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q8003668
+
+- name: "Willington"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q8021987
 
 - name: "Wimbledon"
   kind: CLUB
@@ -12825,10 +14670,45 @@
   openfootball:
     - "Wimbledon FC"
 
+- name: "Wimborne Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6417834
+
+- name: "Windsor & Eton (1892)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5330069
+
+- name: "Windsor Home Park"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q19578276
+
+- name: "Winsford United"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5213266
+
+- name: "Wisbech Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q6417811
+
 - name: "Wisła Kraków"
   kind: CLUB
   country: "PL"
   wikidata: Q190943
+
+- name: "Witney Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q8028416
+
+- name: "Witton Albion"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q18307
 
 - name: "Woking"
   kind: CLUB
@@ -12836,6 +14716,11 @@
   wikidata: Q18528
   openfootball:
     - "Woking FC"
+
+- name: "Wokingham Town"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q8029340
 
 - name: "Wolfsberger AC"
   kind: CLUB
@@ -12851,6 +14736,36 @@
   openfootball:
     - "Wolverhampton Wanderers FC"
     - "Wolverhampton Wanderers"
+
+- name: "Wombwell"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q16861587
+
+- name: "Woodford Town (1937)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q5506276
+
+- name: "Woodford Wells"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q22098436
+
+- name: "Worcester City"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1882874
+
+- name: "Workington"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q555635
+
+- name: "Workington (1883)"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q131806704
 
 - name: "Worksop Town"
   kind: CLUB
@@ -12935,6 +14850,11 @@
   openfootball:
     - "Yate Town"
 
+- name: "Yeading"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1140145
+
 - name: "Yeclano Deportivo"
   kind: CLUB
   country: "ES"
@@ -12955,6 +14875,11 @@
   wikidata: Q48954
   openfootball:
     - "York City"
+
+- name: "Yorkshire Amateur"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q8055674
 
 - name: "Yugoslavia"
   kind: NATIONAL
