@@ -112,13 +112,19 @@ def super_cup_label(label: str) -> str:
 
 # Headings of cup articles that only wrap rounds, and ordinals past `fifth`, read in table seasons only
 # (domestic-cup-history-from-wikipedia D5).
-_CUP_WRAPPERS = {"results", "ties", "matches", "final rounds", "match details", "details", "match"}
+_CUP_WRAPPERS = {
+    "results", "ties", "matches", "final rounds", "match details", "details", "match",
+    "bracket", "first stage", "final stage", "elimination rounds",
+}
 _CUP_ORDINALS = {"sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10}
 _CUP_ORDINAL = re.compile(r"^(" + "|".join(_CUP_ORDINALS) + r") round$", re.I)
 _PROPER = re.compile(r"\s+proper$", re.I)
 # A tie's later replays and a round's regional halves keep the round's stage: `2nd Replays`, `Northern section`.
 _CUP_NOT_A_ROUND = re.compile(
-    r"^(?:(?:1st|2nd|3rd|first|second|third|fourth)\s+)?replays?$|^(?:northern|southern|north|south)(?:\s+(?:section|region|area))?$", re.I
+    r"^(?:(?:1st|2nd|3rd|first|second|third|fourth)\s+)?replays?$"
+    r"|^(?:northern|southern|eastern|western|north|south|east|west)(?:[- ](?:east|west))?(?:\s+(?:section|region|area|zone))?$"
+    r"|^(?:section|zone) (?:\d+|[a-z])$",
+    re.I,
 )
 _LAST = re.compile(r"^last (\d+)$", re.I)
 
