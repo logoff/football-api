@@ -27,4 +27,4 @@
 
 ## 6. Close
 
-- [ ] 6.1 `openspec/config.yaml` context: the leagues' new ranges.
+- [x] 6.1 `openspec/config.yaml` context: the leagues' new ranges.
