@@ -8,9 +8,9 @@
 
 ## 2. National super cups
 
-- [ ] 2.1 FA Community Shield (Q189188), 1908 to 2025 without 1950 and 1961, with Corinthian F.C. and `rounds: {Background: Final}` for 1951.
-- [ ] 2.2 Supercopa de España (Q485997), DFL-Supercup (Q156973), Supercoppa Italiana (Q19618) and Trophée des Champions (Q653544).
-- [ ] 2.3 README rows, the known-gaps note and the sources. Sync, test, PR.
+- [x] 2.1 FA Community Shield (Q189188), 1908 to 2025 without 1950 and 1961, with Corinthian F.C. and `rounds: {Background: Final}` for 1951.
+- [x] 2.2 Supercopa de España (Q485997), DFL-Supercup (Q156973), Supercoppa Italiana (Q19618) and Trophée des Champions (Q653544).
+- [x] 2.3 README rows, the known-gaps note and the sources. Sync, test, PR.
 
 ## 3. Close
 
