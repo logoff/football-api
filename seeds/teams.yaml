@@ -269,6 +269,11 @@
   country: "CH"
   wikidata: Q289112
 
+- name: "AC Cambrai"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2869085
+
 - name: "AC Carpi"
   kind: CLUB
   country: "IT"
@@ -524,6 +529,11 @@
   openfootball:
     - "FC 93 Bobigny"
 
+- name: "AF Lozère"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q6424323
+
 - name: "AFC Ajax"
   kind: CLUB
   country: "NL"
@@ -538,6 +548,11 @@
   openfootball:
     - "AFC Bournemouth"
     - "Bournemouth"
+
+- name: "AFC Compiègne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2867249
 
 - name: "AFC Fylde"
   kind: CLUB
@@ -1066,12 +1081,22 @@
   openfootball:
     - "AS Cannes"
 
+- name: "AS Cherbourg Football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q298279
+
 - name: "AS Dragon"
   kind: CLUB
   country: "FR"
   wikidata: Q4647369
   openfootball:
     - "AS Dragon"
+
+- name: "AS Gardanne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q298304
 
 - name: "AS Ginglin Cesson"
   kind: CLUB
@@ -1104,6 +1129,16 @@
   openfootball:
     - "AS Montferrand"
 
+- name: "AS Moulins"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q298362
+
+- name: "AS Muret"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2843254
+
 - name: "AS Mutzig"
   kind: CLUB
   country: "FR"
@@ -1125,12 +1160,27 @@
   openfootball:
     - "AS Pirae (TAH)"
 
+- name: "AS Poissy"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2843267
+
+- name: "AS Prix-lès-Mézières"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q4654480
+
 - name: "AS Reggina 1914"
   kind: CLUB
   country: "IT"
   wikidata: Q8476
   openfootball:
     - "Reggina 1914"
+
+- name: "AS Roanne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1424175
 
 - name: "AS Roma"
   kind: CLUB
@@ -1139,6 +1189,11 @@
   openfootball:
     - "AS Roma"
     - "AS Roma (ITA)"
+
+- name: "AS Saint-Priest"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2348647
 
 - name: "AS Saint-Étienne"
   kind: CLUB
@@ -1165,6 +1220,11 @@
   wikidata: Q2689492
   openfootball:
     - "AS Vitré"
+
+- name: "AS Yzeure"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q298518
 
 - name: "ASA Târgu Mureș"
   kind: CLUB
@@ -1199,6 +1259,11 @@
   openfootball:
     - "ASD Pineto Calcio"
 
+- name: "ASF Andrézieux"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2868132
+
 - name: "Ashford Town (Kent)"
   kind: CLUB
   country: "GB-ENG"
@@ -1225,12 +1290,32 @@
   country: "AT"
   wikidata: Q297858
 
+- name: "ASM Belfort"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2868152
+
+- name: "ASM Vénissieux"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2819509
+
+- name: "ASOA Valence"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2155470
+
 - name: "Asociación Civil Mineros de Guayana"
   kind: CLUB
   country: "VE"
   wikidata: Q289407
   openfootball:
     - "Mineros de Guayana (VEN)"
+
+- name: "ASPV Strasbourg"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q584658
 
 - name: "Associazione Calcio Chioggia Sottomarina"
   kind: CLUB
@@ -1332,6 +1417,11 @@
   kind: CLUB
   country: "IE"
   wikidata: Q755656
+
+- name: "Athlético Marseille"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3117572
 
 - name: "Atlante"
   kind: CLUB
@@ -1509,6 +1599,11 @@
   wikidata: Q107394939
   openfootball:
     - "AUGC Deportiva Ceuta"
+
+- name: "Aurillac FCA"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2871902
 
 - name: "Aurora Pro Patria 1919"
   kind: CLUB
@@ -1795,6 +1890,11 @@
   openfootball:
     - "Bergantiños FC"
 
+- name: "Bergerac Périgord"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2897087
+
 - name: "Berliner AK 07"
   kind: CLUB
   country: "DE"
@@ -1948,6 +2048,11 @@
   openfootball:
     - "Blackpool FC"
 
+- name: "Blagnac"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2905680
+
 - name: "Blau-Weiß 1890 Berlin"
   kind: CLUB
   country: "DE"
@@ -1959,6 +2064,11 @@
   wikidata: Q882316
   openfootball:
     - "Blau-Weiß Lohne"
+
+- name: "Blois Football 41"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2656996
 
 - name: "Blyth Spartans"
   kind: CLUB
@@ -2489,6 +2599,11 @@
   openfootball:
     - "Banfield (ARG)"
 
+- name: "CA Bastia"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q670795
+
 - name: "CA Boulay"
   kind: CLUB
   country: "FR"
@@ -2634,6 +2749,11 @@
   country: "FR"
   openfootball:
     - "Calais Beau Marais"
+
+- name: "Calais RUFC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1026206
 
 - name: "Calcio Chieri 1955"
   kind: CLUB
@@ -4860,6 +4980,11 @@
   country: "GB-ENG"
   wikidata: Q2494372
 
+- name: "CS Avion"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2979982
+
 - name: "CS Blénod"
   kind: CLUB
   country: "FR"
@@ -4893,6 +5018,11 @@
   kind: CLUB
   country: "LU"
   wikidata: Q1024468
+
+- name: "CS Louhans-Cuiseaux"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q747693
 
 - name: "CS Marítimo"
   kind: CLUB
@@ -4973,6 +5103,11 @@
   kind: CLUB
   country: "RO"
   wikidata: Q1426344
+
+- name: "CSO Amnéville"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1024402
 
 - name: "Cuban"
   kind: NATIONAL
@@ -5617,6 +5752,11 @@
   openfootball:
     - "Ecuador"
 
+- name: "EDS Montluçon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2401577
+
 - name: "EF Dolorense"
   kind: CLUB
   country: "ES"
@@ -5841,6 +5981,21 @@
     - "ES Troyes AC"
     - "ESTAC Troyes"
 
+- name: "ES Viry-Châtillon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2016236
+
+- name: "ES Wasquehal"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2529430
+
+- name: "ESA Brive"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1275867
+
 - name: "ESA Linas-Montlhéry"
   kind: CLUB
   country: "FR"
@@ -5871,6 +6026,11 @@
   kind: CLUB
   country: "TR"
   wikidata: Q748445
+
+- name: "ESM Gonfreville"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q5324184
 
 - name: "ESOF La Roche-sur-Yon"
   kind: CLUB
@@ -5991,6 +6151,11 @@
   kind: CLUB
   country: "LU"
   wikidata: Q221752
+
+- name: "FA Ile Rousse Monticello"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3063004
 
 - name: "FA Illkirch-Graffenstaden"
   kind: CLUB
@@ -6194,6 +6359,11 @@
   country: "BY"
   wikidata: Q756110
 
+- name: "FC Bourges"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q889469
+
 - name: "FC Bourgoin-Jallieu"
   kind: CLUB
   country: "FR"
@@ -6224,6 +6394,16 @@
   wikidata: Q611653
   openfootball:
     - "FC Cartagena"
+
+- name: "FC Chamalières"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q71287104
+
+- name: "FC Chambly"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3076567
 
 - name: "FC Chernomorets Burgas"
   kind: CLUB
@@ -6524,6 +6704,16 @@
   openfootball:
     - "FC København (DEN)"
 
+- name: "FC Libourne-Saint-Seurin"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1387311
+
+- name: "FC Limonest Saint-Didier"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q85760224
+
 - name: "FC Lokomotiv Moscow"
   kind: CLUB
   country: "RU"
@@ -6559,6 +6749,16 @@
   wikidata: Q633521
   openfootball:
     - "FC Lugano (SUI)"
+
+- name: "FC Lyon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1387328
+
+- name: "FC Mantois 78"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3076604
 
 - name: "FC Marek Dupnitsa"
   kind: CLUB
@@ -6612,6 +6812,11 @@
   wikidata: Q618520
   openfootball:
     - "FC Midtjylland (DEN)"
+
+- name: "FC Montceau Bourgogne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1387379
 
 - name: "FC Moscow"
   kind: CLUB
@@ -6813,6 +7018,11 @@
   kind: CLUB
   country: "DE"
   wikidata: Q479296
+
+- name: "FC Sens"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3076588
 
 - name: "FC Serquigny-Nassandres"
   kind: CLUB
@@ -7021,6 +7231,11 @@
   country: "RO"
   wikidata: Q453925
 
+- name: "FC Vaulx-en-Velin"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q20724643
+
 - name: "FC Versailles"
   kind: CLUB
   country: "FR"
@@ -7104,6 +7319,11 @@
   kind: CLUB
   country: "RO"
   wikidata: Q1266355
+
+- name: "FCO Strasbourg Koenigshoffen 06"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109973982
 
 - name: "FCSB"
   kind: CLUB
@@ -7468,6 +7688,11 @@
   openfootball:
     - "Pau FC"
 
+- name: "Football Bourg-en-Bresse Péronnas 01"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q74030
+
 - name: "Football Club Villefranche Beaujolais"
   kind: CLUB
   country: "FR"
@@ -7618,6 +7843,11 @@
   openfootball:
     - "Fulham FC"
     - "Fulham"
+
+- name: "FUSC Bois-Guillaume"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3076705
 
 - name: "FV Engers 07"
   kind: CLUB
@@ -8097,6 +8327,11 @@
   country: "IT"
   openfootball:
     - "GSD Ambrosiana"
+
+- name: "GSI Pontivy"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3095380
 
 - name: "Guabirá"
   kind: CLUB
@@ -8897,6 +9132,11 @@
   openfootball:
     - "Iraq"
 
+- name: "Iris Club de Croix"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q21027358
+
 - name: "Ironi Kiryat Shmona"
   kind: CLUB
   country: "IL"
@@ -8939,6 +9179,11 @@
   wikidata: Q857938
   openfootball:
     - "İstanbul Başakşehir (TUR)"
+
+- name: "JA Armentières"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q779582
 
 - name: "JA Drancy"
   kind: CLUB
@@ -8984,6 +9229,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q137756901
+
+- name: "Jarville JF"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3162811
 
 - name: "Jeonbuk Hyundai Motors"
   kind: CLUB
@@ -9382,6 +9632,11 @@
   kind: CLUB
   country: "IT"
   wikidata: Q1570559
+
+- name: "L'Entente SSG"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q265105
 
 - name: "L'Union-Saint-Jean"
   kind: CLUB
@@ -10926,6 +11181,11 @@
   country: "PL"
   wikidata: Q958856
 
+- name: "OFC Charleville"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2006188
+
 - name: "Offenburger FV"
   kind: CLUB
   country: "DE"
@@ -11046,6 +11306,11 @@
     - "Olympique Marseille (FRA)"
     - "Olympique de Marseille (FRA)"
 
+- name: "Olympique de Paris"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1968245
+
 - name: "Olympique Lillois"
   kind: CLUB
   country: "FR"
@@ -11058,6 +11323,11 @@
   openfootball:
     - "Olympique Lyonnais"
     - "Olympique Lyonnais (FRA)"
+
+- name: "Olympique Saint-Quentin"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3351700
 
 - name: "Olympique Saumur"
   kind: CLUB
@@ -11891,6 +12161,11 @@
   openfootball:
     - "RB Linense"
 
+- name: "RC Besançon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1515369
+
 - name: "RC Calais"
   kind: CLUB
   country: "FR"
@@ -11905,6 +12180,11 @@
   openfootball:
     - "RC Celta"
     - "RC Celta de Vigo"
+
+- name: "RC Grasse"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3416270
 
 - name: "RC Labourse"
   kind: CLUB
@@ -11944,6 +12224,11 @@
   openfootball:
     - "RC Strasbourg Alsace"
     - "RC Strasbourg"
+
+- name: "RC Épernay Champagne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3416282
 
 - name: "RCD Córdoba"
   kind: CLUB
@@ -12498,6 +12783,11 @@
   openfootball:
     - "Saint-Colomban Locminé"
 
+- name: "Saint-Pryvé Saint-Hilaire"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3463242
+
 - name: "Sakaryaspor"
   kind: CLUB
   country: "TR"
@@ -12645,6 +12935,11 @@
   country: "NO"
   wikidata: Q1151909
 
+- name: "Sarreguemines"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q298462
+
 - name: "SAS Épinal"
   kind: CLUB
   country: "FR"
@@ -12735,6 +13030,11 @@
   openfootball:
     - "SK Dnipro-1 (UKR)"
 
+- name: "SC Draguignan"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3494078
+
 - name: "SC Eendracht Aalst"
   kind: CLUB
   country: "BE"
@@ -12806,6 +13106,11 @@
   kind: CLUB
   country: "PT"
   wikidata: Q1754163
+
+- name: "SC Schiltigheim"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1554303
 
 - name: "SC Verl"
   kind: CLUB
@@ -13378,6 +13683,16 @@
   openfootball:
     - "Chambéry SF"
 
+- name: "SO Cholet"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3496208
+
+- name: "SO Châtellerault"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2165406
+
 - name: "SO Romorantin"
   kind: CLUB
   country: "FR"
@@ -13651,6 +13966,11 @@
   kind: CLUB
   country: "DE"
   wikidata: Q609926
+
+- name: "Sporting Club Lyon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q919762
 
 - name: "Sporting CP"
   kind: CLUB
@@ -13959,12 +14279,32 @@
   openfootball:
     - "SM Caen"
 
+- name: "Stade Montois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3496138
+
 - name: "Stade Paimpolais"
   kind: CLUB
   country: "FR"
   wikidata: Q119519749
   openfootball:
     - "Stade Paimpolais"
+
+- name: "Stade Plabennécois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2302522
+
+- name: "Stade Poitevin"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3393891
+
+- name: "Stade Quimpérois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1431996
 
 - name: "Stade Rennais"
   kind: CLUB
@@ -13975,6 +14315,11 @@
     - "Rennes"
     - "Stade Rennais"
     - "Stade Rennais (FRA)"
+
+- name: "Stade Saint-Germain"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3495855
 
 - name: "Stafford Rangers"
   kind: CLUB
@@ -14090,6 +14435,11 @@
   wikidata: Q170105
   openfootball:
     - "Stuttgarter Kickers"
+
+- name: "SU Agen Football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3494142
 
 - name: "SU Dives"
   kind: CLUB
@@ -14667,6 +15017,11 @@
   country: "FR"
   wikidata: Q2422417
 
+- name: "Toulouse Fontaines Club"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2304643
+
 - name: "Tour d'Auvergne de Rennes"
   kind: CLUB
   country: "FR"
@@ -14764,6 +15119,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q4392059
+
+- name: "Trélissac-Antonne Périgord"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q929352
 
 - name: "TSG Balingen"
   kind: CLUB
@@ -15421,6 +15781,11 @@
   openfootball:
     - "Uruguay"
 
+- name: "US Albi"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550529
+
 - name: "US Alençon"
   kind: CLUB
   country: "FR"
@@ -15469,12 +15834,22 @@
   openfootball:
     - "US Breno"
 
+- name: "US Changé"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550524
+
 - name: "US Chantilly"
   kind: CLUB
   country: "FR"
   wikidata: Q3550541
   openfootball:
     - "US Chantilly"
+
+- name: "US Chauvigny"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507714
 
 - name: "US Città di Pontedera SSD"
   kind: CLUB
@@ -15517,6 +15892,26 @@
   openfootball:
     - "US Crépy-en-Valois"
 
+- name: "US Créteil-Lusitanos"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q492159
+
+- name: "US Forbach"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q442657
+
+- name: "US Granville"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550575
+
+- name: "US Laon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550579
+
 - name: "US Lecce"
   kind: CLUB
   country: "IT"
@@ -15531,6 +15926,11 @@
   wikidata: Q6767
   openfootball:
     - "AS Livorno"
+
+- name: "US Lusitanos Saint-Maur"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3547509
 
 - name: "US Marignane"
   kind: CLUB
@@ -15572,6 +15972,11 @@
   openfootball:
     - "US Orléans"
 
+- name: "US Pays de Cassel"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q116372057
+
 - name: "US Pays Saint-Omer"
   kind: CLUB
   country: "FR"
@@ -15597,12 +16002,22 @@
   country: "LU"
   wikidata: Q1751591
 
+- name: "US Saint-Georges"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2422472
+
 - name: "US Saint-Malo"
   kind: CLUB
   country: "FR"
   wikidata: Q948538
   openfootball:
     - "US Saint-Malo"
+
+- name: "US Saint-Omer"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550562
 
 - name: "US Saint-Philbert-de-Grand-Lieu"
   kind: CLUB
@@ -15653,12 +16068,27 @@
   country: "DE"
   wikidata: Q836832
 
+- name: "USF Fécamp"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550571
+
+- name: "USJA Carquefou"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1622419
+
 - name: "USL Dunkerque"
   kind: CLUB
   country: "FR"
   wikidata: Q1815297
   openfootball:
     - "USL Dunkerque"
+
+- name: "USON Mondeville"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550595
 
 - name: "USSA Vertou"
   kind: CLUB
@@ -15789,6 +16219,16 @@
   wikidata: Q3555456
   openfootball:
     - "Vendée Fontenay"
+
+- name: "Vendée Luçon Football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3555461
+
+- name: "Vendée Poiré-sur-Vie Football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1582255
 
 - name: "Venezia"
   kind: CLUB
@@ -16076,6 +16516,11 @@
   kind: CLUB
   country: "RS"
   wikidata: Q207501
+
+- name: "Voltigeurs de Châteaubriant"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3562988
 
 - name: "VSG Altglienicke"
   kind: CLUB
@@ -16698,6 +17143,11 @@
   openfootball:
     - "Étoile de Matoury"
 
+- name: "Étoile Fréjus Saint-Raphaël"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q290481
+
 - name: "Étoile Maritime"
   kind: CLUB
   country: "FR"
@@ -16711,6 +17161,11 @@
   wikidata: Q290540
   openfootball:
     - "Étoile du Sahel (TUN)"
+
+- name: "Évry"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3592919
 
 - name: "ÍA Akranes"
   kind: CLUB

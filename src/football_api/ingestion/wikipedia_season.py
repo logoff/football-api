@@ -123,7 +123,9 @@ _PROPER = re.compile(r"\s+proper$", re.I)
 _CUP_NOT_A_ROUND = re.compile(
     r"^(?:(?:1st|2nd|3rd|first|second|third|fourth)\s+)?replays?$"
     r"|^(?:northern|southern|eastern|western|north|south|east|west)(?:[- ](?:east|west))?(?:\s+(?:section|region|area|zone))?$"
-    r"|^(?:section|zone) (?:\d+|[a-z])$",
+    r"|^(?:section|zone) (?:\d+|[a-z])$"
+    # The Coupe de France's ties with overseas clubs, part of their round: `Round 7 / Overseas region`.
+    r"|.*\b(?:overseas|mainland)\b.*",
     re.I,
 )
 _LAST = re.compile(r"^last (\d+)$", re.I)
