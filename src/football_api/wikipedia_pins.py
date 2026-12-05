@@ -48,15 +48,17 @@ def box_diff(old: set[Row], new: set[Row]) -> list[str]:
     return [f"{sign} {' | '.join(r)}" for sign, r in sorted(changed, key=lambda c: (c[1][1], c[1][2], c[0] == "+"))]
 
 
-def seeded_season(qid: str, label: str) -> tuple[SeasonSource, bool] | None:
-    """The seeded season, and whether it's read from results grids (a league)."""
+def seeded_season(qid: str, label: str) -> tuple[SeasonSource, CompetitionFormat] | None:
+    """The seeded season and its competition's format: a league is read from results grids."""
     comp = next((c for c in load_competitions() if c.wikidata == qid), None)
     src = next((s for s in comp.seasons if s.label == label), None) if comp else None
-    return (src, comp.format is CompetitionFormat.LEAGUE) if comp and src else None
+    return (src, comp.format) if comp and src else None
 
 
-async def read(src: SeasonSource, store: RevisionStore, *, grids: bool) -> WikipediaSeason:
-    return await (read_grid_season if grids else read_season)(src, store, {})
+async def read(src: SeasonSource, store: RevisionStore, fmt: CompetitionFormat) -> WikipediaSeason:
+    if fmt is CompetitionFormat.LEAGUE:
+        return await read_grid_season(src, store, {})
+    return await read_season(src, store, {}, super_cup=fmt is CompetitionFormat.SUPER_CUP)
 
 
 async def run(title: str, qid: str | None, label: str | None) -> int:
@@ -72,10 +74,11 @@ async def run(title: str, qid: str | None, label: str | None) -> int:
         if seeded is None or not seeded[0].wikipedia_source:
             print(f"\n# {qid} {label} has no seeded pins to compare with", file=sys.stderr)
             return 0
-        old, grids = seeded
+        old, fmt = seeded
         store = RevisionStore(settings.sources_dir / "wikipedia", wiki)
         new = old.model_copy(update={"wikipedia_source": pins})
-        diff = box_diff(rows(await read(old, store, grids=grids)), rows(await read(new, store, grids=grids)))
+        diff = box_diff(rows(await read(old, store, fmt)), rows(await read(new, store, fmt)))
+        grids = fmt is CompetitionFormat.LEAGUE
         print(f"\n# {len(diff)} {'grid cell' if grids else 'box'} change(s) from the seeded pins", file=sys.stderr)
         for line in diff:
             print(f"# {line}", file=sys.stderr)
