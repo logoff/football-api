@@ -38,6 +38,13 @@ context: |
   2018-19 to 2024-25, Copa del Rey and Coppa Italia 2020-21 to 2024-25,
   Coupe de France 2024-25 (change add-domestic-cups), each score
   verified against the Wikipedia match boxes (verify-domestic-cups).
+  Earlier cup seasons from English Wikipedia match boxes and results
+  tables, unverified, each from its earliest complete round (bracket
+  checked on sync), some final-only (change
+  domestic-cup-history-from-wikipedia): FA Cup 1871-72, EFL Cup
+  1960-61, DFB-Pokal 1952-53 and Coupe de France 1917-18 (each to the
+  season before openfootball), Copa del Rey 1903 and Coppa Italia 1922
+  (to 2019-20).
   Competitions have a format: LEAGUE, CUP, LEAGUE_CUP, SUPER_CUP,
   TOURNAMENT. Super cups (6), every edition from English Wikipedia
   edition articles' match boxes, unverified (change
