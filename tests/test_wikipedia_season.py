@@ -18,6 +18,7 @@ from football_api.ingestion.seeds import AwardedSeeds, CompetitionSeed, SeasonSo
 from football_api.ingestion.wikipedia import (
     WikipediaUnavailable,
     parse_match_boxes,
+    parse_result_tables,
     parse_results_grid,
     parse_season_grids,
     parse_subarticle_titles,
@@ -25,6 +26,7 @@ from football_api.ingestion.wikipedia import (
 from football_api.ingestion.wikipedia_season import (
     RevisionStore,
     WikipediaSourceError,
+    cup_label,
     grid_label,
     read_grid_season,
     read_season,
@@ -795,3 +797,110 @@ async def test_awarded_yaml_flags_a_box_that_doesnt_say_so(fresh_db: Path, fixtu
     async with get_sessionmaker()() as session:
         flagged = (await session.scalars(select(Match).where(Match.awarded))).all()
     assert [(m.home_score, m.away_score, m.played) for m in flagged] == [(1, 1, Played.PARTIAL)]
+
+
+# --- Results tables (domestic-cup-history-from-wikipedia) ---------------------------------------
+
+
+def cup_table(*rows: tuple[str, str, str, str]) -> str:
+    """`Tie no | Home team | Score | Away team | Date`; a tie number `Replay` marks a replay."""
+    head = "<tr><th>Tie no</th><th>Home team</th><th>Score</th><th>Away team</th><th>Date</th></tr>"
+    body = "".join(
+        f"<tr><td>{'<i>Replay</i>' if home.startswith('*') else n}</td><td>{club(home.lstrip('*'))}</td><td>{score}</td><td>{club(away)}</td><td>{day}</td></tr>"
+        for n, (home, score, away, day) in enumerate(rows, 1)
+    )
+    return f'<table class="wikitable">{head}{body}</table>'
+
+
+def legs_table(*rows: tuple[str, str, str, str, str]) -> str:
+    head = "<tr><th>Team 1</th><th>Agg.</th><th>Team 2</th><th>1st leg</th><th>2nd leg</th></tr>"
+    body = "".join(f"<tr><td>{club(a)}</td><td>{agg}</td><td>{club(b)}</td><td>{l1}</td><td>{l2}</td></tr>" for a, agg, b, l1, l2 in rows)
+    return f'<table class="wikitable">{head}{body}</table>'
+
+
+FA_CUP = "1958–59 FA Cup"
+
+
+def test_cup_table_rows_and_replays() -> None:
+    html = section("Third round proper", cup_table(
+        ("Alpha F.C.", "1–1", "Beta F.C.", "10 January 1959"),
+        ("*Beta F.C.", "2–1 (a.e.t.)", "Alpha F.C.", "14 January 1959"),
+        ("Gamma F.C.", "Bye", "Delta F.C.", "10 January 1959"),
+    ))
+    rows = parse_result_tables(html)
+    assert [(r.day, r.home, r.away, r.score, r.extra_time, r.heading) for r in rows] == [
+        (date(1959, 1, 10), "Alpha F.C.", "Beta F.C.", (1, 1), False, ("Third round proper",)),
+        (date(1959, 1, 14), "Beta F.C.", "Alpha F.C.", (2, 1), True, ("Third round proper",)),
+    ]
+
+
+def test_two_legged_ties_without_dates() -> None:
+    rows = parse_result_tables(section("Quarter-finals", legs_table(("Alpha F.C.", "1–2", "Beta F.C.", "1–0", "0–2"))))
+    assert [(r.day, r.home, r.away, r.score) for r in rows] == [(None, "Alpha F.C.", "Beta F.C.", (1, 0)), (None, "Beta F.C.", "Alpha F.C.", (2, 0))]
+
+
+def test_a_standings_table_is_no_results_table() -> None:
+    html = '<table class="wikitable"><tr><th>Pos</th><th>Team</th><th>Pts</th></tr><tr><td>1</td><td>x</td><td>3</td></tr></table>'
+    assert parse_result_tables(html) == []
+
+
+@pytest.mark.parametrize(
+    ("label", "expected"),
+    [("Results / First round proper", "First round"), ("Sixth round proper", "Round 6"), ("Final / Match details", "Final"), ("Ties / Semi-finals", "Semi-finals"), ("Third round / 2nd Replays", "Third round"),
+     ("First round / Northern section", "First round"), ("Last 32", "Round of 32")],
+)
+def test_cup_labels(label: str, expected: str) -> None:
+    assert cup_label(label) == expected
+
+
+CUP_HTML = (
+    f"<html><head><title>{FA_CUP}</title></head><body>"
+    + section("Results", section("First round proper", cup_table(("Alpha F.C.", "3–0", "Beta F.C.", "15 November 1958"), ("Gamma F.C.", "0–1", "Delta F.C.", "15 November 1958")), level=3))
+    + section("Semi-finals", cup_table(("Alpha F.C.", "1–1", "Delta F.C.", "14 March 1959"), ("*Delta F.C.", "0–2", "Alpha F.C.", "18 March 1959")))
+    + section("Final", cup_table(("Alpha F.C.", "2–1", "Epsilon F.C.", "2 May 1959")), box("1959-05-02", "Alpha F.C.", "Epsilon F.C.", "2–1"))
+    + "</body></html>"
+)
+CUP_QIDS = QIDS | {"Epsilon F.C.": "Q5"}
+
+
+def cup_season(**options: object) -> SeasonSource:
+    return SeasonSource.model_validate(
+        {"label": "1958-59", "start_year": 1958, "wikipedia_source": [{"title": FA_CUP, "revision": 100}], **options}
+    )
+
+
+async def test_tables_are_opt_in(tmp_path: Path) -> None:
+    read = await read_season(cup_season(), RevisionStore(tmp_path, FakeWikipedia({(FA_CUP, 100): CUP_HTML}, CUP_QIDS)), {})
+    assert [(m.round_label, m.home, m.away) for m in read.matches] == [("Final", "Q1", "Q5")]
+
+
+async def test_tables_with_boxes(tmp_path: Path) -> None:
+    store = RevisionStore(tmp_path, FakeWikipedia({(FA_CUP, 100): CUP_HTML}, CUP_QIDS))
+    read = await read_season(cup_season(wikipedia_tables=True), store, {})
+    got = [(m.round_label, m.day, m.home, m.away) for m in read.matches]
+    assert got == [
+        ("Final", date(1959, 5, 2), "Q1", "Q5"),  # the box; the table's copy of the final is dropped
+        ("First round", date(1958, 11, 15), "Q1", "Q2"),
+        ("First round", date(1958, 11, 15), "Q3", "Q4"),
+        ("Semi-finals", date(1959, 3, 14), "Q1", "Q4"),
+        ("Semi-finals", date(1959, 3, 18), "Q4", "Q1"),
+    ]
+
+
+async def test_kept_rounds_and_a_complete_bracket(tmp_path: Path) -> None:
+    store = RevisionStore(tmp_path, FakeWikipedia({(FA_CUP, 100): CUP_HTML}, CUP_QIDS))
+    kept = await read_season(cup_season(wikipedia_tables=True, wikipedia_from="Semi-finals"), store, {})
+    assert {m.round_label for m in kept.matches} == {"Semi-finals", "Final"}
+
+
+async def test_a_missing_tie_fails_the_bracket(tmp_path: Path) -> None:
+    # Gamma v Delta's winner never plays the semi-final: Epsilon, who had no first-round tie, does.
+    html = (
+        f"<html><head><title>{FA_CUP}</title></head><body>"
+        + section("First round", cup_table(("Alpha F.C.", "3–0", "Beta F.C.", "15 November 1958"), ("Gamma F.C.", "0–1", "Delta F.C.", "15 November 1958")))
+        + section("Final", box("1959-05-02", "Alpha F.C.", "Epsilon F.C.", "2–1"))
+        + "</body></html>"
+    )
+    store = RevisionStore(tmp_path, FakeWikipedia({(FA_CUP, 100): html}, CUP_QIDS))
+    with pytest.raises(WikipediaSourceError, match="First round has 2 ties but 1 of its clubs play Final"):
+        await read_season(cup_season(wikipedia_tables=True, wikipedia_from="First round"), store, {})

@@ -24,7 +24,7 @@ A Wikipedia season whose seed sets `wikipedia_tables: true` SHALL also read the 
 
 ### Requirement: Boxes and tables together
 
-A table row SHALL be dropped when a match box of the same round has the same home and away clubs, and either the row has no date or the dates agree. Extra time and shoot-outs in table scores SHALL be read as in match boxes.
+A table row SHALL be dropped when a match box of the same round has the same home and away clubs, and either the row has no date or the dates agree. Extra time and shoot-outs in table scores SHALL be read as in match boxes. In such a season a box without a date is a match without a date, and takes the date of a table row that repeats it.
 
 #### Scenario: A final in a table and a box
 
@@ -50,10 +50,16 @@ A season with `wikipedia_from` SHALL keep only that round and the later ones. Th
 
 ### Requirement: Cup round labels
 
-In a season with `wikipedia_tables: true`, round labels SHALL drop the wrapper headings `Results`, `Ties`, `Matches`, `Final rounds`, `Match details`, `Details` and `Match`, and a trailing `proper`, and SHALL read `Sixth round` to `Tenth round` as numbered rounds. Other seasons' labels SHALL be unchanged.
+In a season with `wikipedia_tables: true`, round labels SHALL drop wrapper headings (`Results`, `Ties`, `Matches`, `Final rounds`, `Match details`), numbered replays (`2nd Replays`), regional halves (`Northern section`) and a trailing `proper`. They SHALL read `Sixth round` to `Tenth round` as numbered rounds and `Last 32` as `Round of 32`. Other seasons' labels SHALL be unchanged.
 
 #### Scenario: Proper rounds
 
 - **GIVEN** an FA Cup table under `Results / First round proper` and one under `Sixth round proper`
 - **WHEN** they are read
 - **THEN** their stages are `ROUND` with matchday 1 and `ROUND` with matchday 6
+
+#### Scenario: Replays and regional sections
+
+- **GIVEN** EFL Cup tables under `Third round / 2nd Replays` and `First round / Northern section`
+- **WHEN** they are read
+- **THEN** their stages are `ROUND` with matchday 3 and `ROUND` with matchday 1

@@ -14,10 +14,10 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Protocol
 
-from football_api.domain.enums import DecidedBy, License, MatchStatus, Publisher
+from football_api.domain.enums import DecidedBy, License, MatchStatus, Publisher, Stage
 from football_api.ingestion.openfootball.text_parser import ParsedMatch, ParsedScore, normalize_stage
 from football_api.ingestion.seeds import SeasonSource, TeamSeed, WikipediaPin
-from football_api.ingestion.wikipedia import MatchBox, SeasonGrid, merge_boxes, parse_match_boxes, parse_season_grids
+from football_api.ingestion.wikipedia import MatchBox, SeasonGrid, merge_boxes, parse_match_boxes, parse_result_tables, parse_season_grids
 
 WIKIPEDIA = "wikipedia"  # external_ref source of the seasons and matches read here
 REVISION_URL = "https://en.wikipedia.org/w/index.php?oldid={}"
@@ -110,8 +110,59 @@ def super_cup_label(label: str) -> str:
     return " / ".join(parts) or "Final"
 
 
+# Headings of cup articles that only wrap rounds, and ordinals past `fifth`, read in table seasons only
+# (domestic-cup-history-from-wikipedia D5).
+_CUP_WRAPPERS = {"results", "ties", "matches", "final rounds", "match details", "details", "match"}
+_CUP_ORDINALS = {"sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10}
+_CUP_ORDINAL = re.compile(r"^(" + "|".join(_CUP_ORDINALS) + r") round$", re.I)
+_PROPER = re.compile(r"\s+proper$", re.I)
+# A tie's later replays and a round's regional halves keep the round's stage: `2nd Replays`, `Northern section`.
+_CUP_NOT_A_ROUND = re.compile(
+    r"^(?:(?:1st|2nd|3rd|first|second|third|fourth)\s+)?replays?$|^(?:northern|southern|north|south)(?:\s+(?:section|region|area))?$", re.I
+)
+_LAST = re.compile(r"^last (\d+)$", re.I)
+
+
+def cup_label(label: str) -> str:
+    """A cup table season's round label: `Results / First round proper` → `First round`,
+    `Sixth round` → `Round 6`, `Third round / 2nd Replay` → `Third round`, `Last 32` → `Round of 32`."""
+    parts = [_PROPER.sub("", p) for p in label.split(" / ") if p and p.lower() not in _CUP_WRAPPERS and not _CUP_NOT_A_ROUND.match(p)]
+    parts = [f"Round {_CUP_ORDINALS[m[1].lower()]}" if (m := _CUP_ORDINAL.match(p)) else p for p in parts]
+    parts = [f"Round of {m[1]}" if (m := _LAST.match(p)) else p for p in parts]
+    return " / ".join(parts)
+
+
+# Knockout stages in the order a cup plays them (domestic-cup-history-from-wikipedia D4).
+_STAGE_ORDER = [Stage.QUALIFYING, Stage.PRELIMINARY, Stage.ROUND, Stage.GROUP, Stage.PLAYOFF, Stage.R32, Stage.R16, Stage.QF, Stage.SF, Stage.THIRD_PLACE, Stage.FINAL]
+
+
+def round_key(label: str) -> tuple[int, int]:
+    """A round's place in a cup: its stage, then its number (`Round 3` after `Round 2`)."""
+    stage, number = normalize_stage(label)
+    return (_STAGE_ORDER.index(stage) if stage in _STAGE_ORDER else len(_STAGE_ORDER), number or 0)
+
+
+def check_bracket(matches: list[ParsedMatch], where: str) -> None:
+    """Each round's ties (distinct pairs) must each leave exactly one club in the next round, up to the
+    final; a third-place match is left out (domestic-cup-history-from-wikipedia D4)."""
+    third = _STAGE_ORDER.index(Stage.THIRD_PLACE)
+    rounds: dict[tuple[int, int], tuple[str, set[frozenset[str]], set[str]]] = {}
+    for m in matches:
+        key = round_key(m.round_label)
+        if key[0] == third:
+            continue
+        label, ties, clubs = rounds.setdefault(key, (m.round_label, set(), set()))
+        ties.add(frozenset((m.home, m.away)))
+        clubs |= {m.home, m.away}
+    keys = sorted(rounds)
+    for this, after in zip(keys, keys[1:]):
+        label, ties, clubs = rounds[this]
+        on = len(clubs & rounds[after][2])
+        if on != len(ties):
+            raise WikipediaSourceError(f"{where}: {label} has {len(ties)} ties but {on} of its clubs play {rounds[after][0]}")
+
+
 def _parsed(box: MatchBox, line_no: int, label: str, home: str, away: str) -> ParsedMatch:
-    assert box.day is not None
     if box.score is None:  # a walkover or withdrawal: no match result (design D4)
         return ParsedMatch(line_no, label, box.day, None, None, home, away, None, status=MatchStatus.CANCELLED)
     if box.shootout is not None:
@@ -145,20 +196,25 @@ async def read_season(
     rounds = {h.lower(): label for h, label in (src.rounds or {}).items()}
     renamed: set[str] = set()
     labelled: list[list[tuple[MatchBox, WikipediaPin]]] = []
+    rows: list[tuple[MatchBox, WikipediaPin]] = []  # results table rows (domestic-cup-history-from-wikipedia D1)
     for pin in pins:
         suffix = pin.title[len(main) :].strip() if pin.title.startswith(main + " ") else ""
         if suffix.lower() in rounds:  # a sub-article named after its round, such as `… first stage`
             renamed.add(suffix.lower())
             suffix = rounds[suffix.lower()]
-        boxes: list[MatchBox] = []
-        for b in parse_match_boxes(await store.html(pin)):
-            if hit := skip & {h.lower() for h in b.heading}:  # a section the season leaves out (D3)
-                skipped |= hit
-                continue
-            renamed |= rounds.keys() & {h.lower() for h in b.heading}
-            heading = tuple(rounds.get(h.lower(), h) for h in b.heading)
-            boxes.append(replace(b, heading=(round_label(suffix, heading),)))
-        labelled.append([(b, pin) for b in boxes])
+        html = await store.html(pin)
+        tables = parse_result_tables(html) if src.wikipedia_tables else []
+        kept: list[list[MatchBox]] = [[], []]  # boxes, then table rows
+        for found, out in ((parse_match_boxes(html), kept[0]), (tables, kept[1])):
+            for b in found:
+                if hit := skip & {h.lower() for h in b.heading}:  # a section the season leaves out (D3)
+                    skipped |= hit
+                    continue
+                renamed |= rounds.keys() & {h.lower() for h in b.heading}
+                heading = tuple(rounds.get(h.lower(), h) for h in b.heading)
+                out.append(replace(b, heading=(round_label(suffix, heading),)))
+        labelled.append([(b, pin) for b in kept[0]])
+        rows += [(r, pin) for r in kept[1]]
     if missing := sorted(h for h in src.wikipedia_skip or [] if h.lower() not in skipped):
         raise WikipediaSourceError(f"{main}: no boxes under the skipped section(s) {', '.join(map(repr, missing))}")
     if missing := sorted(h for h in src.rounds or {} if h.lower() not in renamed):
@@ -170,6 +226,8 @@ async def read_season(
     titles: dict[str, set[str]] = {}
     for box in boxes:
         titles.setdefault(pin_of[(box.day, box.home, box.away)].title, set()).update((box.home, box.away))
+    for row, pin in rows:
+        titles.setdefault(pin.title, set()).update((row.home, row.away))
     # Clubs a box links to an article that doesn't exist take their QID from the seed (D4).
     given = src.wikipedia_qids or {}
     if stale := sorted(set(given) - {t for ts in titles.values() for t in ts}):
@@ -183,12 +241,16 @@ async def read_season(
     abandoned = {(a.day, a.home, a.away) for a in src.wikipedia_abandoned or []}
     matches: list[ParsedMatch] = []
     clubs: dict[str, str] = {}
-    for line_no, box in enumerate(boxes, 1):
-        pin = pin_of[(box.day, box.home, box.away)]
+    from_boxes: dict[tuple[str, str, str], list[int]] = {}  # (label, home, away) → the boxes' indexes in `matches`
+    seen_rows: set[tuple[object, ...]] = set()
+    items = [(box, pin_of[(box.day, box.home, box.away)], False) for box in boxes] + [(r, pin, True) for r, pin in rows]
+    for line_no, (box, pin, row) in enumerate(items, 1):
         where = f"{pin.title} (revision {pin.revision})"
-        if box.day is None:
+        # A table may have no date column; outside table seasons a box always has a date.
+        if box.day is None and not src.wikipedia_tables:
             raise WikipediaSourceError(f"{where}: {box.home} v {box.away} has no date")
         label = super_cup_label(box.heading[0]) if super_cup else box.heading[0]
+        label = cup_label(label) if src.wikipedia_tables else label
         try:
             normalize_stage(label)
         except ValueError:
@@ -201,6 +263,16 @@ async def read_season(
             clubs.setdefault(qid, title)
             sides.append(qid)
         home, away = sides
+        if row:  # the same match as a box of the round: the box is kept (domestic-cup-history-from-wikipedia D3)
+            same = [matches[i] for i in from_boxes.get((label, home, away), [])]
+            if twin := next((m for m in same if box.day is None or m.day in (None, box.day)), None):
+                twin.day = twin.day or box.day  # a box whose date didn't parse takes the table's
+                continue
+            if (copy := (label, home, away, box.day, box.score)) in seen_rows:  # a round both a page and a sub-article list
+                continue
+            seen_rows.add(copy)
+        else:
+            from_boxes.setdefault((label, home, away), []).append(len(matches))
         if (box.day, home, away) in abandoned:
             abandoned.discard((box.day, home, away))
             matches.append(ParsedMatch(line_no, label, box.day, None, None, home, away, None, status=MatchStatus.CANCELLED))
@@ -209,6 +281,12 @@ async def read_season(
     if abandoned:
         listed = ", ".join(f"{home} v {away} on {day}" for day, home, away in sorted(abandoned))
         raise WikipediaSourceError(f"{main}: `wikipedia_abandoned` lists {listed}, which no box holds")
+    if src.wikipedia_from is not None:  # the rounds kept, and their bracket (domestic-cup-history-from-wikipedia D4)
+        first = round_key(cup_label(src.wikipedia_from))
+        matches = [m for m in matches if round_key(m.round_label) >= first]
+        if not matches:
+            raise WikipediaSourceError(f"{main}: no matches from {src.wikipedia_from!r} on")
+        check_bracket(matches, main)
     return WikipediaSeason(matches, main, clubs)
 
 

@@ -36,7 +36,7 @@ See proposal.md for the spike. What's in place:
 
 ### 3. Boxes and tables together
 
-A match can appear twice, once in a table and once in a box (a final in both). A table row is dropped when a box in the same round has the same home and away clubs and either the row has no date or the dates agree. The box is kept, since it carries extra time and the shoot-out more reliably.
+A match can appear twice, once in a table and once in a box (a final in both). A table row is dropped when a box in the same round has the same home and away clubs and either the row has no date or the dates agree. The box is kept, since it carries extra time and the shoot-out more reliably. In a table season, a box whose date doesn't parse (some 1870s and a few later finals) is allowed and takes the date of the table row that repeats it, if any.
 
 ### 4. Kept rounds and the bracket check
 
@@ -49,6 +49,8 @@ This detects a missing tie in any round after the first kept one, and teams in t
 For table seasons, labels go through `cup_label`:
 
 - the wrappers `Results`, `Ties`, `Matches`, `Final rounds`, `Match details`, `Details` and `Match` are dropped
+- numbered replays (`2nd Replays`) and regional halves (`Northern section`, used by the EFL Cup's first round) are dropped, so they keep their round
+- `Last 32` reads as `Round of 32`
 - a trailing `proper` is dropped (`First round proper` → `First round`)
 - `Sixth round` to `Tenth round` join the ordinal rounds
 - anything else still has to map to a stage, or be renamed with `rounds`
