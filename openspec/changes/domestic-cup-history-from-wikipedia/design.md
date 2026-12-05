@@ -50,6 +50,7 @@ For table seasons, labels go through `cup_label`:
 
 - the wrappers `Results`, `Ties`, `Matches`, `Final rounds`, `Match details`, `Details` and `Match` are dropped
 - numbered replays (`2nd Replays`) and regional halves (`Northern section`, used by the EFL Cup's first round) are dropped, so they keep their round
+- the Coupe de France's overseas sub-sections (`Round 7 / Overseas region`) are dropped, so their ties stay in the round
 - Italian articles' `Bracket`, `First stage`, `Final stage`, `Elimination rounds`, `Section 1`, `Zone A` and compass zones (`North-East`) are dropped too
 - `Last 32` reads as `Round of 32`
 - a trailing `proper` is dropped (`First round proper` → `First round`)

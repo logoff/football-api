@@ -23,7 +23,7 @@
 
 ## 6. France
 
-- [ ] 6.1 Coupe de France 1917-18 to 2023-24. New clubs. README. PR.
+- [x] 6.1 Coupe de France 1917-18 to 2023-24. New clubs. README. PR.
 
 ## 7. Close
 
