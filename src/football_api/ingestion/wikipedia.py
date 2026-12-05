@@ -400,6 +400,77 @@ def parse_match_boxes(html: str) -> list[MatchBox]:
     return boxes
 
 
+# Results table columns (domestic-cup-history-from-wikipedia D1): header text → role.
+_TABLE_COLUMNS = {
+    "home team": "home", "home": "home", "team 1": "home", "home club": "home",
+    "away team": "away", "away": "away", "team 2": "away", "away club": "away",
+    "score": "score", "result": "score",
+    "1st leg": "leg1", "first leg": "leg1",
+    "2nd leg": "leg2", "second leg": "leg2",
+    "date": "date",
+    "tie no": "tie", "tie": "tie", "no.": "tie", "match": "tie",
+}
+
+
+def _table_roles(header: list[Tag]) -> dict[str, int]:
+    roles: dict[str, int] = {}
+    for i, cell in enumerate(header):
+        text = re.sub(r"\s+", " ", cell.get_text(" ", strip=True)).strip().lower()
+        if (role := _TABLE_COLUMNS.get(text)) is not None:
+            roles.setdefault(role, i)
+    return roles
+
+
+def _flipped(score: tuple[int, int] | None) -> tuple[int, int] | None:
+    return (score[1], score[0]) if score else None
+
+
+def parse_result_tables(html: str) -> list[MatchBox]:
+    """The matches of a cup article's results tables, in page order (domestic-cup-history-from-wikipedia D1):
+    `Home team | Score | Away team` rows (with `Replay` rows and a `Date` column), and `Team 1 | Agg. |
+    Team 2 | 1st leg | 2nd leg` rows, two matches each, the first at `Team 1`'s ground. Rows without a
+    linked club on both sides, or without a score, are left out."""
+    soup = BeautifulSoup(html, "html.parser")
+    for note in soup.find_all("sup"):
+        note.decompose()
+    out: list[MatchBox] = []
+    for table in soup.select("table.wikitable"):
+        rows: list[Tag] = list(table.find_all("tr"))
+        if not rows:
+            continue
+        roles = _table_roles(list(rows[0].find_all(["th", "td"], recursive=False)))
+        legs = "leg1" in roles and "leg2" in roles
+        if "home" not in roles or "away" not in roles or not ("score" in roles or legs):
+            continue
+        heading = _heading(table)
+        for tr in rows[1:]:
+            cells: list[Tag] = list(tr.find_all(["td", "th"], recursive=False))
+            if len(cells) <= max(roles.values()):
+                continue
+            home, away = _team_title(cells[roles["home"]], {}), _team_title(cells[roles["away"]], {})
+            if home is None or away is None:
+                continue
+            if legs:
+                for column, sides in (("leg1", (home, away)), ("leg2", (away, home))):
+                    text = cells[roles[column]].get_text(" ", strip=True)
+                    score, shootout, awarded = _box_result(text)
+                    if score is None:
+                        continue
+                    if column == "leg2":  # written from Team 1's side
+                        score, shootout = _flipped(score), _flipped(shootout)
+                    extra = bool(_BOX_EXTRA_TIME.search(text))
+                    out.append(MatchBox(None, *sides, score, shootout, awarded, extra_time=extra, heading=heading))
+                continue
+            text = cells[roles["score"]].get_text(" ", strip=True)
+            score, shootout, awarded = _box_result(text)
+            if score is None:
+                continue
+            day = _box_day(cells[roles["date"]]) if "date" in roles else None
+            extra = bool(_BOX_EXTRA_TIME.search(text))
+            out.append(MatchBox(day, home, away, score, shootout, awarded, extra_time=extra, heading=heading))
+    return out
+
+
 # Sub-articles a season article links that hold no reference matches for us (design D1). Qualifying
 # sub-articles are read only for seasons that store qualifying matches (`… qualifying stages`);
 # `UEFA Euro 2024 qualifying` or `2026 FIFA World Cup qualification` are other tournaments.

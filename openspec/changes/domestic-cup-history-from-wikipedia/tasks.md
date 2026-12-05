@@ -2,8 +2,8 @@
 
 ## 1. Code
 
-- [ ] 1.1 `parse_result_tables`: both table shapes, replays, legs, extra time and shoot-outs, skipped rows (D1). Tests from trimmed real tables.
-- [ ] 1.2 `wikipedia_tables`, `wikipedia_from` and the bracket check in `read_season`; box and table deduplication; `cup_label` (D2–D5). Tests for each spec scenario.
+- [x] 1.1 `parse_result_tables`: both table shapes, replays, legs, extra time and shoot-outs, skipped rows (D1). Tests from trimmed real tables.
+- [x] 1.2 `wikipedia_tables`, `wikipedia_from` and the bracket check in `read_season`; box and table deduplication; `cup_label` (D2–D5). Tests for each spec scenario.
 
 ## 2. England
 
