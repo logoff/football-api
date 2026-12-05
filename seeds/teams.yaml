@@ -3677,6 +3677,11 @@
     - "CD Coquimbo Unido (CHI)"
     - "Coquimbo Unido (CHI)"
 
+- name: "Corinthian"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1132931
+
 - name: "Coritiba"
   kind: CLUB
   country: "BR"

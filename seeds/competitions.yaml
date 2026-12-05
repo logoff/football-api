@@ -2630,6 +2630,998 @@
       tz: Europe/Paris
       wikipedia: "2024–25 Coupe de France"
 
+- name: FA Community Shield
+  country: "GB-ENG"
+  team_kind: CLUB
+  scope: DOMESTIC
+  format: SUPER_CUP
+  wikidata: Q189188
+  standings:
+    # One tie a season, so no table is ever computed; the era only gives every season rules.
+    - from: 1908
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+  # The FA Charity Shield until 2001: every edition from the match boxes of English Wikipedia's edition
+  # articles, pinned by revision (european-super-cups-from-wikipedia). 1950 and 1961, which an FA XI
+  # played, and the editions without a match box (1913, 1923-26, 1929, 1930) are left out. Drawn
+  # shields were shared until 1993, except 1974.
+  seasons:
+    - label: "1908"
+      start_year: 1908
+      wikipedia_source:
+        - {title: "1908 FA Charity Shield", revision: 1380721778}
+    - label: "1909"
+      start_year: 1909
+      wikipedia_source:
+        - {title: "1909 FA Charity Shield", revision: 1361082902}
+    - label: "1910"
+      start_year: 1910
+      wikipedia_source:
+        - {title: "1910 FA Charity Shield", revision: 1381867775}
+    - label: "1911"
+      start_year: 1911
+      wikipedia_source:
+        - {title: "1911 FA Charity Shield", revision: 1380721696}
+    - label: "1912"
+      start_year: 1912
+      wikipedia_source:
+        - {title: "1912 FA Charity Shield", revision: 1349847270}
+    - label: "1920"
+      start_year: 1920
+      wikipedia_source:
+        - {title: "1920 FA Charity Shield", revision: 1349847275}
+    - label: "1921"
+      start_year: 1921
+      wikipedia_source:
+        - {title: "1921 FA Charity Shield", revision: 1349847277}
+    - label: "1922"
+      start_year: 1922
+      wikipedia_source:
+        - {title: "1922 FA Charity Shield", revision: 1349847278}
+    - label: "1927"
+      start_year: 1927
+      wikipedia_source:
+        - {title: "1927 FA Charity Shield", revision: 1369596404}
+    - label: "1928"
+      start_year: 1928
+      wikipedia_source:
+        - {title: "1928 FA Charity Shield", revision: 1349847289}
+    - label: "1931"
+      start_year: 1931
+      wikipedia_source:
+        - {title: "1931 FA Charity Shield", revision: 1365650348}
+    - label: "1932"
+      start_year: 1932
+      wikipedia_source:
+        - {title: "1932 FA Charity Shield", revision: 1350191641}
+    - label: "1933"
+      start_year: 1933
+      wikipedia_source:
+        - {title: "1933 FA Charity Shield", revision: 1349847300}
+    - label: "1934"
+      start_year: 1934
+      wikipedia_source:
+        - {title: "1934 FA Charity Shield", revision: 1349847306}
+    - label: "1935"
+      start_year: 1935
+      wikipedia_source:
+        - {title: "1935 FA Charity Shield", revision: 1349847308}
+    - label: "1936"
+      start_year: 1936
+      wikipedia_source:
+        - {title: "1936 FA Charity Shield", revision: 1349847314}
+    - label: "1937"
+      start_year: 1937
+      wikipedia_source:
+        - {title: "1937 FA Charity Shield", revision: 1349847313}
+    - label: "1938"
+      start_year: 1938
+      wikipedia_source:
+        - {title: "1938 FA Charity Shield", revision: 1373584157}
+    - label: "1948"
+      start_year: 1948
+      wikipedia_source:
+        - {title: "1948 FA Charity Shield", revision: 1378507693}
+    - label: "1949"
+      start_year: 1949
+      wikipedia_source:
+        - {title: "1949 FA Charity Shield", revision: 1387161548}
+    - label: "1951"
+      start_year: 1951
+      # The box sits under `Background / Details` (european-super-cups-from-wikipedia D2).
+      rounds: {Background: Final}
+      wikipedia_source:
+        - {title: "1951 FA Charity Shield", revision: 1350583202}
+    - label: "1952"
+      start_year: 1952
+      wikipedia_source:
+        - {title: "1952 FA Charity Shield", revision: 1349847324}
+    - label: "1953"
+      start_year: 1953
+      wikipedia_source:
+        - {title: "1953 FA Charity Shield", revision: 1378742467}
+    - label: "1954"
+      start_year: 1954
+      wikipedia_source:
+        - {title: "1954 FA Charity Shield", revision: 1349847331}
+    - label: "1955"
+      start_year: 1955
+      wikipedia_source:
+        - {title: "1955 FA Charity Shield", revision: 1349847333}
+    - label: "1956"
+      start_year: 1956
+      wikipedia_source:
+        - {title: "1956 FA Charity Shield", revision: 1349847334}
+    - label: "1957"
+      start_year: 1957
+      wikipedia_source:
+        - {title: "1957 FA Charity Shield", revision: 1349847340}
+    - label: "1958"
+      start_year: 1958
+      wikipedia_source:
+        - {title: "1958 FA Charity Shield", revision: 1349847341}
+    - label: "1959"
+      start_year: 1959
+      wikipedia_source:
+        - {title: "1959 FA Charity Shield", revision: 1361279838}
+    - label: "1960"
+      start_year: 1960
+      wikipedia_source:
+        - {title: "1960 FA Charity Shield", revision: 1368049331}
+    - label: "1962"
+      start_year: 1962
+      wikipedia_source:
+        - {title: "1962 FA Charity Shield", revision: 1349847364}
+    - label: "1963"
+      start_year: 1963
+      wikipedia_source:
+        - {title: "1963 FA Charity Shield", revision: 1349847357}
+    - label: "1964"
+      start_year: 1964
+      wikipedia_source:
+        - {title: "1964 FA Charity Shield", revision: 1354256735}
+    - label: "1965"
+      start_year: 1965
+      wikipedia_source:
+        - {title: "1965 FA Charity Shield", revision: 1349847359}
+    - label: "1966"
+      start_year: 1966
+      wikipedia_source:
+        - {title: "1966 FA Charity Shield", revision: 1349847361}
+    - label: "1967"
+      start_year: 1967
+      wikipedia_source:
+        - {title: "1967 FA Charity Shield", revision: 1349847362}
+    - label: "1968"
+      start_year: 1968
+      wikipedia_source:
+        - {title: "1968 FA Charity Shield", revision: 1349847368}
+    - label: "1969"
+      start_year: 1969
+      wikipedia_source:
+        - {title: "1969 FA Charity Shield", revision: 1349847372}
+    - label: "1970"
+      start_year: 1970
+      wikipedia_source:
+        - {title: "1970 FA Charity Shield", revision: 1349847374}
+    - label: "1971"
+      start_year: 1971
+      wikipedia_source:
+        - {title: "1971 FA Charity Shield", revision: 1368830936}
+    - label: "1972"
+      start_year: 1972
+      wikipedia_source:
+        - {title: "1972 FA Charity Shield", revision: 1349847381}
+    - label: "1973"
+      start_year: 1973
+      wikipedia_source:
+        - {title: "1973 FA Charity Shield", revision: 1349847392}
+    - label: "1974"
+      start_year: 1974
+      wikipedia_source:
+        - {title: "1974 FA Charity Shield", revision: 1349847394}
+    - label: "1975"
+      start_year: 1975
+      wikipedia_source:
+        - {title: "1975 FA Charity Shield", revision: 1349847383}
+    - label: "1976"
+      start_year: 1976
+      wikipedia_source:
+        - {title: "1976 FA Charity Shield", revision: 1349847384}
+    - label: "1977"
+      start_year: 1977
+      wikipedia_source:
+        - {title: "1977 FA Charity Shield", revision: 1349847388}
+    - label: "1978"
+      start_year: 1978
+      wikipedia_source:
+        - {title: "1978 FA Charity Shield", revision: 1372174987}
+    - label: "1979"
+      start_year: 1979
+      wikipedia_source:
+        - {title: "1979 FA Charity Shield", revision: 1363000982}
+    - label: "1980"
+      start_year: 1980
+      wikipedia_source:
+        - {title: "1980 FA Charity Shield", revision: 1349847395}
+    - label: "1981"
+      start_year: 1981
+      wikipedia_source:
+        - {title: "1981 FA Charity Shield", revision: 1349847397}
+    - label: "1982"
+      start_year: 1982
+      wikipedia_source:
+        - {title: "1982 FA Charity Shield", revision: 1365647936}
+    - label: "1983"
+      start_year: 1983
+      wikipedia_source:
+        - {title: "1983 FA Charity Shield", revision: 1360855082}
+    - label: "1984"
+      start_year: 1984
+      wikipedia_source:
+        - {title: "1984 FA Charity Shield", revision: 1349847408}
+    - label: "1985"
+      start_year: 1985
+      wikipedia_source:
+        - {title: "1985 FA Charity Shield", revision: 1356925240}
+    - label: "1986"
+      start_year: 1986
+      wikipedia_source:
+        - {title: "1986 FA Charity Shield", revision: 1366172094}
+    - label: "1987"
+      start_year: 1987
+      wikipedia_source:
+        - {title: "1987 FA Charity Shield", revision: 1383988405}
+    - label: "1988"
+      start_year: 1988
+      wikipedia_source:
+        - {title: "1988 FA Charity Shield", revision: 1349847414}
+    - label: "1989"
+      start_year: 1989
+      wikipedia_source:
+        - {title: "1989 FA Charity Shield", revision: 1349847433}
+    - label: "1990"
+      start_year: 1990
+      wikipedia_source:
+        - {title: "1990 FA Charity Shield", revision: 1349847418}
+    - label: "1991"
+      start_year: 1991
+      wikipedia_source:
+        - {title: "1991 FA Charity Shield", revision: 1349847435}
+    - label: "1992"
+      start_year: 1992
+      wikipedia_source:
+        - {title: "1992 FA Charity Shield", revision: 1368345367}
+    - label: "1993"
+      start_year: 1993
+      wikipedia_source:
+        - {title: "1993 FA Charity Shield", revision: 1349847445}
+    - label: "1994"
+      start_year: 1994
+      wikipedia_source:
+        - {title: "1994 FA Charity Shield", revision: 1349847426}
+    - label: "1995"
+      start_year: 1995
+      wikipedia_source:
+        - {title: "1995 FA Charity Shield", revision: 1355809311}
+    - label: "1996"
+      start_year: 1996
+      wikipedia_source:
+        - {title: "1996 FA Charity Shield", revision: 1349847438}
+    - label: "1997"
+      start_year: 1997
+      wikipedia_source:
+        - {title: "1997 FA Charity Shield", revision: 1350664409}
+    - label: "1998"
+      start_year: 1998
+      wikipedia_source:
+        - {title: "1998 FA Charity Shield", revision: 1350664447}
+    - label: "1999"
+      start_year: 1999
+      wikipedia_source:
+        - {title: "1999 FA Charity Shield", revision: 1378450897}
+    - label: "2000"
+      start_year: 2000
+      wikipedia_source:
+        - {title: "2000 FA Charity Shield", revision: 1350664487}
+    - label: "2001"
+      start_year: 2001
+      wikipedia_source:
+        - {title: "2001 FA Charity Shield", revision: 1350664492}
+    - label: "2002"
+      start_year: 2002
+      wikipedia_source:
+        - {title: "2002 FA Community Shield", revision: 1386676255}
+    - label: "2003"
+      start_year: 2003
+      wikipedia_source:
+        - {title: "2003 FA Community Shield", revision: 1371399771}
+    - label: "2004"
+      start_year: 2004
+      wikipedia_source:
+        - {title: "2004 FA Community Shield", revision: 1371399752}
+    - label: "2005"
+      start_year: 2005
+      wikipedia_source:
+        - {title: "2005 FA Community Shield", revision: 1386715729}
+    - label: "2006"
+      start_year: 2006
+      wikipedia_source:
+        - {title: "2006 FA Community Shield", revision: 1356806949}
+    - label: "2007"
+      start_year: 2007
+      wikipedia_source:
+        - {title: "2007 FA Community Shield", revision: 1349847464}
+    - label: "2008"
+      start_year: 2008
+      wikipedia_source:
+        - {title: "2008 FA Community Shield", revision: 1357070659}
+    - label: "2009"
+      start_year: 2009
+      wikipedia_source:
+        - {title: "2009 FA Community Shield", revision: 1349847475}
+    - label: "2010"
+      start_year: 2010
+      wikipedia_source:
+        - {title: "2010 FA Community Shield", revision: 1349847483}
+    - label: "2011"
+      start_year: 2011
+      wikipedia_source:
+        - {title: "2011 FA Community Shield", revision: 1366496111}
+    - label: "2012"
+      start_year: 2012
+      wikipedia_source:
+        - {title: "2012 FA Community Shield", revision: 1357070937}
+    - label: "2013"
+      start_year: 2013
+      wikipedia_source:
+        - {title: "2013 FA Community Shield", revision: 1357071070}
+    - label: "2014"
+      start_year: 2014
+      wikipedia_source:
+        - {title: "2014 FA Community Shield", revision: 1386692940}
+    - label: "2015"
+      start_year: 2015
+      wikipedia_source:
+        - {title: "2015 FA Community Shield", revision: 1381087758}
+    - label: "2016"
+      start_year: 2016
+      wikipedia_source:
+        - {title: "2016 FA Community Shield", revision: 1357071330}
+    - label: "2017"
+      start_year: 2017
+      wikipedia_source:
+        - {title: "2017 FA Community Shield", revision: 1357071511}
+    - label: "2018"
+      start_year: 2018
+      wikipedia_source:
+        - {title: "2018 FA Community Shield", revision: 1357071466}
+    - label: "2019"
+      start_year: 2019
+      wikipedia_source:
+        - {title: "2019 FA Community Shield", revision: 1386501304}
+    - label: "2020"
+      start_year: 2020
+      wikipedia_source:
+        - {title: "2020 FA Community Shield", revision: 1357071679}
+    - label: "2021"
+      start_year: 2021
+      wikipedia_source:
+        - {title: "2021 FA Community Shield", revision: 1370292031}
+    - label: "2022"
+      start_year: 2022
+      wikipedia_source:
+        - {title: "2022 FA Community Shield", revision: 1357071955}
+    - label: "2023"
+      start_year: 2023
+      wikipedia_source:
+        - {title: "2023 FA Community Shield", revision: 1369712213}
+    - label: "2024"
+      start_year: 2024
+      wikipedia_source:
+        - {title: "2024 FA Community Shield", revision: 1365939622}
+    - label: "2025"
+      start_year: 2025
+      wikipedia_source:
+        - {title: "2025 FA Community Shield", revision: 1378287692}
+
+- name: Supercopa de España
+  country: "ES"
+  team_kind: CLUB
+  scope: DOMESTIC
+  format: SUPER_CUP
+  wikidata: Q485997
+  standings:
+    # One tie a season, so no table is ever computed; the era only gives every season rules.
+    - from: 1982
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+  # Every edition, 1982 to 2026, from the match boxes of English Wikipedia's edition articles, pinned by
+  # revision (european-super-cups-from-wikipedia). Two legs until 2017, a four-team final round from 2020.
+  seasons:
+    - label: "1982"
+      start_year: 1982
+      wikipedia_source:
+        - {title: "1982 Supercopa de España", revision: 1381480739}
+    - label: "1983"
+      start_year: 1983
+      wikipedia_source:
+        - {title: "1983 Supercopa de España", revision: 1371414010}
+    - label: "1985"
+      start_year: 1985
+      wikipedia_source:
+        - {title: "1985 Supercopa de España", revision: 1359118747}
+    - label: "1988"
+      start_year: 1988
+      wikipedia_source:
+        - {title: "1988 Supercopa de España", revision: 1335628665}
+    - label: "1990"
+      start_year: 1990
+      wikipedia_source:
+        - {title: "1990 Supercopa de España", revision: 1335628672}
+    - label: "1991"
+      start_year: 1991
+      wikipedia_source:
+        - {title: "1991 Supercopa de España", revision: 1367861517}
+    - label: "1992"
+      start_year: 1992
+      wikipedia_source:
+        - {title: "1992 Supercopa de España", revision: 1335628677}
+    - label: "1993"
+      start_year: 1993
+      wikipedia_source:
+        - {title: "1993 Supercopa de España", revision: 1335628678}
+    - label: "1994"
+      start_year: 1994
+      wikipedia_source:
+        - {title: "1994 Supercopa de España", revision: 1335628679}
+    - label: "1995"
+      start_year: 1995
+      wikipedia_source:
+        - {title: "1995 Supercopa de España", revision: 1361384808}
+    - label: "1996"
+      start_year: 1996
+      wikipedia_source:
+        - {title: "1996 Supercopa de España", revision: 1335628682}
+    - label: "1997"
+      start_year: 1997
+      wikipedia_source:
+        - {title: "1997 Supercopa de España", revision: 1335628681}
+    - label: "1998"
+      start_year: 1998
+      wikipedia_source:
+        - {title: "1998 Supercopa de España", revision: 1335628685}
+    - label: "1999"
+      start_year: 1999
+      wikipedia_source:
+        - {title: "1999 Supercopa de España", revision: 1389103953}
+    - label: "2000"
+      start_year: 2000
+      wikipedia_source:
+        - {title: "2000 Supercopa de España", revision: 1369481698}
+    - label: "2001"
+      start_year: 2001
+      wikipedia_source:
+        - {title: "2001 Supercopa de España", revision: 1372860164}
+    - label: "2002"
+      start_year: 2002
+      wikipedia_source:
+        - {title: "2002 Supercopa de España", revision: 1361384818}
+    - label: "2003"
+      start_year: 2003
+      wikipedia_source:
+        - {title: "2003 Supercopa de España", revision: 1350648776}
+    - label: "2004"
+      start_year: 2004
+      wikipedia_source:
+        - {title: "2004 Supercopa de España", revision: 1386418595}
+    - label: "2005"
+      start_year: 2005
+      wikipedia_source:
+        - {title: "2005 Supercopa de España", revision: 1338150837}
+    - label: "2006"
+      start_year: 2006
+      wikipedia_source:
+        - {title: "2006 Supercopa de España", revision: 1338150793}
+    - label: "2007"
+      start_year: 2007
+      wikipedia_source:
+        - {title: "2007 Supercopa de España", revision: 1338151750}
+    - label: "2008"
+      start_year: 2008
+      wikipedia_source:
+        - {title: "2008 Supercopa de España", revision: 1338150294}
+    - label: "2009"
+      start_year: 2009
+      wikipedia_source:
+        - {title: "2009 Supercopa de España", revision: 1386814990}
+    - label: "2010"
+      start_year: 2010
+      wikipedia_source:
+        - {title: "2010 Supercopa de España", revision: 1338149683}
+    - label: "2011"
+      start_year: 2011
+      wikipedia_source:
+        - {title: "2011 Supercopa de España", revision: 1351818045}
+    - label: "2012"
+      start_year: 2012
+      wikipedia_source:
+        - {title: "2012 Supercopa de España", revision: 1366920704}
+    - label: "2013"
+      start_year: 2013
+      wikipedia_source:
+        - {title: "2013 Supercopa de España", revision: 1386494687}
+    - label: "2014"
+      start_year: 2014
+      wikipedia_source:
+        - {title: "2014 Supercopa de España", revision: 1338148178}
+    - label: "2015"
+      start_year: 2015
+      wikipedia_source:
+        - {title: "2015 Supercopa de España", revision: 1376277971}
+    - label: "2016"
+      start_year: 2016
+      wikipedia_source:
+        - {title: "2016 Supercopa de España", revision: 1376278512}
+    - label: "2017"
+      start_year: 2017
+      wikipedia_source:
+        - {title: "2017 Supercopa de España", revision: 1376278813}
+    - label: "2018"
+      start_year: 2018
+      wikipedia_source:
+        - {title: "2018 Supercopa de España", revision: 1376279228}
+    - label: "2020"
+      start_year: 2020
+      wikipedia_source:
+        - {title: "2020 Supercopa de España", revision: 1388621429}
+    - label: "2021"
+      start_year: 2021
+      wikipedia_source:
+        - {title: "2021 Supercopa de España", revision: 1388623660}
+    - label: "2022"
+      start_year: 2022
+      wikipedia_source:
+        - {title: "2022 Supercopa de España", revision: 1388623808}
+    - label: "2023"
+      start_year: 2023
+      wikipedia_source:
+        - {title: "2023 Supercopa de España", revision: 1388625013}
+    - label: "2024"
+      start_year: 2024
+      wikipedia_source:
+        - {title: "2024 Supercopa de España", revision: 1388626579}
+    - label: "2025"
+      start_year: 2025
+      wikipedia_source:
+        - {title: "2025 Supercopa de España", revision: 1388628433}
+    - label: "2026"
+      start_year: 2026
+      wikipedia_source:
+        - {title: "2026 Supercopa de España", revision: 1388631181}
+
+- name: DFL-Supercup
+  country: "DE"
+  team_kind: CLUB
+  scope: DOMESTIC
+  format: SUPER_CUP
+  wikidata: Q156973
+  standings:
+    # One tie a season, so no table is ever computed; the era only gives every season rules.
+    - from: 1987
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+  # The DFB-Supercup 1987 to 1996 and the DFL-Supercup from 2010 (Franz Beckenbauer Supercup from 2025),
+  # from the match boxes of English Wikipedia's edition articles, pinned by revision
+  # (european-super-cups-from-wikipedia). The unofficial 2008 and 2009 matches aren't included.
+  seasons:
+    - label: "1987"
+      start_year: 1987
+      wikipedia_source:
+        - {title: "1987 DFB-Supercup", revision: 1351247615}
+    - label: "1988"
+      start_year: 1988
+      wikipedia_source:
+        - {title: "1988 DFB-Supercup", revision: 1376691471}
+    - label: "1989"
+      start_year: 1989
+      wikipedia_source:
+        - {title: "1989 DFB-Supercup", revision: 1351247621}
+    - label: "1990"
+      start_year: 1990
+      wikipedia_source:
+        - {title: "1990 DFB-Supercup", revision: 1351247626}
+    - label: "1991"
+      start_year: 1991
+      wikipedia_source:
+        - {title: "1991 DFB-Supercup", revision: 1351247633}
+    - label: "1992"
+      start_year: 1992
+      wikipedia_source:
+        - {title: "1992 DFB-Supercup", revision: 1351247641}
+    - label: "1993"
+      start_year: 1993
+      wikipedia_source:
+        - {title: "1993 DFB-Supercup", revision: 1377721813}
+    - label: "1994"
+      start_year: 1994
+      wikipedia_source:
+        - {title: "1994 DFB-Supercup", revision: 1376691891}
+    - label: "1995"
+      start_year: 1995
+      wikipedia_source:
+        - {title: "1995 DFB-Supercup", revision: 1351247658}
+    - label: "1996"
+      start_year: 1996
+      wikipedia_source:
+        - {title: "1996 DFB-Supercup", revision: 1372981721}
+    - label: "2010"
+      start_year: 2010
+      wikipedia_source:
+        - {title: "2010 DFL-Supercup", revision: 1351247668}
+    - label: "2011"
+      start_year: 2011
+      wikipedia_source:
+        - {title: "2011 DFL-Supercup", revision: 1351247674}
+    - label: "2012"
+      start_year: 2012
+      wikipedia_source:
+        - {title: "2012 DFL-Supercup", revision: 1351247681}
+    - label: "2013"
+      start_year: 2013
+      wikipedia_source:
+        - {title: "2013 DFL-Supercup", revision: 1351247685}
+    - label: "2014"
+      start_year: 2014
+      wikipedia_source:
+        - {title: "2014 DFL-Supercup", revision: 1351247692}
+    - label: "2015"
+      start_year: 2015
+      wikipedia_source:
+        - {title: "2015 DFL-Supercup", revision: 1372547049}
+    - label: "2016"
+      start_year: 2016
+      wikipedia_source:
+        - {title: "2016 DFL-Supercup", revision: 1373156626}
+    - label: "2017"
+      start_year: 2017
+      wikipedia_source:
+        - {title: "2017 DFL-Supercup", revision: 1373686823}
+    - label: "2018"
+      start_year: 2018
+      wikipedia_source:
+        - {title: "2018 DFL-Supercup", revision: 1385005731}
+    - label: "2019"
+      start_year: 2019
+      wikipedia_source:
+        - {title: "2019 DFL-Supercup", revision: 1351247714}
+    - label: "2020"
+      start_year: 2020
+      wikipedia_source:
+        - {title: "2020 DFL-Supercup", revision: 1351247721}
+    - label: "2021"
+      start_year: 2021
+      wikipedia_source:
+        - {title: "2021 DFL-Supercup", revision: 1351247728}
+    - label: "2022"
+      start_year: 2022
+      wikipedia_source:
+        - {title: "2022 DFL-Supercup", revision: 1351247732}
+    - label: "2023"
+      start_year: 2023
+      wikipedia_source:
+        - {title: "2023 DFL-Supercup", revision: 1351247736}
+    - label: "2024"
+      start_year: 2024
+      wikipedia_source:
+        - {title: "2024 DFL-Supercup", revision: 1351247742}
+    - label: "2025"
+      start_year: 2025
+      wikipedia_source:
+        - {title: "2025 Franz Beckenbauer Supercup", revision: 1370820129}
+
+- name: Supercoppa Italiana
+  country: "IT"
+  team_kind: CLUB
+  scope: DOMESTIC
+  format: SUPER_CUP
+  wikidata: Q19618
+  standings:
+    # One tie a season, so no table is ever computed; the era only gives every season rules.
+    - from: 1988
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+  # Every edition, 1988 to 2025-26, from the match boxes of English Wikipedia's edition articles, pinned
+  # by revision (european-super-cups-from-wikipedia). A four-team final round from 2023.
+  seasons:
+    - label: "1988"
+      start_year: 1988
+      wikipedia_source:
+        - {title: "1988 Supercoppa Italiana", revision: 1359118772}
+    - label: "1989"
+      start_year: 1989
+      wikipedia_source:
+        - {title: "1989 Supercoppa Italiana", revision: 1359118775}
+    - label: "1990"
+      start_year: 1990
+      wikipedia_source:
+        - {title: "1990 Supercoppa Italiana", revision: 1310897627}
+    - label: "1991"
+      start_year: 1991
+      wikipedia_source:
+        - {title: "1991 Supercoppa Italiana", revision: 1375063091}
+    - label: "1992"
+      start_year: 1992
+      wikipedia_source:
+        - {title: "1992 Supercoppa Italiana", revision: 1335618862}
+    - label: "1993"
+      start_year: 1993
+      wikipedia_source:
+        - {title: "1993 Supercoppa Italiana", revision: 1379145405}
+    - label: "1994"
+      start_year: 1994
+      wikipedia_source:
+        - {title: "1994 Supercoppa Italiana", revision: 1335618863}
+    - label: "1995"
+      start_year: 1995
+      wikipedia_source:
+        - {title: "1995 Supercoppa Italiana", revision: 1335619981}
+    - label: "1996"
+      start_year: 1996
+      wikipedia_source:
+        - {title: "1996 Supercoppa Italiana", revision: 1366041840}
+    - label: "1997"
+      start_year: 1997
+      wikipedia_source:
+        - {title: "1997 Supercoppa Italiana", revision: 1335619983}
+    - label: "1998"
+      start_year: 1998
+      wikipedia_source:
+        - {title: "1998 Supercoppa Italiana", revision: 1335619985}
+    - label: "1999"
+      start_year: 1999
+      wikipedia_source:
+        - {title: "1999 Supercoppa Italiana", revision: 1366041094}
+    - label: "2000"
+      start_year: 2000
+      wikipedia_source:
+        - {title: "2000 Supercoppa Italiana", revision: 1310897683}
+    - label: "2001"
+      start_year: 2001
+      wikipedia_source:
+        - {title: "2001 Supercoppa Italiana", revision: 1310897688}
+    - label: "2002"
+      start_year: 2002
+      wikipedia_source:
+        - {title: "2002 Supercoppa Italiana", revision: 1368207119}
+    - label: "2003"
+      start_year: 2003
+      wikipedia_source:
+        - {title: "2003 Supercoppa Italiana", revision: 1379145414}
+    - label: "2004"
+      start_year: 2004
+      wikipedia_source:
+        - {title: "2004 Supercoppa Italiana", revision: 1335618871}
+    - label: "2005"
+      start_year: 2005
+      wikipedia_source:
+        - {title: "2005 Supercoppa Italiana", revision: 1335619987}
+    - label: "2006"
+      start_year: 2006
+      wikipedia_source:
+        - {title: "2006 Supercoppa Italiana", revision: 1368794675}
+    - label: "2007"
+      start_year: 2007
+      wikipedia_source:
+        - {title: "2007 Supercoppa Italiana", revision: 1383657682}
+    - label: "2008"
+      start_year: 2008
+      wikipedia_source:
+        - {title: "2008 Supercoppa Italiana", revision: 1335618876}
+    - label: "2009"
+      start_year: 2009
+      wikipedia_source:
+        - {title: "2009 Supercoppa Italiana", revision: 1310896583}
+    - label: "2010"
+      start_year: 2010
+      wikipedia_source:
+        - {title: "2010 Supercoppa Italiana", revision: 1359007046}
+    - label: "2011"
+      start_year: 2011
+      wikipedia_source:
+        - {title: "2011 Supercoppa Italiana", revision: 1386033649}
+    - label: "2012"
+      start_year: 2012
+      wikipedia_source:
+        - {title: "2012 Supercoppa Italiana", revision: 1385003075}
+    - label: "2013"
+      start_year: 2013
+      wikipedia_source:
+        - {title: "2013 Supercoppa Italiana", revision: 1384573138}
+    - label: "2014"
+      start_year: 2014
+      wikipedia_source:
+        - {title: "2014 Supercoppa Italiana", revision: 1374819615}
+    - label: "2015"
+      start_year: 2015
+      wikipedia_source:
+        - {title: "2015 Supercoppa Italiana", revision: 1343950406}
+    - label: "2016"
+      start_year: 2016
+      wikipedia_source:
+        - {title: "2016 Supercoppa Italiana", revision: 1374818932}
+    - label: "2017"
+      start_year: 2017
+      wikipedia_source:
+        - {title: "2017 Supercoppa Italiana", revision: 1310897768}
+    - label: "2018"
+      start_year: 2018
+      wikipedia_source:
+        - {title: "2018 Supercoppa Italiana", revision: 1383879335}
+    - label: "2019"
+      start_year: 2019
+      wikipedia_source:
+        - {title: "2019 Supercoppa Italiana", revision: 1383810071}
+    - label: "2020"
+      start_year: 2020
+      wikipedia_source:
+        - {title: "2020 Supercoppa Italiana", revision: 1375609881}
+    - label: "2021"
+      start_year: 2021
+      wikipedia_source:
+        - {title: "2021 Supercoppa Italiana", revision: 1376077239}
+    - label: "2022"
+      start_year: 2022
+      wikipedia_source:
+        - {title: "2022 Supercoppa Italiana", revision: 1376639123}
+    - label: "2023"
+      start_year: 2023
+      wikipedia_source:
+        - {title: "2023 Supercoppa Italiana", revision: 1388626575}
+    - label: 2024-25
+      start_year: 2024
+      wikipedia_source:
+        - {title: "2024–25 Supercoppa Italiana", revision: 1388627908}
+    - label: 2025-26
+      start_year: 2025
+      wikipedia_source:
+        - {title: "2025–26 Supercoppa Italiana", revision: 1388631251}
+
+- name: Trophée des Champions
+  country: "FR"
+  team_kind: CLUB
+  scope: DOMESTIC
+  format: SUPER_CUP
+  wikidata: Q653544
+  standings:
+    # One tie a season, so no table is ever computed; the era only gives every season rules.
+    - from: 1995
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+  # Every edition, 1995 to 2025 (not played in 1996), from the match boxes of English Wikipedia's edition
+  # articles, pinned by revision (european-super-cups-from-wikipedia).
+  seasons:
+    - label: "1995"
+      start_year: 1995
+      wikipedia_source:
+        - {title: "1995 Trophée des Champions", revision: 1363394827}
+    - label: "1997"
+      start_year: 1997
+      wikipedia_source:
+        - {title: "1997 Trophée des Champions", revision: 1363395137}
+    - label: "1998"
+      start_year: 1998
+      wikipedia_source:
+        - {title: "1998 Trophée des Champions", revision: 1363395169}
+    - label: "1999"
+      start_year: 1999
+      wikipedia_source:
+        - {title: "1999 Trophée des Champions", revision: 1363394864}
+    - label: "2000"
+      start_year: 2000
+      wikipedia_source:
+        - {title: "2000 Trophée des Champions", revision: 1363394882}
+    - label: "2001"
+      start_year: 2001
+      wikipedia_source:
+        - {title: "2001 Trophée des Champions", revision: 1363394917}
+    - label: "2002"
+      start_year: 2002
+      wikipedia_source:
+        - {title: "2002 Trophée des Champions", revision: 1363394939}
+    - label: "2003"
+      start_year: 2003
+      wikipedia_source:
+        - {title: "2003 Trophée des Champions", revision: 1368417157}
+    - label: "2004"
+      start_year: 2004
+      wikipedia_source:
+        - {title: "2004 Trophée des Champions", revision: 1363395013}
+    - label: "2005"
+      start_year: 2005
+      wikipedia_source:
+        - {title: "2005 Trophée des Champions", revision: 1363395038}
+    - label: "2006"
+      start_year: 2006
+      wikipedia_source:
+        - {title: "2006 Trophée des Champions", revision: 1363395054}
+    - label: "2007"
+      start_year: 2007
+      wikipedia_source:
+        - {title: "2007 Trophée des Champions", revision: 1363395069}
+    - label: "2008"
+      start_year: 2008
+      wikipedia_source:
+        - {title: "2008 Trophée des Champions", revision: 1363394406}
+    - label: "2009"
+      start_year: 2009
+      wikipedia_source:
+        - {title: "2009 Trophée des Champions", revision: 1347663774}
+    - label: "2010"
+      start_year: 2010
+      wikipedia_source:
+        - {title: "2010 Trophée des Champions", revision: 1386947250}
+    - label: "2011"
+      start_year: 2011
+      wikipedia_source:
+        - {title: "2011 Trophée des Champions", revision: 1343953148}
+    - label: "2012"
+      start_year: 2012
+      wikipedia_source:
+        - {title: "2012 Trophée des Champions", revision: 1379145532}
+    - label: "2013"
+      start_year: 2013
+      wikipedia_source:
+        - {title: "2013 Trophée des Champions", revision: 1343959765}
+    - label: "2014"
+      start_year: 2014
+      wikipedia_source:
+        - {title: "2014 Trophée des Champions", revision: 1386693354}
+    - label: "2015"
+      start_year: 2015
+      wikipedia_source:
+        - {title: "2015 Trophée des Champions", revision: 1347663848}
+    - label: "2016"
+      start_year: 2016
+      wikipedia_source:
+        - {title: "2016 Trophée des Champions", revision: 1363394438}
+    - label: "2017"
+      start_year: 2017
+      wikipedia_source:
+        - {title: "2017 Trophée des Champions", revision: 1343948203}
+    - label: "2018"
+      start_year: 2018
+      wikipedia_source:
+        - {title: "2018 Trophée des Champions", revision: 1359657928}
+    - label: "2019"
+      start_year: 2019
+      wikipedia_source:
+        - {title: "2019 Trophée des Champions", revision: 1360957991}
+    - label: "2020"
+      start_year: 2020
+      wikipedia_source:
+        - {title: "2020 Trophée des Champions", revision: 1375617703}
+    - label: "2021"
+      start_year: 2021
+      wikipedia_source:
+        - {title: "2021 Trophée des Champions", revision: 1366182893}
+    - label: "2022"
+      start_year: 2022
+      wikipedia_source:
+        - {title: "2022 Trophée des Champions", revision: 1354949820}
+    - label: "2023"
+      start_year: 2023
+      wikipedia_source:
+        - {title: "2023 Trophée des Champions", revision: 1377306775}
+    - label: "2024"
+      start_year: 2024
+      wikipedia_source:
+        - {title: "2024 Trophée des Champions", revision: 1385009895}
+    - label: "2025"
+      start_year: 2025
+      wikipedia_source:
+        - {title: "2025 Trophée des Champions", revision: 1388502242}
+
 - name: UEFA Champions League
   team_kind: CLUB
   scope: CONTINENTAL
