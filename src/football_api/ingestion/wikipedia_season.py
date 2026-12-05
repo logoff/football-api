@@ -98,6 +98,18 @@ def round_label(page_suffix: str, heading: tuple[str, ...]) -> str:
     return " / ".join(p[:1].upper() + p[1:] for p in parts)
 
 
+# Headings a super cup article puts above its final's box, which name no stage
+# (european-super-cups-from-wikipedia D2).
+_SUPER_CUP_DETAILS = {"match", "match details", "details"}
+
+
+def super_cup_label(label: str) -> str:
+    """A super cup box's round label without the details headings; `Final` when nothing is left:
+    `Match / Details` → `Final`, `Semi-finals` stays."""
+    parts = [p for p in label.split(" / ") if p and p.lower() not in _SUPER_CUP_DETAILS]
+    return " / ".join(parts) or "Final"
+
+
 def _parsed(box: MatchBox, line_no: int, label: str, home: str, away: str) -> ParsedMatch:
     assert box.day is not None
     if box.score is None:  # a walkover or withdrawal: no match result (design D4)
@@ -115,11 +127,14 @@ def seeded_qids(teams: list[TeamSeed]) -> dict[str, str]:
     return out | {t.wikidata: t.wikidata for t in teams if t.wikidata}
 
 
-async def read_season(src: SeasonSource, store: RevisionStore, seeded: dict[str, str]) -> WikipediaSeason:
+async def read_season(
+    src: SeasonSource, store: RevisionStore, seeded: dict[str, str], *, super_cup: bool = False
+) -> WikipediaSeason:
     """The season's matches from its pinned revisions, each box once, in page order (D3).
 
     Fails on a box without a date, a heading that names no stage, or a club article without a QID.
-    A QID no team is seeded with is left to sync, which fails the season naming the club.
+    A QID no team is seeded with is left to sync, which fails the season naming the club. In a
+    `super_cup`, a box whose headings name no stage is the final (european-super-cups-from-wikipedia D2).
     """
     pins = src.wikipedia_source
     assert pins, f"{src.label} has no Wikipedia pins"
@@ -173,7 +188,7 @@ async def read_season(src: SeasonSource, store: RevisionStore, seeded: dict[str,
         where = f"{pin.title} (revision {pin.revision})"
         if box.day is None:
             raise WikipediaSourceError(f"{where}: {box.home} v {box.away} has no date")
-        label = box.heading[0]
+        label = super_cup_label(box.heading[0]) if super_cup else box.heading[0]
         try:
             normalize_stage(label)
         except ValueError:
@@ -325,8 +340,8 @@ class WikipediaSeasons:
     store: RevisionStore
     seeded: dict[str, str]
 
-    async def read(self, src: SeasonSource, *, grids: bool = False) -> WikipediaSeason:
+    async def read(self, src: SeasonSource, *, grids: bool = False, super_cup: bool = False) -> WikipediaSeason:
         """The season from its match boxes, or with `grids` (a league) from its results grids."""
         if grids:
             return await read_grid_season(src, self.store, self.seeded)
-        return await read_season(src, self.store, self.seeded)
+        return await read_season(src, self.store, self.seeded, super_cup=super_cup)

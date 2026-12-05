@@ -3549,6 +3549,221 @@
       tz: Europe/Berlin
       wikipedia: "2024–25 UEFA Conference League"
 
+- name: UEFA Super Cup
+  team_kind: CLUB
+  scope: CONTINENTAL
+  format: SUPER_CUP
+  wikidata: Q484028
+  standings:
+    # One tie a season, so no table is ever computed; the era only gives every season rules.
+    - from: 1973
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+  # The European Super Cup until 1994: every official edition, 1973 to 2025 (not played in 1974, 1981
+  # and 1985), from the match boxes of English Wikipedia's edition articles, pinned by revision
+  # (european-super-cups-from-wikipedia). 1972, which UEFA does not recognise, is left out.
+  seasons:
+    - label: "1973"
+      start_year: 1973
+      wikipedia_source:
+        - {title: "1973 European Super Cup", revision: 1354620864}
+    - label: "1975"
+      start_year: 1975
+      wikipedia_source:
+        - {title: "1975 European Super Cup", revision: 1349847802}
+    - label: "1976"
+      start_year: 1976
+      wikipedia_source:
+        - {title: "1976 European Super Cup", revision: 1376879010}
+    - label: "1977"
+      start_year: 1977
+      wikipedia_source:
+        - {title: "1977 European Super Cup", revision: 1384137115}
+    - label: "1978"
+      start_year: 1978
+      wikipedia_source:
+        - {title: "1978 European Super Cup", revision: 1353865228}
+    - label: "1979"
+      start_year: 1979
+      wikipedia_source:
+        - {title: "1979 European Super Cup", revision: 1349847806}
+    - label: "1980"
+      start_year: 1980
+      wikipedia_source:
+        - {title: "1980 European Super Cup", revision: 1349847812}
+    - label: "1982"
+      start_year: 1982
+      wikipedia_source:
+        - {title: "1982 European Super Cup", revision: 1380550107}
+    - label: "1983"
+      start_year: 1983
+      wikipedia_source:
+        - {title: "1983 European Super Cup", revision: 1349847818}
+    - label: "1984"
+      start_year: 1984
+      wikipedia_source:
+        - {title: "1984 European Super Cup", revision: 1373534944}
+    - label: "1986"
+      start_year: 1986
+      wikipedia_source:
+        - {title: "1986 European Super Cup", revision: 1386978662}
+    - label: "1987"
+      start_year: 1987
+      wikipedia_source:
+        - {title: "1987 European Super Cup", revision: 1388683074}
+    - label: "1988"
+      start_year: 1988
+      wikipedia_source:
+        - {title: "1988 European Super Cup", revision: 1379711346}
+    - label: "1989"
+      start_year: 1989
+      wikipedia_source:
+        - {title: "1989 European Super Cup", revision: 1349847845}
+    - label: "1990"
+      start_year: 1990
+      wikipedia_source:
+        - {title: "1990 European Super Cup", revision: 1376900347}
+    - label: "1991"
+      start_year: 1991
+      wikipedia_source:
+        - {title: "1991 European Super Cup", revision: 1386979219}
+    - label: "1992"
+      start_year: 1992
+      wikipedia_source:
+        - {title: "1992 European Super Cup", revision: 1376824304}
+    - label: "1993"
+      start_year: 1993
+      wikipedia_source:
+        - {title: "1993 European Super Cup", revision: 1367950566}
+    - label: "1994"
+      start_year: 1994
+      wikipedia_source:
+        - {title: "1994 European Super Cup", revision: 1367361507}
+    - label: "1995"
+      start_year: 1995
+      wikipedia_source:
+        - {title: "1995 UEFA Super Cup", revision: 1374038401}
+    - label: "1996"
+      start_year: 1996
+      wikipedia_source:
+        - {title: "1996 UEFA Super Cup", revision: 1349847848}
+    - label: "1997"
+      start_year: 1997
+      wikipedia_source:
+        - {title: "1997 UEFA Super Cup", revision: 1349847867}
+    - label: "1998"
+      start_year: 1998
+      wikipedia_source:
+        - {title: "1998 UEFA Super Cup", revision: 1374345571}
+    - label: "1999"
+      start_year: 1999
+      wikipedia_source:
+        - {title: "1999 UEFA Super Cup", revision: 1367743085}
+    - label: "2000"
+      start_year: 2000
+      wikipedia_source:
+        - {title: "2000 UEFA Super Cup", revision: 1372817619}
+    - label: "2001"
+      start_year: 2001
+      wikipedia_source:
+        - {title: "2001 UEFA Super Cup", revision: 1389560683}
+    - label: "2002"
+      start_year: 2002
+      wikipedia_source:
+        - {title: "2002 UEFA Super Cup", revision: 1355124722}
+    - label: "2003"
+      start_year: 2003
+      wikipedia_source:
+        - {title: "2003 UEFA Super Cup", revision: 1366316140}
+    - label: "2004"
+      start_year: 2004
+      wikipedia_source:
+        - {title: "2004 UEFA Super Cup", revision: 1353459762}
+    - label: "2005"
+      start_year: 2005
+      wikipedia_source:
+        - {title: "2005 UEFA Super Cup", revision: 1380191728}
+    - label: "2006"
+      start_year: 2006
+      wikipedia_source:
+        - {title: "2006 UEFA Super Cup", revision: 1349847881}
+    - label: "2007"
+      start_year: 2007
+      wikipedia_source:
+        - {title: "2007 UEFA Super Cup", revision: 1349847884}
+    - label: "2008"
+      start_year: 2008
+      wikipedia_source:
+        - {title: "2008 UEFA Super Cup", revision: 1349847885}
+    - label: "2009"
+      start_year: 2009
+      wikipedia_source:
+        - {title: "2009 UEFA Super Cup", revision: 1349847889}
+    - label: "2010"
+      start_year: 2010
+      wikipedia_source:
+        - {title: "2010 UEFA Super Cup", revision: 1349847894}
+    - label: "2011"
+      start_year: 2011
+      wikipedia_source:
+        - {title: "2011 UEFA Super Cup", revision: 1349847896}
+    - label: "2012"
+      start_year: 2012
+      wikipedia_source:
+        - {title: "2012 UEFA Super Cup", revision: 1349847899}
+    - label: "2013"
+      start_year: 2013
+      wikipedia_source:
+        - {title: "2013 UEFA Super Cup", revision: 1361893679}
+    - label: "2014"
+      start_year: 2014
+      wikipedia_source:
+        - {title: "2014 UEFA Super Cup", revision: 1374732180}
+    - label: "2015"
+      start_year: 2015
+      wikipedia_source:
+        - {title: "2015 UEFA Super Cup", revision: 1376277986}
+    - label: "2016"
+      start_year: 2016
+      wikipedia_source:
+        - {title: "2016 UEFA Super Cup", revision: 1383808927}
+    - label: "2017"
+      start_year: 2017
+      wikipedia_source:
+        - {title: "2017 UEFA Super Cup", revision: 1375035463}
+    - label: "2018"
+      start_year: 2018
+      wikipedia_source:
+        - {title: "2018 UEFA Super Cup", revision: 1385348209}
+    - label: "2019"
+      start_year: 2019
+      wikipedia_source:
+        - {title: "2019 UEFA Super Cup", revision: 1384575534}
+    - label: "2020"
+      start_year: 2020
+      wikipedia_source:
+        - {title: "2020 UEFA Super Cup", revision: 1370722781}
+    - label: "2021"
+      start_year: 2021
+      wikipedia_source:
+        - {title: "2021 UEFA Super Cup", revision: 1368164691}
+    - label: "2022"
+      start_year: 2022
+      wikipedia_source:
+        - {title: "2022 UEFA Super Cup", revision: 1376656459}
+    - label: "2023"
+      start_year: 2023
+      wikipedia_source:
+        - {title: "2023 UEFA Super Cup", revision: 1377311372}
+    - label: "2024"
+      start_year: 2024
+      wikipedia_source:
+        - {title: "2024 UEFA Super Cup", revision: 1387526236}
+    - label: "2025"
+      start_year: 2025
+      wikipedia_source:
+        - {title: "2025 UEFA Super Cup", revision: 1369177162}
+
 - name: CONMEBOL Copa Libertadores
   team_kind: CLUB
   scope: CONTINENTAL
