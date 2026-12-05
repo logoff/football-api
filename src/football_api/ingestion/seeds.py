@@ -35,10 +35,24 @@ Criterion = Literal[
 
 
 class Bonus(_Seed):
-    """Extra points for a win by `margin` goals or more (historic-top-flights-from-wikipedia D4)."""
+    """Extra points for a win by `margin` goals or more, or for scoring `goals` or more whatever the
+    result (historic-top-flights-from-wikipedia D4)."""
 
-    margin: int = Field(ge=2)
+    margin: int | None = Field(default=None, ge=2)
+    goals: int | None = Field(default=None, ge=1)
     points: int = Field(ge=1)
+
+    @model_validator(mode="after")
+    def _one_rule(self) -> "Bonus":
+        if (self.margin is None) == (self.goals is None):
+            raise ValueError("a bonus needs exactly one of `margin` or `goals`")
+        return self
+
+    def earned(self, goals_for: int, goals_against: int) -> int:
+        if self.margin is not None:
+            return self.points if goals_for - goals_against >= self.margin else 0
+        assert self.goals is not None
+        return self.points if goals_for >= self.goals else 0
 
 
 class Points(_Seed):
@@ -47,9 +61,13 @@ class Points(_Seed):
     loss: int = 0
     bonus: Bonus | None = None
 
-    def for_win(self, goals_for: int, goals_against: int) -> int:
-        bonus = self.bonus.points if self.bonus and goals_for - goals_against >= self.bonus.margin else 0
-        return self.win + bonus
+    def for_result(self, goals_for: int, goals_against: int, *, won: bool | None = None) -> int:
+        """Points for one match: `won` settles it when the score doesn't (a winner by penalties or
+        an awarded match), otherwise the score decides. Any bonus is added."""
+        if won is None:
+            won = goals_for > goals_against if goals_for != goals_against else None
+        base = self.draw if won is None else self.win if won else self.loss
+        return base + (self.bonus.earned(goals_for, goals_against) if self.bonus else 0)
 
 
 class StandingsEra(_Seed):
