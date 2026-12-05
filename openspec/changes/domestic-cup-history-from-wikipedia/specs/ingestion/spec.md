@@ -34,7 +34,7 @@ A table row SHALL be dropped when a match box of the same round has the same hom
 
 ### Requirement: Kept rounds and the bracket check
 
-A season with `wikipedia_from` SHALL keep only that round and the later ones. The reader SHALL check that, from that round to the final, each round's ties (distinct pairs of clubs) number exactly as many as the round's clubs that play the next round, leaving out a third-place match, and SHALL fail the season, naming the round and both counts, when they don't.
+A season with `wikipedia_from` SHALL keep only that round and the later ones. Clubs of the rounds it drops SHALL NOT need a QID. The reader SHALL check that, from that round to the final, each round's ties (distinct pairs of clubs) number exactly as many as the round's clubs that play the next round, leaving out a third-place match, and SHALL fail the season, naming the round and both counts, when they don't.
 
 #### Scenario: A missing tie
 

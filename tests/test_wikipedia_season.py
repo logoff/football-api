@@ -904,3 +904,13 @@ async def test_a_missing_tie_fails_the_bracket(tmp_path: Path) -> None:
     store = RevisionStore(tmp_path, FakeWikipedia({(FA_CUP, 100): html}, CUP_QIDS))
     with pytest.raises(WikipediaSourceError, match="First round has 2 ties but 1 of its clubs play Final"):
         await read_season(cup_season(wikipedia_tables=True, wikipedia_from="First round"), store, {})
+
+
+async def test_clubs_of_dropped_rounds_need_no_qid(tmp_path: Path) -> None:
+    """A round before `wikipedia_from` isn't kept, so its clubs aren't resolved."""
+    html = CUP_HTML.replace(club("Beta F.C."), club("Nowhere F.C."), 1)  # first round only
+    store = RevisionStore(tmp_path, FakeWikipedia({(FA_CUP, 100): html}, CUP_QIDS))
+    kept = await read_season(cup_season(wikipedia_tables=True, wikipedia_from="Semi-finals"), store, {})
+    assert {m.round_label for m in kept.matches} == {"Semi-finals", "Final"}
+    with pytest.raises(WikipediaSourceError, match="'Nowhere F.C.' has no Wikidata QID"):
+        await read_season(cup_season(wikipedia_tables=True, wikipedia_from="First round"), store, {})
