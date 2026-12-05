@@ -243,6 +243,7 @@ async def read_season(
     clubs: dict[str, str] = {}
     from_boxes: dict[tuple[str, str, str], list[int]] = {}  # (label, home, away) → the boxes' indexes in `matches`
     seen_rows: set[tuple[object, ...]] = set()
+    first = round_key(cup_label(src.wikipedia_from)) if src.wikipedia_from is not None else None
     items = [(box, pin_of[(box.day, box.home, box.away)], False) for box in boxes] + [(r, pin, True) for r, pin in rows]
     for line_no, (box, pin, row) in enumerate(items, 1):
         where = f"{pin.title} (revision {pin.revision})"
@@ -255,6 +256,8 @@ async def read_season(
             normalize_stage(label)
         except ValueError:
             raise WikipediaSourceError(f"{where}: heading {label!r} names no stage ({box.home} v {box.away})") from None
+        if first is not None and round_key(label) < first:  # a round the season doesn't keep: its clubs don't matter
+            continue
         sides: list[str] = []
         for title in (box.home, box.away):
             if title not in qid_of:
@@ -282,8 +285,6 @@ async def read_season(
         listed = ", ".join(f"{home} v {away} on {day}" for day, home, away in sorted(abandoned))
         raise WikipediaSourceError(f"{main}: `wikipedia_abandoned` lists {listed}, which no box holds")
     if src.wikipedia_from is not None:  # the rounds kept, and their bracket (domestic-cup-history-from-wikipedia D4)
-        first = round_key(cup_label(src.wikipedia_from))
-        matches = [m for m in matches if round_key(m.round_label) >= first]
         if not matches:
             raise WikipediaSourceError(f"{main}: no matches from {src.wikipedia_from!r} on")
         check_bracket(matches, main)

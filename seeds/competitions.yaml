@@ -3671,8 +3671,780 @@
   scope: DOMESTIC
   format: CUP
   wikidata: Q483794
-  # Every season openfootball/espana has (2020-21 onwards), from the preliminary round.
+  # 1903 to 2019-20 (the Copa del Generalísimo 1939-1976) from English Wikipedia's match boxes and results
+  # tables, each season from the earliest round its bracket is complete (domestic-cup-history-from-wikipedia);
+  # then every season openfootball/espana has (2020-21 onwards), from the preliminary round.
   seasons:
+    - label: "1904"
+      start_year: 1904
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1904 Copa del Rey", revision: 1376653612}
+        - {title: "1904 Copa del Rey Final", revision: 1327909028}
+        - {title: "1904 Copa del Rey final", revision: 1327909028}
+    - label: "1905"
+      start_year: 1905
+      wikipedia_tables: true
+      wikipedia_from: "Round of 32"
+      wikipedia_source:
+        - {title: "1905 Copa del Rey", revision: 1376653777}
+        - {title: "1905 Copa del Rey Final", revision: 1327908969}
+        - {title: "1905 Copa del Rey final", revision: 1327908969}
+    - label: "1906"
+      start_year: 1906
+      wikipedia_tables: true
+      wikipedia_from: "Round of 32"
+      wikipedia_source:
+        - {title: "1906 Copa del Rey", revision: 1373534831}
+        - {title: "1906 Copa del Rey Final", revision: 1327908992}
+        - {title: "1906 Copa del Rey final", revision: 1327908992}
+    - label: "1907"
+      start_year: 1907
+      wikipedia_tables: true
+      wikipedia_from: "Round of 32"
+      wikipedia_source:
+        - {title: "1907 Copa del Rey", revision: 1342859930}
+        - {title: "1907 Copa del Rey Final", revision: 1375793214}
+        - {title: "1907 Copa del Rey final", revision: 1375793214}
+    - label: "1908"
+      start_year: 1908
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1908 Copa del Rey", revision: 1366599872}
+        - {title: "1908 Copa del Rey Final", revision: 1386365559}
+        - {title: "1908 Copa del Rey final", revision: 1386365559}
+    - label: "1909"
+      start_year: 1909
+      wikipedia_tables: true
+      wikipedia_from: "Final"
+      wikipedia_source:
+        - {title: "1909 Copa del Rey", revision: 1361080656}
+        - {title: "1909 Copa del Rey Final", revision: 1375793217}
+        - {title: "1909 Copa del Rey final", revision: 1375793217}
+    - label: "1911"
+      start_year: 1911
+      wikipedia_tables: true
+      wikipedia_from: "Final"
+      wikipedia_source:
+        - {title: "1911 Copa del Rey", revision: 1378521958}
+        - {title: "1911 Copa del Rey Final", revision: 1373203484}
+        - {title: "1911 Copa del Rey final", revision: 1373203484}
+    - label: "1912"
+      start_year: 1912
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1912 Copa del Rey", revision: 1371412315}
+        - {title: "1912 Copa del Rey Final", revision: 1376754594}
+        - {title: "1912 Copa del Rey final", revision: 1376754594}
+    - label: "1914"
+      start_year: 1914
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1914 Copa del Rey", revision: 1366587725}
+        - {title: "1914 Copa del Rey Final", revision: 1327909642}
+        - {title: "1914 Copa del Rey final", revision: 1327909642}
+    - label: "1915"
+      start_year: 1915
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1915 Copa del Rey", revision: 1366587704}
+        - {title: "1915 Copa del Rey Final", revision: 1345337230}
+        - {title: "1915 Copa del Rey final", revision: 1345337230}
+    - label: "1916"
+      start_year: 1916
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1916 Copa del Rey", revision: 1366587662}
+        - {title: "1916 Copa del Rey Final", revision: 1380829067}
+        - {title: "1916 Copa del Rey final", revision: 1380829067}
+    - label: "1917"
+      start_year: 1917
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1917 Copa del Rey", revision: 1366587575}
+        - {title: "1917 Copa del Rey Final", revision: 1335628560}
+        - {title: "1917 Copa del Rey final", revision: 1335628560}
+    - label: "1918"
+      start_year: 1918
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1918 Copa del Rey", revision: 1373534859}
+        - {title: "1918 Copa del Rey Final", revision: 1375793242}
+        - {title: "1918 Copa del Rey final", revision: 1375793242}
+    - label: "1919"
+      start_year: 1919
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1919 Copa del Rey", revision: 1366588159}
+        - {title: "1919 Copa del Rey Final", revision: 1375793249}
+        - {title: "1919 Copa del Rey final", revision: 1375793249}
+    - label: "1920"
+      start_year: 1920
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1920 Copa del Rey", revision: 1366588343}
+        - {title: "1920 Copa del Rey Final", revision: 1373203638}
+        - {title: "1920 Copa del Rey final", revision: 1373203638}
+    - label: "1921"
+      start_year: 1921
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1921 Copa del Rey", revision: 1366588504}
+        - {title: "1921 Copa del Rey Final", revision: 1373276669}
+        - {title: "1921 Copa del Rey final", revision: 1373276669}
+    - label: "1922"
+      start_year: 1922
+      wikipedia_tables: true
+      wikipedia_from: "Semi-finals"
+      wikipedia_source:
+        - {title: "1922 Copa del Rey", revision: 1366588759}
+        - {title: "1922 Copa del Rey Final", revision: 1369981428}
+        - {title: "1922 Copa del Rey final", revision: 1369981428}
+    - label: "1923"
+      start_year: 1923
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1923 Copa del Rey", revision: 1366588842}
+        - {title: "1923 Copa del Rey Final", revision: 1335628561}
+        - {title: "1923 Copa del Rey final", revision: 1335628561}
+    - label: "1924"
+      start_year: 1924
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1924 Copa del Rey", revision: 1383076156}
+        - {title: "1924 Copa del Rey Final", revision: 1356347487}
+        - {title: "1924 Copa del Rey final", revision: 1356347487}
+    - label: "1925"
+      start_year: 1925
+      wikipedia_tables: true
+      wikipedia_from: "Round of 32"
+      wikipedia_source:
+        - {title: "1925 Copa del Rey", revision: 1383076041}
+        - {title: "1925 Copa del Rey Final", revision: 1371422120}
+        - {title: "1925 Copa del Rey final", revision: 1371422120}
+    - label: "1926"
+      start_year: 1926
+      wikipedia_tables: true
+      wikipedia_from: "Round of 32"
+      wikipedia_source:
+        - {title: "1926 Copa del Rey", revision: 1376554242}
+        - {title: "1926 Copa del Rey Final", revision: 1373836680}
+        - {title: "1926 Copa del Rey final", revision: 1373836680}
+    - label: "1927"
+      start_year: 1927
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1927 Copa del Rey", revision: 1376556737}
+        - {title: "1927 Copa del Rey Final", revision: 1365009355}
+        - {title: "1927 Copa del Rey final", revision: 1365009355}
+    - label: "1928"
+      start_year: 1928
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1928 Copa del Rey", revision: 1376554434}
+        - {title: "1928 Copa del Rey Final", revision: 1327910246}
+        - {title: "1928 Copa del Rey final", revision: 1327910246}
+    - label: 1928-29
+      start_year: 1928
+      wikipedia_tables: true
+      wikipedia_from: "Round of 16"
+      wikipedia_source:
+        - {title: "1928–29 Copa del Rey", revision: 1383075934}
+    - label: "1930"
+      start_year: 1930
+      wikipedia_tables: true
+      wikipedia_from: "Quarter-finals"
+      wikipedia_source:
+        - {title: "1930 Copa del Rey", revision: 1377320788}
+        - {title: "1930 Copa del Rey Final", revision: 1383045279}
+        - {title: "1930 Copa del Rey final", revision: 1383045279}
+    - label: "1931"
+      start_year: 1931
+      wikipedia_tables: true
+      wikipedia_from: "Round of 16"
+      wikipedia_source:
+        - {title: "1931 Copa del Rey", revision: 1383075897}
+        - {title: "1931 Copa del Rey Final", revision: 1375793228}
+        - {title: "1931 Copa del Rey final", revision: 1375793228}
+    - label: "1932"
+      start_year: 1932
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1932 Copa del Presidente de la República", revision: 1383227161}
+        - {title: "1932 Copa del Presidente de la República final", revision: 1383235391}
+    - label: "1933"
+      start_year: 1933
+      wikipedia_tables: true
+      wikipedia_from: "Round of 16"
+      wikipedia_source:
+        - {title: "1933 Copa del Presidente de la República", revision: 1377321078}
+        - {title: "1933 Copa del Presidente de la República Final", revision: 1335628568}
+        - {title: "1933 Copa del Presidente de la República final", revision: 1335628568}
+    - label: "1934"
+      start_year: 1934
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1934 Copa del Presidente de la República", revision: 1376528336}
+        - {title: "1934 Copa del Presidente de la República final", revision: 1371443871}
+    - label: "1935"
+      start_year: 1935
+      wikipedia_tables: true
+      wikipedia_from: "Sixth round"
+      wikipedia_source:
+        - {title: "1935 Copa del Presidente de la República", revision: 1383075686}
+        - {title: "1935 Copa del Presidente de la República Final", revision: 1375793235}
+        - {title: "1935 Copa del Presidente de la República final", revision: 1375793235}
+    - label: "1936"
+      start_year: 1936
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1936 Copa del Presidente de la República", revision: 1376543467}
+        - {title: "1936 Copa del Presidente de la República Final", revision: 1371443962}
+        - {title: "1936 Copa del Presidente de la República final", revision: 1371443962}
+    - label: "1937"
+      start_year: 1937
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1937 Copa de la España Libre", revision: 1375640539}
+    - label: "1939"
+      start_year: 1939
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      rounds: {"Round of 12": "First round"}
+      wikipedia_source:
+        - {title: "1939 Copa del Generalísimo", revision: 1383075574}
+        - {title: "1939 Copa del Generalísimo Final", revision: 1335628548}
+        - {title: "1939 Copa del Generalísimo final", revision: 1335628548}
+    - label: "1941"
+      start_year: 1941
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1941 Copa del Generalísimo", revision: 1376382082}
+        - {title: "1941 Copa del Generalísimo Final", revision: 1376472511}
+        - {title: "1941 Copa del Generalísimo final", revision: 1376472511}
+    - label: "1942"
+      start_year: 1942
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1942 Copa del Generalísimo", revision: 1372662603}
+        - {title: "1942 Copa del Generalísimo Final", revision: 1375793141}
+        - {title: "1942 Copa del Generalísimo final", revision: 1375793141}
+    - label: "1943"
+      start_year: 1943
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1943 Copa del Generalísimo", revision: 1342869922}
+        - {title: "1943 Copa del Generalísimo Final", revision: 1375793137}
+        - {title: "1943 Copa del Generalísimo final", revision: 1375793137}
+    - label: "1944"
+      start_year: 1944
+      wikipedia_tables: true
+      wikipedia_from: "Fifth round"
+      wikipedia_source:
+        - {title: "1944 Copa del Generalísimo", revision: 1344582195}
+        - {title: "1944 Copa del Generalísimo Final", revision: 1335628549}
+        - {title: "1944 Copa del Generalísimo final", revision: 1335628549}
+    - label: 1944-45
+      start_year: 1944
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1944–45 Copa del Generalísimo", revision: 1344583937}
+    - label: "1946"
+      start_year: 1946
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1946 Copa del Generalísimo", revision: 1347781032}
+        - {title: "1946 Copa del Generalísimo Final", revision: 1335628552}
+        - {title: "1946 Copa del Generalísimo final", revision: 1335628552}
+    - label: "1947"
+      start_year: 1947
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1947 Copa del Generalísimo", revision: 1344586700}
+        - {title: "1947 Copa del Generalísimo Final", revision: 1327915358}
+        - {title: "1947 Copa del Generalísimo final", revision: 1327915358}
+    - label: 1947-48
+      start_year: 1947
+      wikipedia_tables: true
+      wikipedia_from: "Sixth round"
+      wikipedia_source:
+        - {title: "1947–48 Copa del Generalísimo", revision: 1344589010}
+    - label: 1948-49
+      start_year: 1948
+      wikipedia_tables: true
+      wikipedia_from: "Fifth round"
+      wikipedia_source:
+        - {title: "1948–49 Copa del Generalísimo", revision: 1367005482}
+    - label: 1949-50
+      start_year: 1949
+      wikipedia_tables: true
+      wikipedia_from: "Semi-finals"
+      wikipedia_qids: {"Valencia": Q10333}
+      wikipedia_source:
+        - {title: "1949–50 Copa del Generalísimo", revision: 1372662687}
+    - label: "1951"
+      start_year: 1951
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1951 Copa del Generalísimo", revision: 1344597040}
+        - {title: "1951 Copa del Generalísimo Final", revision: 1375793310}
+        - {title: "1951 Copa del Generalísimo final", revision: 1375793310}
+    - label: "1952"
+      start_year: 1952
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1952 Copa del Generalísimo", revision: 1337917842}
+        - {title: "1952 Copa del Generalísimo Final", revision: 1375793303}
+        - {title: "1952 Copa del Generalísimo final", revision: 1375793303}
+    - label: 1952-53
+      start_year: 1952
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1952–53 Copa del Generalísimo", revision: 1344599992}
+    - label: "1954"
+      start_year: 1954
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1954 Copa del Generalísimo", revision: 1344601980}
+        - {title: "1954 Copa del Generalísimo Final", revision: 1375793159}
+        - {title: "1954 Copa del Generalísimo final", revision: 1375793159}
+    - label: "1955"
+      start_year: 1955
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1955 Copa del Generalísimo", revision: 1344603158}
+        - {title: "1955 Copa del Generalísimo Final", revision: 1376395932}
+        - {title: "1955 Copa del Generalísimo final", revision: 1376395932}
+    - label: "1956"
+      start_year: 1956
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1956 Copa del Generalísimo", revision: 1344604169}
+        - {title: "1956 Copa del Generalísimo Final", revision: 1375793166}
+        - {title: "1956 Copa del Generalísimo final", revision: 1375793166}
+    - label: "1957"
+      start_year: 1957
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1957 Copa del Generalísimo", revision: 1344605659}
+        - {title: "1957 Copa del Generalísimo Final", revision: 1373291038}
+        - {title: "1957 Copa del Generalísimo final", revision: 1373291038}
+    - label: "1958"
+      start_year: 1958
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1958 Copa del Generalísimo", revision: 1342870874}
+        - {title: "1958 Copa del Generalísimo Final", revision: 1375793173}
+        - {title: "1958 Copa del Generalísimo final", revision: 1375793173}
+    - label: 1958-59
+      start_year: 1958
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      wikipedia_source:
+        - {title: "1958–59 Copa del Generalísimo", revision: 1351937612}
+    - label: 1959-60
+      start_year: 1959
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      wikipedia_source:
+        - {title: "1959–60 Copa del Generalísimo", revision: 1351937657}
+    - label: 1960-61
+      start_year: 1960
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1960–61 Copa del Generalísimo", revision: 1351937682}
+    - label: 1961-62
+      start_year: 1961
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1961–62 Copa del Generalísimo", revision: 1351942521}
+    - label: 1962-63
+      start_year: 1962
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      wikipedia_source:
+        - {title: "1962–63 Copa del Generalísimo", revision: 1351942587}
+    - label: 1963-64
+      start_year: 1963
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1963–64 Copa del Generalísimo", revision: 1351942630}
+    - label: 1964-65
+      start_year: 1964
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1964–65 Copa del Generalísimo", revision: 1372672728}
+    - label: 1965-66
+      start_year: 1965
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1965–66 Copa del Generalísimo", revision: 1351942733}
+    - label: 1966-67
+      start_year: 1966
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1966–67 Copa del Generalísimo", revision: 1351942984}
+    - label: 1967-68
+      start_year: 1967
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1967–68 Copa del Generalísimo", revision: 1351943731}
+    - label: "1969"
+      start_year: 1969
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1969 Copa del Generalísimo", revision: 1351943281}
+        - {title: "1969 Copa del Generalísimo Final", revision: 1375793200}
+        - {title: "1969 Copa del Generalísimo final", revision: 1375793200}
+    - label: 1969-70
+      start_year: 1969
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1969–70 Copa del Generalísimo", revision: 1372672756}
+    - label: 1970-71
+      start_year: 1970
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "1970–71 Copa del Generalísimo", revision: 1354011314}
+    - label: 1971-72
+      start_year: 1971
+      wikipedia_tables: true
+      wikipedia_from: "Fifth round"
+      wikipedia_source:
+        - {title: "1971–72 Copa del Generalísimo", revision: 1351942922}
+    - label: 1972-73
+      start_year: 1972
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1972–73 Copa del Generalísimo", revision: 1351942949}
+    - label: 1973-74
+      start_year: 1973
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "1973–74 Copa del Generalísimo", revision: 1351943481}
+    - label: 1974-75
+      start_year: 1974
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "1974–75 Copa del Generalísimo", revision: 1351944670}
+    - label: 1975-76
+      start_year: 1975
+      wikipedia_tables: true
+      wikipedia_from: "Fifth round"
+      wikipedia_source:
+        - {title: "1975–76 Copa del Generalísimo", revision: 1361388549}
+    - label: 1976-77
+      start_year: 1976
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "1976–77 Copa del Rey", revision: 1351943337}
+    - label: 1977-78
+      start_year: 1977
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "1977–78 Copa del Rey", revision: 1351943121}
+    - label: 1978-79
+      start_year: 1978
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "1978–79 Copa del Rey", revision: 1354011292}
+    - label: 1979-80
+      start_year: 1979
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1979–80 Copa del Rey", revision: 1372672747}
+    - label: 1980-81
+      start_year: 1980
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1980–81 Copa del Rey", revision: 1351943338}
+    - label: 1981-82
+      start_year: 1981
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1981–82 Copa del Rey", revision: 1351943392}
+    - label: 1982-83
+      start_year: 1982
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1982–83 Copa del Rey", revision: 1359118918}
+    - label: 1983-84
+      start_year: 1983
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1983–84 Copa del Rey", revision: 1374996827}
+    - label: 1984-85
+      start_year: 1984
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1984–85 Copa del Rey", revision: 1372672752}
+    - label: 1985-86
+      start_year: 1985
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1985–86 Copa del Rey", revision: 1275546198}
+    - label: 1986-87
+      start_year: 1986
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1986–87 Copa del Rey", revision: 1372599999}
+    - label: 1987-88
+      start_year: 1987
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "1987–88 Copa del Rey", revision: 1359118903}
+    - label: 1988-89
+      start_year: 1988
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "1988–89 Copa del Rey", revision: 1369463157}
+    - label: 1989-90
+      start_year: 1989
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      wikipedia_source:
+        - {title: "1989–90 Copa del Rey", revision: 1371450959}
+    - label: 1990-91
+      start_year: 1990
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1990–91 Copa del Rey", revision: 1293721570}
+    - label: 1991-92
+      start_year: 1991
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1991–92 Copa del Rey", revision: 1295832091}
+    - label: 1992-93
+      start_year: 1992
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "1992–93 Copa del Rey", revision: 1275546635}
+    - label: 1993-94
+      start_year: 1993
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1993–94 Copa del Rey", revision: 1366602293}
+    - label: 1994-95
+      start_year: 1994
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1994–95 Copa del Rey", revision: 1275546773}
+    - label: 1995-96
+      start_year: 1995
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1995–96 Copa del Rey", revision: 1337922797}
+    - label: 1996-97
+      start_year: 1996
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1996–97 Copa del Rey", revision: 1355650961}
+    - label: 1997-98
+      start_year: 1997
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1997–98 Copa del Rey", revision: 1343142479}
+    - label: 1998-99
+      start_year: 1998
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1998–99 Copa del Rey", revision: 1373698907}
+    - label: 1999-00
+      start_year: 1999
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      wikipedia_source:
+        - {title: "1999–2000 Copa del Rey", revision: 1373896574}
+    - label: 2000-01
+      start_year: 2000
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2000–01 Copa del Rey", revision: 1275547309}
+    - label: 2001-02
+      start_year: 2001
+      wikipedia_tables: true
+      wikipedia_from: "Round of 16"
+      rounds: {"Round of 64": "First round"}
+      wikipedia_source:
+        - {title: "2001–02 Copa del Rey", revision: 1375536509}
+    - label: 2002-03
+      start_year: 2002
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      rounds: {"Round of 64": "First round"}
+      wikipedia_source:
+        - {title: "2002–03 Copa del Rey", revision: 1343142471}
+    - label: 2003-04
+      start_year: 2003
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2003–04 Copa del Rey", revision: 1372818422}
+    - label: 2004-05
+      start_year: 2004
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      wikipedia_source:
+        - {title: "2004–05 Copa del Rey", revision: 1320161765}
+    - label: 2005-06
+      start_year: 2005
+      wikipedia_tables: true
+      wikipedia_from: "First round"
+      wikipedia_source:
+        - {title: "2005–06 Copa del Rey", revision: 1324788620}
+    - label: 2006-07
+      start_year: 2006
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2006–07 Copa del Rey", revision: 1333123482}
+    - label: 2007-08
+      start_year: 2007
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2007–08 Copa del Rey", revision: 1233434799}
+    - label: 2008-09
+      start_year: 2008
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "2008–09 Copa del Rey", revision: 1326519622}
+    - label: 2009-10
+      start_year: 2009
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "2009–10 Copa del Rey", revision: 1324881982}
+    - label: 2010-11
+      start_year: 2010
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "2010–11 Copa del Rey", revision: 1329295504}
+    - label: 2011-12
+      start_year: 2011
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "2011–12 Copa del Rey", revision: 1380906050}
+    - label: 2012-13
+      start_year: 2012
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "2012–13 Copa del Rey", revision: 1371285995}
+    - label: 2013-14
+      start_year: 2013
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "2013–14 Copa del Rey", revision: 1384430726}
+    - label: 2014-15
+      start_year: 2014
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "2014–15 Copa del Rey", revision: 1376277110}
+    - label: 2015-16
+      start_year: 2015
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "2015–16 Copa del Rey", revision: 1376278295}
+    - label: 2016-17
+      start_year: 2016
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "2016–17 Copa del Rey", revision: 1376278592}
+    - label: 2017-18
+      start_year: 2017
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "2017–18 Copa del Rey", revision: 1376278873}
+    - label: 2018-19
+      start_year: 2018
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "2018–19 Copa del Rey", revision: 1376279249}
+    - label: 2019-20
+      start_year: 2019
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2019–20 Copa del Rey", revision: 1375253270}
     - label: 2020-21
       start_year: 2020
       file: espana/2020-21/cup.txt
