@@ -11,7 +11,7 @@
 
 ## 3. Spain
 
-- [ ] 3.1 Copa del Rey 1903 to 2019-20. New clubs. README. PR.
+- [x] 3.1 Copa del Rey 1903 to 2019-20. New clubs. README. PR.
 
 ## 4. Germany
 

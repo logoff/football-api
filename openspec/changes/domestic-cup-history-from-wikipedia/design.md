@@ -42,7 +42,7 @@ A match can appear twice, once in a table and once in a box (a final in both). A
 
 `wikipedia_from: <round>` keeps that round and every later one, by stage order, and drops earlier ones, such as a first round the article lists only in part. The reader then walks from the kept round to the final. For each round, the number of its ties (distinct pairs) must equal the number of its clubs that appear in the next round. A third-place match is skipped. A failure names the round and the counts.
 
-This detects a missing tie in any round after the first kept one, and teams in the wrong round. It can't detect a missing first-round tie whose winner also lacks a match in the next round. That would take two adjacent gaps.
+Rounds before the kept one are dropped before their clubs are resolved, so an early round of amateur clubs without an English article doesn't block a season. This detects a missing tie in any round after the first kept one, and teams in the wrong round. It can't detect a missing first-round tie whose winner also lacks a match in the next round. That would take two adjacent gaps.
 
 ### 5. Cup round labels
 

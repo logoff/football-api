@@ -371,12 +371,27 @@
   openfootball:
     - "AD Ceuta FC"
 
+- name: "AD Ceuta (1956)"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q290841
+
+- name: "AD Ferroviaria"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q431421
+
 - name: "AD Llerenense"
   kind: CLUB
   country: "ES"
   wikidata: Q111952592
   openfootball:
     - "AD Llerenense"
+
+- name: "AD Lobón"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q104878307
 
 - name: "AD San Juan"
   kind: CLUB
@@ -432,6 +447,16 @@
   kind: CLUB
   country: "NL"
   wikidata: Q24904
+
+- name: "AE Prat"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2701803
+
+- name: "AEC Manlleu"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2362460
 
 - name: "AEK Athens"
   kind: CLUB
@@ -499,6 +524,11 @@
   wikidata: Q48851
   openfootball:
     - "AFC Wimbledon"
+
+- name: "AgD Ceuta"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q514679
 
 - name: "Aigles d'Or de Mana"
   kind: CLUB
@@ -676,6 +706,11 @@
   openfootball:
     - "Alianza FC (COL)"
 
+- name: "Alicante"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q527487
+
 - name: "Alki Larnaca"
   kind: CLUB
   country: "CY"
@@ -742,6 +777,11 @@
   wikidata: Q20706646
   # The club of 1905, dissolved 2010. Wikipedia's 1992-93 table links the later US Ancona 1905.
   reference_wikidata: [Q108749828]
+
+- name: "Andorra CF"
+  kind: CLUB
+  country: "AD"
+  wikidata: Q2253360
 
 - name: "Andover"
   kind: CLUB
@@ -843,6 +883,11 @@
   openfootball:
     - "Arenas de Getxo"
 
+- name: "Arenas SD Zaragoza"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q111953979
+
 - name: "Argentina"
   kind: NATIONAL
   country: "AR"
@@ -910,6 +955,11 @@
   wikidata: Q699286
   openfootball:
     - "Arras Football"
+
+- name: "Arroyo CP"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2654963
 
 - name: "Arsenal"
   kind: CLUB
@@ -1272,12 +1322,22 @@
   # 1939-40 to 1946-47 as Atlético Aviación, whose article Wikidata ties to Aviación Nacional.
   reference_wikidata: [Q16549751]
 
+- name: "Atlético Madrileño"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q780539
+
 - name: "Atlético Mancha Real"
   kind: CLUB
   country: "ES"
   wikidata: Q4816985
   openfootball:
     - "Atlético Mancha Real"
+
+- name: "Atlético Marbella"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q613222
 
 - name: "Atlético Nacional"
   kind: CLUB
@@ -1293,6 +1353,11 @@
   wikidata: Q80722063
   openfootball:
     - "Atlético Palmaflor (BOL)"
+
+- name: "Atlético Porcuna"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q92468043
 
 - name: "Atlético Saguntino"
   kind: CLUB
@@ -1603,6 +1668,11 @@
   openfootball:
     - "Benevento Calcio"
 
+- name: "Benidorm"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2423014
+
 - name: "Benin"
   kind: NATIONAL
   country: "BJ"
@@ -1710,6 +1780,11 @@
   wikidata: Q2662902
   openfootball:
     - "Bishop's Stortford"
+
+- name: "Bizcaya"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q3320657
 
 - name: "BK Häcken"
   kind: CLUB
@@ -2555,6 +2630,16 @@
   openfootball:
     - "Carshalton Athletic"
 
+- name: "Cartagena"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q858716
+
+- name: "Cartagena FC"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q845831
+
 - name: "Casale"
   kind: CLUB
   country: "IT"
@@ -2584,11 +2669,26 @@
   openfootball:
     - "Calcio Catania"
 
+- name: "Caudal Deportivo"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q864963
+
 - name: "Cazaux Olympique"
   kind: CLUB
   country: "FR"
   openfootball:
     - "Cazaux Olympique"
+
+- name: "CB Ramón y Cajal"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q107395005
+
+- name: "CD Abarán"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q55590579
 
 - name: "CD Alcoyano"
   kind: CLUB
@@ -2681,12 +2781,32 @@
   openfootball:
     - "CD Azuaga"
 
+- name: "CD Barquereño"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q5773643
+
+- name: "CD Basconia"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q727093
+
 - name: "CD Baztán"
   kind: CLUB
   country: "ES"
   wikidata: Q20016782
   openfootball:
     - "CD Baztán"
+
+- name: "CD Becerril"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q5010042
+
+- name: "CD Binéfar"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q3571594
 
 - name: "CD Blooming"
   kind: CLUB
@@ -2766,6 +2886,11 @@
   openfootball:
     - "CD Colegios Diocesanos"
 
+- name: "CD Colonia Moscardó"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q643014
+
 - name: "CD Condal"
   kind: CLUB
   country: "ES"
@@ -2827,6 +2952,11 @@
   openfootball:
     - "CD El Ejido 2012"
 
+- name: "CD El Álamo"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q5010075
+
 - name: "CD Eldense"
   kind: CLUB
   country: "ES"
@@ -2855,6 +2985,11 @@
   openfootball:
     - "Deportivo Guadalajara (MEX)"
     - "Guadalajara (MEX)"
+
+- name: "CD Guecho"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q1648756
 
 - name: "CD Guijuelo"
   kind: CLUB
@@ -2913,6 +3048,11 @@
     - "CD Iquique (CHI)"
     - "Deportes Iquique (CHI)"
 
+- name: "CD Izarra"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2722081
+
 - name: "CD Jorge Wilstermann"
   kind: CLUB
   country: "BO"
@@ -2927,12 +3067,27 @@
   openfootball:
     - "CD l'Alcora"
 
+- name: "CD Lagun Onak"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q856098
+
 - name: "CD Laguna"
   kind: CLUB
   country: "ES"
   wikidata: Q5773882
   openfootball:
     - "CD Laguna"
+
+- name: "CD Lalín"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2616352
+
+- name: "CD Laudio"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q513225
 
 - name: "CD Lealtad"
   kind: CLUB
@@ -2947,6 +3102,16 @@
   wikidata: Q856119
   openfootball:
     - "CD Leganés"
+
+- name: "CD Linares"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q856107
+
+- name: "CD Logroño"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q222589
 
 - name: "CD Logroñés"
   kind: CLUB
@@ -3022,6 +3187,11 @@
   wikidata: Q124518
   # Dissolved 1992; Málaga CF is a different club.
 
+- name: "CD Móstoles"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q731425
+
 - name: "CD Móstoles URJC"
   kind: CLUB
   country: "ES"
@@ -3034,6 +3204,26 @@
   country: "PT"
   wikidata: Q216459
 
+- name: "CD Nacional de Madrid"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q765400
+
+- name: "CD Olímpic de Xàtiva"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2629592
+
+- name: "CD Ourense"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q856137
+
+- name: "CD Palencia"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q17461005
+
 - name: "CD Palestino"
   kind: CLUB
   country: "CL"
@@ -3041,6 +3231,21 @@
   openfootball:
     - "CD Palestino (CHI)"
     - "Palestino (CHI)"
+
+- name: "CD Pedroñeras"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q94808780
+
+- name: "CD Peña Azagresa"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q5010114
+
+- name: "CD Pontellas"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q20541571
 
 - name: "CD Pradejón"
   kind: CLUB
@@ -3063,12 +3268,22 @@
   openfootball:
     - "CD Rincón"
 
+- name: "CD San Fernando"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q856140
+
 - name: "CD San José"
   kind: CLUB
   country: "BO"
   wikidata: Q127904
   openfootball:
     - "Club San José (BOL)"
+
+- name: "CD San Roque"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q5010133
 
 - name: "CD San Roque de Lepe"
   kind: CLUB
@@ -3119,6 +3334,11 @@
   openfootball:
     - "CD Teruel"
 
+- name: "CD Toledo"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q856179
+
 - name: "CD Tolima"
   kind: CLUB
   country: "CO"
@@ -3126,6 +3346,16 @@
   openfootball:
     - "CD Tolima (COL)"
     - "Deportes Tolima (COL)"
+
+- name: "CD Torrevieja"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2601806
+
+- name: "CD Tropezón"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2518580
 
 - name: "CD Tudelano"
   kind: CLUB
@@ -3154,6 +3384,11 @@
   wikidata: Q13048787
   openfootball:
     - "CD Utrillas"
+
+- name: "CD Valdepeñas"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q60786132
 
 - name: "CD Valle de Egüés"
   kind: CLUB
@@ -3216,12 +3451,22 @@
   openfootball:
     - "CE Andratx"
 
+- name: "CE Constància"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q269156
+
 - name: "CE Europa"
   kind: CLUB
   country: "ES"
   wikidata: Q856024
   openfootball:
     - "CE Europa"
+
+- name: "CE Júpiter"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q856211
 
 - name: "CE L'Hospitalet"
   kind: CLUB
@@ -3292,12 +3537,32 @@
   openfootball:
     - "Ceuta 6 de Junio"
 
+- name: "Ceuta Sport"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q6130808
+
+- name: "CF Atlético Ciudad"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q3487562
+
+- name: "CF Badalona"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q856280
+
 - name: "CF Badalona Futur"
   kind: CLUB
   country: "ES"
   wikidata: Q2504228
   openfootball:
     - "CF Badalona Futur"
+
+- name: "CF Calella"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q11914287
 
 - name: "CF Estrela da Amadora"
   kind: CLUB
@@ -3315,6 +3580,16 @@
   wikidata: Q108708
   openfootball:
     - "CF Fuenlabrada"
+
+- name: "CF Gimnástico Alcázar"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q5010936
+
+- name: "CF Illueca"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q13048793
 
 - name: "CF Intercity"
   kind: CLUB
@@ -3336,6 +3611,11 @@
   wikidata: Q4889929
   openfootball:
     - "CF La Nucía"
+
+- name: "CF Lorca Deportiva"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q18126658
 
 - name: "CF Montañesa"
   kind: CLUB
@@ -3650,6 +3930,11 @@
   openfootball:
     - "Ciudad de Lucena"
 
+- name: "Ciudad de Murcia"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q1195376
+
 - name: "Civil Service"
   kind: CLUB
   country: "GB-ENG"
@@ -3793,6 +4078,11 @@
     - "Club Cerro Porteño (PAR)"
     - "Cerro Porteño (PAR)"
 
+- name: "Club Ciclista de San Sebastián"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q5136174
+
 - name: "Club Deportivo Badajoz"
   kind: CLUB
   country: "ES"
@@ -3873,6 +4163,11 @@
     - "CD Universidad Católica (CHI)"
     - "Universidad Católica (CHI)"
 
+- name: "Club Español de Madrid"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2180347
+
 - name: "Club Français"
   kind: CLUB
   country: "FR"
@@ -3929,6 +4224,11 @@
   openfootball:
     - "Club Nacional de Football (URU)"
     - "Nacional (URU)"
+
+- name: "Club Natación Alicante"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q5774418
 
 - name: "Club Necaxa"
   kind: CLUB
@@ -4079,6 +4379,11 @@
   openfootball:
     - "Comerciantes Unidos (PER)"
 
+- name: "Comillas"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q96611750
+
 - name: "Como 1907"
   kind: CLUB
   country: "IT"
@@ -4194,6 +4499,11 @@
   country: "GB-ENG"
   wikidata: Q16837952
 
+- name: "CP Almería"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q4891402
+
 - name: "CP Cacereño"
   kind: CLUB
   country: "ES"
@@ -4219,6 +4529,11 @@
   kind: CLUB
   country: "ES"
   wikidata: Q856416
+
+- name: "CP Villarrobledo"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q847206
 
 - name: "CR Flamengo"
   kind: CLUB
@@ -5116,6 +5431,11 @@
   country: "LT"
   wikidata: Q192376
 
+- name: "El Palmar"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q55610647
+
 - name: "El Salvador"
   kind: NATIONAL
   country: "SV"
@@ -5737,6 +6057,11 @@
   openfootball:
     - "FC Espaly"
 
+- name: "FC Espanya de Barcelona"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q636457
+
 - name: "FC Fief-Gesté"
   kind: CLUB
   country: "FR"
@@ -6061,6 +6386,11 @@
   kind: CLUB
   country: "UA"
   wikidata: Q128390
+
+- name: "FC Palafrugell"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q139449
 
 - name: "FC Paços de Ferreira"
   kind: CLUB
@@ -7088,6 +7418,11 @@
   openfootball:
     - "Getafe CF"
 
+- name: "Getafe Deportivo"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q572393
+
 - name: "GFA Rumilly-Vallières"
   kind: CLUB
   country: "FR"
@@ -7240,6 +7575,11 @@
   country: "GB-ENG"
   wikidata: Q5587433
 
+- name: "Granada 74"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q918051
+
 - name: "Granada CF"
   kind: CLUB
   country: "ES"
@@ -7349,6 +7689,11 @@
   wikidata: Q128049
   openfootball:
     - "CD Guabirá (BOL)"
+
+- name: "Guadix"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q5887022
 
 - name: "Guaireña"
   kind: CLUB
@@ -7901,6 +8246,11 @@
   openfootball:
     - "Huracán Melilla"
 
+- name: "Huracán Valencia"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q1124892
+
 - name: "Hutnik Kraków"
   kind: CLUB
   country: "PL"
@@ -7998,6 +8348,11 @@
   kind: CLUB
   country: "FI"
   wikidata: Q2608062
+
+- name: "Imperio"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q5914457
 
 - name: "Independiente del Valle"
   kind: CLUB
@@ -8182,6 +8537,11 @@
   openfootball:
     - "Jeonbuk Motors (KOR)"
 
+- name: "Jerez"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q5623365
+
 - name: "Jeunesse Esch"
   kind: CLUB
   country: "LU"
@@ -8257,6 +8617,11 @@
   wikidata: Q24185083
   openfootball:
     - "Juventud Torremolinos"
+
+- name: "Juventud Unión Montañesa"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q134429277
 
 - name: "Juventus"
   kind: CLUB
@@ -8775,6 +9140,11 @@
   openfootball:
     - "Vendée Les Herbiers"
 
+- name: "Levante"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q753394
+
 - name: "Levante UD"
   kind: CLUB
   country: "ES"
@@ -8860,6 +9230,11 @@
   kind: CLUB
   country: "FR"
   wikidata: Q1387308
+
+- name: "Linares"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q914378
 
 - name: "Linares Deportivo"
   kind: CLUB
@@ -9017,6 +9392,11 @@
   kind: CLUB
   country: "IT"
   wikidata: Q298333
+
+- name: "Lucena"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q947226
 
 - name: "Luneville"
   kind: CLUB
@@ -9211,6 +9591,11 @@
   openfootball:
     - "Marine AFC"
 
+- name: "Marino de Luanco"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2421781
+
 - name: "Marlow"
   kind: CLUB
   country: "GB-ENG"
@@ -9240,6 +9625,11 @@
   kind: CLUB
   country: "BE"
   wikidata: Q113000
+
+- name: "Melilla"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q109727833
 
 - name: "Melilla CD"
   kind: CLUB
@@ -9555,6 +9945,11 @@
   wikidata: Q5726133
   openfootball:
     - "Mérida AD"
+
+- name: "Mérida UD"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q917025
 
 - name: "Móstoles CF"
   kind: CLUB
@@ -9891,6 +10286,11 @@
   openfootball:
     - "Novara Calcio"
 
+- name: "Novelda"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q652008
+
 - name: "Nuneaton Borough"
   kind: CLUB
   country: "GB-ENG"
@@ -10098,6 +10498,11 @@
   openfootball:
     - "Once Caldas (COL)"
 
+- name: "Onteniente"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q687297
+
 - name: "Ontiñena CF"
   kind: CLUB
   country: "ES"
@@ -10128,6 +10533,11 @@
   wikidata: Q637427
   openfootball:
     - "Orihuela CF"
+
+- name: "Orihuela Deportiva"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q650797
 
 - name: "Oswestry (1875)"
   kind: CLUB
@@ -10181,6 +10591,16 @@
   wikidata: Q17442894
   openfootball:
     - "Paphos FC (CYP)"
+
+- name: "Palamós"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q595690
+
+- name: "Palencia CF (I)"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q1228331
 
 - name: "Palermo"
   kind: CLUB
@@ -10467,6 +10887,11 @@
   openfootball:
     - "Poland"
 
+- name: "Polideportivo Ejido"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q518166
+
 - name: "Polonia Bytom"
   kind: CLUB
   country: "PL"
@@ -10668,6 +11093,16 @@
   country: "FR"
   wikidata: Q982889
 
+- name: "Racing de Madrid"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q666012
+
+- name: "Racing Langreano"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q5136283
+
 - name: "Racing Montevideo"
   kind: CLUB
   country: "UY"
@@ -10865,6 +11300,11 @@
     - "RC Strasbourg Alsace"
     - "RC Strasbourg"
 
+- name: "RCD Córdoba"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q1244017
+
 - name: "RCD Espanyol de Barcelona"
   kind: CLUB
   country: "ES"
@@ -10880,6 +11320,11 @@
   wikidata: Q8835
   openfootball:
     - "RCD Mallorca"
+
+- name: "RCD Mallorca B"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q914169
 
 - name: "RCO Agde"
   kind: CLUB
@@ -10921,6 +11366,11 @@
   country: "ES"
   wikidata: Q543446
 
+- name: "Real Fortuna Foot-ball Club"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q3325962
+
 - name: "Real Jaén"
   kind: CLUB
   country: "ES"
@@ -10940,6 +11390,11 @@
     - "Real Madrid CF (ESP)"
     - "Real Madrid (ESP)"
 
+- name: "Real Madrid Aficionados"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q1246437
+
 - name: "Real Madrid Castilla"
   kind: CLUB
   country: "ES"
@@ -10953,6 +11408,11 @@
   wikidata: Q12230
   openfootball:
     - "Real Murcia"
+
+- name: "Real Murcia Imperial"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q743240
 
 - name: "Real Oviedo"
   kind: CLUB
@@ -10977,6 +11437,11 @@
   wikidata: Q1067750
   openfootball:
     - "Real Sociedad B"
+
+- name: "Real Sociedad Gimnástica Española"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2479165
 
 - name: "Real Titánico"
   kind: CLUB
@@ -11006,6 +11471,11 @@
   openfootball:
     - "Real Valladolid"
     - "Real Valladolid CF"
+
+- name: "Real Vigo Sporting"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2428837
 
 - name: "Real Zaragoza"
   kind: CLUB
@@ -11238,12 +11708,22 @@
   openfootball:
     - "Royal Pari (BOL)"
 
+- name: "RSA Stadium de Zaragoza"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q29859817
+
 - name: "RSC Anderlecht"
   kind: CLUB
   country: "BE"
   wikidata: Q187528
   openfootball:
     - "RSC Anderlecht (BEL)"
+
+- name: "RSD Alcalá"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2420558
 
 - name: "RSV Meinerzhagen"
   kind: CLUB
@@ -11623,6 +12103,11 @@
   openfootball:
     - "Scarborough Athletic FC"
 
+- name: "SCD Durango"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q1065084
+
 - name: "Schalke 04"
   kind: CLUB
   country: "DE"
@@ -11694,12 +12179,22 @@
   openfootball:
     - "SD Ejea"
 
+- name: "SD Formentera"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q20949371
+
 - name: "SD Huesca"
   kind: CLUB
   country: "ES"
   wikidata: Q11971
   openfootball:
     - "SD Huesca"
+
+- name: "SD Indauchu"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q912844
 
 - name: "SD Laredo"
   kind: CLUB
@@ -11721,6 +12216,11 @@
   wikidata: Q847105
   openfootball:
     - "SD Logroñés"
+
+- name: "SD Noja"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2537650
 
 - name: "SD Quito"
   kind: CLUB
@@ -11818,6 +12318,11 @@
   wikidata: Q579901
   openfootball:
     - "Sestao River"
+
+- name: "Sestao Sport Club"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q1032444
 
 - name: "Sevilla"
   kind: CLUB
@@ -12948,6 +13453,11 @@
   openfootball:
     - "Tacuary (PAR)"
 
+- name: "Talavera"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2290788
+
 - name: "Tampere United"
   kind: CLUB
   country: "FI"
@@ -13104,12 +13614,22 @@
   openfootball:
     - "Togo"
 
+- name: "Tolosa"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q846966
+
 - name: "Toluca"
   kind: CLUB
   country: "MX"
   wikidata: Q670186
   openfootball:
     - "Deportivo Toluca (MEX)"
+
+- name: "Tomelloso"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q9088182
 
 - name: "Ton Pentre"
   kind: CLUB
@@ -13464,6 +13984,16 @@
   openfootball:
     - "UD Barbastro"
 
+- name: "UD Fraga"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2345557
+
+- name: "UD Gran Tarajal"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q105082055
+
 - name: "UD Guía"
   kind: CLUB
   country: "ES"
@@ -13546,6 +14076,16 @@
   openfootball:
     - "UD Poblense"
 
+- name: "UD Puertollano"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q856148
+
+- name: "UD Realejos"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q7864290
+
 - name: "UD Salamanca"
   kind: CLUB
   country: "ES"
@@ -13572,12 +14112,22 @@
   openfootball:
     - "UD Socuéllamos"
 
+- name: "UD Tamaraceite"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q21789902
+
 - name: "UD Tomares"
   kind: CLUB
   country: "ES"
   wikidata: Q105044185
   openfootball:
     - "UD Tomares"
+
+- name: "UDA Gramenet"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2220788
 
 - name: "Udinese Calcio"
   kind: CLUB
@@ -13593,6 +14143,11 @@
   wikidata: Q765016
   openfootball:
     - "UE Cornellà"
+
+- name: "UE Figueres"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q742953
 
 - name: "UE Llagostera"
   kind: CLUB
@@ -13726,6 +14281,11 @@
   openfootball:
     - "Universidad Central de Venezuela FC (VEN)"
 
+- name: "Universidad de Las Palmas"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q580953
+
 - name: "Universidad San Martín"
   kind: CLUB
   country: "PE"
@@ -13813,6 +14373,11 @@
   openfootball:
     - "Urawa Red Diamonds (JPN)"
     - "Urawa Reds (JPN)"
+
+- name: "Urraca"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q2889773
 
 - name: "Uruguay"
   kind: NATIONAL
@@ -14102,6 +14667,11 @@
     - "Valencia CF"
     - "Valencia CF (ESP)"
 
+- name: "Valencia CF Mestalla"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q918044
+
 - name: "Valenciennes"
   kind: CLUB
   country: "FR"
@@ -14333,6 +14903,11 @@
   wikidata: Q1094113
   openfootball:
     - "Villarreal CF B"
+
+- name: "Villarrubia"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q5474983
 
 - name: "Virtus Entella"
   kind: CLUB
@@ -14829,6 +15404,11 @@
   country: "GR"
   wikidata: Q750437
 
+- name: "Xerez"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q1465923
+
 - name: "Xerez CD"
   kind: CLUB
   country: "ES"
@@ -14952,6 +15532,11 @@
   openfootball:
     - "Águilas FC"
 
+- name: "Águilas CF"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q290881
+
 - name: "Águilas Doradas"
   kind: CLUB
   country: "CO"
@@ -14971,6 +15556,11 @@
   kind: CLUB
   country: "SE"
   wikidata: Q271349
+
+- name: "Écija Balompié"
+  kind: CLUB
+  country: "ES"
+  wikidata: Q273417
 
 - name: "Étoile de Matoury"
   kind: CLUB
