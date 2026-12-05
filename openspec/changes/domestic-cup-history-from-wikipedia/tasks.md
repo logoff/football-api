@@ -19,7 +19,7 @@
 
 ## 5. Italy
 
-- [ ] 5.1 Coppa Italia 1922 to 2019-20, kept from after any group stage. New clubs. README. PR.
+- [x] 5.1 Coppa Italia 1922 to 2019-20, kept from after any group stage. New clubs. README. PR.
 
 ## 6. France
 
