@@ -17,15 +17,21 @@ context: |
   aliases). External IDs live only in external_ref; no source is
   privileged.
 
-  Scope: 21 competitions. Domestic club leagues (6): every season
+  Scope: 24 competitions. Domestic club leagues (7): every season
   openfootball has, up to 2026-27 (in progress), each score verified
   against the English Wikipedia season grid: Premier League from
   1992-93, Bundesliga 2010-11, La Liga 2012-13, Serie A 2013-14, Ligue 1
   2014-15 (changes
-  verify-and-schedule-la-liga, extend-and-verify-top-leagues); La Liga
-  also 1929 to 2011-12 from Wikipedia results grids, matches without
-  dates (null kickoff_utc), unverified, known Wikipedia grid errors
-  listed in the change (la-liga-history-from-wikipedia); Segunda
+  verify-and-schedule-la-liga, extend-and-verify-top-leagues). Older
+  seasons from Wikipedia results grids, matches without dates (null
+  kickoff_utc), unverified, final tables checked once against
+  Wikipedia's with grid errors listed: La Liga 1929 to 2011-12
+  (la-liga-history-from-wikipedia); Bundesliga 1963-64 to 2009-10,
+  Serie A 1929-30 to 2012-13 (no 1943-46), Ligue 1 1932-33 to 2013-14
+  (no 1939-45), and the Football League First Division 1888-89 to
+  1991-92, its own competition (Q754839), the first five seasons from
+  openfootball's england/archive with dates
+  (historic-top-flights-from-wikipedia); Segunda
   División 2012-13 to 2024-25, complete seasons only (change
   add-segunda-division).
   Domestic cups (6): FA Cup, EFL Cup (league cup) and DFB-Pokal

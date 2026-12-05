@@ -22,31 +22,32 @@ External identifiers for a competition (Wikidata QID, Open Football file path, e
 
 In-scope competitions are:
 
-| Name                       | team_kind | scope            | format     |
-| -------------------------- | --------- | ---------------- | ---------- |
-| Premier League             | CLUB      | DOMESTIC         | LEAGUE     |
-| La Liga                    | CLUB      | DOMESTIC         | LEAGUE     |
-| Segunda División           | CLUB      | DOMESTIC         | LEAGUE     |
-| Bundesliga                 | CLUB      | DOMESTIC         | LEAGUE     |
-| Serie A                    | CLUB      | DOMESTIC         | LEAGUE     |
-| Ligue 1                    | CLUB      | DOMESTIC         | LEAGUE     |
-| FA Cup                     | CLUB      | DOMESTIC         | CUP        |
-| EFL Cup                    | CLUB      | DOMESTIC         | LEAGUE_CUP |
-| Copa del Rey               | CLUB      | DOMESTIC         | CUP        |
-| DFB-Pokal                  | CLUB      | DOMESTIC         | CUP        |
-| Coppa Italia               | CLUB      | DOMESTIC         | CUP        |
-| Coupe de France            | CLUB      | DOMESTIC         | CUP        |
-| UEFA Champions League      | CLUB      | CONTINENTAL      | TOURNAMENT |
-| UEFA Europa League         | CLUB      | CONTINENTAL      | TOURNAMENT |
-| UEFA Conference League     | CLUB      | CONTINENTAL      | TOURNAMENT |
-| UEFA Cup Winners' Cup      | CLUB      | CONTINENTAL      | TOURNAMENT |
-| CONMEBOL Copa Libertadores | CLUB      | CONTINENTAL      | TOURNAMENT |
-| CONMEBOL Copa Sudamericana | CLUB      | CONTINENTAL      | TOURNAMENT |
-| FIFA Club World Cup        | CLUB      | INTERCONTINENTAL | TOURNAMENT |
-| FIFA World Cup             | NATIONAL  | INTERCONTINENTAL | TOURNAMENT |
-| UEFA European Championship | NATIONAL  | CONTINENTAL      | TOURNAMENT |
-| CONMEBOL Copa América      | NATIONAL  | CONTINENTAL      | TOURNAMENT |
-| CAF Africa Cup of Nations  | NATIONAL  | CONTINENTAL      | TOURNAMENT |
+| Name                           | team_kind | scope            | format     |
+| ------------------------------ | --------- | ---------------- | ---------- |
+| Premier League                 | CLUB      | DOMESTIC         | LEAGUE     |
+| Football League First Division | CLUB      | DOMESTIC         | LEAGUE     |
+| La Liga                        | CLUB      | DOMESTIC         | LEAGUE     |
+| Segunda División               | CLUB      | DOMESTIC         | LEAGUE     |
+| Bundesliga                     | CLUB      | DOMESTIC         | LEAGUE     |
+| Serie A                        | CLUB      | DOMESTIC         | LEAGUE     |
+| Ligue 1                        | CLUB      | DOMESTIC         | LEAGUE     |
+| FA Cup                         | CLUB      | DOMESTIC         | CUP        |
+| EFL Cup                        | CLUB      | DOMESTIC         | LEAGUE_CUP |
+| Copa del Rey                   | CLUB      | DOMESTIC         | CUP        |
+| DFB-Pokal                      | CLUB      | DOMESTIC         | CUP        |
+| Coppa Italia                   | CLUB      | DOMESTIC         | CUP        |
+| Coupe de France                | CLUB      | DOMESTIC         | CUP        |
+| UEFA Champions League          | CLUB      | CONTINENTAL      | TOURNAMENT |
+| UEFA Europa League             | CLUB      | CONTINENTAL      | TOURNAMENT |
+| UEFA Conference League         | CLUB      | CONTINENTAL      | TOURNAMENT |
+| UEFA Cup Winners' Cup          | CLUB      | CONTINENTAL      | TOURNAMENT |
+| CONMEBOL Copa Libertadores     | CLUB      | CONTINENTAL      | TOURNAMENT |
+| CONMEBOL Copa Sudamericana     | CLUB      | CONTINENTAL      | TOURNAMENT |
+| FIFA Club World Cup            | CLUB      | INTERCONTINENTAL | TOURNAMENT |
+| FIFA World Cup                 | NATIONAL  | INTERCONTINENTAL | TOURNAMENT |
+| UEFA European Championship     | NATIONAL  | CONTINENTAL      | TOURNAMENT |
+| CONMEBOL Copa América          | NATIONAL  | CONTINENTAL      | TOURNAMENT |
+| CAF Africa Cup of Nations      | NATIONAL  | CONTINENTAL      | TOURNAMENT |
 
 #### Scenario: Listing competitions
 
@@ -83,7 +84,7 @@ The system SHALL track one or more seasons per competition. Each season has:
 - a start and end date, null for a season whose matches have no dates
 - a status: `SCHEDULED`, `IN_PROGRESS`, `COMPLETED`
 
-The seasons ingested for each competition are those listed in its seed. The five domestic leagues list every season their source provides: Premier League 1992-93, Bundesliga 2010-11, La Liga 1929 (up to 2011-12 from English Wikipedia, without match dates, see `season-sources`), Serie A 2013-14 and Ligue 1 2014-15, each up to 2026-27. Segunda División lists every season its source provides in full, 2012-13 to 2024-25. The domestic cups list every completed season their source provides in full: FA Cup, EFL Cup and DFB-Pokal 2018-19 to 2024-25, Copa del Rey and Coppa Italia 2020-21 to 2024-25, and Coupe de France 2024-25. The international competitions list every edition their source provides with a date for every match: UEFA Champions League 1955-56 to 2025-26 (the European Cup up to 1991-92; up to 2010-11 from English Wikipedia, see `season-sources`), UEFA Europa League 1971-72 to 2024-25 (the UEFA Cup up to 2008-09; up to 2019-20 from English Wikipedia), UEFA Cup Winners' Cup 1960-61 to 1998-99 (from English Wikipedia), UEFA Conference League 2021-22 to 2024-25, CONMEBOL Copa Libertadores 2012 to 2026, FIFA Club World Cup 2000 to 2025, FIFA World Cup 1930 to 2026, UEFA European Championship 1960 to 2024 (1984 and 1992 from English Wikipedia), CONMEBOL Copa América 1916 to 2024 (every edition up to 2019 from English Wikipedia, except 2011), CONMEBOL Copa Sudamericana 2012 to 2025 (2025 from English Wikipedia), and CAF Africa Cup of Nations 1957 to 2025 (from English Wikipedia). Editions in progress are included.
+The seasons ingested for each competition are those listed in its seed. The five domestic leagues list every season their source provides: Premier League 1992-93, Bundesliga 1963-64 (up to 2009-10 from English Wikipedia, without match dates, see `season-sources`), La Liga 1929 (up to 2011-12 from English Wikipedia), Serie A 1929-30 (up to 2012-13 from English Wikipedia, without 1945-46) and Ligue 1 1932-33 (Division 1 until 2001-02; up to 2013-14 from English Wikipedia, without the war years 1939-45), each up to 2026-27. The Football League First Division, the English top flight before the Premier League, lists 1888-89 to 1991-92 without the war years 1915-19 and 1939-46: up to 1892-93 from openfootball, then from English Wikipedia without match dates. Segunda División lists every season its source provides in full, 2012-13 to 2024-25. The domestic cups list every completed season their source provides in full: FA Cup, EFL Cup and DFB-Pokal 2018-19 to 2024-25, Copa del Rey and Coppa Italia 2020-21 to 2024-25, and Coupe de France 2024-25. The international competitions list every edition their source provides with a date for every match: UEFA Champions League 1955-56 to 2025-26 (the European Cup up to 1991-92; up to 2010-11 from English Wikipedia, see `season-sources`), UEFA Europa League 1971-72 to 2024-25 (the UEFA Cup up to 2008-09; up to 2019-20 from English Wikipedia), UEFA Cup Winners' Cup 1960-61 to 1998-99 (from English Wikipedia), UEFA Conference League 2021-22 to 2024-25, CONMEBOL Copa Libertadores 2012 to 2026, FIFA Club World Cup 2000 to 2025, FIFA World Cup 1930 to 2026, UEFA European Championship 1960 to 2024 (1984 and 1992 from English Wikipedia), CONMEBOL Copa América 1916 to 2024 (every edition up to 2019 from English Wikipedia, except 2011), CONMEBOL Copa Sudamericana 2012 to 2025 (2025 from English Wikipedia), and CAF Africa Cup of Nations 1957 to 2025 (from English Wikipedia). Editions in progress are included.
 
 #### Scenario: Listing seasons for a competition
 
@@ -92,9 +93,9 @@ The seasons ingested for each competition are those listed in its seed. The five
 
 #### Scenario: Several seasons of one competition
 
-- **GIVEN** the Bundesliga is seeded with the 17 seasons from 2010-11 to 2026-27
+- **GIVEN** the Bundesliga is seeded with the 64 seasons from 1963-64 to 2026-27
 - **WHEN** a client GETs `/v1/seasons?competition_id={bundesliga}` after a sync
-- **THEN** the response lists those 17 seasons, each with 306 matches
+- **THEN** the response lists those 64 seasons: 1963-64 and 1964-65 with 240 matches, 1991-92 with 380, and every other season with 306
 - **AND** 2026-27 has status `IN_PROGRESS` while it has both played and unplayed matches
 
 #### Scenario: Full history of another league
@@ -198,6 +199,19 @@ The seasons ingested for each competition are those listed in its seed. The five
 - **WHEN** a client GETs `/v1/seasons?competition_id={sudamericana}` after a sync
 - **THEN** the response lists 14 seasons, 2012 to 2025
 - **AND** the 2016 final's two legs are `CANCELLED` without a score
+
+#### Scenario: English First Division history
+
+- **GIVEN** the Football League First Division is seeded with 1888-89 to 1991-92
+- **WHEN** a client GETs `/v1/seasons?competition_id={first-division}` after a sync
+- **THEN** the response lists 93 seasons, from 1888-89 with 132 matches to 1991-92 with 462, with none from 1915-16 to 1918-19 or from 1939-40 to 1945-46
+- **AND** 1888-89 to 1892-93 have dates, and the later seasons have none
+
+#### Scenario: Division 1 with a final
+
+- **GIVEN** Ligue 1 1932-33, played in two groups of ten and a final
+- **WHEN** it is synced
+- **THEN** it has 181 matches: 90 in each group and the final, which Olympique Lillois won 4–3 against AS Cannes
 
 ### Requirement: Team catalog
 
