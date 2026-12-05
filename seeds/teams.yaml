@@ -6,6 +6,11 @@
 # form (FC, CF, …). Entries are matched to rows through their openfootball
 # spellings and Wikidata QID, so names can be edited freely.
 
+- name: "1 FC Schweinfurt 05"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q162394
+
 - name: "1. CfR Pforzheim"
   kind: CLUB
   country: "DE"
@@ -29,6 +34,11 @@
   kind: CLUB
   country: "DE"
   wikidata: Q286577
+
+- name: "1. FC Germania Egestorf/Langreder"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q1514109
 
 - name: "1. FC Heidenheim 1846"
   kind: CLUB
@@ -82,12 +92,22 @@
   openfootball:
     - "1. FC Magdeburg"
 
+- name: "1. FC Neubrandenburg 04"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q162342
+
 - name: "1. FC Nürnberg"
   kind: CLUB
   country: "DE"
   wikidata: Q15786
   openfootball:
     - "1. FC Nürnberg"
+
+- name: "1. FC Pforzheim"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q162364
 
 - name: "1. FC Phönix Lübeck"
   kind: CLUB
@@ -144,6 +164,11 @@
   wikidata: Q105254
   openfootball:
     - "1. FSV Mainz 05"
+
+- name: "1. FSV Mainz 05 II"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q16525419
 
 - name: "105th Regiment"
   kind: CLUB
@@ -731,6 +756,11 @@
   country: "GB-ENG"
   wikidata: Q4736911
 
+- name: "Altonaer FC von 1893"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q444031
+
 - name: "Altrincham"
   kind: CLUB
   country: "GB-ENG"
@@ -1203,6 +1233,16 @@
   openfootball:
     - "Astur CF"
 
+- name: "ASV Bergedorf 85"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q179060
+
+- name: "ASV Durlach"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q298116
+
 - name: "Atalanta BC"
   kind: CLUB
   country: "IT"
@@ -1499,6 +1539,11 @@
   country: "FO"
   wikidata: Q516425
 
+- name: "Bahlinger"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q176850
+
 - name: "Ballymena United"
   kind: CLUB
   country: "GB-NIR"
@@ -1617,6 +1662,11 @@
     - "Bayer Leverkusen"
     - "Bayer Leverkusen (GER)"
 
+- name: "Bayer 04 Leverkusen II"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q16536906
+
 - name: "Bedford Town"
   kind: CLUB
   country: "GB-ENG"
@@ -1685,6 +1735,11 @@
   openfootball:
     - "Bergantiños FC"
 
+- name: "Berliner AK 07"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q692704
+
 - name: "Beroe Stara Zagora"
   kind: CLUB
   country: "BG"
@@ -1708,6 +1763,11 @@
   wikidata: Q159930
   openfootball:
     - "BFC Dynamo"
+
+- name: "BFC Preussen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q666155
 
 - name: "BFC Siófok"
   kind: CLUB
@@ -1768,6 +1828,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q2965005
+
+- name: "Bischofswerdaer FV"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q318218
 
 - name: "Bishop Auckland"
   kind: CLUB
@@ -1922,6 +1987,11 @@
   kind: CLUB
   country: "TR"
   wikidata: Q891679
+
+- name: "Bonner"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q568276
 
 - name: "Bootle"
   kind: CLUB
@@ -5406,6 +5476,11 @@
   openfootball:
     - "Egypt"
 
+- name: "Eimsbütteler TV"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q468738
+
 - name: "Eintracht Braunschweig"
   kind: CLUB
   country: "DE"
@@ -5420,6 +5495,16 @@
   openfootball:
     - "Eintracht Frankfurt"
     - "Eintracht Frankfurt (GER)"
+
+- name: "Eintracht Nordhorn"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q464336
+
+- name: "Eintracht Rheine"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q885004
 
 - name: "Eisenhüttenstädter FC Stahl"
   kind: CLUB
@@ -5825,6 +5910,11 @@
   openfootball:
     - "FC Andorra"
 
+- name: "FC Anker Wismar"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q202615
+
 - name: "FC Annecy"
   kind: CLUB
   country: "FR"
@@ -5909,6 +5999,11 @@
   openfootball:
     - "BATE Borisov (BLR)"
 
+- name: "FC Bayern Hof"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q665977
+
 - name: "FC Bayern Munich"
   kind: CLUB
   country: "DE"
@@ -5918,6 +6013,11 @@
     - "FC Bayern München (GER)"
     - "Bayern München"
     - "Bayern München (GER)"
+
+- name: "FC Bayern Munich II"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q994701
 
 - name: "FC Belshina Bobruisk"
   kind: CLUB
@@ -6000,6 +6100,11 @@
   openfootball:
     - "FC Bressuire"
 
+- name: "FC Denzlingen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q836847
+
 - name: "FC des Écureuils de Mérignac-Arlac"
   kind: CLUB
   country: "FR"
@@ -6035,6 +6140,11 @@
   wikidata: Q831602
   openfootball:
     - "Eintracht Norderstedt"
+
+- name: "FC Emmendingen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q316899
 
 - name: "FC Energie Cottbus"
   kind: CLUB
@@ -6132,6 +6242,11 @@
   openfootball:
     - "FC Gütersloh"
 
+- name: "FC Gütersloh 2000"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q694464
+
 - name: "FC Halifax Town"
   kind: CLUB
   country: "GB-ENG"
@@ -6145,6 +6260,11 @@
   wikidata: Q142005
   openfootball:
     - "Hansa Rostock"
+
+- name: "FC Hennef 05"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q1387158
 
 - name: "FC Hettange Grande"
   kind: CLUB
@@ -6375,6 +6495,11 @@
   country: "UA"
   wikidata: Q2275503
 
+- name: "FC Nöttingen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q464066
+
 - name: "FC Oberneuland"
   kind: CLUB
   country: "DE"
@@ -6451,6 +6576,11 @@
   openfootball:
     - "FC Raismes"
 
+- name: "FC Remscheid"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q533609
+
 - name: "FC RFS"
   kind: CLUB
   country: "LV"
@@ -6482,6 +6612,11 @@
   openfootball:
     - "FC Rouen 1899"
 
+- name: "FC Sachsen Leipzig"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q161074
+
 - name: "FC Saint-Cyr Collonges"
   kind: CLUB
   country: "FR"
@@ -6503,6 +6638,11 @@
     - "FC Red Bull Salzburg (AUT)"
     - "FC Salzburg (AUT)"
     - "RB Salzburg (AUT)"
+
+- name: "FC Schönberg 95"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q479296
 
 - name: "FC Serquigny-Nassandres"
   kind: CLUB
@@ -6529,6 +6669,11 @@
   wikidata: Q210768
   openfootball:
     - "FC Sheriff (MDA)"
+
+- name: "FC Singen 04"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q319868
 
 - name: "FC SKA Rostov-on-Don"
   kind: CLUB
@@ -6623,6 +6768,11 @@
   kind: CLUB
   country: "RU"
   wikidata: Q2528035
+
+- name: "FC Teningen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q1387714
 
 - name: "FC Teutonia Ottensen"
   kind: CLUB
@@ -6726,6 +6876,11 @@
   kind: CLUB
   country: "UA"
   wikidata: Q274762
+
+- name: "FC Wegberg-Beeck"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q1387871
 
 - name: "FC Wettingen"
   kind: CLUB
@@ -6975,6 +7130,11 @@
   openfootball:
     - "Partizan (SRB)"
 
+- name: "FK Pirmasens"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q700053
+
 - name: "FK Pobeda"
   kind: CLUB
   country: "MK"
@@ -7203,6 +7363,11 @@
   openfootball:
     - "FSV Frankfurt"
 
+- name: "FSV Optik Rathenow"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q566165
+
 - name: "FSV Salmrohr"
   kind: CLUB
   country: "DE"
@@ -7228,6 +7393,11 @@
   kind: CLUB
   country: "DE"
   wikidata: Q316896
+
+- name: "FT Braunschweig"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q831907
 
 - name: "Fuerza Amarilla"
   kind: CLUB
@@ -7257,6 +7427,11 @@
   wikidata: Q479321
   openfootball:
     - "FV Illertissen"
+
+- name: "FV Ravensburg"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q1389938
 
 - name: "Fylkir"
   kind: CLUB
@@ -7644,6 +7819,11 @@
   openfootball:
     - "Greifswalder FC"
 
+- name: "Greifswalder SC"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q1545503
+
 - name: "Grenoble Foot 38"
   kind: CLUB
   country: "FR"
@@ -8002,6 +8182,11 @@
   country: "NL"
   wikidata: Q200321
 
+- name: "Heider SV 1925"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q566161
+
 - name: "Hekari United"
   kind: CLUB
   country: "PG"
@@ -8077,6 +8262,11 @@
   wikidata: Q102720
   openfootball:
     - "Hertha BSC"
+
+- name: "Hertha BSC II"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q920263
 
 - name: "Heybridge Swifts"
   kind: CLUB
@@ -8212,6 +8402,11 @@
   kind: CLUB
   country: "CZ"
   wikidata: Q581423
+
+- name: "HSV Barmbek-Uhlenhorst"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q566169
 
 - name: "Hucknall St Johns"
   kind: CLUB
@@ -8471,6 +8666,11 @@
   openfootball:
     - "Italy"
 
+- name: "Itzehoer SV"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q324966
+
 - name: "Ivory Coast"
   kind: NATIONAL
   country: "CI"
@@ -8667,6 +8867,11 @@
   openfootball:
     - "Karlsruher SC"
 
+- name: "Karlsruher SC II"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q18704184
+
 - name: "Kashima Antlers"
   kind: CLUB
   country: "JP"
@@ -8751,6 +8956,11 @@
   wikidata: Q157464
   openfootball:
     - "KFC Uerdingen 05"
+
+- name: "Kickers Emden"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q319167
 
 - name: "Kickers Offenbach"
   kind: CLUB
@@ -8868,6 +9078,11 @@
   wikidata: Q15822356
   openfootball:
     - "KSV Baunatal"
+
+- name: "KSV Hessen Kassel"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q819354
 
 - name: "KSV Waregem"
   kind: CLUB
@@ -9101,6 +9316,11 @@
   country: "IT"
   wikidata: Q289289
 
+- name: "Leher TS"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q1716001
+
 - name: "Leicester City"
   kind: CLUB
   country: "GB-ENG"
@@ -9201,6 +9421,11 @@
   kind: NATIONAL
   country: "LY"
   wikidata: Q276089
+
+- name: "Lichterfelder SU"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q566176
 
 - name: "Lierse SK"
   kind: CLUB
@@ -9398,6 +9623,11 @@
   country: "ES"
   wikidata: Q947226
 
+- name: "Ludwigsfelder"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q479301
+
 - name: "Luneville"
   kind: CLUB
   country: "FR"
@@ -9431,6 +9661,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q18679
+
+- name: "Lüneburger SK Hansa"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q325291
 
 - name: "Maccabi Haifa"
   kind: CLUB
@@ -10009,6 +10244,11 @@
   country: "NL"
   wikidata: Q318348
 
+- name: "Neckarsulmer SU"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q15836472
+
 - name: "Needham Market"
   kind: CLUB
   country: "GB-ENG"
@@ -10360,6 +10600,11 @@
   kind: CLUB
   country: "PL"
   wikidata: Q958856
+
+- name: "Offenburger FV"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q317679
 
 - name: "OFI Crete"
   kind: CLUB
@@ -10973,6 +11218,11 @@
   openfootball:
     - "Portuguesa SP (BRA)"
 
+- name: "Post/Süd Regensburg"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q1360909
+
 - name: "Potenza Calcio"
   kind: CLUB
   country: "IT"
@@ -11538,6 +11788,11 @@
   country: "GB-ENG"
   wikidata: Q3423791
 
+- name: "Reinickendorfer Füchse"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q656960
+
 - name: "Reipas Lahti"
   kind: CLUB
   country: "FI"
@@ -11646,6 +11901,11 @@
   wikidata: Q323504
   openfootball:
     - "Rostocker FC"
+
+- name: "Rot Weiss Ahlen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q170125
 
 - name: "Rot-Weiss Essen"
   kind: CLUB
@@ -11999,6 +12259,11 @@
     - "Sporting Braga (POR)"
     - "Sporting Clube de Braga (POR)"
 
+- name: "SC Concordia Hamburg"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q819510
+
 - name: "SC Corinthians Paulista"
   kind: CLUB
   country: "BR"
@@ -12038,6 +12303,16 @@
     - "SC Freiburg"
     - "SC Freiburg (GER)"
 
+- name: "SC Hauenstein"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q479357
+
+- name: "SC Idar-Oberstein"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q566172
+
 - name: "SC Internacional"
   kind: CLUB
   country: "BR"
@@ -12060,6 +12335,11 @@
   openfootball:
     - "SC Paderborn 07"
 
+- name: "SC Pfullendorf"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q666024
+
 - name: "SC Preußen Münster"
   kind: CLUB
   country: "DE"
@@ -12078,6 +12358,11 @@
   wikidata: Q666010
   openfootball:
     - "SC Verl"
+
+- name: "SC Victoria Hamburg"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q477694
 
 - name: "SC Wiedenbrück"
   kind: CLUB
@@ -12115,6 +12400,11 @@
   openfootball:
     - "FC Schalke 04"
     - "FC Schalke 04 (GER)"
+
+- name: "Schwarz-Weiss Essen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q655059
 
 - name: "Schwarz-Weiß Rehden"
   kind: CLUB
@@ -12340,12 +12630,37 @@
   openfootball:
     - "Sevilla Atlético"
 
+- name: "SF Hamborn 07"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q445051
+
 - name: "SFC Neuilly-sur-Marne"
   kind: CLUB
   country: "FR"
   wikidata: Q118468656
   openfootball:
     - "SFC Neuilly-sur-Marne"
+
+- name: "SG Aumund-Vegesack"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q327628
+
+- name: "SG Hoechst"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q974389
+
+- name: "SG Sonnenhof Großaspach"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q692755
+
+- name: "SG Union Solingen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q2206110
 
 - name: "SG Wattenscheid 09"
   kind: CLUB
@@ -12820,12 +13135,37 @@
   openfootball:
     - "Sport Rosario (PER)"
 
+- name: "Sportfreunde Baumberg"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q764358
+
+- name: "Sportfreunde Dorfmerkingen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q2312455
+
+- name: "Sportfreunde Eisbachtal"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q187267
+
 - name: "Sportfreunde Lotte"
   kind: CLUB
   country: "DE"
   wikidata: Q666067
   openfootball:
     - "Sportfreunde Lotte"
+
+- name: "Sportfreunde Ricklingen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q1414819
+
+- name: "Sportfreunde Siegen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q609926
 
 - name: "Sporting CP"
   kind: CLUB
@@ -12868,12 +13208,27 @@
   openfootball:
     - "Sportivo Trinidense (PAR)"
 
+- name: "SpVgg Ansbach"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q885187
+
 - name: "SpVgg Bayreuth"
   kind: CLUB
   country: "DE"
   wikidata: Q526949
   openfootball:
     - "SpVgg Bayreuth"
+
+- name: "SpVgg Beckum"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q813753
+
+- name: "SpVgg EGC Wirges"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q325223
 
 - name: "SpVgg Greuther Fürth"
   kind: CLUB
@@ -12883,12 +13238,32 @@
     - "SpVgg Greuther Fürth"
     - "SpVgg Greuther Fürth 1903"
 
+- name: "SpVgg Landshut"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q112528
+
+- name: "SpVgg Neckarelz"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q2306227
+
+- name: "SpVgg Plattling"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q2306236
+
 - name: "SpVgg Unterhaching"
   kind: CLUB
   country: "DE"
   wikidata: Q158121
   openfootball:
     - "SpVgg Unterhaching"
+
+- name: "SpVgg Weiden"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q15848066
 
 - name: "SR Brașov"
   kind: CLUB
@@ -12978,12 +13353,22 @@
   openfootball:
     - "SSV Jeddeloh II"
 
+- name: "SSV Reutlingen 05"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q819367
+
 - name: "SSV Ulm 1846 Fußball"
   kind: CLUB
   country: "DE"
   wikidata: Q14551982
   openfootball:
     - "SSV Ulm 1846"
+
+- name: "SSVg Velbert"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q566141
 
 - name: "St Albans City"
   kind: CLUB
@@ -13263,6 +13648,11 @@
   openfootball:
     - "Sutton United"
 
+- name: "SV Alemannia Waldalgesheim"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q204207
+
 - name: "SV Babelsberg 03"
   kind: CLUB
   country: "DE"
@@ -13284,12 +13674,27 @@
   openfootball:
     - "SV Drochtersen/Assel"
 
+- name: "SV Eichede"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q2208389
+
+- name: "SV Eintracht Trier 05"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q647893
+
 - name: "SV Elversberg"
   kind: CLUB
   country: "DE"
   wikidata: Q692691
   openfootball:
     - "SV 07 Elversberg"
+
+- name: "SV Falkensee-Finkenkrug"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q324990
 
 - name: "SV Linx"
   kind: CLUB
@@ -13298,12 +13703,27 @@
   openfootball:
     - "SV Linx"
 
+- name: "SV Lippstadt"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q325014
+
 - name: "SV Meppen"
   kind: CLUB
   country: "DE"
   wikidata: Q819400
   openfootball:
     - "SV Meppen"
+
+- name: "SV Morlautern"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q25303518
+
+- name: "SV Niederauerbach"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q325249
 
 - name: "SV Oberachern"
   kind: CLUB
@@ -13316,6 +13736,16 @@
   kind: CLUB
   country: "AT"
   wikidata: Q457460
+
+- name: "SV Roßbach/Wied"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q325195
+
+- name: "SV Röchling Völklingen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q520602
 
 - name: "SV Rödinghausen"
   kind: CLUB
@@ -13330,6 +13760,16 @@
   wikidata: Q639525
   openfootball:
     - "SV Sandhausen"
+
+- name: "SV Schalding-Heining"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q326960
+
+- name: "SV SCHOTT Jena"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q831921
 
 - name: "SV Stockerau"
   kind: CLUB
@@ -13350,12 +13790,22 @@
   openfootball:
     - "SV Todesfelde"
 
+- name: "SV Wacker Burghausen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q161034
+
 - name: "SV Waldhof Mannheim"
   kind: CLUB
   country: "DE"
   wikidata: Q170134
   openfootball:
     - "Waldhof Mannheim"
+
+- name: "SV Waldkirch"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q16942109
 
 - name: "SV Wehen Wiesbaden"
   kind: CLUB
@@ -13371,6 +13821,16 @@
   openfootball:
     - "SV Werder Bremen"
     - "Werder Bremen"
+
+- name: "SV Werder Bremen II"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q4107588
+
+- name: "SV Wilhelmshaven"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q1501893
 
 - name: "SV Zulte Waregem"
   kind: CLUB
@@ -13648,6 +14108,11 @@
   country: "GB-ENG"
   wikidata: Q5213308
 
+- name: "Torgelower SV Greif"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q566179
+
 - name: "Torino"
   kind: CLUB
   country: "IT"
@@ -13804,12 +14269,37 @@
   openfootball:
     - "TSG Neustrelitz"
 
+- name: "TSG Pfeddersheim"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q1826578
+
 - name: "TSV 1860 München"
   kind: CLUB
   country: "DE"
   wikidata: Q131603
   openfootball:
     - "TSV 1860 München"
+
+- name: "TSV 1860 Rosenheim"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q325265
+
+- name: "TSV Aindling"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q885174
+
+- name: "TSV Gerbrunn"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q2385107
+
+- name: "TSV Germania Windeck"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q479283
 
 - name: "TSV Havelse"
   kind: CLUB
@@ -13831,6 +14321,11 @@
   wikidata: Q16743331
   openfootball:
     - "TSV Steinbach Haiger"
+
+- name: "TSV Vestenbergsgreuth"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q884386
 
 - name: "Tunbridge Wells Rangers"
   kind: CLUB
@@ -13880,12 +14375,22 @@
   openfootball:
     - "TuS Erndtebrück"
 
+- name: "TuS Heeslingen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q836857
+
 - name: "TuS Koblenz"
   kind: CLUB
   country: "DE"
   wikidata: Q155452
   openfootball:
     - "TuS Koblenz"
+
+- name: "TuS Langerwehe"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q996473
 
 - name: "TuS Makkabi Berlin"
   kind: CLUB
@@ -14613,6 +15118,11 @@
   openfootball:
     - "USC Corte"
 
+- name: "USC Paloma"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q836832
+
 - name: "USL Dunkerque"
   kind: CLUB
   country: "FR"
@@ -14773,6 +15283,11 @@
   openfootball:
     - "VfB Eichstätt"
 
+- name: "VfB Fichte Bielefeld"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q318997
+
 - name: "VfB Germania Halberstadt"
   kind: CLUB
   country: "DE"
@@ -14787,6 +15302,16 @@
   openfootball:
     - "VfB Lübeck"
 
+- name: "VfB Oldenburg"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q826212
+
+- name: "VfB Speldorf"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q666104
+
 - name: "VfB Stuttgart"
   kind: CLUB
   country: "DE"
@@ -14795,6 +15320,16 @@
     - "VfB Stuttgart"
     - "VfB Stuttgart (GER)"
 
+- name: "VfB Stuttgart II"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q107421
+
+- name: "VFC Plauen"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q700029
+
 - name: "VfL Bochum"
   kind: CLUB
   country: "DE"
@@ -14802,6 +15337,21 @@
   openfootball:
     - "VfL Bochum 1848"
     - "VfL Bochum"
+
+- name: "VfL Halle 96"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q566239
+
+- name: "VfL Hamm/Sieg"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q15852790
+
+- name: "VfL Kirchheim/Teck"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q885182
 
 - name: "VfL Oldenburg"
   kind: CLUB
@@ -14826,12 +15376,32 @@
     - "Wolfsburg"
     - "VfL Wolfsburg (GER)"
 
+- name: "VfL Wolfsburg II"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q16645947
+
 - name: "VfR Aalen"
   kind: CLUB
   country: "DE"
   wikidata: Q692586
   openfootball:
     - "VfR Aalen"
+
+- name: "VfR Heilbronn"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q588178
+
+- name: "VfR Mannheim"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q666179
+
+- name: "VfR Neumünster"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q639506
 
 - name: "VfV 06 Hildesheim"
   kind: CLUB
@@ -14880,6 +15450,11 @@
   kind: CLUB
   country: "NO"
   wikidata: Q211177
+
+- name: "Viktoria Aschaffenburg"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q692571
 
 - name: "Viktoria Plzeň"
   kind: CLUB
@@ -15507,6 +16082,11 @@
   wikidata: Q544120
   openfootball:
     - "Zamora CF"
+
+- name: "ZFC Meuselwitz"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q136089
 
 - name: "Zimbabwe"
   kind: NATIONAL
