@@ -37,6 +37,12 @@ In-scope competitions are:
 | DFB-Pokal                      | CLUB      | DOMESTIC         | CUP        |
 | Coppa Italia                   | CLUB      | DOMESTIC         | CUP        |
 | Coupe de France                | CLUB      | DOMESTIC         | CUP        |
+| UEFA Super Cup                 | CLUB      | CONTINENTAL      | SUPER_CUP  |
+| FA Community Shield            | CLUB      | DOMESTIC         | SUPER_CUP  |
+| Supercopa de España            | CLUB      | DOMESTIC         | SUPER_CUP  |
+| DFL-Supercup                   | CLUB      | DOMESTIC         | SUPER_CUP  |
+| Supercoppa Italiana            | CLUB      | DOMESTIC         | SUPER_CUP  |
+| Trophée des Champions          | CLUB      | DOMESTIC         | SUPER_CUP  |
 | UEFA Champions League          | CLUB      | CONTINENTAL      | TOURNAMENT |
 | UEFA Europa League             | CLUB      | CONTINENTAL      | TOURNAMENT |
 | UEFA Conference League         | CLUB      | CONTINENTAL      | TOURNAMENT |
@@ -84,7 +90,7 @@ The system SHALL track one or more seasons per competition. Each season has:
 - a start and end date, null for a season whose matches have no dates
 - a status: `SCHEDULED`, `IN_PROGRESS`, `COMPLETED`
 
-The seasons ingested for each competition are those listed in its seed. The five domestic leagues list every season their source provides: Premier League 1992-93, Bundesliga 1963-64 (up to 2009-10 from English Wikipedia, without match dates, see `season-sources`), La Liga 1929 (up to 2011-12 from English Wikipedia), Serie A 1929-30 (up to 2012-13 from English Wikipedia, without 1945-46) and Ligue 1 1932-33 (Division 1 until 2001-02; up to 2013-14 from English Wikipedia, without the war years 1939-45), each up to 2026-27. The Football League First Division, the English top flight before the Premier League, lists 1888-89 to 1991-92 without the war years 1915-19 and 1939-46: up to 1892-93 from openfootball, then from English Wikipedia without match dates. Segunda División lists every season its source provides in full, 2012-13 to 2024-25. The domestic cups list every completed season their source provides in full: FA Cup, EFL Cup and DFB-Pokal 2018-19 to 2024-25, Copa del Rey and Coppa Italia 2020-21 to 2024-25, and Coupe de France 2024-25. The international competitions list every edition their source provides with a date for every match: UEFA Champions League 1955-56 to 2025-26 (the European Cup up to 1991-92; up to 2010-11 from English Wikipedia, see `season-sources`), UEFA Europa League 1971-72 to 2024-25 (the UEFA Cup up to 2008-09; up to 2019-20 from English Wikipedia), UEFA Cup Winners' Cup 1960-61 to 1998-99 (from English Wikipedia), UEFA Conference League 2021-22 to 2024-25, CONMEBOL Copa Libertadores 2012 to 2026, FIFA Club World Cup 2000 to 2025, FIFA World Cup 1930 to 2026, UEFA European Championship 1960 to 2024 (1984 and 1992 from English Wikipedia), CONMEBOL Copa América 1916 to 2024 (every edition up to 2019 from English Wikipedia, except 2011), CONMEBOL Copa Sudamericana 2012 to 2025 (2025 from English Wikipedia), and CAF Africa Cup of Nations 1957 to 2025 (from English Wikipedia). Editions in progress are included.
+The seasons ingested for each competition are those listed in its seed. The five domestic leagues list every season their source provides: Premier League 1992-93, Bundesliga 1963-64 (up to 2009-10 from English Wikipedia, without match dates, see `season-sources`), La Liga 1929 (up to 2011-12 from English Wikipedia), Serie A 1929-30 (up to 2012-13 from English Wikipedia, without 1945-46) and Ligue 1 1932-33 (Division 1 until 2001-02; up to 2013-14 from English Wikipedia, without the war years 1939-45), each up to 2026-27. The Football League First Division, the English top flight before the Premier League, lists 1888-89 to 1991-92 without the war years 1915-19 and 1939-46: up to 1892-93 from openfootball, then from English Wikipedia without match dates. Segunda División lists every season its source provides in full, 2012-13 to 2024-25. The domestic cups list every completed season their source provides in full: FA Cup, EFL Cup and DFB-Pokal 2018-19 to 2024-25, Copa del Rey and Coppa Italia 2020-21 to 2024-25, and Coupe de France 2024-25. The international competitions list every edition their source provides with a date for every match: UEFA Champions League 1955-56 to 2025-26 (the European Cup up to 1991-92; up to 2010-11 from English Wikipedia, see `season-sources`), UEFA Europa League 1971-72 to 2024-25 (the UEFA Cup up to 2008-09; up to 2019-20 from English Wikipedia), UEFA Cup Winners' Cup 1960-61 to 1998-99 (from English Wikipedia), UEFA Conference League 2021-22 to 2024-25, CONMEBOL Copa Libertadores 2012 to 2026, FIFA Club World Cup 2000 to 2025, FIFA World Cup 1930 to 2026, UEFA European Championship 1960 to 2024 (1984 and 1992 from English Wikipedia), CONMEBOL Copa América 1916 to 2024 (every edition up to 2019 from English Wikipedia, except 2011), CONMEBOL Copa Sudamericana 2012 to 2025 (2025 from English Wikipedia), and CAF Africa Cup of Nations 1957 to 2025 (from English Wikipedia). Editions in progress are included. The super cups list every official edition English Wikipedia has a match box for, each from English Wikipedia: UEFA Super Cup 1973 to 2025 (the European Super Cup up to 1994), FA Community Shield 1908 to 2025 (the FA Charity Shield up to 2001; without 1950 and 1961, which an FA XI played, and the editions without a match box), Supercopa de España 1982 to 2026, DFL-Supercup 1987 to 1996 and 2010 to 2025, Supercoppa Italiana 1988 to 2025-26, and Trophée des Champions 1995 to 2025.
 
 #### Scenario: Listing seasons for a competition
 
@@ -212,6 +218,13 @@ The seasons ingested for each competition are those listed in its seed. The five
 - **GIVEN** Ligue 1 1932-33, played in two groups of ten and a final
 - **WHEN** it is synced
 - **THEN** it has 181 matches: 90 in each group and the final, which Olympique Lillois won 4–3 against AS Cannes
+
+#### Scenario: Super cup editions
+
+- **GIVEN** the UEFA Super Cup is seeded with its editions from English Wikipedia
+- **WHEN** a client GETs `/v1/seasons?competition_id={uuid}` for it
+- **THEN** the seasons run from `1973` to `2025`, without `1974`, `1981` and `1985`, when it wasn't played
+- **AND** the `1973` season's two matches are dated January 1974, at stage `FINAL`
 
 ### Requirement: Team catalog
 
