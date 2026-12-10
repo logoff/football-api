@@ -27,4 +27,4 @@
 
 ## 7. Close
 
-- [ ] 7.1 `openspec/config.yaml` context: the cups' new ranges.
+- [x] 7.1 `openspec/config.yaml` context: the cups' new ranges.
