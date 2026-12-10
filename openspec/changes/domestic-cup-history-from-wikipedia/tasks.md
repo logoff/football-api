@@ -15,7 +15,7 @@
 
 ## 4. Germany
 
-- [ ] 4.1 DFB-Pokal 1952-53 to 2017-18, skipping the women's sections. New clubs. README. PR.
+- [x] 4.1 DFB-Pokal 1952-53 to 2017-18, skipping the women's sections. New clubs. README. PR.
 
 ## 5. Italy
 
