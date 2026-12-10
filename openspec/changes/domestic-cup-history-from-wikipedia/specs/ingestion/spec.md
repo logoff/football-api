@@ -50,7 +50,7 @@ A season with `wikipedia_from` SHALL keep only that round and the later ones. Cl
 
 ### Requirement: Cup round labels
 
-In a season with `wikipedia_tables: true`, round labels SHALL drop wrapper headings (`Results`, `Ties`, `Matches`, `Final rounds`, `Match details`, `Bracket`, `First stage`, `Final stage`, `Elimination rounds`), numbered replays (`2nd Replays`), regional parts (`Northern section`, `North-East`, `Section 1`, `Zone A`) and a trailing `proper`. They SHALL read `Sixth round` to `Tenth round` as numbered rounds and `Last 32` as `Round of 32`. Other seasons' labels SHALL be unchanged.
+In a season with `wikipedia_tables: true`, round labels SHALL drop the headings that only wrap rounds or split one (by region, section, zone or replay number) and a trailing `proper`, and SHALL read `Sixth round` to `Tenth round` and `Last 32` as numbered rounds and `Round of 32`. Design D5 lists the headings. Other seasons' labels SHALL be unchanged.
 
 #### Scenario: Proper rounds
 
