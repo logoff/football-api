@@ -4920,8 +4920,451 @@
   scope: DOMESTIC
   format: CUP
   wikidata: Q169918
-  # Every season openfootball/italy has (2020-21 onwards).
+  # 1922 to 2019-20 from English Wikipedia's match boxes and results tables, each season from the earliest
+  # round its bracket is complete, some only the final (domestic-cup-history-from-wikipedia); then every season
+  # openfootball/italy has (2020-21 onwards).
   seasons:
+    - label: "1922"
+      start_year: 1922
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "1922 Coppa Italia", revision: 1351676294}
+        - {title: "1922 Coppa Italia final", revision: 1330555054}
+    - label: 1926-27
+      start_year: 1926
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "1926–27 Coppa Italia", revision: 1382313662}
+    - label: 1935-36
+      start_year: 1935
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_skip: ["Serie C elimination rounds", "Serie B elimination round"]
+      wikipedia_source:
+        - {title: "1935–36 Coppa Italia", revision: 1351787970}
+    - label: 1936-37
+      start_year: 1936
+      wikipedia_tables: true
+      wikipedia_from: "First round"
+      wikipedia_source:
+        - {title: "1936–37 Coppa Italia", revision: 1351787984}
+    - label: 1937-38
+      start_year: 1937
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_source:
+        - {title: "1937–38 Coppa Italia", revision: 1351788007}
+    - label: 1938-39
+      start_year: 1938
+      wikipedia_tables: true
+      wikipedia_from: "Round of 16"
+      wikipedia_skip: ["Serie C elimination round", "Serie B elimination round"]
+      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_source:
+        - {title: "1938–39 Coppa Italia", revision: 1351788218}
+    - label: 1939-40
+      start_year: 1939
+      wikipedia_tables: true
+      wikipedia_from: "Quarter-finals"
+      wikipedia_skip: ["Serie C elimination round", "Serie B elimination round"]
+      wikipedia_source:
+        - {title: "1939–40 Coppa Italia", revision: 1351788227}
+    - label: 1940-41
+      start_year: 1940
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_skip: ["Serie C elimination round", "Serie B elimination round"]
+      wikipedia_source:
+        - {title: "1940–41 Coppa Italia", revision: 1351788298}
+    - label: 1941-42
+      start_year: 1941
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_skip: ["Serie B elimination round"]
+      wikipedia_source:
+        - {title: "1941–42 Coppa Italia", revision: 1351788355}
+    - label: 1942-43
+      start_year: 1942
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_skip: ["Serie B elimination round"]
+      wikipedia_source:
+        - {title: "1942–43 Coppa Italia", revision: 1371098804}
+    - label: 1958-59
+      start_year: 1958
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_source:
+        - {title: "1958–59 Coppa Italia", revision: 1351937603}
+    - label: 1959-60
+      start_year: 1959
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_source:
+        - {title: "1959–60 Coppa Italia", revision: 1351937652}
+    - label: 1960-61
+      start_year: 1960
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_source:
+        - {title: "1960–61 Coppa Italia", revision: 1351937679}
+    - label: 1961-62
+      start_year: 1961
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_source:
+        - {title: "1961–62 Coppa Italia", revision: 1351942511}
+    - label: 1962-63
+      start_year: 1962
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      wikipedia_skip: ["Intermediate round"]
+      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_source:
+        - {title: "1962–63 Coppa Italia", revision: 1351942583}
+    - label: 1963-64
+      start_year: 1963
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      wikipedia_skip: ["Intermediate round"]
+      wikipedia_source:
+        - {title: "1963–64 Coppa Italia", revision: 1351942619}
+    - label: 1964-65
+      start_year: 1964
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      wikipedia_skip: ["Intermediate round"]
+      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_source:
+        - {title: "1964–65 Coppa Italia", revision: 1351942671}
+    - label: 1965-66
+      start_year: 1965
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      wikipedia_skip: ["Intermediate round"]
+      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_source:
+        - {title: "1965–66 Coppa Italia", revision: 1351942702}
+    - label: 1966-67
+      start_year: 1966
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      wikipedia_skip: ["Intermediate round"]
+      wikipedia_source:
+        - {title: "1966–67 Coppa Italia", revision: 1351942728}
+    - label: 1968-69
+      start_year: 1968
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1968–69 Coppa Italia", revision: 1355528332}
+    - label: 1969-70
+      start_year: 1969
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1969–70 Coppa Italia", revision: 1355528303}
+    - label: 1970-71
+      start_year: 1970
+      wikipedia_tables: true
+      wikipedia_from: "Semi-finals"
+      wikipedia_source:
+        - {title: "1970–71 Coppa Italia", revision: 1364255901}
+    - label: 1971-72
+      start_year: 1971
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1971–72 Coppa Italia", revision: 1360432566}
+    - label: 1972-73
+      start_year: 1972
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1972–73 Coppa Italia", revision: 1352905303}
+    - label: 1973-74
+      start_year: 1973
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1973–74 Coppa Italia", revision: 1352908910}
+    - label: 1974-75
+      start_year: 1974
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1974–75 Coppa Italia", revision: 1352908233}
+    - label: 1975-76
+      start_year: 1975
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1975–76 Coppa Italia", revision: 1352906210}
+    - label: 1976-77
+      start_year: 1976
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1976–77 Coppa Italia", revision: 1357125364}
+    - label: 1977-78
+      start_year: 1977
+      wikipedia_tables: true
+      wikipedia_from: "Round of 32"
+      wikipedia_source:
+        - {title: "1977–78 Coppa Italia", revision: 1352907422}
+    - label: 1978-79
+      start_year: 1978
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1978–79 Coppa Italia", revision: 1356889459}
+    - label: 1979-80
+      start_year: 1979
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1979–80 Coppa Italia", revision: 1356890966}
+    - label: 1980-81
+      start_year: 1980
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1980–81 Coppa Italia", revision: 1351943339}
+    - label: 1981-82
+      start_year: 1981
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1981–82 Coppa Italia", revision: 1352904031}
+    - label: 1982-83
+      start_year: 1982
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1982–83 Coppa Italia", revision: 1351943426}
+    - label: 1983-84
+      start_year: 1983
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1983–84 Coppa Italia", revision: 1352905140}
+    - label: 1984-85
+      start_year: 1984
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1984–85 Coppa Italia", revision: 1352903647}
+    - label: 1985-86
+      start_year: 1985
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1985–86 Coppa Italia", revision: 1387933513}
+    - label: 1986-87
+      start_year: 1986
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1986–87 Coppa Italia", revision: 1352906817}
+    - label: 1987-88
+      start_year: 1987
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1987–88 Coppa Italia", revision: 1352905784}
+    - label: 1988-89
+      start_year: 1988
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1988–89 Coppa Italia", revision: 1352906854}
+    - label: 1989-90
+      start_year: 1989
+      wikipedia_tables: true
+      wikipedia_from: "Round of 32"
+      wikipedia_source:
+        - {title: "1989–90 Coppa Italia", revision: 1351943692}
+    - label: 1990-91
+      start_year: 1990
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "1990–91 Coppa Italia", revision: 1351944896}
+    - label: 1991-92
+      start_year: 1991
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "1991–92 Coppa Italia", revision: 1352903492}
+    - label: 1992-93
+      start_year: 1992
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1992–93 Coppa Italia", revision: 1352904807}
+    - label: 1993-94
+      start_year: 1993
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1993–94 Coppa Italia", revision: 1352906979}
+    - label: 1994-95
+      start_year: 1994
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1994–95 Coppa Italia", revision: 1352907035}
+    - label: 1995-96
+      start_year: 1995
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1995–96 Coppa Italia", revision: 1388253354}
+    - label: 1997-98
+      start_year: 1997
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1997–98 Coppa Italia", revision: 1352904667}
+    - label: 1998-99
+      start_year: 1998
+      wikipedia_tables: true
+      wikipedia_from: "Round of 32"
+      wikipedia_source:
+        - {title: "1998–99 Coppa Italia", revision: 1382415492}
+    - label: 1999-00
+      start_year: 1999
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "1999–2000 Coppa Italia", revision: 1351947595}
+    - label: 2000-01
+      start_year: 2000
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2000–01 Coppa Italia", revision: 1355733551}
+    - label: 2001-02
+      start_year: 2001
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2001–02 Coppa Italia", revision: 1350536155}
+    - label: 2002-03
+      start_year: 2002
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2002–03 Coppa Italia", revision: 1350541452}
+    - label: 2003-04
+      start_year: 2003
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2003–04 Coppa Italia", revision: 1350544432}
+    - label: 2004-05
+      start_year: 2004
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2004–05 Coppa Italia", revision: 1351944377}
+    - label: 2005-06
+      start_year: 2005
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "2005–06 Coppa Italia", revision: 1294990865}
+    - label: 2006-07
+      start_year: 2006
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2006–07 Coppa Italia", revision: 1343993153}
+    - label: 2007-08
+      start_year: 2007
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2007–08 Coppa Italia", revision: 1350550587}
+    - label: 2008-09
+      start_year: 2008
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2008–09 Coppa Italia", revision: 1353270379}
+    - label: 2009-10
+      start_year: 2009
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2009–10 Coppa Italia", revision: 1389344682}
+    - label: 2010-11
+      start_year: 2010
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2010–11 Coppa Italia", revision: 1384885730}
+    - label: 2011-12
+      start_year: 2011
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      wikipedia_source:
+        - {title: "2011–12 Coppa Italia", revision: 1385103498}
+    - label: 2012-13
+      start_year: 2012
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2012–13 Coppa Italia", revision: 1384760504}
+    - label: 2013-14
+      start_year: 2013
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2013–14 Coppa Italia", revision: 1385536152}
+    - label: 2014-15
+      start_year: 2014
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2014–15 Coppa Italia", revision: 1384886441}
+    - label: 2015-16
+      start_year: 2015
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2015–16 Coppa Italia", revision: 1372970200}
+    - label: 2016-17
+      start_year: 2016
+      wikipedia_tables: true
+      wikipedia_from: "Second round"
+      wikipedia_source:
+        - {title: "2016–17 Coppa Italia", revision: 1329873909}
+    - label: 2017-18
+      start_year: 2017
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2017–18 Coppa Italia", revision: 1384830013}
+    - label: 2018-19
+      start_year: 2018
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2018–19 Coppa Italia", revision: 1385538994}
+    - label: 2019-20
+      start_year: 2019
+      wikipedia_tables: true
+      wikipedia_from: "Preliminary round"
+      wikipedia_source:
+        - {title: "2019–20 Coppa Italia", revision: 1383809776}
     - label: 2020-21
       start_year: 2020
       file: italy/2020-21/cup.txt
