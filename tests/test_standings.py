@@ -4,6 +4,7 @@ import uuid
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from pydantic import ValidationError
 
 from football_api.domain.enums import Stage
 from football_api.ingestion.seeds import Criterion, Points, StandingsEra
@@ -60,6 +61,22 @@ def test_bonus_point_for_a_win_by_three_goals() -> None:
     results = [m(A, B, "3-0"), m(A, C, "2-1"), m(B, C, "4-1"), m(C, B, "1-1")]
     rows = {r.team: r for r in rank([A, B, C], results, Rules(era), name=NAMES.__getitem__)}
     assert (rows[A].points, rows[B].points, rows[C].points) == (5, 4, 1)  # 3+2, 3+1, 1
+
+
+def test_bonus_point_for_scoring_three_goals() -> None:
+    """Division 1 1973-74: a point for scoring three or more, whatever the result."""
+    points = Points.model_validate({"win": 2, "draw": 1, "bonus": {"goals": 3, "points": 1}})
+    era = StandingsEra.model_validate({"from": 1973, "points": points, "tiebreakers": ["h2h_points"]})
+    results = [m(A, B, "3-0"), m(B, C, "3-3"), m(C, A, "4-3")]
+    rows = {r.team: r for r in rank([A, B, C], results, Rules(era), name=NAMES.__getitem__)}
+    assert (rows[A].points, rows[B].points, rows[C].points) == (4, 2, 5)  # 2+1 and 0+1, 0 and 1+1, 1+1 and 2+1
+
+
+def test_a_bonus_needs_one_rule() -> None:
+    with pytest.raises(ValidationError):
+        Points.model_validate({"win": 2, "draw": 1, "bonus": {"points": 1}})
+    with pytest.raises(ValidationError):
+        Points.model_validate({"win": 2, "draw": 1, "bonus": {"margin": 3, "goals": 3, "points": 1}})
 
 
 def test_bonus_counts_in_head_to_head_points() -> None:

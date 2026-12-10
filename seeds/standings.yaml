@@ -316,6 +316,12 @@ adjustments:
 
   # --- Ligue 1 (Q13394) ----------------------------------------------------------------------
   - competition: Q13394
+    season: "2012-13"
+    team: Q270051 # AC Ajaccio
+    points: -2
+    reason: "LFP disciplinary committee (9 August 2012), for incidents at a 2011-12 league match against Lyon; Wikipedia's final table carries both points"
+    source: https://en.wikipedia.org/wiki/2012%E2%80%9313_Ligue_1
+  - competition: Q13394
     season: "2021-22"
     team: Q704 # Olympique Lyonnais
     points: -1

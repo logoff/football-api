@@ -23,7 +23,7 @@
 
 ## 5. Division 1 / Ligue 1 1932-33 to 2013-14
 
-- [ ] 5.1 Seasons (1932-33 with its final), clubs, eras (including the 1973-76 bonus point) and the table check. README. PR.
+- [x] 5.1 Seasons (1932-33 with its final), clubs, eras (including the 1973-76 bonus point) and the table check. README. PR.
 
 ## 6. Close
 

@@ -228,20 +228,11 @@ def rank(
             row.played += 1
             row.goals_for += gf
             row.goals_against += ga
-            if m.winner is not None:
-                won = m.winner == team
-                row.won += won
-                row.lost += not won
-                row.points += points.for_win(gf, ga) if won else points.loss
-            elif gf > ga:
-                row.won += 1
-                row.points += points.for_win(gf, ga)
-            elif gf == ga:
-                row.drawn += 1
-                row.points += points.draw
-            else:
-                row.lost += 1
-                row.points += points.loss
+            won = (m.winner == team) if m.winner is not None else (gf > ga if gf != ga else None)
+            row.won += won is True
+            row.drawn += won is None
+            row.lost += won is False
+            row.points += points.for_result(gf, ga, won=won)
     for team, delta in (adjustments or {}).items():
         if team in rows:
             rows[team].adjustment += delta
@@ -358,10 +349,8 @@ def _mini_metric(ctx: _Context, what: str, team: TeamId, mini: list[TableMatch])
         assert m.home_score is not None and m.away_score is not None
         home = m.home == team
         gf, ga = (m.home_score, m.away_score) if home else (m.away_score, m.home_score)
-        if what == "points" and m.winner is not None:
-            total += points.for_win(gf, ga) if m.winner == team else points.loss
-        elif what == "points":
-            total += points.for_win(gf, ga) if gf > ga else points.draw if gf == ga else points.loss
+        if what == "points":
+            total += points.for_result(gf, ga, won=None if m.winner is None else m.winner == team)
         elif what == "goal_difference":
             total += gf - ga
         elif what == "goals_for":
