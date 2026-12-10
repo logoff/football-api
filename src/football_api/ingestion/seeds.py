@@ -92,7 +92,9 @@ class WikipediaPin(_Seed):
 
 _OPENFOOTBALL_FIELDS = ("file", "tz", "json_file", "events", "squads")
 # Options of a Wikipedia season.
-WIKIPEDIA_OPTIONS = ("wikipedia_grids", "wikipedia_boxes", "wikipedia_skip", "wikipedia_qids", "wikipedia_abandoned")
+WIKIPEDIA_OPTIONS = (
+    "wikipedia_grids", "wikipedia_boxes", "wikipedia_skip", "wikipedia_qids", "wikipedia_abandoned", "wikipedia_tables", "wikipedia_from",
+)
 # Season options left out of the season fingerprint while unset, so adding one doesn't change every season's.
 OPTIONAL_FIELDS = (*WIKIPEDIA_OPTIONS, "rounds")
 
@@ -163,6 +165,17 @@ class SeasonSource(_Seed):
         default=None,
         min_length=1,
         description="Matches of a Wikipedia season that were abandoned and replayed (euro-and-copa-america-from-wikipedia D4)",
+    )
+
+    wikipedia_tables: bool | None = Field(
+        default=None,
+        description="Also read the results tables of a cup season's pages, besides its match boxes "
+        "(domestic-cup-history-from-wikipedia D1, D2)",
+    )
+    wikipedia_from: str | None = Field(
+        default=None,
+        description="The earliest round a Wikipedia cup season keeps; the bracket is checked from it to the final "
+        "(domestic-cup-history-from-wikipedia D4)",
     )
 
     @model_validator(mode="after")
