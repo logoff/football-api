@@ -54,6 +54,6 @@ Each match box SHALL take its stage, and its group or round number where there i
 
 #### Scenario: Details heading outside a super cup
 
-- **GIVEN** a league season's article with a box under `Match details`
-- **WHEN** the season is read with `wikipedia_boxes: [Match details]`
+- **GIVEN** a cup season's article with a box under `Match details`
+- **WHEN** the season is read
 - **THEN** the season fails with an error naming the heading

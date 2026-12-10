@@ -798,7 +798,9 @@ async def sync_season(
     if src.wikipedia_source:
         if wikipedia is None:
             raise SyncError(f"{seed.name} {src.label}: sourced from Wikipedia, but no Wikipedia reader was given")
-        read = await wikipedia.read(src, grids=seed.format is CompetitionFormat.LEAGUE)
+        read = await wikipedia.read(
+            src, grids=seed.format is CompetitionFormat.LEAGUE, super_cup=seed.format is CompetitionFormat.SUPER_CUP
+        )
         matches, path, clubs = read.matches, read.path, read.clubs
         matches = flag_awarded(seed, src, matches, awarded or AwardedSeeds(), path)
     else:

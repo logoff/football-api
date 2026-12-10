@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from sqlalchemy import func, select
 
-from football_api.domain.enums import DecidedBy, EntityType, MatchStatus, Played, Stage, TeamKind
+from football_api.domain.enums import CompetitionFormat, DecidedBy, EntityType, MatchStatus, Played, Stage, TeamKind
 from football_api.infra.db import get_sessionmaker
 from football_api.infra.models import ExternalRef, Match, Season, Team, TeamSeason
 from football_api.ingestion.openfootball.text_parser import normalize_stage
@@ -143,6 +143,57 @@ def test_discovery_skips_other_competitions_and_sports() -> None:
         for t in (f"{MAIN} first round", "1960–61 European Cup Winners' Cup", "1960–61 European Cup (handball)")
     )
     assert parse_subarticle_titles(links, MAIN) == [f"{MAIN} first round"]
+
+
+SUPER = "1987 European Super Cup"
+SUPER_HTML = (
+    f"<html><head><title>{SUPER}</title></head><body>"
+    + section(
+        "Match details",
+        section("First leg", box("1987-11-24", "Alpha F.C.", "Beta F.C.", "1–0"), level=3),
+        section("Second leg", box("1988-01-06", "Beta F.C.", "Alpha F.C.", "0–1"), level=3),
+    )
+    + "</body></html>"
+)
+SUPER_ONE = f"<html><head><title>{SUPER}</title></head><body>" + section("Match", section("Details", box("1987-11-24", "Alpha F.C.", "Beta F.C.", "1–1"), level=3)) + "</body></html>"
+SUPER_REPLAY = (
+    f"<html><head><title>{SUPER}</title></head><body>"
+    + section("Match", section("Details", box("1987-11-24", "Alpha F.C.", "Beta F.C.", "1–1"), level=3))
+    + section("Replay", section("Details", box("1987-11-30", "Alpha F.C.", "Beta F.C.", "4–0"), level=3))
+    + "</body></html>"
+)
+SUPER_FOUR = (
+    f"<html><head><title>{SUPER}</title></head><body>"
+    + section(
+        "Matches",
+        section("Semi-finals", box("1987-11-20", "Alpha F.C.", "Beta F.C.", "1–0"), box("1987-11-21", "Gamma F.C.", "Delta F.C.", "2–0"), level=3),
+        section("Final", box("1987-11-24", "Alpha F.C.", "Gamma F.C.", "1–1 (5–4 p)"), level=3),
+    )
+    + "</body></html>"
+)
+
+
+@pytest.mark.parametrize(
+    ("html", "stages"),
+    [
+        (SUPER_HTML, [Stage.FINAL, Stage.FINAL]),
+        (SUPER_ONE, [Stage.FINAL]),
+        (SUPER_REPLAY, [Stage.FINAL, Stage.FINAL]),
+        (SUPER_FOUR, [Stage.SF, Stage.SF, Stage.FINAL]),
+    ],
+    ids=["two legs", "one match", "replay", "four teams"],
+)
+async def test_super_cup_box_under_details_is_the_final(tmp_path: Path, html: str, stages: list[Stage]) -> None:
+    """european-super-cups-from-wikipedia D2: `Match`, `Match details` and `Details` name no stage."""
+    src = season((SUPER, 100))
+    read = await read_season(src, RevisionStore(tmp_path, FakeWikipedia({(SUPER, 100): html}, QIDS)), {}, super_cup=True)
+    assert [normalize_stage(m.round_label)[0] for m in read.matches] == stages
+
+
+async def test_details_heading_fails_outside_a_super_cup(tmp_path: Path) -> None:
+    src = season((SUPER, 100))
+    with pytest.raises(WikipediaSourceError, match="'Match details' names no stage"):
+        await read_season(src, RevisionStore(tmp_path, FakeWikipedia({(SUPER, 100): SUPER_HTML}, QIDS)), {})
 
 
 async def test_read_season_from_pins(tmp_path: Path) -> None:
@@ -595,7 +646,7 @@ async def test_pins_tool_reads_seeded_options(tmp_path: Path) -> None:
     store = RevisionStore(tmp_path, wiki)
     old = with_options(season((MAIN, 100)), wikipedia_skip=["Quarter-finals"])
     new = old.model_copy(update={"wikipedia_source": [WikipediaPin(title=MAIN, revision=101)]})
-    diff = box_diff(rows(await pins_read(old, store, grids=False)), rows(await pins_read(new, store, grids=False)))
+    diff = box_diff(rows(await pins_read(old, store, CompetitionFormat.CUP)), rows(await pins_read(new, store, CompetitionFormat.CUP)))
     assert diff == [
         "- First round | 1960-09-14 | Alpha F.C. | Beta F.C. | 2–1 REGULAR",
         "+ First round | 1960-09-14 | Alpha F.C. | Beta F.C. | 2–0 REGULAR",
@@ -707,8 +758,8 @@ async def test_pins_tool_reads_renames_and_abandoned_matches(tmp_path: Path) -> 
     store = RevisionStore(tmp_path, wiki)
     old = with_options(season((ROBIN, 300)), rounds={"Results": "Group stage"}, wikipedia_abandoned=[ABANDONED])
     new = old.model_copy(update={"wikipedia_source": [WikipediaPin(title=ROBIN, revision=301)]})
-    assert "Group stage | 1916-07-16 | Gamma F.C. | Alpha F.C. | no result" in {" | ".join(r) for r in rows(await pins_read(old, store, grids=False))}
-    diff = box_diff(rows(await pins_read(old, store, grids=False)), rows(await pins_read(new, store, grids=False)))
+    assert "Group stage | 1916-07-16 | Gamma F.C. | Alpha F.C. | no result" in {" | ".join(r) for r in rows(await pins_read(old, store, CompetitionFormat.CUP))}
+    diff = box_diff(rows(await pins_read(old, store, CompetitionFormat.CUP)), rows(await pins_read(new, store, CompetitionFormat.CUP)))
     assert diff == [
         "- Group stage | 1916-07-02 | Alpha F.C. | Beta F.C. | 4–0 REGULAR",
         "+ Group stage | 1916-07-02 | Alpha F.C. | Beta F.C. | 3–0 REGULAR",
