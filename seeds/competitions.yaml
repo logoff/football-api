@@ -8189,6 +8189,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2000_clubworldcup-squads.txt]
+        wikipedia: {title: "2000 FIFA Club World Championship squads", revision: 1372817268}
     - label: "2005"
       start_year: 2005
       file: club-worldcup/more/2005_clubworldcup-full.txt
@@ -8198,6 +8199,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2005_clubworldcup-squads.txt]
+        wikipedia: {title: "2005 FIFA Club World Championship squads", revision: 1388336508}
     - label: "2006"
       start_year: 2006
       file: club-worldcup/more/2006_clubworldcup-full.txt
@@ -8207,6 +8209,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2006_clubworldcup-squads.txt]
+        wikipedia: {title: "2006 FIFA Club World Cup squads", revision: 1373582311}
     - label: "2007"
       start_year: 2007
       file: club-worldcup/more/2007_clubworldcup-full.txt
@@ -8216,6 +8219,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2007_clubworldcup-squads.txt]
+        wikipedia: {title: "2007 FIFA Club World Cup squads", revision: 1371138890}
     - label: "2008"
       start_year: 2008
       file: club-worldcup/more/2008_clubworldcup-full.txt
@@ -8225,6 +8229,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2008_clubworldcup-squads.txt]
+        wikipedia: {title: "2008 FIFA Club World Cup squads", revision: 1376563697}
     - label: "2009"
       start_year: 2009
       file: club-worldcup/more/2009_clubworldcup-full.txt
@@ -8234,6 +8239,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2009_clubworldcup-squads.txt]
+        wikipedia: {title: "2009 FIFA Club World Cup squads", revision: 1363891772}
     - label: "2010"
       start_year: 2010
       file: club-worldcup/more/2010_clubworldcup-full.txt
@@ -8243,6 +8249,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2010_clubworldcup-squads.txt]
+        wikipedia: {title: "2010 FIFA Club World Cup squads", revision: 1363897363}
     - label: "2011"
       start_year: 2011
       file: club-worldcup/more/2011_clubworldcup-full.txt
@@ -8252,6 +8259,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2011_clubworldcup-squads.txt]
+        wikipedia: {title: "2011 FIFA Club World Cup squads", revision: 1384276495}
     - label: "2012"
       start_year: 2012
       file: club-worldcup/more/2012_clubworldcup-full.txt
@@ -8261,6 +8269,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2012_clubworldcup-squads.txt]
+        wikipedia: {title: "2012 FIFA Club World Cup squads", revision: 1338448086}
     - label: "2013"
       start_year: 2013
       file: club-worldcup/more/2013_clubworldcup-full.txt
@@ -8270,6 +8279,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2013_clubworldcup-squads.txt]
+        wikipedia: {title: "2013 FIFA Club World Cup squads", revision: 1360765549}
     - label: "2014"
       start_year: 2014
       file: club-worldcup/more/2014_clubworldcup-full.txt
@@ -8279,6 +8289,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2014_clubworldcup-squads.txt]
+        wikipedia: {title: "2014 FIFA Club World Cup squads", revision: 1133684521}
     - label: "2015"
       start_year: 2015
       file: club-worldcup/more/2015_clubworldcup-full.txt
@@ -8288,6 +8299,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2015_clubworldcup-squads.txt]
+        wikipedia: {title: "2015 FIFA Club World Cup squads", revision: 1376277775}
     - label: "2016"
       start_year: 2016
       file: club-worldcup/more/2016_clubworldcup-full.txt
@@ -8297,6 +8309,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2016_clubworldcup-squads.txt]
+        wikipedia: {title: "2016 FIFA Club World Cup squads", revision: 1338555464}
     - label: "2017"
       start_year: 2017
       file: club-worldcup/more/2017_clubworldcup-full.txt
@@ -8306,6 +8319,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2017_clubworldcup-squads.txt]
+        wikipedia: {title: "2017 FIFA Club World Cup squads", revision: 1387414608}
     - label: "2018"
       start_year: 2018
       file: club-worldcup/more/2018_clubworldcup-full.txt
@@ -8315,6 +8329,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2018_clubworldcup-squads.txt]
+        wikipedia: {title: "2018 FIFA Club World Cup squads", revision: 1374677531}
     - label: "2019"
       start_year: 2019
       file: club-worldcup/more/2019_clubworldcup-full.txt
@@ -8324,6 +8339,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2019_clubworldcup-squads.txt]
+        wikipedia: {title: "2019 FIFA Club World Cup squads", revision: 1374714257}
     - label: "2020"
       start_year: 2020
       file: club-worldcup/more/2020_clubworldcup-full.txt
@@ -8333,6 +8349,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2020_clubworldcup-squads.txt]
+        wikipedia: {title: "2020 FIFA Club World Cup squads", revision: 1258613366}
     - label: "2021"
       start_year: 2021
       file: club-worldcup/more/2021_clubworldcup-full.txt
@@ -8342,6 +8359,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2021_clubworldcup-squads.txt]
+        wikipedia: {title: "2021 FIFA Club World Cup squads", revision: 1248918223}
     - label: "2022"
       start_year: 2022
       file: club-worldcup/more/2022_clubworldcup-full.txt
@@ -8351,6 +8369,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2022_clubworldcup-squads.txt]
+        wikipedia: {title: "2022 FIFA Club World Cup squads", revision: 1384444301}
     - label: "2023"
       start_year: 2023
       file: club-worldcup/more/2023_clubworldcup-full.txt
@@ -8360,6 +8379,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2023_clubworldcup-squads.txt]
+        wikipedia: {title: "2023 FIFA Club World Cup squads", revision: 1361255030}
     - label: "2025"
       start_year: 2025
       file: club-worldcup/more/2025_clubworldcup-full.txt
@@ -8369,6 +8389,7 @@
       squads:
         style: more
         files: [club-worldcup/more/2025_clubworldcup-squads.txt]
+        wikipedia: {title: "2025 FIFA Club World Cup squads", revision: 1384445123}
 
 - name: FIFA World Cup
   team_kind: NATIONAL
