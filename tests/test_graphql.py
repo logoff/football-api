@@ -163,7 +163,7 @@ COMPETITION = "id name country teamKind scope format"
 COVERAGE = "coverage { scorers players lineups substitutions cards }"
 SEASON = f"id competitionId label startsOn endsOn status {COVERAGE} source {{ publisher license pages {{ title url }} }}"
 TEAM = "id name country kind"
-PLAYER = "id displayName fullName givenName familyName birthYear dob nationality position"
+PLAYER = "id displayName fullName givenName familyName birthYear dob nationality position wikidataId"
 VENUE = "id name city country"
 
 

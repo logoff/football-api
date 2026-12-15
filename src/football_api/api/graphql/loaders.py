@@ -10,6 +10,7 @@ from football_api.api import queries
 from football_api.domain.enums import Side, VerificationAspect
 from football_api.infra.models import (
     Card,
+    CoachTeamSeason,
     Competition,
     Goal,
     LineupEntry,
@@ -52,6 +53,8 @@ class Loaders:
         self.player_squads: DataLoader[uuid.UUID, list[tuple[PlayerTeamSeason, Season]]] = loader(
             queries.player_squads, list
         )
+        self.coaching: DataLoader[uuid.UUID, list[tuple[CoachTeamSeason, Season]]] = loader(queries.coaching, list)
+        self.person_qid: DataLoader[uuid.UUID, str | None] = loader(queries.person_qids, lambda: None)
         self.verifications: DataLoader[uuid.UUID, dict[VerificationAspect, MatchVerification]] = loader(
             _verifications, dict
         )

@@ -13,6 +13,58 @@ enum CardKind {
   RED
 }
 
+type Coach {
+  """The same UUID as the person's player record, for a coach who played"""
+  id: UUID!
+  displayName: String!
+
+  """Known only for a coach who also played"""
+  dob: Date
+
+  """Every team-season coached, oldest first"""
+  coaching: [CoachingEntry!]!
+
+  """The person's Wikidata QID"""
+  wikidataId: String
+
+  """The same person as a player; null when they never played"""
+  player: Player
+}
+
+type CoachConnection {
+  edges: [CoachEdge!]!
+  pageInfo: PageInfo!
+
+  """Present when filtering by team and season"""
+  coverage: CoachCoverage
+}
+
+type CoachCoverage {
+  coaches: Coverage!
+}
+
+type CoachEdge {
+  cursor: String!
+  node: Coach!
+}
+
+enum CoachRole {
+  HEAD_COACH
+  CARETAKER
+}
+
+"""
+One team-season a coach led, as the season's Wikipedia squads article names them
+"""
+type CoachingEntry {
+  role: CoachRole!
+
+  """The name as the squads article writes it"""
+  listedName: String!
+  team: Team!
+  season: Season!
+}
+
 type Competition {
   id: UUID!
   name: String!
@@ -206,6 +258,12 @@ type Player {
 
   """Every team-season the player was in, oldest first"""
   squads: [PlayerSquad!]!
+
+  """The person's Wikidata QID"""
+  wikidataId: String
+
+  """The same person as a coach; null when they never coached"""
+  coach: Coach
 }
 
 type PlayerConnection {
@@ -234,6 +292,9 @@ type PlayerSquad {
 
   """For a national team, its country"""
   nationality: String
+
+  """The name as the season's Wikipedia squads article writes it"""
+  wikipediaName: String
   team: Team!
   season: Season!
 }
@@ -250,6 +311,16 @@ type Query {
   A UUID merged into another player answers with that player, under its own `id`
   """
   player(id: UUID!): Player
+
+  """
+  A UUID merged into another person answers with that coach, under its own `id`
+  """
+  coach(id: UUID!): Coach
+
+  """
+  Coaches exist only for seasons whose squads have a Wikipedia article; see `coverage`
+  """
+  coaches(teamId: UUID = null, seasonId: UUID = null, competitionId: UUID = null, first: Int = null, after: String = null): CoachConnection
 
   """Players exist only where the source publishes squads; see `coverage`"""
   players(teamId: UUID = null, seasonId: UUID = null, competitionId: UUID = null, first: Int = null, after: String = null): PlayerConnection
@@ -286,6 +357,11 @@ type Season {
   competition: Competition
   teams(kind: TeamKind = null, first: Int = null, after: String = null): TeamConnection
   matches(teamId: UUID = null, stage: Stage = null, from: Date = null, to: Date = null, verification: VerificationStatus = null, eventsVerification: VerificationStatus = null, first: Int = null, after: String = null): MatchConnection
+
+  """
+  The season's coaches, from its Wikipedia squads article; with `teamId`, one team's
+  """
+  coaches(teamId: UUID = null, first: Int = null, after: String = null): CoachConnection
 
   """
   Tables computed from the season's results; `asOf` in the season's time zone

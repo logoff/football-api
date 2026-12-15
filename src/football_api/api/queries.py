@@ -16,6 +16,7 @@ from football_api.api.pagination import apply_keyset, encode_cursor
 from football_api.domain.enums import (
     CompetitionFormat,
     Coverage,
+    EntityType,
     LineupRole,
     Side,
     Stage,
@@ -26,7 +27,9 @@ from football_api.domain.enums import (
 )
 from football_api.infra.models import (
     Card,
+    CoachTeamSeason,
     Competition,
+    ExternalRef,
     Goal,
     LineupEntry,
     NO_KICKOFF,
@@ -129,16 +132,15 @@ async def players(
     limit: int,
     cursor: str | None,
 ) -> Listing[Person]:
-    stmt = select(Person)
-    if team_id or season_id or competition_id:
-        membership = select(PlayerTeamSeason.player_id).join(Season, Season.id == PlayerTeamSeason.season_id)
-        if team_id:
-            membership = membership.where(PlayerTeamSeason.team_id == team_id)
-        if season_id:
-            membership = membership.where(PlayerTeamSeason.season_id == season_id)
-        if competition_id:
-            membership = membership.where(Season.competition_id == competition_id)
-        stmt = stmt.where(Person.id.in_(membership))
+    # A player is a person with a squad entry; a coach who never played isn't one.
+    membership = select(PlayerTeamSeason.player_id).join(Season, Season.id == PlayerTeamSeason.season_id)
+    if team_id:
+        membership = membership.where(PlayerTeamSeason.team_id == team_id)
+    if season_id:
+        membership = membership.where(PlayerTeamSeason.season_id == season_id)
+    if competition_id:
+        membership = membership.where(Season.competition_id == competition_id)
+    stmt = select(Person).where(Person.id.in_(membership))
     rows = (await session.scalars(apply_keyset(stmt, [Person.display_name, Person.id], limit, cursor))).all()
     return _listing(rows, limit, lambda p: (p.display_name, p.id))
 
@@ -157,6 +159,62 @@ async def player_squads(
     for entry, season in rows:
         out.setdefault(entry.player_id, []).append((entry, season))
     return out
+
+
+async def coaches(
+    session: AsyncSession,
+    *,
+    team_id: uuid.UUID | None,
+    season_id: uuid.UUID | None,
+    competition_id: uuid.UUID | None,
+    limit: int,
+    cursor: str | None,
+) -> Listing[Person]:
+    """People with a coaching entry, each once (wikipedia-squads-and-coaches D9)."""
+    membership = select(CoachTeamSeason.person_id).join(Season, Season.id == CoachTeamSeason.season_id)
+    if team_id:
+        membership = membership.where(CoachTeamSeason.team_id == team_id)
+    if season_id:
+        membership = membership.where(CoachTeamSeason.season_id == season_id)
+    if competition_id:
+        membership = membership.where(Season.competition_id == competition_id)
+    stmt = select(Person).where(Person.id.in_(membership))
+    rows = (await session.scalars(apply_keyset(stmt, [Person.display_name, Person.id], limit, cursor))).all()
+    return _listing(rows, limit, lambda p: (p.display_name, p.id))
+
+
+async def coaching(
+    session: AsyncSession, person_ids: Sequence[uuid.UUID]
+) -> dict[uuid.UUID, list[tuple[CoachTeamSeason, Season]]]:
+    """Each person's coaching entries with their season, oldest first."""
+    rows = await session.execute(
+        select(CoachTeamSeason, Season)
+        .join(Season, Season.id == CoachTeamSeason.season_id)
+        .where(CoachTeamSeason.person_id.in_(person_ids))
+        .order_by(Season.starts_on.asc().nulls_first(), Season.label, Season.id, CoachTeamSeason.ordinal)
+    )
+    out: dict[uuid.UUID, list[tuple[CoachTeamSeason, Season]]] = {}
+    for entry, season in rows:
+        out.setdefault(entry.person_id, []).append((entry, season))
+    return out
+
+
+async def person_qids(session: AsyncSession, person_ids: Sequence[uuid.UUID]) -> dict[uuid.UUID, str]:
+    """Each person's Wikidata QID, where they have one."""
+    rows = await session.execute(
+        select(ExternalRef.entity_id, ExternalRef.source_id).where(
+            ExternalRef.entity_type == EntityType.PLAYER,
+            ExternalRef.source == "wikidata",
+            ExternalRef.entity_id.in_(person_ids),
+        )
+    )
+    return {person_id: qid for person_id, qid in rows}
+
+
+async def coach_coverage(session: AsyncSession, season_id: uuid.UUID) -> Coverage:
+    """A season's coaches: `full` when its squads article named them, `none` otherwise."""
+    found = await session.scalar(select(CoachTeamSeason.person_id).where(CoachTeamSeason.season_id == season_id).limit(1))
+    return Coverage.FULL if found else Coverage.NONE
 
 
 async def person(session: AsyncSession, id: uuid.UUID) -> Person | None:

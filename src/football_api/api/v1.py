@@ -14,6 +14,10 @@ from football_api.api.pagination import DEFAULT_LIMIT, Cursor, Limit
 from football_api.api.queries import MatchRow
 from football_api.api.schemas import (
     CardOut,
+    CoachCoverage,
+    CoachingOut,
+    CoachOut,
+    CoachPage,
     CompetitionOut,
     GoalOut,
     LineupEntryOut,
@@ -274,11 +278,19 @@ async def _player_squads(session: AsyncSession, person_ids: Sequence[uuid.UUID])
                 shirt_number=e.shirt_number,
                 position=e.position,
                 nationality=e.nationality,
+                wikipedia_name=e.wikipedia_name,
             )
             for e, s in squads
         ]
         for person_id, squads in (await queries.player_squads(session, person_ids)).items()
     }
+
+
+async def _with_qids[O: (PlayerOut, CoachOut)](session: AsyncSession, outs: list[O]) -> list[O]:
+    qids = await queries.person_qids(session, [o.id for o in outs])
+    for o in outs:
+        o.wikidata_id = qids.get(o.id)
+    return outs
 
 
 @router.get("/players", tags=["catalog"], summary="List players")
@@ -299,7 +311,7 @@ async def list_players(
     coverage = (
         PlayerCoverage(players=await queries.squad_coverage(session, season_id)) if team_id and season_id else None
     )
-    players = [PlayerOut.model_validate(p) for p in listing.items]
+    players = await _with_qids(session, [PlayerOut.model_validate(p) for p in listing.items])
     if "squads" in expands:
         squads = await _player_squads(session, [p.id for p in players])
         for p in players:
@@ -312,11 +324,67 @@ async def get_player(session: Session, id: uuid.UUID, expand: Expand = None) -> 
     """A UUID merged into another player answers with that player, under its own `id`."""
     expands = parse_expand(expand, {"squads"})
     player = await queries.person(session, id)
-    if player is None:
+    squads = (await _player_squads(session, [player.id])).get(player.id, []) if player else []
+    if player is None or not squads:  # a coach who never played isn't a player
         raise not_found("player", id)
-    out = PlayerOut.model_validate(player)
+    [out] = await _with_qids(session, [PlayerOut.model_validate(player)])
     if "squads" in expands:
-        out.squads = (await _player_squads(session, [player.id])).get(player.id, [])
+        out.squads = squads
+    return out
+
+
+# --- coaches -----------------------------------------------------------------------
+
+
+async def _coaches(session: AsyncSession, people: Sequence[Person]) -> list[CoachOut]:
+    entries = await queries.coaching(session, [p.id for p in people])
+    outs = [
+        CoachOut(
+            id=p.id,
+            display_name=p.display_name,
+            dob=p.dob,
+            coaching=[
+                CoachingOut(
+                    team_id=e.team_id,
+                    season_id=s.id,
+                    competition_id=s.competition_id,
+                    label=s.label,
+                    role=e.role,
+                    listed_name=e.listed_name,
+                )
+                for e, s in entries.get(p.id, [])
+            ],
+        )
+        for p in people
+    ]
+    return await _with_qids(session, outs)
+
+
+@router.get("/coaches", tags=["catalog"], summary="List coaches")
+async def list_coaches(
+    session: Session,
+    team_id: TeamId = None,
+    season_id: SeasonId = None,
+    competition_id: CompetitionId = None,
+    limit: Limit = DEFAULT_LIMIT,
+    cursor: Cursor = None,
+) -> CoachPage:
+    """Coaches exist only for seasons whose squads have a Wikipedia article; see `coverage`. Each person is listed
+    once, with the same UUID as their player record when they also played."""
+    listing = await queries.coaches(
+        session, team_id=team_id, season_id=season_id, competition_id=competition_id, limit=limit, cursor=cursor
+    )
+    coverage = CoachCoverage(coaches=await queries.coach_coverage(session, season_id)) if team_id and season_id else None
+    return CoachPage(data=await _coaches(session, listing.items), next_cursor=listing.next_cursor, coverage=coverage)
+
+
+@router.get("/coaches/{id}", tags=["catalog"], summary="Get a coach")
+async def get_coach(session: Session, id: uuid.UUID) -> CoachOut:
+    """A UUID merged into another person answers with that coach, under its own `id`."""
+    person = await queries.person(session, id)
+    [out] = await _coaches(session, [person]) if person else [None]
+    if out is None or not out.coaching:  # a player who never coached isn't a coach
+        raise not_found("coach", id)
     return out
 
 
