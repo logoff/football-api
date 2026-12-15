@@ -26,6 +26,6 @@
 
 ## 5. Data and docs
 
-- [ ] 5.1 Pin the 48 squads articles, one data PR per competition (World Cup, Club World Cup, Euro and Copa América). For each, run the sync, review the logged leftovers, QID merges and dob conflicts, and add overrides where needed.
+- [x] 5.1 Pin the 48 squads articles, one data PR per competition (World Cup, Club World Cup, Euro and Copa América). For each, run the sync, review the logged leftovers, QID merges and dob conflicts, and add overrides where needed.
 - [x] 5.2 README: Wikipedia squads in sources and licences (CC BY-SA), players (names, dates, QIDs), coaches, the dob choice, known gaps. Run mdformat.
-- [ ] 5.3 `just test` and `just typecheck` pass.
+- [x] 5.3 `just test` and `just typecheck` pass.
