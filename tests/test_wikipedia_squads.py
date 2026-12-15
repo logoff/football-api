@@ -103,3 +103,40 @@ def test_section_goes_to_the_team_matching_most_rows() -> None:
 def test_section_matching_too_few_rows_has_no_team() -> None:
     section = SquadSection("Mystery", tuple(row(f"Player {i}", i) for i in range(1, 5)), ())
     assert section_team(section, {"t": [EntryFacts("Player 1", 1, None)]}, set()) is None
+
+
+def _one_section(coach_line: str) -> SquadSection:
+    html = (
+        '<html><body><section><h3 id="Epsilon">Epsilon</h3>'
+        f"<p>{coach_line}</p>"
+        '<table class="wikitable"><tbody><tr><th>No.</th><th>Pos.</th><th>Player</th></tr>'
+        '<tr><td>1</td><td>GK</td><td><a href="./Kai_Keeper" title="Kai Keeper">Kai Keeper</a></td></tr>'
+        "</tbody></table></section></body></html>"
+    )
+    [section] = parse_squad_sections(html)
+    return section
+
+
+def test_coach_replaced_during_the_tournament() -> None:
+    """The 1998 World Cup articles: the replacement named in the note is a caretaker (replacement-coaches)."""
+    section = _one_section(
+        'Head coach: <a href="./Cha_Bum-kun" title="Cha Bum-kun">Cha Bum-kun</a> (fired after two matches, '
+        'replaced by <a href="./Kim_Pyung-seok" title="Kim Pyung-seok">Kim Pyung-seok</a> for the final match)'
+    )
+    assert section.coaches == (
+        Coach("Cha Bum-kun", "Cha Bum-kun", CoachRole.HEAD_COACH),
+        Coach("Kim Pyung-seok", "Kim Pyung-seok", CoachRole.CARETAKER),
+    )
+
+
+def test_interim_coach_after_a_slash() -> None:
+    """Auckland City 2025: `Paul Posa / Ivan Vicelich (interim)`."""
+    section = _one_section(
+        'Manager: <a href="./Paul_Posa" title="Paul Posa">Paul Posa</a> / '
+        '<a href="./Ivan_Vicelich" title="Ivan Vicelich">Ivan Vicelich</a> (interim)'
+        '<sup class="reference"><a href="#note-2">[note 2]</a></sup>'
+    )
+    assert section.coaches == (
+        Coach("Paul Posa", "Paul Posa", CoachRole.HEAD_COACH),
+        Coach("Ivan Vicelich", "Ivan Vicelich", CoachRole.CARETAKER),
+    )
