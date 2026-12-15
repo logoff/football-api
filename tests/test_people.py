@@ -633,3 +633,19 @@ async def test_squads_section_matching_no_team_fails_the_season(
     comps = with_squads_pin([c for c in fixture_competitions if c.wikidata == WC])
     report = await run_sync(competitions=comps, teams=fixture_teams, players=PlayerSeeds(), refresh_sources=False, wikipedia=FakeSquadsWiki(html))
     assert [str(exc) for *_, exc in report.failed] == [f"{SQUADS_TITLE}: section 'Atlantis' matches no squad of the season"]
+
+
+@pytest.mark.db
+async def test_two_rows_linking_one_article_stay_two_people(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    """Wikipedia can link two players of one squad to one article: the QID goes to one of them."""
+    html = SQUADS_HTML.replace('href="./Ángel_Di_María" title="Ángel Di María"', 'href="./Lionel_Messi" title="Lionel Messi"')
+    comps = with_squads_pin([c for c in fixture_competitions if c.wikidata == WC])
+    await sync_with(comps, fixture_teams, FakeSquadsWiki(html))
+    await sync_with(comps, fixture_teams, FakeSquadsWiki(html))  # and again, with references in place
+    async with get_sessionmaker()() as session:
+        messi = await person_named(session, "Lionel Messi")
+        di_maria = await person_named(session, "Angel Di Maria")
+        assert messi.id != di_maria.id
+        assert sorted([*await wikidata_of(session, messi.id), *await wikidata_of(session, di_maria.id)]) == ["Q615"]
