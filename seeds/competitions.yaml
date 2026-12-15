@@ -8412,6 +8412,7 @@
       squads:
         style: more
         files: [worldcup/more/1930_squads.txt]
+        wikipedia: {title: "1930 FIFA World Cup squads", revision: 1387562408}
     - label: "1934"
       start_year: 1934
       file: worldcup/more/1934.txt
@@ -8421,6 +8422,7 @@
       squads:
         style: more
         files: [worldcup/more/1934_squads.txt]
+        wikipedia: {title: "1934 FIFA World Cup squads", revision: 1364858177}
     - label: "1938"
       start_year: 1938
       file: worldcup/more/1938.txt
@@ -8430,6 +8432,7 @@
       squads:
         style: more
         files: [worldcup/more/1938_squads.txt]
+        wikipedia: {title: "1938 FIFA World Cup squads", revision: 1386798533}
     - label: "1950"
       start_year: 1950
       file: worldcup/more/1950.txt
@@ -8441,6 +8444,7 @@
       squads:
         style: more
         files: [worldcup/more/1950_squads.txt]
+        wikipedia: {title: "1950 FIFA World Cup squads", revision: 1388214257}
     - label: "1954"
       start_year: 1954
       file: worldcup/more/1954.txt
@@ -8450,6 +8454,7 @@
       squads:
         style: more
         files: [worldcup/more/1954_squads.txt]
+        wikipedia: {title: "1954 FIFA World Cup squads", revision: 1380364865}
     - label: "1958"
       start_year: 1958
       file: worldcup/more/1958.txt
@@ -8459,6 +8464,7 @@
       squads:
         style: more
         files: [worldcup/more/1958_squads.txt]
+        wikipedia: {title: "1958 FIFA World Cup squads", revision: 1386798896}
     - label: "1962"
       start_year: 1962
       file: worldcup/more/1962.txt
@@ -8468,6 +8474,7 @@
       squads:
         style: more
         files: [worldcup/more/1962_squads.txt]
+        wikipedia: {title: "1962 FIFA World Cup squads", revision: 1372365194}
     - label: "1966"
       start_year: 1966
       file: worldcup/more/1966.txt
@@ -8477,6 +8484,7 @@
       squads:
         style: more
         files: [worldcup/more/1966_squads.txt]
+        wikipedia: {title: "1966 FIFA World Cup squads", revision: 1369331674}
     - label: "1970"
       start_year: 1970
       file: worldcup/more/1970.txt
@@ -8486,6 +8494,7 @@
       squads:
         style: more
         files: [worldcup/more/1970_squads.txt]
+        wikipedia: {title: "1970 FIFA World Cup squads", revision: 1380400612}
     - label: "1974"
       start_year: 1974
       file: worldcup/more/1974.txt
@@ -8495,6 +8504,7 @@
       squads:
         style: more
         files: [worldcup/more/1974_squads.txt]
+        wikipedia: {title: "1974 FIFA World Cup squads", revision: 1390518155}
     - label: "1978"
       start_year: 1978
       file: worldcup/more/1978.txt
@@ -8504,6 +8514,7 @@
       squads:
         style: more
         files: [worldcup/more/1978_squads.txt]
+        wikipedia: {title: "1978 FIFA World Cup squads", revision: 1379911169}
     - label: "1982"
       start_year: 1982
       file: worldcup/more/1982.txt
@@ -8513,6 +8524,7 @@
       squads:
         style: more
         files: [worldcup/more/1982_squads.txt]
+        wikipedia: {title: "1982 FIFA World Cup squads", revision: 1377035459}
     - label: "1986"
       start_year: 1986
       file: worldcup/more/1986.txt
@@ -8522,6 +8534,7 @@
       squads:
         style: more
         files: [worldcup/more/1986_squads.txt]
+        wikipedia: {title: "1986 FIFA World Cup squads", revision: 1389575259}
     - label: "1990"
       start_year: 1990
       file: worldcup/more/1990.txt
@@ -8531,6 +8544,7 @@
       squads:
         style: more
         files: [worldcup/more/1990_squads.txt]
+        wikipedia: {title: "1990 FIFA World Cup squads", revision: 1391545257}
     - label: "1994"
       start_year: 1994
       file: worldcup/more/1994.txt
@@ -8540,6 +8554,7 @@
       squads:
         style: more
         files: [worldcup/more/1994_squads.txt]
+        wikipedia: {title: "1994 FIFA World Cup squads", revision: 1389438952}
     - label: "1998"
       start_year: 1998
       file: worldcup/more/1998.txt
@@ -8549,6 +8564,7 @@
       squads:
         style: more
         files: [worldcup/more/1998_squads.txt]
+        wikipedia: {title: "1998 FIFA World Cup squads", revision: 1381079076}
     - label: "2002"
       start_year: 2002
       file: worldcup/more/2002.txt
@@ -8558,6 +8574,7 @@
       squads:
         style: more
         files: [worldcup/more/2002_squads.txt]
+        wikipedia: {title: "2002 FIFA World Cup squads", revision: 1368162753}
     - label: "2006"
       start_year: 2006
       file: worldcup/more/2006.txt
@@ -8567,6 +8584,7 @@
       squads:
         style: more
         files: [worldcup/more/2006_squads.txt]
+        wikipedia: {title: "2006 FIFA World Cup squads", revision: 1388253486}
     - label: "2010"
       start_year: 2010
       file: worldcup/more/2010.txt
@@ -8576,6 +8594,7 @@
       squads:
         style: more
         files: [worldcup/more/2010_squads.txt]
+        wikipedia: {title: "2010 FIFA World Cup squads", revision: 1387606012}
     - label: "2014"
       start_year: 2014
       file: worldcup/more/2014.txt
@@ -8585,6 +8604,7 @@
       squads:
         style: more
         files: [worldcup/more/2014_squads.txt]
+        wikipedia: {title: "2014 FIFA World Cup squads", revision: 1386692994}
     - label: "2018"
       start_year: 2018
       file: worldcup/more/2018.txt
@@ -8594,6 +8614,7 @@
       squads:
         style: more
         files: [worldcup/more/2018_squads.txt]
+        wikipedia: {title: "2018 FIFA World Cup squads", revision: 1378874460}
     - label: "2022"
       start_year: 2022
       file: worldcup/more/2022.txt
@@ -8603,6 +8624,7 @@
       squads:
         style: more
         files: [worldcup/more/2022_squads.txt]
+        wikipedia: {title: "2022 FIFA World Cup squads", revision: 1384209849}
     - label: "2026"
       start_year: 2026
       file: worldcup/more/2026.txt
@@ -8612,6 +8634,7 @@
       squads:
         style: more
         files: [worldcup/more/2026_squads.txt]
+        wikipedia: {title: "2026 FIFA World Cup squads", revision: 1391511844}
 
 - name: UEFA European Championship
   team_kind: NATIONAL
