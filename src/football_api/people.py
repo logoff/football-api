@@ -526,13 +526,12 @@ async def assign_people(session: AsyncSession, seeds: PlayerSeeds) -> IdentityRe
         await session.execute(delete(Person).where(Person.id == old_id))
 
     # Derived fields and Wikidata references, written only where they change.
-    refs = {
-        r.entity_id: r
-        for r in await session.scalars(
+    refs = list(
+        await session.scalars(
             select(ExternalRef).where(ExternalRef.entity_type == EntityType.PLAYER, ExternalRef.source == WIKIDATA)
         )
-    }
-    wanted: dict[uuid.UUID, str] = {}
+    )
+    claims: dict[str, list[tuple[int, uuid.UUID]]] = defaultdict(list)  # QID → (entries with it, person)
     for group, person_id in zip(groups, ids, strict=True):
         assert person_id is not None
         person = persons[person_id]
@@ -540,18 +539,19 @@ async def assign_people(session: AsyncSession, seeds: PlayerSeeds) -> IdentityRe
             if getattr(person, attr) != value:
                 setattr(person, attr, value)
         if (qid := person_qid(group)) is not None:
-            wanted[person_id] = qid
+            claims[qid].append((sum(e.qid == qid for e in group), person_id))
         if len({e.competition_id for e in group}) > 1 and len({e.born for e in group if e.role == PLAYER}) > 1:
             log.debug("joined by nationality across competitions: %s", describe(group))
         if _qid(group) and len({fold(e.name) for e in group if e.role == PLAYER}) > 1:
             log.debug("joined by QID %s: %s", _qid(group), describe(group))
-    for person_id, ref in list(refs.items()):
-        if wanted.get(person_id) != ref.source_id:
+    # A QID is one person's: the one holding most of its entries, the oldest UUID on a tie (a split).
+    wanted = {(min(c, key=lambda x: (-x[0], x[1]))[1], qid) for qid, c in claims.items()}
+    for ref in refs:
+        if (ref.entity_id, ref.source_id) not in wanted:
             await session.delete(ref)
-            del refs[person_id]
     await session.flush()
-    for person_id, qid in sorted(wanted.items(), key=lambda kv: kv[1]):
-        if person_id not in refs:
-            session.add(ExternalRef(entity_type=EntityType.PLAYER, entity_id=person_id, source=WIKIDATA, source_id=qid))
+    have = {(r.entity_id, r.source_id) for r in refs}
+    for person_id, qid in sorted(wanted - have, key=lambda pq: pq[1]):
+        session.add(ExternalRef(entity_type=EntityType.PLAYER, entity_id=person_id, source=WIKIDATA, source_id=qid))
     await session.flush()
     return report
