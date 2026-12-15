@@ -43,6 +43,7 @@ In-scope competitions are:
 | DFL-Supercup                   | CLUB      | DOMESTIC         | SUPER_CUP  |
 | Supercoppa Italiana            | CLUB      | DOMESTIC         | SUPER_CUP  |
 | Trophée des Champions          | CLUB      | DOMESTIC         | SUPER_CUP  |
+| Intercontinental Cup           | CLUB      | INTERCONTINENTAL | SUPER_CUP  |
 | UEFA Champions League          | CLUB      | CONTINENTAL      | TOURNAMENT |
 | UEFA Europa League             | CLUB      | CONTINENTAL      | TOURNAMENT |
 | UEFA Conference League         | CLUB      | CONTINENTAL      | TOURNAMENT |
@@ -231,6 +232,14 @@ The seasons ingested for each competition are those listed in its seed. The five
 - **GIVEN** the FA Cup is seeded with 1958-59 from English Wikipedia, kept from the first round
 - **WHEN** a client GETs its matches
 - **THEN** they run from the first round to the final, with their dates, including replays
+
+#### Scenario: Intercontinental Cup editions
+
+- **GIVEN** the Intercontinental Cup is seeded with its editions from English Wikipedia
+- **WHEN** a client GETs `/v1/seasons?competition_id={uuid}` for it
+- **THEN** the seasons run from `1960` to `2004`, without `1975` and `1978`, when it wasn't played
+- **AND** the `1961` season has three matches at stage `FINAL`: two legs and the play-off Peñarol won 2–1
+- **AND** the `1974` season's two matches are dated March and April 1975
 
 ### Requirement: Team catalog
 
