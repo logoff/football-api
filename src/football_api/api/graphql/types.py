@@ -14,6 +14,7 @@ from football_api.api.graphql.connection import Connection, PageInfo, connection
 from football_api.api.graphql.context import Context
 from football_api.domain.enums import (
     CardKind,
+    CoachRole,
     CompetitionFormat,
     CompetitionScope,
     Coverage,
@@ -32,7 +33,7 @@ from football_api.domain.enums import (
 from football_api.infra import models as m
 from football_api.season_tables import UndatedSeasonError, season_tables
 
-for _enum in (CardKind, CompetitionFormat, CompetitionScope, DecidedBy, LineupRole, MatchStatus, Played, SeasonStatus, Side, Stage, TeamKind, VerificationStatus):
+for _enum in (CardKind, CoachRole, CompetitionFormat, CompetitionScope, DecidedBy, LineupRole, MatchStatus, Played, SeasonStatus, Side, Stage, TeamKind, VerificationStatus):
     strawberry.enum(_enum)
 
 # Maps `datetime` in the schema (`StrawberryConfig.scalar_map`): REST's `Z` format.
@@ -188,6 +189,12 @@ class Season:
             )
         return connection(listing, Match.of)
 
+    @strawberry.field(description="The season's coaches, from its Wikipedia squads article; with `teamId`, one team's")
+    async def coaches(
+        self, info: GInfo, team_id: uuid.UUID | None = None, first: int | None = None, after: str | None = None
+    ) -> "CoachConnection | None":
+        return await _coaches(info, team_id=team_id, season_id=self.id, competition_id=None, first=first, after=after)
+
     @strawberry.field(description="Tables computed from the season's results; `asOf` in the season's time zone")
     async def standings(self, info: GInfo, as_of: date | None = None) -> "Standings":
         async with info.context.db() as s:
@@ -264,6 +271,7 @@ class PlayerSquad:
     shirt_number: int | None
     position: str | None
     nationality: str | None = strawberry.field(description="For a national team, its country")
+    wikipedia_name: str | None = strawberry.field(description="The name as the season's Wikipedia squads article writes it")
 
     @strawberry.field
     async def team(self, info: GInfo) -> "Team":
@@ -314,9 +322,112 @@ class Player:
                 shirt_number=e.shirt_number,
                 position=e.position,
                 nationality=e.nationality,
+                wikipedia_name=e.wikipedia_name,
             )
             for e, _ in await info.context.loaders.player_squads.load(self.id)
         ]
+
+    @strawberry.field(description="The person's Wikidata QID")
+    async def wikidata_id(self, info: GInfo) -> str | None:
+        return await info.context.loaders.person_qid.load(self.id)
+
+    @strawberry.field(description="The same person as a coach; null when they never coached")
+    async def coach(self, info: GInfo) -> "Coach | None":
+        return await _coach(info, self.id)
+
+
+@strawberry.type(description="One team-season a coach led, as the season's Wikipedia squads article names them")
+class CoachingEntry:
+    team_id: strawberry.Private[uuid.UUID]
+    season_id: strawberry.Private[uuid.UUID]
+    role: CoachRole
+    listed_name: str = strawberry.field(description="The name as the squads article writes it")
+
+    @strawberry.field
+    async def team(self, info: GInfo) -> "Team":
+        t = await info.context.loaders.team.load(self.team_id)
+        assert t is not None
+        return Team.of(t)
+
+    @strawberry.field
+    async def season(self, info: GInfo) -> "Season":
+        s = await info.context.loaders.season.load(self.season_id)
+        assert s is not None
+        return Season.of(s)
+
+
+@strawberry.type
+class Coach:
+    id: uuid.UUID = strawberry.field(description="The same UUID as the person's player record, for a coach who played")
+    display_name: str
+    dob: date | None = strawberry.field(description="Known only for a coach who also played")
+
+    @classmethod
+    def of(cls, p: m.Person) -> Self:
+        return cls(id=p.id, display_name=p.display_name, dob=p.dob)
+
+    @strawberry.field(description="Every team-season coached, oldest first")
+    async def coaching(self, info: GInfo) -> list[CoachingEntry]:
+        return [
+            CoachingEntry(team_id=e.team_id, season_id=e.season_id, role=e.role, listed_name=e.listed_name)
+            for e, _ in await info.context.loaders.coaching.load(self.id)
+        ]
+
+    @strawberry.field(description="The person's Wikidata QID")
+    async def wikidata_id(self, info: GInfo) -> str | None:
+        return await info.context.loaders.person_qid.load(self.id)
+
+    @strawberry.field(description="The same person as a player; null when they never played")
+    async def player(self, info: GInfo) -> Player | None:
+        if not await info.context.loaders.player_squads.load(self.id):
+            return None
+        p = await info.context.loaders.player.load(self.id)
+        return Player.of(p) if p else None
+
+
+async def _coach(info: GInfo, person_id: uuid.UUID) -> Coach | None:
+    if not await info.context.loaders.coaching.load(person_id):
+        return None
+    p = await info.context.loaders.player.load(person_id)
+    return Coach.of(p) if p else None
+
+
+@strawberry.type
+class CoachCoverage:
+    coaches: CoverageValue
+
+
+@strawberry.type
+class CoachConnection:
+    edges: list["CoachEdge"]
+    page_info: PageInfo
+    coverage: CoachCoverage | None = strawberry.field(description="Present when filtering by team and season")
+
+
+@strawberry.type
+class CoachEdge:
+    cursor: str
+    node: Coach
+
+
+async def _coaches(
+    info: GInfo,
+    *,
+    team_id: uuid.UUID | None,
+    season_id: uuid.UUID | None,
+    competition_id: uuid.UUID | None,
+    first: int | None,
+    after: str | None,
+) -> CoachConnection:
+    async with info.context.db() as s:
+        listing = await queries.coaches(
+            s, team_id=team_id, season_id=season_id, competition_id=competition_id, limit=page_size(first), cursor=after
+        )
+        coverage = (
+            CoachCoverage(coaches=_coverage(await queries.coach_coverage(s, season_id))) if team_id and season_id else None
+        )
+    edges, info_ = edges_of(listing, Coach.of)
+    return CoachConnection(edges=[CoachEdge(cursor=e.cursor, node=e.node) for e in edges], page_info=info_, coverage=coverage)
 
 
 @strawberry.type

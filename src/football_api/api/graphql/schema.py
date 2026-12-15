@@ -23,11 +23,15 @@ from football_api.api.graphql.types import (
     Competition,
     GInfo,
     Match,
+    Coach,
+    CoachConnection,
     Player,
     PlayerConnection,
     Season,
     Team,
     Venue,
+    _coach,  # pyright: ignore[reportPrivateUsage]
+    _coaches,  # pyright: ignore[reportPrivateUsage]
     _players,  # pyright: ignore[reportPrivateUsage]
 )
 from football_api.domain.enums import CompetitionFormat, Stage, TeamKind, VerificationStatus
@@ -90,7 +94,31 @@ class Query:
         if p is None:
             async with info.context.db() as s:
                 p = await queries.person(s, id)
-        return Player.of(p) if p else None
+        if p is None or not await info.context.loaders.player_squads.load(p.id):  # a coach who never played
+            return None
+        return Player.of(p)
+
+    @strawberry.field(description="A UUID merged into another person answers with that coach, under its own `id`")
+    async def coach(self, info: GInfo, id: uuid.UUID) -> Coach | None:
+        p = await info.context.loaders.player.load(id)
+        if p is None:
+            async with info.context.db() as s:
+                p = await queries.person(s, id)
+        return await _coach(info, p.id) if p else None
+
+    @strawberry.field(description="Coaches exist only for seasons whose squads have a Wikipedia article; see `coverage`")
+    async def coaches(
+        self,
+        info: GInfo,
+        team_id: uuid.UUID | None = None,
+        season_id: uuid.UUID | None = None,
+        competition_id: uuid.UUID | None = None,
+        first: int | None = None,
+        after: str | None = None,
+    ) -> CoachConnection | None:
+        return await _coaches(
+            info, team_id=team_id, season_id=season_id, competition_id=competition_id, first=first, after=after
+        )
 
     @strawberry.field(description="Players exist only where the source publishes squads; see `coverage`")
     async def players(

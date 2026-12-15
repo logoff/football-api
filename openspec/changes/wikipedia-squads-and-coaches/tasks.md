@@ -20,12 +20,12 @@
 
 ## 4. API
 
-- [ ] 4.1 REST: `wikidata_id` on players, `wikipedia_name` on squads; `CoachOut` with `coaching`; `GET /v1/coaches` (team + season, or competition) and `GET /v1/coaches/{id}` with alias fallback; `coverage.coaches`.
-- [ ] 4.2 GraphQL: `Coach`, `CoachingEntry`, `coach(id:)`, `coaches(…)`, `Season.coaches`, `Player.coach`, `Coach.player`, batched loaders. Regenerate `schema.graphql`.
-- [ ] 4.3 API tests: coaches list and lookup, alias lookup, player ↔ coach links, REST/GraphQL parity.
+- [x] 4.1 REST: `wikidata_id` on players, `wikipedia_name` on squads; `CoachOut` with `coaching`; `GET /v1/coaches` (team + season, or competition) and `GET /v1/coaches/{id}` with alias fallback; `coverage.coaches`.
+- [x] 4.2 GraphQL: `Coach`, `CoachingEntry`, `coach(id:)`, `coaches(…)`, `Season.coaches`, `Player.coach`, `Coach.player`, batched loaders. Regenerate `schema.graphql`.
+- [x] 4.3 API tests: coaches list and lookup, alias lookup, player ↔ coach links, REST/GraphQL parity.
 
 ## 5. Data and docs
 
 - [ ] 5.1 Pin the 48 squads articles, one data PR per competition (World Cup, Club World Cup, Euro and Copa América). For each, run the sync, review the logged leftovers, QID merges and dob conflicts, and add overrides where needed.
-- [ ] 5.2 README: Wikipedia squads in sources and licences (CC BY-SA), players (names, dates, QIDs), coaches, the dob choice, known gaps. Run mdformat.
+- [x] 5.2 README: Wikipedia squads in sources and licences (CC BY-SA), players (names, dates, QIDs), coaches, the dob choice, known gaps. Run mdformat.
 - [ ] 5.3 `just test` and `just typecheck` pass.

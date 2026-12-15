@@ -1,7 +1,7 @@
 """Person identity (change players-as-persons): the grouping rule, overrides and the pass in the database."""
 
 import uuid
-from collections.abc import Iterable
+from collections.abc import AsyncIterator, Iterable
 from datetime import date
 from pathlib import Path
 
@@ -654,3 +654,97 @@ async def test_two_rows_linking_one_article_stay_two_people(
         di_maria = await person_named(session, "Angel Di Maria")
         assert messi.id != di_maria.id
         assert sorted([*await wikidata_of(session, messi.id), *await wikidata_of(session, di_maria.id)]) == ["Q615"]
+
+
+
+# --- coaches in the API --------------------------------------------------------------------
+
+
+@pytest.fixture
+async def coach_client(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> AsyncIterator[httpx.AsyncClient]:
+    """World Cup 2022 with its squads article, and the Copa América 2024 without one."""
+    from football_api.api.app import create_app
+
+    await sync_with(with_squads_pin([c for c in fixture_competitions if c.wikidata in (WC, COPA)]), fixture_teams, FakeSquadsWiki())
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=create_app()), base_url="http://test") as c:
+        yield c
+
+
+async def ids_of(client: httpx.AsyncClient) -> dict[str, str]:
+    teams = (await client.get("/v1/teams?limit=200")).json()["data"]
+    seasons = (await client.get("/v1/seasons?limit=200")).json()["data"]
+    comps = {c["id"]: c["name"] for c in (await client.get("/v1/competitions?limit=200")).json()["data"]}
+    out = {t["name"]: t["id"] for t in teams}
+    out |= {f"{comps.get(s['competition_id'], '?')} {s['label']}": s["id"] for s in seasons}
+    return out
+
+
+@pytest.mark.db
+async def test_coaches_of_a_team_season(coach_client: httpx.AsyncClient) -> None:
+    ids = await ids_of(coach_client)
+    body = (await coach_client.get(f"/v1/coaches?team_id={ids['Argentina']}&season_id={ids['FIFA World Cup 2022']}")).json()
+    assert body["coverage"] == {"coaches": "full"}
+    [scaloni] = body["data"]
+    assert scaloni["display_name"] == "Lionel Scaloni" and scaloni["wikidata_id"] == "Q311097"
+    assert [(c["label"], c["role"], c["listed_name"]) for c in scaloni["coaching"]] == [("2022", "HEAD_COACH", "Lionel Scaloni")]
+    copa = (await coach_client.get(f"/v1/coaches?team_id={ids['Argentina']}&season_id={ids['CONMEBOL Copa América 2024']}")).json()
+    assert copa["data"] == [] and copa["coverage"] == {"coaches": "none"}
+
+
+@pytest.mark.db
+async def test_coach_and_player_are_separate_roles(coach_client: httpx.AsyncClient) -> None:
+    coaches = (await coach_client.get("/v1/coaches")).json()["data"]
+    scaloni = next(c for c in coaches if c["display_name"] == "Lionel Scaloni")
+    assert (await coach_client.get(f"/v1/players/{scaloni['id']}")).status_code == 404  # never played here
+    players = (await coach_client.get("/v1/players?limit=200")).json()["data"]
+    assert all(p["display_name"] != "Lionel Scaloni" for p in players)
+    messi = next(p for p in players if p["display_name"] == "Lionel Messi")
+    assert messi["wikidata_id"] == "Q615"
+    assert (await coach_client.get(f"/v1/coaches/{messi['id']}")).status_code == 404
+    squads = (await coach_client.get(f"/v1/players/{messi['id']}?expand=squads")).json()["squads"]
+    assert {s["wikipedia_name"] for s in squads} == {"Lionel Messi", None}  # the Copa América has no article
+
+
+@pytest.mark.db
+async def test_graphql_coaches_and_roles(coach_client: httpx.AsyncClient) -> None:
+    ids = await ids_of(coach_client)
+    query = f"""{{
+      coaches(teamId: "{ids['Croatia']}", seasonId: "{ids['FIFA World Cup 2022']}") {{
+        coverage {{ coaches }}
+        edges {{ node {{ id displayName wikidataId player {{ id }} coaching {{ role listedName team {{ name }} season {{ label }} }} }} }}
+      }}
+    }}"""
+    data = (await coach_client.post("/graphql", json={"query": query})).json()["data"]["coaches"]
+    assert data["coverage"] == {"coaches": "full"}
+    [node] = [e["node"] for e in data["edges"]]
+    assert node["displayName"] == "Zlatko Dalić" and node["wikidataId"] == "Q732693" and node["player"] is None
+    assert node["coaching"] == [{"role": "HEAD_COACH", "listedName": "Zlatko Dalić", "team": {"name": "Croatia"}, "season": {"label": "2022"}}]
+    rest = (await coach_client.get(f"/v1/coaches/{node['id']}")).json()
+    assert rest["display_name"] == node["displayName"]
+
+    query = f'{{ player(id: "{node["id"]}") {{ id }} coach(id: "{node["id"]}") {{ id }} }}'
+    data = (await coach_client.post("/graphql", json={"query": query})).json()["data"]
+    assert data == {"player": None, "coach": {"id": node["id"]}}
+
+    query = f'{{ season(id: "{ids["FIFA World Cup 2022"]}") {{ coaches(first: 5) {{ edges {{ node {{ displayName }} }} }} }} }}'
+    data = (await coach_client.post("/graphql", json={"query": query})).json()["data"]
+    assert [e["node"]["displayName"] for e in data["season"]["coaches"]["edges"]] == ["Lionel Scaloni", "Zlatko Dalić"]
+
+
+@pytest.mark.db
+async def test_graphql_player_to_coach(fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]) -> None:
+    """A coach who was a player: one person, reachable from either role."""
+    from football_api.api.app import create_app
+
+    html = SQUADS_HTML.replace('href="./Lionel_Scaloni" title="Lionel Scaloni"', 'href="./Lionel_Messi" title="Lionel Messi"')
+    await sync_with(with_squads_pin([c for c in fixture_competitions if c.wikidata == WC]), fixture_teams, FakeSquadsWiki(html))
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=create_app()), base_url="http://test") as client:
+        players = (await client.get("/v1/players?limit=200")).json()["data"]
+        messi = next(p for p in players if p["display_name"] == "Lionel Messi")
+        query = f'{{ player(id: "{messi["id"]}") {{ coach {{ id coaching {{ listedName }} player {{ id }} }} }} }}'
+        data = (await client.post("/graphql", json={"query": query})).json()["data"]
+        assert data["player"]["coach"] == {"id": messi["id"], "coaching": [{"listedName": "Lionel Scaloni"}], "player": {"id": messi["id"]}}
+        coach = (await client.get(f"/v1/coaches/{messi['id']}")).json()
+        assert coach["id"] == messi["id"] and coach["dob"] == "1987-06-24"

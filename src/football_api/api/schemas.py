@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, PlainSerializer
 
 from football_api.domain.enums import (
     CardKind,
+    CoachRole,
     CompetitionFormat,
     CompetitionScope,
     Coverage,
@@ -114,6 +115,9 @@ class PlayerSquadOut(BaseModel):
     shirt_number: int | None
     position: str | None = Field(examples=["MF"])
     nationality: str | None = Field(examples=["HR"], description="For a national team, its country")
+    wikipedia_name: str | None = Field(
+        default=None, examples=["Luka Modrić"], description="The name as the season's Wikipedia squads article writes it"
+    )
 
 
 class PlayerOut(_Out):
@@ -126,9 +130,27 @@ class PlayerOut(_Out):
     dob: date | None
     nationality: str | None = Field(description="From the player's most recent squad")
     position: str | None = Field(examples=["FW"], description="From the player's most recent squad")
+    wikidata_id: str | None = Field(default=None, examples=["Q615"], description="The person's Wikidata QID")
     squads: list[PlayerSquadOut] | None = Field(
         default=None, description="Present with `expand=squads`: every team-season, oldest first"
     )
+
+
+class CoachingOut(BaseModel):
+    team_id: uuid.UUID
+    season_id: uuid.UUID
+    competition_id: uuid.UUID
+    label: str = Field(examples=["2018"], description="The season's label")
+    role: CoachRole
+    listed_name: str = Field(examples=["Didier Deschamps"], description="The name as the squads article writes it")
+
+
+class CoachOut(_Out):
+    id: uuid.UUID = Field(description="The same UUID as the person's player record, for a coach who played")
+    display_name: str = Field(examples=["Didier Deschamps"])
+    wikidata_id: str | None = Field(default=None, examples=["Q508711"], description="The person's Wikidata QID")
+    dob: date | None = Field(description="Known only for a coach who also played")
+    coaching: list[CoachingOut] = Field(default_factory=lambda: list[CoachingOut](), description="Every team-season coached, oldest first")
 
 
 class VenueOut(_Out):
@@ -283,6 +305,14 @@ class PlayerPage(Page[PlayerOut]):
     coverage: PlayerCoverage | None = Field(
         default=None, description="Present when filtering by `team_id` and `season_id`"
     )
+
+
+class CoachCoverage(BaseModel):
+    coaches: Coverage
+
+
+class CoachPage(Page[CoachOut]):
+    coverage: CoachCoverage | None = Field(default=None, description="Present when filtering by `team_id` and `season_id`")
 
 
 class StandingAdjustmentOut(BaseModel):

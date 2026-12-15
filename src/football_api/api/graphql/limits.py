@@ -39,6 +39,7 @@ LIST_SIZES = {
     ("Lineup", "entries"): 25,
     ("Team", "seasons"): 40,
     ("Player", "squads"): 12,
+    ("Coach", "coaching"): 8,
     ("Standings", "tables"): 12,
     ("StandingTable", "rows"): 24,
     ("StandingRow", "adjustments"): 2,
