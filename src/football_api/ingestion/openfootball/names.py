@@ -6,6 +6,17 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 
 _UPPER_WORD_RE = re.compile(r"^[^a-z]*[A-Z][^a-z]*$")
+_SHIRT_SUFFIX_RE = re.compile(r" \(\d+\)$")
+
+
+def with_shirt(name: str, shirt_number: int | None) -> str:
+    """The listed name of one of two players a squad lists under one name: `Pak Nam Chol (4)` (squad-file-rows D4)."""
+    return f"{name} ({shirt_number})"
+
+
+def without_shirt(listed: str) -> str:
+    """The name a listed name stands for, without the shirt number `with_shirt` adds."""
+    return _SHIRT_SUFFIX_RE.sub("", listed)
 
 
 @dataclass(frozen=True)

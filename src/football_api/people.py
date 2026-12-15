@@ -31,7 +31,7 @@ from football_api.infra.models import (
     Season,
     Team,
 )
-from football_api.ingestion.openfootball.names import fold
+from football_api.ingestion.openfootball.names import fold, without_shirt
 from football_api.ingestion.seeds import EntryRef, PlayerSeeds
 
 log = logging.getLogger(__name__)
@@ -361,7 +361,7 @@ async def load_entries(session: AsyncSession) -> list[Entry]:
         entries.append(
             Entry(
                 key=(pts.team_id, pts.season_id, pts.listed_name),
-                name=pts.listed_name,
+                name=without_shirt(pts.listed_name),
                 birth_year=pts.birth_year,
                 dob=pts.dob,
                 nationality=pts.nationality,

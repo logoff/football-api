@@ -19,7 +19,7 @@ import asyncio
 import logging
 import sys
 import uuid
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import AsyncGenerator, Callable, Iterable, Mapping, Sequence
 from contextlib import AsyncExitStack, asynccontextmanager
 from dataclasses import dataclass, field, replace
@@ -56,7 +56,15 @@ from football_api.people import IdentityError, assign_people
 from football_api.ingestion.countries import country_of
 from football_api.ingestion.openfootball.events import MatchEvents, SideEvents, parse_events_file
 from football_api.ingestion.openfootball.json_reader import is_current, read_json
-from football_api.ingestion.openfootball.names import SIMILAR, fold, short_name_matches, similarity, split_capitalised, words
+from football_api.ingestion.openfootball.names import (
+    SIMILAR,
+    fold,
+    short_name_matches,
+    similarity,
+    split_capitalised,
+    with_shirt,
+    words,
+)
 from football_api.ingestion.openfootball.squads import SquadPlayer, parse_more_squads, parse_per_team_squad
 from football_api.ingestion.openfootball.text_parser import ParsedMatch, normalize_stage, parse_file
 from football_api.ingestion.seeds import (
@@ -379,9 +387,14 @@ async def sync_squads(session: AsyncSession, ctx: SeasonContext) -> None:
         for e in await session.scalars(select(PlayerTeamSeason).where(PlayerTeamSeason.season_id == ctx.season.id))
     }
     kept: set[tuple[uuid.UUID, str]] = set()
+    twice = {k for k, n in Counter((sp.team, sp.name.display) for sp in players).items() if n > 1}
     for sp in players:
         team_id = await resolve_team(session, squad_src.files[0], 0, sp.team, ctx.src.start_year)
         name = sp.name.display
+        if (sp.team, name) in twice:
+            # Two players of one squad with one name (North Korea 2010's Pak Nam Chol): the shirt
+            # number tells their entries apart (squad-file-rows D4).
+            name = with_shirt(name, sp.shirt_number)
         key = f"{ctx.src.file}#{sp.team}#{name}"
         entry = existing.get((team_id, name))
         if entry is None and (listed := await lookup_ref(session, EntityType.PLAYER, OPENFOOTBALL, key)):
@@ -501,7 +514,9 @@ CLEAR_LEAD = 0.1  # how much closer a close spelling must be than the runner-up 
 
 async def load_name_overrides(session: AsyncSession, ctx: SeasonContext, players: PlayerSeeds) -> None:
     """The season's `names` overrides, each to the person of its squad entry; an entry the squad
-    doesn't list fails the season (resolve-player-names D4)."""
+    doesn't list fails the season (resolve-player-names D4). A season without squads has none to name."""
+    if ctx.src.squads is None:
+        return
     for override in players.names_for(ctx.seed.wikidata, ctx.src.label):
         team_id = await lookup_ref(session, EntityType.TEAM, WIKIDATA, override.team)
         person = next((pid for pid, listed in ctx.squads.get(team_id, []) if listed == override.entry), None) if team_id else None
