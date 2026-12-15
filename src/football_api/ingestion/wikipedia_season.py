@@ -61,12 +61,14 @@ class RevisionStore:
         """Title → QID for the club articles a revision links. Looked up live once (a title may
         redirect), then cached next to the revision so the season stays reproducible."""
         path = self._cache / f"{pin.revision}.qids.json"
-        cached: dict[str, str] = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        # A title without a Wikidata item is cached as null, so it isn't looked up again.
+        cached: dict[str, str | None] = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
         missing = titles - cached.keys()
         if missing:
-            cached |= await self._client.qids(sorted(missing))
+            found = await self._client.qids(sorted(missing))
+            cached |= {t: found.get(t) for t in missing}
             self._write(path, json.dumps(cached, ensure_ascii=False, indent=1, sort_keys=True))
-        return {t: cached[t] for t in titles if t in cached}
+        return {t: qid for t in titles if (qid := cached.get(t)) is not None}
 
     def _write(self, path: Path, text: str) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)

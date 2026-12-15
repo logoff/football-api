@@ -521,7 +521,12 @@ SQUADS_HTML = "<html><body>" + squads_section(
         squads_row(9, "FW", "Julián Álvarez", "2000-01-31"),
         squads_row(27, "DF", "Not In The File", "2000-01-01"),
     ],
-) + squads_section("Croatia", "Zlatko Dalić", [squads_row(10, "MF", "Luka Modrić", "1985-09-09")]) + "</body></html>"
+) + squads_section(
+    "Croatia",
+    "Zlatko Dalić",
+    # The second row links an article without a Wikidata item: cached as such, never looked up again.
+    [squads_row(10, "MF", "Luka Modrić", "1985-09-09"), squads_row(99, "FW", "No Item Anywhere", "2001-01-01")],
+) + "</body></html>"
 
 SQUADS_QIDS = {
     "Lionel Messi": "Q615",
