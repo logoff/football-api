@@ -18,7 +18,11 @@ from football_api.ingestion.openfootball.names import fold
 # The paragraph above a squad table naming its coaches: `Head coach: …`, `Head coaches: … and …`,
 # `Coach: …`, `Manager: …`, `Caretaker manager: …`.
 _COACH_LINE = re.compile(r"^\s*(?P<label>(?:caretaker\s+)?(?:head\s+)?(?:coach|coaches|manager|managers))\s*:\s*(?P<names>.+)$", re.I)
-_NAME_SEPARATORS = re.compile(r"\s+and\s+|\s*[,&/]\s*")
+_NAME_SEPARATORS = re.compile(r"(?:\s+and\s+|\s*[,&/]\s*)(?![^(]*\))")  # not inside a note in parentheses
+_NOTES = re.compile(r"\(([^)]*)\)")
+_INTERIM = re.compile(r"^\s*(?:interim|caretaker)\s*$", re.I)
+# `Cha Bum-kun (fired after two matches, replaced by Kim Pyung-seok for the final match)`
+_REPLACED_BY = re.compile(r"\breplaced by\s+(?P<name>.+?)(?:\s+for\b.*)?$", re.I)
 _PARENS = re.compile(r"\([^)]*\)|\[[^\]]*\]")
 _HEADING = re.compile(r"^h[2-4]$")
 
@@ -128,15 +132,23 @@ def _coaches(heading: Tag, table: Tag) -> tuple[Coach, ...]:
             continue
         role = CoachRole.CARETAKER if line["label"].lower().startswith("caretaker") else CoachRole.HEAD_COACH
         links = [(a.get_text(" ", strip=True), _article(a)) for a in _links(node)]
-        coaches: list[Coach] = []
-        for raw in _NAME_SEPARATORS.split(_PARENS.sub("", line["names"])):
-            name = raw.strip(" .;")
-            if not name:
-                continue
+
+        def coach(name: str, role: CoachRole) -> Coach:
             title = next((t for text, t in links if text and fold(text) == fold(name)), None)
             if title is None:
                 title = next((t for text, t in links if text and fold(text) in fold(name)), None)
-            coaches.append(Coach(name=name, title=title, role=role))
+            return Coach(name=name, title=title, role=role)
+
+        coaches: list[Coach] = []
+        for raw in _NAME_SEPARATORS.split(line["names"]):
+            notes = _NOTES.findall(raw)
+            name = _PARENS.sub("", raw).strip(" .;")
+            if not name:
+                continue
+            interim = any(_INTERIM.match(n) for n in notes)
+            coaches.append(coach(name, CoachRole.CARETAKER if interim else role))
+            # A coach replaced during the tournament: the replacement is a caretaker (replacement-coaches D1).
+            coaches += [coach(m["name"].strip(" .;"), CoachRole.CARETAKER) for n in notes if (m := _REPLACED_BY.search(n))]
         return tuple(coaches)
     return ()
 
