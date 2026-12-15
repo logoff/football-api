@@ -8164,6 +8164,194 @@
         - {title: "2025 Copa Sudamericana group stage", revision: 1363263672}
         - {title: "2025 Copa Sudamericana final stages", revision: 1382293674}
 
+- name: Intercontinental Cup
+  team_kind: CLUB
+  scope: INTERCONTINENTAL
+  format: SUPER_CUP
+  wikidata: Q398415
+  standings:
+    # One tie a season, so no table is ever computed; the era only gives every season rules.
+    - from: 1960
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+  # Europe's champions against South America's: every edition, 1960 to 2004 (not played in 1975 and
+  # 1978), from the match boxes of English Wikipedia's edition articles, pinned by revision
+  # (intercontinental-cup-from-wikipedia). Legs and play-offs are all FINAL; editions played the
+  # next year (1974, 1977, 1979) keep their label and real dates.
+  seasons:
+    - label: "1960"
+      start_year: 1960
+      wikipedia_source:
+        - {title: "1960 Intercontinental Cup", revision: 1383419200}
+    - label: "1961"
+      start_year: 1961
+      wikipedia_source:
+        - {title: "1961 Intercontinental Cup", revision: 1373564494}
+    - label: "1962"
+      start_year: 1962
+      wikipedia_source:
+        - {title: "1962 Intercontinental Cup", revision: 1386781119}
+    - label: "1963"
+      start_year: 1963
+      wikipedia_source:
+        - {title: "1963 Intercontinental Cup", revision: 1367692999}
+    - label: "1964"
+      start_year: 1964
+      wikipedia_source:
+        - {title: "1964 Intercontinental Cup", revision: 1379919004}
+    - label: "1965"
+      start_year: 1965
+      wikipedia_source:
+        - {title: "1965 Intercontinental Cup", revision: 1373294653}
+    - label: "1966"
+      start_year: 1966
+      wikipedia_source:
+        - {title: "1966 Intercontinental Cup", revision: 1353569331}
+    - label: "1967"
+      start_year: 1967
+      wikipedia_source:
+        - {title: "1967 Intercontinental Cup", revision: 1373023207}
+    - label: "1968"
+      start_year: 1968
+      wikipedia_source:
+        - {title: "1968 Intercontinental Cup", revision: 1379045922}
+    - label: "1969"
+      start_year: 1969
+      wikipedia_source:
+        - {title: "1969 Intercontinental Cup", revision: 1380932638}
+    - label: "1970"
+      start_year: 1970
+      wikipedia_source:
+        - {title: "1970 Intercontinental Cup", revision: 1391166154}
+    - label: "1971"
+      start_year: 1971
+      wikipedia_source:
+        - {title: "1971 Intercontinental Cup", revision: 1386052721}
+    - label: "1972"
+      start_year: 1972
+      wikipedia_source:
+        - {title: "1972 Intercontinental Cup", revision: 1379560706}
+    - label: "1973"
+      start_year: 1973
+      wikipedia_source:
+        - {title: "1973 Intercontinental Cup", revision: 1377917697}
+    - label: "1974"
+      start_year: 1974
+      wikipedia_source:
+        - {title: "1974 Intercontinental Cup", revision: 1379580120}
+    - label: "1976"
+      start_year: 1976
+      wikipedia_source:
+        - {title: "1976 Intercontinental Cup", revision: 1389235864}
+    - label: "1977"
+      start_year: 1977
+      wikipedia_source:
+        - {title: "1977 Intercontinental Cup", revision: 1385142450}
+    - label: "1979"
+      start_year: 1979
+      wikipedia_source:
+        - {title: "1979 Intercontinental Cup", revision: 1372863497}
+    - label: "1980"
+      start_year: 1980
+      wikipedia_source:
+        - {title: "1980 Intercontinental Cup", revision: 1389065122}
+    - label: "1981"
+      start_year: 1981
+      wikipedia_source:
+        - {title: "1981 Intercontinental Cup", revision: 1370305829}
+    - label: "1982"
+      start_year: 1982
+      wikipedia_source:
+        - {title: "1982 Intercontinental Cup", revision: 1370306263}
+    - label: "1983"
+      start_year: 1983
+      wikipedia_source:
+        - {title: "1983 Intercontinental Cup", revision: 1380553635}
+    - label: "1984"
+      start_year: 1984
+      wikipedia_source:
+        - {title: "1984 Intercontinental Cup", revision: 1382008523}
+    - label: "1985"
+      start_year: 1985
+      wikipedia_source:
+        - {title: "1985 Intercontinental Cup", revision: 1373780631}
+    - label: "1986"
+      start_year: 1986
+      wikipedia_source:
+        - {title: "1986 Intercontinental Cup", revision: 1387389946}
+    - label: "1987"
+      start_year: 1987
+      wikipedia_source:
+        - {title: "1987 Intercontinental Cup", revision: 1382731068}
+    - label: "1988"
+      start_year: 1988
+      wikipedia_source:
+        - {title: "1988 Intercontinental Cup", revision: 1389083107}
+    - label: "1989"
+      start_year: 1989
+      wikipedia_source:
+        - {title: "1989 Intercontinental Cup", revision: 1373356067}
+    - label: "1990"
+      start_year: 1990
+      wikipedia_source:
+        - {title: "1990 Intercontinental Cup", revision: 1389075275}
+    - label: "1991"
+      start_year: 1991
+      wikipedia_source:
+        - {title: "1991 Intercontinental Cup", revision: 1366633660}
+    - label: "1992"
+      start_year: 1992
+      wikipedia_source:
+        - {title: "1992 Intercontinental Cup", revision: 1385670785}
+    - label: "1993"
+      start_year: 1993
+      wikipedia_source:
+        - {title: "1993 Intercontinental Cup", revision: 1376838867}
+    - label: "1994"
+      start_year: 1994
+      wikipedia_source:
+        - {title: "1994 Intercontinental Cup", revision: 1373534348}
+    - label: "1995"
+      start_year: 1995
+      wikipedia_source:
+        - {title: "1995 Intercontinental Cup", revision: 1366633742}
+    - label: "1996"
+      start_year: 1996
+      wikipedia_source:
+        - {title: "1996 Intercontinental Cup", revision: 1387734254}
+    - label: "1997"
+      start_year: 1997
+      wikipedia_source:
+        - {title: "1997 Intercontinental Cup", revision: 1367222191}
+    - label: "1998"
+      start_year: 1998
+      wikipedia_source:
+        - {title: "1998 Intercontinental Cup", revision: 1390959073}
+    - label: "1999"
+      start_year: 1999
+      wikipedia_source:
+        - {title: "1999 Intercontinental Cup", revision: 1383745037}
+    - label: "2000"
+      start_year: 2000
+      wikipedia_source:
+        - {title: "2000 Intercontinental Cup", revision: 1389450811}
+    - label: "2001"
+      start_year: 2001
+      wikipedia_source:
+        - {title: "2001 Intercontinental Cup", revision: 1373599534}
+    - label: "2002"
+      start_year: 2002
+      wikipedia_source:
+        - {title: "2002 Intercontinental Cup", revision: 1386780935}
+    - label: "2003"
+      start_year: 2003
+      wikipedia_source:
+        - {title: "2003 Intercontinental Cup", revision: 1389451326}
+    - label: "2004"
+      start_year: 2004
+      wikipedia_source:
+        - {title: "2004 Intercontinental Cup", revision: 1387835506}
+
 - name: FIFA Club World Cup
   team_kind: CLUB
   scope: INTERCONTINENTAL
