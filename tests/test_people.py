@@ -657,6 +657,29 @@ async def test_two_rows_linking_one_article_stay_two_people(
 
 
 
+@pytest.mark.db
+async def test_squad_file_rows_as_entries(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    """One name twice in a squad is two entries told apart by shirt number; a row without a birth date
+    is an entry; a manager line is none (squad-file-rows)."""
+    squads = fresh_db / "worldcup/more/2022_squads.txt"
+    text = squads.read_text(encoding="utf-8")
+    old = "      12, Geronimo RULLI,                GK,  b. 1992/05/20\n"
+    assert old in text
+    new = "      12, Franco ARMANI,                 GK,  b. 1992/05/20\n   Alberto DENEGRI,               MF,\n   Lionel SCALONI,                MG,  b. 1978/05/16\n"
+    squads.write_text(text.replace(old, new), encoding="utf-8")
+    await sync_with([c for c in fixture_competitions if c.wikidata == WC], fixture_teams, FakeSquadsWiki())
+    async with get_sessionmaker()() as session:
+        listed = set(await session.scalars(select(PlayerTeamSeason.listed_name)))
+        assert {"Franco Armani (1)", "Franco Armani (12)", "Alberto Denegri"} <= listed
+        assert not {"Franco Armani", "Lionel Scaloni"} & listed
+        first, second = await person_named(session, "Franco Armani (1)"), await person_named(session, "Franco Armani (12)")
+        assert first.id != second.id and first.display_name == second.display_name == "Franco Armani"
+        denegri = await person_named(session, "Alberto Denegri")
+        assert (denegri.birth_year, denegri.dob) == (None, None)
+
+
 # --- coaches in the API --------------------------------------------------------------------
 
 

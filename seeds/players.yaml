@@ -28,6 +28,12 @@ distinct: []
 names:
   # --- FIFA World Cup (Q19317) --------------------------------------------------------
   - competition: Q19317
+    season: "1950"
+    team: Q164089 # Mexico
+    name: "Jose Velazquez"
+    entry: "Guadalupe Velazquez"
+    source: https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads#Mexico
+  - competition: Q19317
     season: "1970"
     team: Q168397 # Romania
     name: "Laszlo Gergely"
@@ -52,6 +58,12 @@ names:
     entry: "Marc De Grijse"
     source: https://en.wikipedia.org/wiki/Marc_Degryse
   - competition: Q19317
+    season: "2010"
+    team: Q14132 # North Korea; the squad lists two Pak Nam Chols, #4 MF and #14 DF
+    name: "Pak Nam Chol"
+    entry: "Pak Nam Chol (4)" # the line-ups put him in midfield; Pak Nam-chol I
+    source: https://en.wikipedia.org/wiki/Pak_Nam-chol_(footballer,_born_1985)
+  - competition: Q19317
     season: "2018"
     team: Q189723 # Saudi Arabia
     name: "Abdullah Almuaiouf"
@@ -71,3 +83,9 @@ names:
     name: "Mulota Kabangu"
     entry: "Patou Kabangu"
     source: https://en.wikipedia.org/wiki/Patou_Kabangu
+  - competition: Q223366
+    season: "2010"
+    team: Q283767 # Al-Wahda; shirt 23, Haider Alo Ali in the Wikipedia squad, the captain in the line-ups
+    name: "Haidar Ali"
+    entry: "Haidar Mohamed"
+    source: https://en.wikipedia.org/wiki/2010_FIFA_Club_World_Cup_squads#Al_Wahda

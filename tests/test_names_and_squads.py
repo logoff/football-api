@@ -68,6 +68,27 @@ def test_more_squads_without_shirt_numbers() -> None:
     assert (player.team, player.name.display, player.shirt_number, player.position, player.birth_year) == ("USA", "Jimmy Douglas", None, "GK", 1898)
 
 
+def test_more_squads_rows_without_birth_date_or_position() -> None:
+    """A row without a birth date or with position `?` is a squad entry; a manager line before 1954 and a
+    standby row without a shirt number are not (squad-file-rows D1–D3)."""
+    text = (
+        "= World Cup 1930\n\n== Peru     # 22 Players\n\n"
+        "   Alberto DENEGRI,               MF,\n"
+        "   Jose FLORES,                   ?,             \n"
+        "   Francisco BRU (ESP),           MG,  b. 1885/04/12\n"
+        "\n== Necaxa (MEX)\n\n"
+        "       4, Ignacio AMBRIZ,                ?,   b. 1965/02/07\n"
+        "        , Michael CARRICK,               MF,  b. 1981/07/28\n"
+        "       -, Raul ARIAS (MEX),              MG,  b. 1957/10/29\n"
+    )
+    rows = [(p.team, p.name.display, p.shirt_number, p.position, p.birth_year, p.dob) for p in parse_more_squads(text)]
+    assert rows == [
+        ("Peru", "Alberto Denegri", None, "MF", None, None),
+        ("Peru", "Jose Flores", None, None, None, None),
+        ("Necaxa (MEX)", "Ignacio Ambriz", 4, None, 1965, date(1965, 2, 7)),
+    ]
+
+
 def test_names_that_differ_only_in_spacing_resolve_when_unique() -> None:
     import uuid
     from football_api.sync import resolve_player
