@@ -5,7 +5,10 @@ changes (source-older-seasons-from-wikipedia, design D6): box by box, or for a l
     just wikipedia-pins "1960–61 European Cup"
     just wikipedia-pins "1960–61 European Cup" Q18756 1960-61   # also diff against the seeded pins
 
-It prints the `wikipedia_source:` block to paste into seeds/competitions.yaml; it never edits the seed.
+    just wikipedia-pins "2018 FIFA World Cup squads" --squads Q19317 2018   # a squads article
+
+It prints the `wikipedia_source:` block (or with `--squads`, the `squads.wikipedia` line) to paste
+into seeds/competitions.yaml; it never edits the seed.
 """
 
 import argparse
@@ -18,6 +21,7 @@ from football_api.ingestion.openfootball.text_parser import ParsedMatch
 from football_api.domain.enums import CompetitionFormat
 from football_api.ingestion.seeds import SeasonSource, WikipediaPin, load_competitions
 from football_api.ingestion.wikipedia import WikipediaClient
+from football_api.ingestion.wikipedia_squads import parse_squad_sections
 from football_api.ingestion.wikipedia_season import RevisionStore, WikipediaSeason, read_grid_season, read_season
 
 Row = tuple[str, str, str, str, str]  # stage label, date, home, away, result
@@ -85,13 +89,63 @@ async def run(title: str, qid: str | None, label: str | None) -> int:
     return 0
 
 
+def squad_rows(html: str) -> set[Row]:
+    """Each row and coach of a squads article: section, shirt or role, name, date, linked article."""
+    out: set[Row] = set()
+    for section in parse_squad_sections(html):
+        for r in section.rows:
+            out.add((section.heading, str(r.shirt or "-"), r.name, r.dob.isoformat() if r.dob else "-", r.title or "-"))
+        for c in section.coaches:
+            out.add((section.heading, c.role.value, c.name, "-", c.title or "-"))
+    return out
+
+
+def squads_diff(old: set[Row], new: set[Row]) -> list[str]:
+    changed = [("-", r) for r in old - new] + [("+", r) for r in new - old]
+    return [f"{sign} {' | '.join(r)}" for sign, r in sorted(changed, key=lambda c: (c[1][0], c[1][1], c[0] == "+"))]
+
+
+async def run_squads(title: str, qid: str | None, label: str | None) -> int:
+    """The `squads.wikipedia` pin for a squads article, and what moving the seeded pin changes."""
+    settings = get_settings()
+    async with WikipediaClient(rest=settings.wikipedia_rest, api=settings.wikipedia_api) as wiki:
+        revision = (await wiki.revisions([title])).get(title)
+        if revision is None:
+            print(f"# no article {title!r}", file=sys.stderr)
+            return 1
+        pin = WikipediaPin(title=title, revision=revision)
+        print(f'wikipedia: {{title: "{pin.title}", revision: {pin.revision}}}')
+        store = RevisionStore(settings.sources_dir / "wikipedia", wiki)
+        new_html = await store.html(pin)
+        sections = parse_squad_sections(new_html)
+        print(
+            f"# {len(sections)} sections, {sum(len(s.rows) for s in sections)} rows, "
+            f"{sum(len(s.coaches) for s in sections)} coaches",
+            file=sys.stderr,
+        )
+        if qid is None or label is None:
+            return 0
+        seeded = seeded_season(qid, label)
+        old_pin = seeded[0].squads.wikipedia if seeded and seeded[0].squads else None
+        if old_pin is None:
+            print(f"\n# {qid} {label} has no seeded squads pin to compare with", file=sys.stderr)
+            return 0
+        diff = squads_diff(squad_rows(await store.html(old_pin)), squad_rows(new_html))
+        print(f"\n# {len(diff)} row change(s) from the seeded pin", file=sys.stderr)
+        for line in diff:
+            print(f"# {line}", file=sys.stderr)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="python -m football_api.wikipedia_pins", description="Pin a season to the current revisions of its Wikipedia pages.")
     parser.add_argument("title", help="the season article, e.g. `1960–61 European Cup`")
     parser.add_argument("competition", nargs="?", help="competition QID, to diff against the seeded pins")
     parser.add_argument("season", nargs="?", help="season label, to diff against the seeded pins")
+    parser.add_argument("--squads", action="store_true", help="the title is a squads article: print its `squads.wikipedia` pin")
     args = parser.parse_args(argv)
-    sys.exit(asyncio.run(run(args.title, args.competition, args.season)))
+    runner = run_squads if args.squads else run
+    sys.exit(asyncio.run(runner(args.title, args.competition, args.season)))
 
 
 if __name__ == "__main__":

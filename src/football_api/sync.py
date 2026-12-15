@@ -33,10 +33,11 @@ from sqlalchemy import delete, select, text
 from sqlalchemy.exc import ProgrammingError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from football_api.domain.enums import CompetitionFormat, Coverage, EntityType, MatchStatus, Played, SeasonStatus, Side, Stage, TeamKind
+from football_api.domain.enums import CoachRole, CompetitionFormat, Coverage, EntityType, MatchStatus, Played, SeasonStatus, Side, Stage, TeamKind
 from football_api.infra.db import get_engine, get_sessionmaker
 from football_api.infra.models import (
     Card,
+    CoachTeamSeason,
     Competition,
     ExternalRef,
     Goal,
@@ -73,6 +74,7 @@ from football_api.ingestion.seeds import (
 from football_api.ingestion.sources import ensure_sources, openfootball_source
 from football_api.ingestion.wikidata import WikidataUnavailable, verify_qids
 from football_api.ingestion.wikipedia import WikipediaClient
+from football_api.ingestion.wikipedia_squads import EntryFacts, match_rows, parse_squad_sections, section_team
 from football_api.ingestion.wikipedia_season import (
     WIKIPEDIA,
     RevisionClient,
@@ -282,6 +284,7 @@ class SeasonContext:
     seen: set[uuid.UUID] = field(default_factory=lambda: set[uuid.UUID]())  # matches this sync matched or created
     # players.yaml `names`: team_id → folded source spelling → person id (resolve-player-names D4)
     names: dict[uuid.UUID, dict[str, uuid.UUID]] = field(default_factory=lambda: dict[uuid.UUID, dict[str, uuid.UUID]]())
+    revisions: RevisionStore | None = None  # pinned Wikipedia revisions: a squads article (wikipedia-squads-and-coaches)
 
 
 async def resolve_team(session: AsyncSession, path: str, line_no: int, name: str, year: int) -> uuid.UUID:
@@ -414,6 +417,71 @@ async def sync_squads(session: AsyncSession, ctx: SeasonContext) -> None:
     for k, entry in existing.items():
         if k not in kept:  # no longer listed; a person left without entries goes in the identity pass
             await session.delete(entry)
+    await session.flush()
+    await annotate_squads(session, ctx, {k: e for k, e in existing.items() if k in kept})
+
+
+async def annotate_squads(
+    session: AsyncSession, ctx: SeasonContext, entries: dict[tuple[uuid.UUID, str], PlayerTeamSeason]
+) -> None:
+    """What the season's pinned Wikipedia squads article says: each row on the squad entry it
+    matches, and each section's coaches as coaching entries (wikipedia-squads-and-coaches D3, D5, D8).
+    Without a pin, the season has neither."""
+    pin = ctx.src.squads.wikipedia if ctx.src.squads else None
+    annotated: dict[tuple[uuid.UUID, str], tuple[str, date | None, str | None]] = {}
+    coaches: dict[tuple[uuid.UUID, int], tuple[str, CoachRole, str | None]] = {}
+    if pin is not None:
+        if ctx.revisions is None:
+            raise SyncError(f"{ctx.seed.name} {ctx.src.label}: a squads article is pinned, but no Wikipedia reader was given")
+        sections = parse_squad_sections(await ctx.revisions.html(pin))
+        titles = {r.title for s in sections for r in s.rows if r.title} | {c.title for s in sections for c in s.coaches if c.title}
+        qids = await ctx.revisions.qids(pin, titles)
+        by_team: dict[uuid.UUID, list[tuple[tuple[uuid.UUID, str], EntryFacts]]] = defaultdict(list)
+        for key, entry in entries.items():
+            by_team[entry.team_id].append((key, EntryFacts(entry.listed_name, entry.shirt_number, entry.dob)))
+        facts = {team: [f for _, f in items] for team, items in by_team.items()}
+        taken: set[uuid.UUID] = set()
+        left_rows = 0
+        for section in sections:
+            team = section_team(section, facts, taken)
+            if team is None:
+                raise SyncError(f"{pin.title}: section {section.heading!r} matches no squad of the season")
+            taken.add(team)
+            matched = match_rows(section.rows, by_team[team])
+            left_rows += len(section.rows) - len(matched)
+            for key, row in matched.items():
+                annotated[key] = (row.name, row.dob, qids.get(row.title) if row.title else None)
+            for ordinal, coach in enumerate(section.coaches, start=1):
+                coaches[(team, ordinal)] = (coach.name, coach.role, qids.get(coach.title) if coach.title else None)
+        left = [entries[k].listed_name for k in entries if k not in annotated]
+        log.info(
+            "%s %s: %d of %d squad entries matched a Wikipedia row (%d rows left), %d coaches",
+            ctx.seed.name, ctx.src.label, len(annotated), len(entries), left_rows, len(coaches),
+        )
+        if left:
+            log.debug("%s %s: entries without a Wikipedia row: %s", ctx.seed.name, ctx.src.label, ", ".join(sorted(left)))
+    for key, entry in entries.items():
+        name, dob, qid = annotated.get(key, (None, None, None))
+        if (entry.wikipedia_name, entry.wikipedia_dob, entry.wikidata_id) != (name, dob, qid):
+            entry.wikipedia_name, entry.wikipedia_dob, entry.wikidata_id = name, dob, qid
+
+    stored = {
+        (c.team_id, c.ordinal): c
+        for c in await session.scalars(select(CoachTeamSeason).where(CoachTeamSeason.season_id == ctx.season.id))
+    }
+    for (team, ordinal), (name, role, qid) in coaches.items():
+        row = stored.pop((team, ordinal), None)
+        if row is None:
+            # A provisional person of its own; the identity pass after the sync groups it (D8).
+            person = Person(display_name=name)
+            session.add(person)
+            await session.flush()
+            row = CoachTeamSeason(team_id=team, season_id=ctx.season.id, ordinal=ordinal, person_id=person.id)
+            session.add(row)
+        if (row.listed_name, row.role, row.wikidata_id) != (name, role, qid):
+            row.listed_name, row.role, row.wikidata_id = name, role, qid
+    for row in stored.values():  # no longer named
+        await session.delete(row)
     await session.flush()
 
 
@@ -848,6 +916,7 @@ async def sync_season(
         awarded=awarded or AwardedSeeds(),
         ref_source=ref_source,
         clubs=clubs,
+        revisions=wikipedia.store if wikipedia is not None else None,
     )
     await sync_squads(session, ctx)
     await load_name_overrides(session, ctx, players or PlayerSeeds())

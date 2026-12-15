@@ -1,0 +1,105 @@
+"""Wikipedia squads articles (ingestion spec: Wikipedia squad articles, Squad rows annotate entries,
+Coaching entries from squad articles): parsing, section → team, row → entry."""
+
+from datetime import date
+from pathlib import Path
+
+from football_api.domain.enums import CoachRole
+from football_api.ingestion.wikipedia_squads import (
+    Coach,
+    EntryFacts,
+    SquadRow,
+    SquadSection,
+    match_rows,
+    match_strength,
+    parse_squad_sections,
+    section_team,
+)
+
+FIXTURE = Path(__file__).parent / "fixtures" / "wikipedia" / "squads.html"
+
+
+def sections() -> list[SquadSection]:
+    return parse_squad_sections(FIXTURE.read_text(encoding="utf-8"))
+
+
+def test_sections_by_heading() -> None:
+    assert [s.heading for s in sections()] == ["Alphaland", "Betaland", "Delta FC"]
+
+
+def test_national_rows() -> None:
+    alpha = sections()[0]
+    assert alpha.rows == (
+        SquadRow(1, "GK", "Carl Müller", "Carl Müller", date(1970, 1, 2), None),
+        SquadRow(2, "DF", "Dan Example", "Dan Example (footballer, born 1971)", date(1971, 3, 4), None),
+        SquadRow(3, "MF", "Eve Red", None, date(1972, 5, 6), None),  # a red link has no article
+    )
+
+
+def test_footnoted_header_and_row_without_shirt() -> None:
+    beta = sections()[1]
+    assert beta.rows == (SquadRow(None, "FW", "Hal Unlinked", None, date(1901, 7, 8), None),)
+
+
+def test_two_head_coaches() -> None:
+    assert sections()[0].coaches == (
+        Coach("Ann Coach", "Ann Coach", CoachRole.HEAD_COACH),
+        Coach("Bob Trainer", "Bob Trainer", CoachRole.HEAD_COACH),
+    )
+
+
+def test_foreign_coach_after_a_flag() -> None:
+    assert sections()[1].coaches == (Coach("Gus Foreign", "Gus Foreign", CoachRole.HEAD_COACH),)
+
+
+def test_club_split_in_two_tables_with_a_caretaker() -> None:
+    delta = sections()[2]
+    assert [(r.shirt, r.name, r.nation, r.dob) for r in delta.rows] == [(7, "Jo Kim", "ALP", None), (9, "Kai Lee", "BET", None)]
+    assert delta.coaches == (Coach("Ivy Interim", "Ivy Interim", CoachRole.CARETAKER),)
+
+
+def row(name: str, shirt: int | None = None, dob: date | None = None) -> SquadRow:
+    return SquadRow(shirt, None, name, None, dob, None)
+
+
+def test_match_strengths() -> None:
+    # Equal folded names with an agreeing shirt: Matthaeus ≠ Matthäus once folded, so the date decides.
+    assert match_strength(row("Carl Müller", 1), EntryFacts("Carl Muller", 1, None)) == 3
+    assert match_strength(row("Lothar Matthäus", 8, date(1961, 3, 21)), EntryFacts("Lothar Matthaeus", 8, date(1961, 3, 21))) == 2
+    assert match_strength(row("Kim Tae-ho", 31), EntryFacts("Kim Teaho", 31, None)) == 1
+    assert match_strength(row("Kim Tae-ho", 30), EntryFacts("Kim Teaho", 31, None)) == 0
+    # 1930: no shirt numbers on either side, the names decide.
+    assert match_strength(row("Ángel Bossio"), EntryFacts("Angel Bossio", None, date(1905, 5, 5))) == 3
+    # A date alone is not enough.
+    assert match_strength(row("Someone Else", None, date(1990, 1, 1)), EntryFacts("Other Name", None, date(1990, 1, 1))) == 0
+
+
+def test_rows_take_their_strongest_unique_entry() -> None:
+    entries = [
+        ("a", EntryFacts("Danilo", 2, date(1991, 7, 15))),
+        ("b", EntryFacts("Danilo", 14, date(1991, 9, 9))),
+        ("c", EntryFacts("Neuer Manuel", 1, date(1986, 3, 27))),
+    ]
+    rows = [row("Danilo", 14, date(1991, 9, 9)), row("Manuel Neuer", 1, date(1986, 3, 27)), row("Danilo")]
+    matched = match_rows(rows, entries)
+    assert matched == {"b": rows[0], "c": rows[1], "a": rows[2]}
+
+
+def test_ambiguous_row_annotates_nothing() -> None:
+    entries = [("a", EntryFacts("Silva", 5, None)), ("b", EntryFacts("Silva", 6, None))]
+    assert match_rows([row("Silva")], entries) == {}
+
+
+def test_section_goes_to_the_team_matching_most_rows() -> None:
+    section = SquadSection("Al-Hilal", (row("Abdullah Al-Mayouf", 1), row("André Carrillo", 19), row("Nobody", 99)), ())
+    teams = {
+        "hilal": [EntryFacts("Abdullah Almayouf Al Mayouf", 1, None), EntryFacts("Andre Carrillo", 19, None)],
+        "other": [EntryFacts("Andre Carrillo", 7, None)],
+    }
+    assert section_team(section, teams, set()) == "hilal"
+    assert section_team(section, teams, {"hilal"}) is None  # a team takes one section
+
+
+def test_section_matching_too_few_rows_has_no_team() -> None:
+    section = SquadSection("Mystery", tuple(row(f"Player {i}", i) for i in range(1, 5)), ())
+    assert section_team(section, {"t": [EntryFacts("Player 1", 1, None)]}, set()) is None
