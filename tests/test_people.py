@@ -1,17 +1,41 @@
 """Person identity (change players-as-persons): the grouping rule, overrides and the pass in the database."""
 
 import uuid
+from collections.abc import Iterable
 from datetime import date
 from pathlib import Path
 
 import httpx
 import pytest
 from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from football_api.domain.enums import CoachRole, EntityType
 
 from football_api.infra.db import get_sessionmaker
-from football_api.infra.models import Competition, Goal, Person, PersonAlias, PlayerTeamSeason, Season, Team
-from football_api.ingestion.seeds import CompetitionSeed, EntryRef, PlayerOverride, PlayerSeeds, TeamSeed
-from football_api.people import Entry, IdentityError, assign_ids, display_spelling, group_entries
+from football_api.infra.models import (
+    CoachTeamSeason,
+    Competition,
+    ExternalRef,
+    Goal,
+    Person,
+    PersonAlias,
+    PlayerTeamSeason,
+    Season,
+    Team,
+)
+from football_api.ingestion.seeds import CompetitionSeed, EntryRef, PlayerOverride, PlayerSeeds, SeasonSource, TeamSeed, WikipediaPin
+from football_api.people import (
+    COACH,
+    Entry,
+    IdentityError,
+    assign_ids,
+    coach_key,
+    derived,
+    display_spelling,
+    group_entries,
+    person_qid,
+)
 from football_api.sync import SyncError, run_sync
 from conftest import create_database, drop_database, point_app_at
 
@@ -33,9 +57,15 @@ def entry(
     team: str = "T",
     person: uuid.UUID | None = None,
     start: date | None = None,
+    qid: str | None = None,
+    wiki: str | None = None,
+    wiki_dob: date | None = None,
 ) -> Entry:
     competition = label.split()[0]
     return Entry(
+        qid=qid,
+        wiki_name=wiki,
+        wiki_dob=wiki_dob,
         key=(uuid.uuid5(uuid.NAMESPACE_DNS, team), season(label), name),
         name=name,
         birth_year=year,
@@ -49,6 +79,20 @@ def entry(
 
 def people(entries: list[Entry], seeds: PlayerSeeds | None = None) -> set[frozenset[str]]:
     return {frozenset(f"{e.name}@{e.recency[1]}" for e in g) for g in group_entries(entries, seeds or PlayerSeeds())}
+
+
+def coach(name: str, label: str, *, qid: str | None, team: str = "T", ordinal: int = 1) -> Entry:
+    return Entry(
+        key=coach_key(uuid.uuid5(uuid.NAMESPACE_DNS, team), season(label), ordinal),
+        name=name,
+        birth_year=None,
+        dob=None,
+        nationality=None,
+        recency=(date(int(label.split()[-1]), 1, 1), label),
+        ref=EntryRef(competition=label.split()[0], season=label.split()[-1], team=team, name=name, role=COACH),
+        role=COACH,
+        qid=qid,
+    )
 
 
 # --- the rule ---------------------------------------------------------------------------
@@ -319,3 +363,273 @@ async def test_club_entries_carry_a_nationality(synced_db: str) -> None:
             .where(Competition.name == "FIFA Club World Cup", PlayerTeamSeason.nationality.is_(None))
         )
     assert missing == 0
+
+
+# --- QIDs and coaches (wikipedia-squads-and-coaches D6–D8) ------------------------------------
+
+
+def test_spellings_joined_by_their_qid() -> None:
+    entries = [
+        entry("Thomas Mueller", "WC 2014", year=1989, dob=date(1989, 9, 13), nat="DE", qid="Q43666"),
+        entry("Thomas Müller", "EURO 2024", year=1989, nat="DE", qid="Q43666"),
+        entry("Mueller Thomas", "WC 2010", year=1989, dob=date(1989, 9, 13), nat="DE", qid="Q43666"),
+    ]
+    assert len(people(entries)) == 1
+
+
+def test_different_qids_stay_apart() -> None:
+    """Two Swedish Jan Olssons: the squad files give both the same date of birth."""
+    entries = [
+        entry("Jan Olsson", "WC 1970", year=1944, dob=date(1944, 3, 18), nat="SE", qid="Q1370110", wiki_dob=date(1944, 3, 18)),
+        entry("Jan Olsson", "WC 1974", year=1944, dob=date(1944, 3, 18), nat="SE", qid="Q350971", wiki_dob=date(1942, 3, 30)),
+    ]
+    assert len(people(entries)) == 2
+
+
+def test_different_qids_apart_even_when_the_rule_would_join() -> None:
+    entries = [
+        entry("Jan Olsson", "WC 1970", year=1944, dob=date(1944, 3, 18), nat="SE", qid="Q1"),
+        entry("Jan Olsson", "WC 1974", year=1944, dob=date(1944, 3, 18), nat="SE", qid="Q2"),
+        entry("Jan Olsson", "EURO 1976", year=1944, nat="SE"),  # would join either: stays its own
+    ]
+    assert people(entries) == {
+        frozenset({"Jan Olsson@WC 1970"}),
+        frozenset({"Jan Olsson@WC 1974"}),
+        frozenset({"Jan Olsson@EURO 1976"}),
+    }
+
+
+def test_entry_without_qid_joins_its_qid_person_by_the_rule() -> None:
+    entries = [
+        entry("Luka Modric", "WC 2018", year=1985, dob=date(1985, 9, 9), nat="HR", qid="Q186224"),
+        entry("Luka Modric", "WC 2022", year=1985, dob=date(1985, 9, 9), nat="HR"),
+    ]
+    assert len(people(entries)) == 1
+
+
+def test_wikipedia_date_of_birth_decides_the_rule() -> None:
+    """The squad file's dates differ, Wikipedia's agree: one person."""
+    entries = [
+        entry("Guillermo Stabile", "WC 1930", year=1906, dob=date(1906, 1, 17), nat="AR", wiki_dob=date(1905, 1, 17)),
+        entry("Guillermo Stabile", "COPA 1935", year=1905, dob=date(1905, 1, 17), nat="AR"),
+    ]
+    assert len(people(entries)) == 1
+
+
+def test_a_coach_who_was_a_player() -> None:
+    entries = [
+        entry("Didier Deschamps", "WC 1998", year=1968, dob=date(1968, 10, 15), nat="FR", qid="Q508711"),
+        coach("Didier Deschamps", "WC 2018", qid="Q508711"),
+        coach("Didier Deschamps", "WC 2022", qid="Q508711"),
+    ]
+    assert len(people(entries)) == 1
+
+
+def test_coach_without_a_qid_is_their_own_person() -> None:
+    entries = [
+        entry("Chris Milicich", "CWC 1995", year=1970, dob=date(1970, 1, 1), nat="NZ"),
+        coach("Chris Milicich", "CWC 2007", qid=None),
+        coach("Chris Milicich", "CWC 2008", qid=None),
+    ]
+    assert len(people(entries)) == 3
+
+
+def test_player_coach_in_one_season_is_one_person() -> None:
+    entries = [
+        entry("Player Manager", "WC 1934", year=1900, dob=date(1900, 1, 1), qid="Q9"),
+        coach("Player Manager", "WC 1934", qid="Q9"),
+    ]
+    assert len(people(entries)) == 1
+
+
+def test_one_qid_twice_in_a_season_is_kept_apart() -> None:
+    entries = [
+        entry("Silva", "WC 2010", year=1980, dob=date(1980, 1, 1), team="A", qid="Q5"),
+        entry("Silva Junior", "WC 2010", year=1981, dob=date(1981, 1, 1), team="B", qid="Q5"),
+    ]
+    assert len(people(entries)) == 2
+
+
+def test_distinct_beats_a_qid() -> None:
+    a = entry("Silva", "WC 2010", year=1980, dob=date(1980, 1, 1), qid="Q5")
+    b = entry("Silva", "WC 2014", year=1980, dob=date(1980, 1, 1), qid="Q5")
+    assert b.ref is not None
+    seeds = PlayerSeeds(distinct=[PlayerOverride(entries=[b.ref], source="test")])
+    assert len(people([a, b], seeds)) == 2
+
+
+def test_derived_fields_from_wikipedia() -> None:
+    group = [
+        entry("Kim Teaho", "CWC 2016", year=1992, team="J", qid="Q1", wiki="Kim Tae-ho"),
+        entry("Guillermo Stabile", "WC 1930", year=1906, dob=date(1906, 1, 17), wiki="Guillermo Stábile", wiki_dob=date(1905, 1, 17)),
+    ]
+    out = derived(group)
+    assert out["display_name"] == "Kim Tae-ho"  # the most recent entry with a Wikipedia name
+    assert out["dob"] == date(1905, 1, 17) and out["birth_year"] == 1905
+    assert out["given_name"] is None and out["family_name"] is None
+    assert person_qid(group) == "Q1"
+
+
+def test_derived_keeps_marked_names_that_spell_the_shown_one() -> None:
+    e = Entry(
+        key=(uuid.uuid4(), season("CWC 2025"), "Lionel Messi"),
+        name="Lionel Messi",
+        birth_year=1987,
+        dob=None,
+        nationality="AR",
+        given_name="Lionel",
+        family_name="Messi",
+        wiki_name="Lionel Messi",
+    )
+    assert derived([e])["given_name"] == "Lionel"
+
+
+def test_coach_only_person_has_no_player_fields() -> None:
+    out = derived([coach("Ann Coach", "WC 2010", qid="Q7"), coach("Ann Coach-Smith", "WC 2014", qid="Q7")])
+    assert out["display_name"] == "Ann Coach-Smith"
+    assert out["dob"] is None and out["nationality"] is None and out["position"] is None
+
+
+# --- Wikipedia squads in the database (wikipedia-squads-and-coaches) -----------------------
+
+SQUADS_TITLE, SQUADS_REVISION = "2022 FIFA World Cup squads", 7001
+
+
+def squads_row(shirt: int, pos: str, name: str, dob: str) -> str:
+    link = f'<a href="./{name.replace(" ", "_")}" title="{name}">{name}</a>'
+    return (
+        f'<tr><td>{shirt}</td><td>{pos}</td><th scope="row">{link}</th>'
+        f'<td><span style="display:none">(<span class="bday">{dob}</span>)</span>{dob}</td><td>1</td><td>Club</td></tr>'
+    )
+
+
+def squads_section(team: str, coach: str, rows: list[str]) -> str:
+    header = "<tr><th>No.</th><th>Pos.</th><th>Player</th><th>Date of birth (age)</th><th>Caps</th><th>Club</th></tr>"
+    return (
+        f'<section><h3>{team}</h3><p>Head coach: <a href="./{coach.replace(" ", "_")}" title="{coach}">{coach}</a></p>'
+        f'<table class="wikitable">{header}{"".join(rows)}</table></section>'
+    )
+
+
+SQUADS_HTML = "<html><body>" + squads_section(
+    "Argentina",
+    "Lionel Scaloni",
+    [
+        squads_row(10, "FW", "Lionel Messi", "1987-06-24"),
+        squads_row(11, "FW", "Ángel Di María", "1988-02-14"),
+        squads_row(18, "MF", "Guido Rodríguez", "1994-04-12"),  # the squad file reverses his names
+        squads_row(9, "FW", "Julián Álvarez", "2000-01-31"),
+        squads_row(27, "DF", "Not In The File", "2000-01-01"),
+    ],
+) + squads_section("Croatia", "Zlatko Dalić", [squads_row(10, "MF", "Luka Modrić", "1985-09-09")]) + "</body></html>"
+
+SQUADS_QIDS = {
+    "Lionel Messi": "Q615",
+    "Ángel Di María": "Q193012",
+    "Guido Rodríguez": "Q18631520",
+    "Julián Álvarez": "Q65567580",
+    "Not In The File": "Q1",
+    "Luka Modrić": "Q186224",
+    "Lionel Scaloni": "Q311097",
+    "Zlatko Dalić": "Q732693",
+}
+
+
+class FakeSquadsWiki:
+    def __init__(self, html: str = SQUADS_HTML) -> None:
+        self.html, self.requests = html, list[str]()
+
+    async def revision_html(self, title: str, revision: int) -> str:
+        self.requests.append(f"html {title} {revision}")
+        return self.html
+
+    async def qids(self, titles: Iterable[str]) -> dict[str, str]:
+        wanted = list(titles)
+        self.requests.append(f"qids {len(wanted)}")
+        return {t: SQUADS_QIDS[t] for t in wanted if t in SQUADS_QIDS}
+
+
+def with_squads_pin(competitions: list[CompetitionSeed]) -> list[CompetitionSeed]:
+    out: list[CompetitionSeed] = []
+    for comp in competitions:
+        if comp.wikidata == WC:
+            seasons: list[SeasonSource] = []
+            for src in comp.seasons:
+                assert src.squads is not None
+                pin = WikipediaPin(title=SQUADS_TITLE, revision=SQUADS_REVISION)
+                seasons.append(src.model_copy(update={"squads": src.squads.model_copy(update={"wikipedia": pin})}))
+            comp = comp.model_copy(update={"seasons": seasons})
+        out.append(comp)
+    return out
+
+
+async def sync_with(competitions: list[CompetitionSeed], teams: list[TeamSeed], wiki: FakeSquadsWiki) -> None:
+    report = await run_sync(competitions=competitions, teams=teams, players=PlayerSeeds(), refresh_sources=False, wikipedia=wiki)
+    assert not report.failed, report.failed
+
+
+async def person_named(session: AsyncSession, listed: str) -> Person:
+    entry = await session.scalar(select(PlayerTeamSeason).where(PlayerTeamSeason.listed_name == listed).limit(1))
+    assert entry is not None, listed
+    person = await session.get(Person, entry.player_id)
+    assert person is not None
+    return person
+
+
+async def wikidata_of(session: AsyncSession, person_id: uuid.UUID) -> list[str]:
+    rows = await session.scalars(
+        select(ExternalRef.source_id).where(
+            ExternalRef.entity_type == EntityType.PLAYER, ExternalRef.source == "wikidata", ExternalRef.entity_id == person_id
+        )
+    )
+    return list(rows)
+
+
+@pytest.mark.db
+async def test_squads_article_annotates_entries_and_names_coaches(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    comps = with_squads_pin([c for c in fixture_competitions if c.wikidata in (WC, COPA)])
+    wiki = FakeSquadsWiki()
+    await sync_with(comps, fixture_teams, wiki)
+    async with get_sessionmaker()() as session:
+        rodriguez = await person_named(session, "Rodriguez Guido")
+        assert rodriguez.display_name == "Guido Rodríguez"
+        assert rodriguez.given_name is None and rodriguez.family_name is None  # they spell another order
+        assert rodriguez.dob == date(1994, 4, 12)
+        messi = await person_named(session, "Lionel Messi")
+        assert await wikidata_of(session, messi.id) == ["Q615"]
+        squads = (await session.scalars(select(PlayerTeamSeason).where(PlayerTeamSeason.player_id == messi.id))).all()
+        assert len(squads) == 2, "the Copa América entry, without a QID, joins him by the rule"
+        modric = await person_named(session, "Luka Modric")
+        assert modric.display_name == "Luka Modrić"
+        coaches = (await session.scalars(select(CoachTeamSeason).order_by(CoachTeamSeason.listed_name))).all()
+        assert [(c.listed_name, c.role, c.wikidata_id) for c in coaches] == [
+            ("Lionel Scaloni", CoachRole.HEAD_COACH, "Q311097"),
+            ("Zlatko Dalić", CoachRole.HEAD_COACH, "Q732693"),
+        ]
+        assert await wikidata_of(session, coaches[0].person_id) == ["Q311097"]
+        unmatched = await session.scalar(
+            select(func.count()).select_from(PlayerTeamSeason).where(PlayerTeamSeason.listed_name == "Not In The File")
+        )
+        assert unmatched == 0, "a row without an entry adds none"
+
+    # A second run reads the cache only and changes nothing.
+    before = await groups_in_db()
+    again = FakeSquadsWiki()
+    await sync_with(comps, fixture_teams, again)
+    assert again.requests == []
+    assert await groups_in_db() == before
+
+
+@pytest.mark.db
+async def test_squads_section_matching_no_team_fails_the_season(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    html = SQUADS_HTML.replace(
+        "</body>",
+        squads_section("Atlantis", "Nemo", [squads_row(i, "FW", f"Fish {i}", "2000-01-01") for i in range(1, 4)]) + "</body>",
+    )
+    comps = with_squads_pin([c for c in fixture_competitions if c.wikidata == WC])
+    report = await run_sync(competitions=comps, teams=fixture_teams, players=PlayerSeeds(), refresh_sources=False, wikipedia=FakeSquadsWiki(html))
+    assert [str(exc) for *_, exc in report.failed] == [f"{SQUADS_TITLE}: section 'Atlantis' matches no squad of the season"]

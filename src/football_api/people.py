@@ -1,8 +1,9 @@
-"""Person identity: group every squad entry into people (change players-as-persons, design D2).
+"""Person identity: group every squad and coaching entry into people (players-as-persons D2,
+wikipedia-squads-and-coaches D6).
 
 The grouping is a pure function of the entries and `seeds/players.yaml`, so its result doesn't
-depend on which competitions synced or in what order. Entries are role-agnostic: a future
-coaching role can feed the same pass (D7).
+depend on which competitions synced or in what order. Entries with a Wikidata QID group by it;
+the name rule groups the others; the seed's overrides correct both.
 """
 
 import logging
@@ -10,6 +11,7 @@ import uuid
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
+from typing import cast
 from datetime import date
 
 from sqlalchemy import bindparam, delete, select, text, update
@@ -19,7 +21,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
 from football_api.domain.enums import EntityType
-from football_api.infra.models import Competition, ExternalRef, Person, PersonAlias, PlayerTeamSeason, Season, Team
+from football_api.infra.models import (
+    CoachTeamSeason,
+    Competition,
+    ExternalRef,
+    Person,
+    PersonAlias,
+    PlayerTeamSeason,
+    Season,
+    Team,
+)
 from football_api.ingestion.openfootball.names import fold
 from football_api.ingestion.seeds import EntryRef, PlayerSeeds
 
@@ -28,6 +39,12 @@ log = logging.getLogger(__name__)
 WIKIDATA = "wikidata"
 
 type EntryKey = tuple[uuid.UUID, uuid.UUID, str]  # (team_id, season_id, listed_name)
+PLAYER, COACH = "player", "coach"
+
+
+def coach_key(team_id: uuid.UUID, season_id: uuid.UUID, ordinal: int) -> EntryKey:
+    """A coaching entry's key: its ordinal behind a NUL, which no listed name contains."""
+    return (team_id, season_id, f"\0coach {ordinal}")
 
 
 class IdentityError(Exception):
@@ -50,10 +67,23 @@ class Entry:
     family_name: str | None = None
     position: str | None = None
     competition_id: uuid.UUID | None = None
+    role: str = PLAYER
+    qid: str | None = None  # the Wikidata QID its Wikipedia row or coach line links
+    wiki_name: str | None = None  # the name as its Wikipedia row writes it
+    wiki_dob: date | None = None
 
     @property
     def season_id(self) -> uuid.UUID:
         return self.key[1]
+
+    @property
+    def born(self) -> date | None:
+        """The date of birth the rule compares: Wikipedia's, or else the squad file's (D6)."""
+        return self.wiki_dob or self.dob
+
+    @property
+    def year(self) -> int | None:
+        return self.wiki_dob.year if self.wiki_dob else self.birth_year
 
 
 @dataclass
@@ -62,7 +92,7 @@ class _Group:
 
     @property
     def seasons(self) -> set[uuid.UUID]:
-        return {e.season_id for e in self.entries}
+        return {e.season_id for e in self.entries if e.role == PLAYER}
 
     def has_nationality(self, nationality: str) -> bool:
         return any(e.nationality == nationality for e in self.entries)
@@ -73,14 +103,23 @@ class _Group:
 
 
 def _by_season(entries: Sequence[Entry]) -> list[list[Entry]]:
-    """`entries` split so that no part has two of one season (a source listing a person twice)."""
+    """`entries` split so that no part plays twice in one season (a source listing a person twice);
+    coaching entries stay with the first part."""
     parts: list[list[Entry]] = []
+    coaching = [e for e in entries if e.role != PLAYER]
     for e in entries:
+        if e.role != PLAYER:
+            continue
         part = next((p for p in parts if all(x.season_id != e.season_id for x in p)), None)
         if part is None:
             parts.append([e])
         else:
             part.append(e)
+    if coaching:
+        if parts:
+            parts[0] += coaching
+        else:
+            parts.append(coaching)
     return parts
 
 
@@ -98,16 +137,16 @@ def group_by_rule(entries: Iterable[Entry]) -> list[list[Entry]]:
     buckets: dict[tuple[str, int], list[Entry]] = defaultdict(list)
     groups: list[list[Entry]] = []
     for e in sorted(entries, key=_sort_key):
-        if e.birth_year is None:
+        if e.year is None:
             groups.append([e])
         else:
-            buckets[(fold(e.name), e.birth_year)].append(e)
+            buckets[(fold(e.name), e.year)].append(e)
     for bucket in buckets.values():
         by_dob: dict[date, list[Entry]] = defaultdict(list)
         undated: dict[str | None, list[Entry]] = defaultdict(list)
         for e in bucket:
-            if e.dob is not None:
-                by_dob[e.dob].append(e)
+            if e.born is not None:
+                by_dob[e.born].append(e)
             else:
                 undated[e.nationality].append(e)
         dated = [_Group(part) for dob in sorted(by_dob) for part in _by_season(by_dob[dob])]
@@ -121,6 +160,67 @@ def group_by_rule(entries: Iterable[Entry]) -> list[list[Entry]]:
                     extra.append(_Group(part))
         groups += [g.entries for g in dated + extra]
     return groups
+
+
+def _qid(group: Sequence[Entry]) -> str | None:
+    return next((e.qid for e in group if e.qid), None)
+
+
+def group_people(entries: Iterable[Entry]) -> list[list[Entry]]:
+    """People by QID, then by the rule (ingestion spec, Player identity; D6).
+
+    The rule groups the playing entries. A rule group holding entries of several QIDs splits by
+    QID; an entry of it without a QID joins the one QID part whose dates of birth it shares, or
+    else stays its own. Parts of one QID are then joined, and coaching entries join their QID's
+    person or stay their own. A person never plays twice in one season.
+    """
+    entries = sorted(entries, key=_sort_key)
+    parts: list[list[Entry]] = []
+    for group in group_by_rule(e for e in entries if e.role == PLAYER):
+        qids = sorted({e.qid for e in group if e.qid})
+        if len(qids) <= 1:
+            parts.append(group)
+            continue
+        by_qid = {q: [e for e in group if e.qid == q] for q in qids}
+        for e in (e for e in group if not e.qid):
+            fits = [q for q, part in by_qid.items() if e.born is not None and any(x.born == e.born for x in part)]
+            if len(fits) == 1 and _Group(by_qid[fits[0]]).accepts([e]):
+                by_qid[fits[0]].append(e)
+            else:
+                parts.append([e])
+        parts += by_qid.values()
+    for e in entries:
+        if e.role != PLAYER:
+            parts.append([e])
+
+    people: list[list[Entry]] = []
+    by_qid: dict[str, list[Entry]] = {}
+    for part in parts:
+        qid = _qid(part)
+        if qid is None:
+            people.append(part)
+        elif qid in by_qid:
+            by_qid[qid].extend(part)
+        else:
+            by_qid[qid] = list(part)
+    for qid in sorted(by_qid):
+        group = by_qid[qid]
+        if _Group(group).seasons and len(_Group(group).seasons) != sum(e.role == PLAYER for e in group):
+            # Two entries of one season: those the rule brought in leave first, then the rest split.
+            linked = [e for e in group if e.qid or e.role != PLAYER]
+            loose = [e for e in group if not e.qid and e.role == PLAYER]
+            split = _by_season(linked)
+            for e in loose:
+                if _Group(split[0]).accepts([e]):
+                    split[0].append(e)
+                else:
+                    split.append([e])
+            if len(split) > 1:
+                log.warning("%s: one person twice in a season, kept apart: %s", qid, describe(group))
+            people += split
+        else:
+            people.append(group)
+    return people
 
 
 def group_entries(entries: Sequence[Entry], seeds: PlayerSeeds) -> list[list[Entry]]:
@@ -141,7 +241,7 @@ def group_entries(entries: Sequence[Entry], seeds: PlayerSeeds) -> list[list[Ent
     pinned = {e.key for group in apart for e in group}
     if sum(len(g) for g in apart) != len(pinned):
         raise IdentityError("players.yaml: an entry is listed in more than one distinct override")
-    groups = group_by_rule(e for e in entries if e.key not in pinned) + apart
+    groups = group_people(e for e in entries if e.key not in pinned) + apart
 
     for override in seeds.same:
         joined = resolve(override.entries, "same")
@@ -150,7 +250,10 @@ def group_entries(entries: Sequence[Entry], seeds: PlayerSeeds) -> list[list[Ent
         keys = {e.key for e in joined}
         hit = [g for g in groups if any(e.key in keys for e in g)]
         merged = [e for g in hit for e in g]
-        if len({e.season_id for e in merged}) != len(merged):
+        if len({e.qid for e in merged if e.qid}) > 1:
+            log.info("players.yaml same (%s): joins QIDs %s", override.source, sorted({e.qid for e in merged if e.qid}))
+        playing = [e for e in merged if e.role == PLAYER]
+        if len({e.season_id for e in playing}) != len(playing):
             raise IdentityError(f"players.yaml same ({override.source}): one person twice in a season")
         groups = [g for g in groups if not any(e.key in keys for e in g)] + [merged]
     return groups
@@ -179,6 +282,51 @@ def display_spelling(entries: Sequence[Entry]) -> Entry:
     if len({fold(e.name) for e in entries}) == 1:
         return max(reversed(latest), key=lambda e: sum(not c.isascii() for c in e.name))
     return latest[-1]
+
+
+def derived(group: Sequence[Entry]) -> dict[str, object]:
+    """A person's stored fields from their entries (players-as-persons D2, wikipedia-squads-and-coaches D7).
+
+    The shown name is the Wikipedia spelling of the most recent entry that has one, else today's
+    spelling rule; names marked by the squad file are kept only when they spell the shown name.
+    The date of birth is the most recent Wikipedia one, else the squad files'. Nationality and
+    position come from the playing role; a coach-only person shows their latest coaching name.
+    """
+    playing = [e for e in group if e.role == PLAYER]
+    named = sorted((e for e in playing if e.wiki_name), key=lambda e: e.recency)
+    if named:
+        shown = named[-1]
+        same = fold(shown.wiki_name or "") == fold(shown.name)
+        display, given, family = shown.wiki_name, shown.given_name if same else None, shown.family_name if same else None
+    elif playing:
+        shown = display_spelling(playing)
+        display, given, family = shown.name, shown.given_name, shown.family_name
+    else:
+        shown = max(group, key=lambda e: e.recency)
+        display, given, family = shown.name, None, None
+    wiki_dated = sorted((e for e in playing if e.wiki_dob), key=lambda e: e.recency)
+    if wiki_dated:
+        dob: date | None = wiki_dated[-1].wiki_dob
+        birth_year = dob.year if dob else None
+    else:
+        dob = next((e.dob for e in playing if e.dob is not None), None)
+        birth_year = shown.birth_year if playing else None
+    latest = max(playing, key=lambda e: e.recency) if playing else None
+    return {
+        "display_name": display,
+        "given_name": given,
+        "family_name": family,
+        "birth_year": birth_year,
+        "dob": dob,
+        "nationality": latest.nationality if latest else None,
+        "position": latest.position if latest else None,
+    }
+
+
+def person_qid(group: Sequence[Entry]) -> str | None:
+    """The QID of the most recent entry that has one (two only through a `same` override)."""
+    linked = sorted((e for e in group if e.qid), key=lambda e: (e.recency, e.role == PLAYER))
+    return linked[-1].qid if linked else None
 
 
 def describe(entries: Sequence[Entry]) -> str:
@@ -224,6 +372,46 @@ async def load_entries(session: AsyncSession) -> list[Entry]:
                 family_name=pts.family_name,
                 position=pts.position,
                 competition_id=competition_id,
+                qid=pts.wikidata_id,
+                wiki_name=pts.wikipedia_name,
+                wiki_dob=pts.wikipedia_dob,
+            )
+        )
+    coaches = await session.execute(
+        select(CoachTeamSeason, Season.label, Season.starts_on, Season.competition_id, comp_ref.source_id, team_ref.source_id)
+        .join(Season, Season.id == CoachTeamSeason.season_id)
+        .join(Competition, Competition.id == Season.competition_id)
+        .join(Team, Team.id == CoachTeamSeason.team_id)
+        .outerjoin(
+            comp_ref,
+            (comp_ref.entity_type == EntityType.COMPETITION)
+            & (comp_ref.source == WIKIDATA)
+            & (comp_ref.entity_id == Competition.id),
+        )
+        .outerjoin(
+            team_ref,
+            (team_ref.entity_type == EntityType.TEAM) & (team_ref.source == WIKIDATA) & (team_ref.entity_id == Team.id),
+        )
+    )
+    for cts, label, starts_on, competition_id, comp_qid, team_qid in coaches:
+        ref = (
+            EntryRef(competition=comp_qid, season=label, team=team_qid, name=cts.listed_name, role=COACH)
+            if comp_qid and team_qid
+            else None
+        )
+        entries.append(
+            Entry(
+                key=coach_key(cts.team_id, cts.season_id, cts.ordinal),
+                name=cts.listed_name,
+                birth_year=None,
+                dob=None,
+                nationality=None,
+                person_id=cts.person_id,
+                recency=(starts_on or date.min, label),
+                ref=ref,
+                competition_id=competition_id,
+                role=COACH,
+                qid=cts.wikidata_id,
             )
         )
     return entries
@@ -276,7 +464,7 @@ async def assign_people(session: AsyncSession, seeds: PlayerSeeds) -> IdentityRe
     persons = {p.id: p for p in await session.scalars(select(Person))}
     for i, group in enumerate(groups):
         if ids[i] is None:
-            person = Person(display_name=display_spelling(group).name)
+            person = Person(display_name=cast(str, derived(group)["display_name"]))
             session.add(person)
             await session.flush()
             persons[person.id] = person
@@ -291,7 +479,20 @@ async def assign_people(session: AsyncSession, seeds: PlayerSeeds) -> IdentityRe
         for e in group:
             if e.person_id is not None:
                 took[e.person_id][new_id] += 1
-            if e.person_id != new_id:
+            if e.person_id != new_id and e.role != PLAYER:
+                team_id, season_id, _ = e.key
+                ordinal = int(e.key[2].rsplit(" ", 1)[1])
+                await session.execute(
+                    update(CoachTeamSeason)
+                    .where(
+                        CoachTeamSeason.team_id == team_id,
+                        CoachTeamSeason.season_id == season_id,
+                        CoachTeamSeason.ordinal == ordinal,
+                    )
+                    .values(person_id=new_id)
+                )
+                report.moved += 1
+            elif e.person_id != new_id:
                 team_id, season_id, listed_name = e.key
                 await session.execute(
                     update(PlayerTeamSeason)
@@ -324,26 +525,33 @@ async def assign_people(session: AsyncSession, seeds: PlayerSeeds) -> IdentityRe
         await session.flush()
         await session.execute(delete(Person).where(Person.id == old_id))
 
-    # Derived fields, written only where they change.
+    # Derived fields and Wikidata references, written only where they change.
+    refs = {
+        r.entity_id: r
+        for r in await session.scalars(
+            select(ExternalRef).where(ExternalRef.entity_type == EntityType.PLAYER, ExternalRef.source == WIKIDATA)
+        )
+    }
+    wanted: dict[uuid.UUID, str] = {}
     for group, person_id in zip(groups, ids, strict=True):
         assert person_id is not None
         person = persons[person_id]
-        shown = display_spelling(group)
-        latest = max(group, key=lambda e: e.recency)
-        dob = next((e.dob for e in group if e.dob is not None), None)
-        values = {
-            "display_name": shown.name,
-            "given_name": shown.given_name,
-            "family_name": shown.family_name,
-            "birth_year": shown.birth_year,
-            "dob": dob,
-            "nationality": latest.nationality,
-            "position": latest.position,
-        }
-        for attr, value in values.items():
+        for attr, value in derived(group).items():
             if getattr(person, attr) != value:
                 setattr(person, attr, value)
-        if len({e.competition_id for e in group}) > 1 and len({e.dob for e in group}) > 1:
+        if (qid := person_qid(group)) is not None:
+            wanted[person_id] = qid
+        if len({e.competition_id for e in group}) > 1 and len({e.born for e in group if e.role == PLAYER}) > 1:
             log.debug("joined by nationality across competitions: %s", describe(group))
+        if _qid(group) and len({fold(e.name) for e in group if e.role == PLAYER}) > 1:
+            log.debug("joined by QID %s: %s", _qid(group), describe(group))
+    for person_id, ref in list(refs.items()):
+        if wanted.get(person_id) != ref.source_id:
+            await session.delete(ref)
+            del refs[person_id]
+    await session.flush()
+    for person_id, qid in sorted(wanted.items(), key=lambda kv: kv[1]):
+        if person_id not in refs:
+            session.add(ExternalRef(entity_type=EntityType.PLAYER, entity_id=person_id, source=WIKIDATA, source_id=qid))
     await session.flush()
     return report

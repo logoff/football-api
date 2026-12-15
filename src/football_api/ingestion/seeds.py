@@ -78,16 +78,21 @@ class StandingsEra(_Seed):
     tiebreakers: list[Criterion]
 
 
-class SquadSource(_Seed):
-    style: Literal["more", "per-team"]
-    files: list[str]
-
-
 class WikipediaPin(_Seed):
     """An English Wikipedia page at one revision: what a season sourced from Wikipedia reads (design D1)."""
 
     title: str
     revision: int
+
+
+class SquadSource(_Seed):
+    style: Literal["more", "per-team"]
+    files: list[str]
+    wikipedia: WikipediaPin | None = Field(
+        default=None,
+        description="The season's English Wikipedia squads article, pinned: its rows annotate the squad entries "
+        "and its coach lines give the coaches (wikipedia-squads-and-coaches)",
+    )
 
 
 _OPENFOOTBALL_FIELDS = ("file", "tz", "json_file", "events", "squads")
@@ -419,15 +424,18 @@ class AwardedSeeds(_Seed):
 
 
 class EntryRef(_Seed):
-    """A squad entry: competition and team by Wikidata QID, season label, and the name as listed."""
+    """A squad entry: competition and team by Wikidata QID, season label, and the name as listed.
+    With `role: coach`, a coaching entry and the name as its squads article writes it."""
 
     competition: str
     season: str
     team: str
     name: str
+    role: Literal["player", "coach"] = "player"
 
     def describe(self) -> str:
-        return f"{self.name} ({self.team}, {self.competition} {self.season})"
+        coach = ", coach" if self.role == "coach" else ""
+        return f"{self.name} ({self.team}, {self.competition} {self.season}{coach})"
 
 
 class PlayerOverride(_Seed):

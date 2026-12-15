@@ -4,6 +4,7 @@ Coaching entries from squad articles): parsing, section → team, row → entry.
 from datetime import date
 from pathlib import Path
 
+from football_api.domain.enums import CoachRole
 from football_api.ingestion.wikipedia_squads import (
     Coach,
     EntryFacts,
@@ -42,19 +43,19 @@ def test_footnoted_header_and_row_without_shirt() -> None:
 
 def test_two_head_coaches() -> None:
     assert sections()[0].coaches == (
-        Coach("Ann Coach", "Ann Coach", "HEAD_COACH"),
-        Coach("Bob Trainer", "Bob Trainer", "HEAD_COACH"),
+        Coach("Ann Coach", "Ann Coach", CoachRole.HEAD_COACH),
+        Coach("Bob Trainer", "Bob Trainer", CoachRole.HEAD_COACH),
     )
 
 
 def test_foreign_coach_after_a_flag() -> None:
-    assert sections()[1].coaches == (Coach("Gus Foreign", "Gus Foreign", "HEAD_COACH"),)
+    assert sections()[1].coaches == (Coach("Gus Foreign", "Gus Foreign", CoachRole.HEAD_COACH),)
 
 
 def test_club_split_in_two_tables_with_a_caretaker() -> None:
     delta = sections()[2]
     assert [(r.shirt, r.name, r.nation, r.dob) for r in delta.rows] == [(7, "Jo Kim", "ALP", None), (9, "Kai Lee", "BET", None)]
-    assert delta.coaches == (Coach("Ivy Interim", "Ivy Interim", "CARETAKER"),)
+    assert delta.coaches == (Coach("Ivy Interim", "Ivy Interim", CoachRole.CARETAKER),)
 
 
 def row(name: str, shirt: int | None = None, dob: date | None = None) -> SquadRow:

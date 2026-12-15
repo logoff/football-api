@@ -5,17 +5,15 @@ Pure functions over rendered HTML (REST `page/html`) and plain values; the sync 
 """
 
 import re
-from collections.abc import Hashable, Sequence
+from collections.abc import Hashable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
-from typing import Literal
 from urllib.parse import unquote
 
 from bs4 import BeautifulSoup, Tag
 
+from football_api.domain.enums import CoachRole
 from football_api.ingestion.openfootball.names import fold
-
-CoachRole = Literal["HEAD_COACH", "CARETAKER"]
 
 # The paragraph above a squad table naming its coaches: `Head coach: …`, `Head coaches: … and …`,
 # `Coach: …`, `Manager: …`, `Caretaker manager: …`.
@@ -121,14 +119,14 @@ def _coaches(heading: Tag, table: Tag) -> tuple[Coach, ...]:
     for node in heading.find_all_next():
         if node is table:
             return ()
-        if not isinstance(node, Tag) or node.name not in ("p", "dl", "dd", "div", "li"):
+        if node.name not in ("p", "dl", "dd", "div", "li"):
             continue
         if node.find("table") is not None:  # a wrapper around the table itself
             continue
         line = _COACH_LINE.match(_text(_copy(node)))
         if line is None:
             continue
-        role: CoachRole = "CARETAKER" if line["label"].lower().startswith("caretaker") else "HEAD_COACH"
+        role = CoachRole.CARETAKER if line["label"].lower().startswith("caretaker") else CoachRole.HEAD_COACH
         links = [(a.get_text(" ", strip=True), _article(a)) for a in _links(node)]
         coaches: list[Coach] = []
         for raw in _NAME_SEPARATORS.split(_PARENS.sub("", line["names"])):
@@ -227,7 +225,7 @@ def match_rows[K: Hashable](rows: Sequence[SquadRow], entries: Sequence[tuple[K,
 
 
 def section_team[T: Hashable](
-    section: SquadSection, teams: dict[T, Sequence[EntryFacts]], taken: set[T]
+    section: SquadSection, teams: Mapping[T, Sequence[EntryFacts]], taken: set[T]
 ) -> T | None:
     """The team whose entries match most of the section's rows, if unique, covering at least half
     of them, and not taken by an earlier section (design D3)."""

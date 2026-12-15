@@ -71,6 +71,11 @@ class LineupRole(StrEnum):
     SUBSTITUTE = "SUBSTITUTE"  # came on during the match; the unused bench isn't recorded
 
 
+class CoachRole(StrEnum):
+    HEAD_COACH = "HEAD_COACH"
+    CARETAKER = "CARETAKER"  # the article labels them caretaker or interim
+
+
 class CardKind(StrEnum):
     YELLOW = "YELLOW"
     SECOND_YELLOW = "SECOND_YELLOW"  # the sending-off; the first yellow is its own card

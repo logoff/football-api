@@ -36,6 +36,7 @@ from football_api.domain.enums import (
     Coverage,
     DecidedBy,
     EntityType,
+    CoachRole,
     LineupRole,
     MatchStatus,
     Played,
@@ -180,6 +181,25 @@ class PlayerTeamSeason(Base):
     position: Mapped[str | None] = mapped_column(String(8))
     nationality: Mapped[str | None] = mapped_column(String(6))
     shirt_number: Mapped[int | None] = mapped_column(SmallInteger)
+    # From the matched row of the season's pinned Wikipedia squads article (wikipedia-squads-and-coaches D5).
+    wikipedia_name: Mapped[str | None] = mapped_column(String(128))
+    wikipedia_dob: Mapped[date | None] = mapped_column(Date)
+    wikidata_id: Mapped[str | None] = mapped_column(String(16))
+
+
+class CoachTeamSeason(Base):
+    """A coaching entry: one coach of one team-season, as its Wikipedia squads article names them
+    (wikipedia-squads-and-coaches D8). The person is decided by the identity pass."""
+
+    __tablename__ = "coach_team_season"
+
+    team_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("team.id"), primary_key=True)
+    season_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("season.id"), primary_key=True)
+    ordinal: Mapped[int] = mapped_column(SmallInteger, primary_key=True)
+    person_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("person.id"), index=True)
+    listed_name: Mapped[str] = mapped_column(String(128))
+    role: Mapped[CoachRole] = mapped_column(_enum(CoachRole, "coach_role"))
+    wikidata_id: Mapped[str | None] = mapped_column(String(16))
 
 
 # Listings sort on coalesce(kickoff_utc, NO_KICKOFF_SQL), so matches without a date come last; the
