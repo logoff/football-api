@@ -68,6 +68,20 @@ Objects SHALL link to their related objects instead of only carrying their UUIDs
 - **WHEN** a client queries `player(id:) { displayName squads { team { name } season { label } shirtNumber nationality } }`
 - **THEN** it gets every team-season the player was in, with the values `/v1/players/{id}?expand=squads` serves
 
+### Requirement: Coaches
+
+The schema SHALL offer `coach(id:)`, resolving a merged-away UUID as `player(id:)` does, and `coaches(teamId, seasonId, competitionId)`, with the filters of `/v1/coaches`. A season SHALL link to its coaches, a coach to its coaching entries (each with its team and season), and a player and a coach to the same person in the other role, or `null` when the person has no such role.
+
+#### Scenario: Coaches of a season
+
+- **WHEN** a client queries `coaches(teamId: <France>, seasonId: <World Cup 2022>)`
+- **THEN** it gets the same coaches, in the same order, as `/v1/coaches?team_id=…&season_id=…`
+
+#### Scenario: From a player to their coaching career
+
+- **WHEN** a client queries `player(id: <Deschamps>) { coach { coaching { team { name } season { label } role } } }`
+- **THEN** it gets every team-season Deschamps coached, with the values `/v1/coaches/{id}` serves
+
 ### Requirement: Connections
 
 Every list SHALL be a connection with `edges { cursor node }` and `pageInfo { hasNextPage endCursor }`, taking `first` (default 50, at most 200) and `after`. Lists SHALL keep the order REST uses, and paging with `after: endCursor` SHALL return the next items with none repeated or skipped, as REST cursors do.
