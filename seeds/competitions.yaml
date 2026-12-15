@@ -8773,6 +8773,7 @@
       squads:
         style: per-team
         files: [euro/2021--europe/squads/*.txt]
+        wikipedia: {title: "UEFA Euro 2020 squads", revision: 1391518442}
     - label: "2024"
       start_year: 2024
       file: euro/2024--germany/euro.txt
@@ -8781,6 +8782,7 @@
       squads:
         style: per-team
         files: [euro/2024--germany/squads/*.txt]
+        wikipedia: {title: "UEFA Euro 2024 squads", revision: 1391518472}
 
 - name: CONMEBOL Copa América
   team_kind: NATIONAL
@@ -9099,6 +9101,7 @@
       squads:
         style: per-team
         files: [copa-america/2021--brazil/squads/*.txt]
+        wikipedia: {title: "2021 Copa América squads", revision: 1378520496}
     - label: "2024"
       start_year: 2024
       file: copa-america/2024--usa/copa.txt
@@ -9107,6 +9110,7 @@
       squads:
         style: per-team
         files: [copa-america/2024--usa/squads/*.txt]
+        wikipedia: {title: "2024 Copa América squads", revision: 1389371648}
 
 - name: CAF Africa Cup of Nations
   team_kind: NATIONAL
