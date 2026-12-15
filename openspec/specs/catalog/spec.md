@@ -293,7 +293,7 @@ A player has:
 - an optional nationality and primary position, taken from the person's most recent squad entry
 - an optional `wikidata_id`, the QID of the article their Wikipedia rows link
 
-A squad entry is one person in one team-season. It has the team, the season, the name as that squad file writes it, an optional shirt number, a position, an optional nationality, and, when a Wikipedia row matched it, the name as Wikipedia writes it.
+A squad entry is one person in one team-season. It has the team, the season, the name as that squad file writes it (followed by the shirt number in parentheses when the squad lists that name for two players), an optional shirt number, an optional position, an optional nationality, and, when a Wikipedia row matched it, the name as Wikipedia writes it.
 
 External identifiers for a player are stored exclusively in `external_ref`.
 
@@ -377,6 +377,24 @@ Player coverage is:
 
 - **WHEN** a client GETs `/v1/players/{id}` for Thomas Müller
 - **THEN** `wikidata_id` is `Q43666`
+
+#### Scenario: Squad line without a birth date
+
+- **GIVEN** the 1930 World Cup squad line `Alberto DENEGRI, MF,`, with no birth date
+- **WHEN** the squads are ingested
+- **THEN** Peru's 1930 squad has the entry `Alberto Denegri`, with midfielder as position and no birth year
+
+#### Scenario: Manager line before 1954
+
+- **GIVEN** the 1934 World Cup squad line `James McREA (SCO), MG, b. 1894/09/02` for Egypt
+- **WHEN** the squads are ingested
+- **THEN** Egypt's 1934 squad has no entry for him
+
+#### Scenario: One name for two players of a squad
+
+- **GIVEN** the 2010 World Cup squad lines `14, PAK Nam Chol, DF, b. 1988/10/03` and `4, PAK Nam Chol, MF, b. 1985/07/02` for North Korea
+- **WHEN** the squads are ingested
+- **THEN** North Korea's 2010 squad has the entries `Pak Nam Chol (14)` and `Pak Nam Chol (4)`, two people
 
 ### Requirement: Venue catalog
 
