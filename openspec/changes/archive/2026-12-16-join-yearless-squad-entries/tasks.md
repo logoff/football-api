@@ -7,4 +7,4 @@
 
 ## Workflow follow-up
 
-- Archive the change after the code PR.
+- Archived on top of the code PR.
