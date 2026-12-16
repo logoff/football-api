@@ -777,6 +777,7 @@ class SeasonGrid:
     heading: tuple[str, ...]
     rows: list[str]  # club article titles, in row order
     columns: list[str]
+    row_names: list[str]  # the names the row headers show, such as `Fortuna '54` (eredivisie-and-primeira-liga D3)
     cells: list[SeasonGridCell]  # every cell off the diagonal, row by row
 
 
@@ -798,7 +799,14 @@ def _season_grid(table: Tag) -> SeasonGrid | None:
                 cells.append(SeasonGridCell(i, j, cell.get_text(" ", strip=True), score))
     if not any(c.score for c in cells):
         return None
-    return SeasonGrid(_heading(table), [cast(str, _link_title(r[0])) for r in body], cast(list[str], columns), cells)
+    titles = [cast(str, _link_title(r[0])) for r in body]
+    return SeasonGrid(_heading(table), titles, cast(list[str], columns), [_row_name(r[0]) for r in body], cells)
+
+
+def _row_name(cell: Tag) -> str:
+    """The name a row header shows: its link's text."""
+    link = cell.find("a", href=True)
+    return (link if isinstance(link, Tag) else cell).get_text(" ", strip=True)
 
 
 def parse_season_grids(html: str) -> list[SeasonGrid]:
