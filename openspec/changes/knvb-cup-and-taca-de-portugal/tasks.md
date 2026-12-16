@@ -2,7 +2,7 @@
 
 ## 1. Code
 
-- [ ] 1.1 `cup_label`: `Main tournament` as a wrapper; district, zone and series headings as parts of their round (D2). Test cases from the real headings. Re-read every seeded cup season before and after: no match changes.
+- [x] 1.1 `cup_label`: `Main tournament` as a wrapper; district, zone and series headings as parts of their round (D2). Test cases from the real headings. Re-read every seeded cup season before and after: no match changes.
 
 ## 2. KNVB Cup
 

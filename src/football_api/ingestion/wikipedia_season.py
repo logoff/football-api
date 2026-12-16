@@ -122,6 +122,8 @@ def super_cup_label(label: str) -> str:
 _CUP_WRAPPERS = {
     "results", "ties", "matches", "final rounds", "match details", "details", "match",
     "bracket", "first stage", "final stage", "elimination rounds",
+    # The KNVB Cup's rounds after its qualifying (knvb-cup-and-taca-de-portugal).
+    "main tournament",
 }
 _CUP_ORDINALS = {"sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10}
 _CUP_ORDINAL = re.compile(r"^(" + "|".join(_CUP_ORDINALS) + r") round$", re.I)
@@ -129,8 +131,10 @@ _PROPER = re.compile(r"\s+proper$", re.I)
 # A tie's later replays and a round's regional halves keep the round's stage: `2nd Replays`, `Northern section`.
 _CUP_NOT_A_ROUND = re.compile(
     r"^(?:(?:1st|2nd|3rd|first|second|third|fourth)\s+)?replays?$"
-    r"|^(?:northern|southern|eastern|western|north|south|east|west)(?:[- ](?:east|west))?(?:\s+(?:section|region|area|zone))?$"
-    r"|^(?:section|zone) (?:\d+|[a-z])$"
+    r"|^(?:northern|southern|eastern|western|central|north|south|east|west)(?:[- ](?:east|west))?(?:\s+(?:section|region|area|zone))?$"
+    r"|^(?:section|zone|district|s[ée]rie) (?:\d+|[a-z]|north|south|east|west)$"
+    # The Taça de Portugal's and early KNVB Cup's regional halves: `Azores Zone`, `Southern District`.
+    r"|^[\w'-]+ (?:zone|district)$"
     # The Coupe de France's ties with overseas clubs, part of their round: `Round 7 / Overseas region`.
     r"|.*\b(?:overseas|mainland)\b.*",
     re.I,
