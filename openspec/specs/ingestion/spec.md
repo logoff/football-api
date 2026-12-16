@@ -829,7 +829,7 @@ A season with squads MAY name its English Wikipedia squads article in `squads.wi
 
 ### Requirement: Squad rows annotate entries
 
-Within a team, each article row SHALL annotate the squad entry it matches most strongly by name, date of birth and shirt number, if that entry is unique and not taken by an earlier row. An annotated entry SHALL store the row's name as Wikipedia writes it, its date of birth, and the linked article's Wikidata QID. Leftover rows and entries SHALL be logged. For a season with squad files, the squad file stays the only source of squad membership.
+Within a team, each article row SHALL annotate the squad entry it matches most strongly by name, date of birth and shirt number, if that entry is unique and not taken by an earlier row. An annotated entry SHALL store the row's name as Wikipedia writes it, its date of birth, and the linked article's Wikidata QID. A QID that rows of more than one section of the article link SHALL be no player's: those rows count as unlinked, whether they annotate entries or are entries (Squads from the squads article alone). Leftover rows and entries SHALL be logged. For a season with squad files, the squad file stays the only source of squad membership.
 
 #### Scenario: Shirt number and a shared name word
 
@@ -854,6 +854,12 @@ Within a team, each article row SHALL annotate the squad entry it matches most s
 - **GIVEN** an article row for a player the squad file doesn't list
 - **WHEN** the sync runs
 - **THEN** no squad entry is created, and the row is logged
+
+#### Scenario: Redirects back to the squads article
+
+- **GIVEN** the pinned `2000 African Cup of Nations squads` article, whose rows for Eric Ondo and Yves Nza-Boutamba (Gabon) and Abderrafie Gassi (Morocco), among others, link redirects to the article itself, Q286309
+- **WHEN** the sync runs
+- **THEN** none of those entries has a QID, and each is its own person
 
 ### Requirement: Squad article QIDs are cached
 
