@@ -631,6 +631,7 @@ After every sync, the system SHALL group all squad entries and coaching entries 
 - Entries with the same Wikidata QID SHALL be the same person, and entries with different QIDs SHALL NOT be.
 - Two squad entries, at least one without a QID, SHALL be the same person when their names match ignoring case, accents and punctuation, their birth years are equal, and either both dates of birth are known and equal, or at least one is unknown and their nationalities are equal. An entry's date of birth is the one its Wikipedia row gives, or else the one its squad file gives.
 - A coaching entry without a QID SHALL be a person of its own.
+- A squad entry with neither a QID nor a birth year SHALL be the same person as its team's other squad entries with its name, ignoring case, accents and punctuation, in squads at most 10 years apart, when those entries are one person, or when none of them has a QID or a birth year either.
 
 An entry that would join more than one person SHALL stay its own.
 
@@ -681,6 +682,18 @@ An entry that would join more than one person SHALL stay its own.
 - **GIVEN** a squad entry `Didier Deschamps` for France in 1998 and a coaching entry for France in 2018, both linked to Q508711
 - **WHEN** the identity pass runs
 - **THEN** they are one person, who is both a player and a coach, with one UUID
+
+#### Scenario: Name alone in two editions
+
+- **GIVEN** Chile's Copa América squads of 1922 and 1926, each listing `Manuel Ramírez` with no linked article and no date of birth, and no other Chile entry of that name
+- **WHEN** the identity pass runs
+- **THEN** both entries are one person
+
+#### Scenario: Name alone next to two people
+
+- **GIVEN** an entry `Jair` with no QID or birth year in a 1947 squad of Brazil, and Brazil entries `Jair` of two different QIDs in 1945 and 1949
+- **WHEN** the identity pass runs
+- **THEN** the 1947 entry is a person of its own
 
 ### Requirement: Merged players keep a UUID
 
@@ -971,3 +984,35 @@ In a season with squads of style `wikipedia`, a section SHALL go to the season's
 - **WHEN** the sync runs
 - **THEN** the season has the squads of its 8 teams and no other
 - **AND** without that seed entry the season's squads read fails, naming the section
+
+### Requirement: Scorers from match boxes
+
+A Wikipedia match box's scorer cells SHALL give the match's goals: each line's scorer, and for each item after its goal icon one goal with its minute and added minute when given, and whether it was a penalty or an own goal. A golden or silver goal SHALL count like any other. A box SHALL give goals only when each side lists as many as its score. An awarded box SHALL give none, and a goalless draw an empty list.
+
+#### Scenario: Minutes, penalties and own goals
+
+- **GIVEN** a 2–1 box whose home cell lists `Alpha 25', 45+2' (pen.)` and whose away cell lists `Beta 17' (o.g.)`
+- **WHEN** the box is read
+- **THEN** it has three goals: Alpha at 25, Alpha at 45+2 (a penalty), and an away own goal by Beta at 17
+
+#### Scenario: Fewer scorers than goals
+
+- **GIVEN** a 2–0 box whose home cell lists one scorer
+- **WHEN** the box is read
+- **THEN** it gives no goals
+
+### Requirement: Scorer coverage of a Wikipedia season
+
+A season read from Wikipedia SHALL keep the scorers of its boxes only when every match played that isn't awarded lists them; otherwise no match SHALL keep any, and its `scorers` coverage SHALL be `none`. When copies of a match are merged, the scorers SHALL come from the first copy that lists them.
+
+#### Scenario: One box without scorers
+
+- **GIVEN** a cup season whose boxes all list their scorers except one 1–0 match
+- **WHEN** the season is synced
+- **THEN** none of its matches has goals and its `scorers` coverage is `none`
+
+#### Scenario: Forfeit flagged in the seed
+
+- **GIVEN** the 1989-90 UEFA Cup, whose box for Ajax v Austria Wien gives 0–3 but lists the 1–1 of the abandoned match, and `seeds/awarded.yaml` lists that match
+- **WHEN** the season is synced
+- **THEN** that match is awarded without goals, and the season's other matches keep their scorers
