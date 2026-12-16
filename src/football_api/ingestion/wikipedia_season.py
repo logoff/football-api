@@ -32,6 +32,9 @@ _NOT_A_STAGE = {
     # play-off (afcon-and-copa-sudamericana D2).
     "final phase", "final stages", "tournament phase", "qualifying phase",
 }
+# A heading naming one tie of its round, as CONMEBOL numbers them: `Match A`, `Match G1`, `Match S4`
+# (libertadores-history-from-wikipedia D3).
+_TIE = re.compile(r"^match [a-z]{1,2}\d{0,2}$", re.I)
 
 
 class WikipediaSourceError(Exception):
@@ -97,7 +100,7 @@ def round_label(page_suffix: str, heading: tuple[str, ...]) -> str:
     """`first group stage` + ("Groups", "Group A") → `First group stage / Group A`;
     `` + ("Quarter-finals", "Play-off") → `Quarter-finals`."""
     parts = [page_suffix] if page_suffix else []
-    parts += [h for h in heading if h.lower() not in _NOT_A_STAGE]
+    parts += [h for h in heading if h.lower() not in _NOT_A_STAGE and not _TIE.match(h)]
     parts = [p for p in parts if p.lower() not in _NOT_A_STAGE]
     return " / ".join(p[:1].upper() + p[1:] for p in parts)
 
@@ -255,6 +258,10 @@ async def read_season(
     clubs: dict[str, str] = {}
     from_boxes: dict[tuple[str, str, str], list[int]] = {}  # (label, home, away) → the boxes' indexes in `matches`
     seen_rows: set[tuple[object, ...]] = set()
+    # A match two pages box with different titles for a club (a redirect, or the sides swapped at a
+    # neutral venue) is the same match: the same day, clubs and goals. Read once, as the first page gives
+    # it (libertadores-history-from-wikipedia D4). A replay the source misdates keeps its other score.
+    seen_boxes: set[tuple[object, frozenset[tuple[str, int | None]]]] = set()
     first = round_key(cup_label(src.wikipedia_from)) if src.wikipedia_from is not None else None
     items = [(box, pin_of[(box.day, box.home, box.away)], False) for box in boxes] + [(r, pin, True) for r, pin in rows]
     for line_no, (box, pin, row) in enumerate(items, 1):
@@ -287,6 +294,11 @@ async def read_season(
                 continue
             seen_rows.add(copy)
         else:
+            goals = box.score or (None, None)
+            same = (box.day, frozenset(zip(sides, goals)))
+            if box.day is not None and same in seen_boxes:
+                continue
+            seen_boxes.add(same)
             from_boxes.setdefault((label, home, away), []).append(len(matches))
         if (box.day, home, away) in abandoned:
             abandoned.discard((box.day, home, away))
