@@ -25,7 +25,7 @@ from football_api.infra.models import (
     Season,
     Team,
 )
-from football_api.ingestion.seeds import CompetitionSeed, EntryRef, PlayerOverride, PlayerSeeds, SeasonSource, TeamSeed, WikipediaPin
+from football_api.ingestion.seeds import CompetitionSeed, EntryRef, PlayerOverride, PlayerSeeds, SeasonSource, SquadSource, TeamSeed, WikipediaPin
 from football_api.people import (
     COACH,
     Entry,
@@ -777,3 +777,83 @@ async def test_graphql_player_to_coach(fresh_db: Path, fixture_competitions: lis
         assert data["player"]["coach"] == {"id": messi["id"], "coaching": [{"listedName": "Lionel Scaloni"}], "player": {"id": messi["id"]}}
         coach = (await client.get(f"/v1/coaches/{messi['id']}")).json()
         assert coach["id"] == messi["id"] and coach["dob"] == "1987-06-24"
+
+
+# --- squads from the squads article alone (euro-and-copa-america-squads) -------------------
+
+
+def wikipedia_only(competitions: list[CompetitionSeed], sections: dict[str, str | None] | None = None) -> list[CompetitionSeed]:
+    """The World Cup with its squad files replaced by the squads article."""
+    out: list[CompetitionSeed] = []
+    for comp in competitions:
+        if comp.wikidata == WC:
+            pin = WikipediaPin(title=SQUADS_TITLE, revision=SQUADS_REVISION)
+            squads = SquadSource(style="wikipedia", wikipedia=pin, sections=sections)
+            comp = comp.model_copy(update={"seasons": [s.model_copy(update={"squads": squads}) for s in comp.seasons]})
+        out.append(comp)
+    return out
+
+
+@pytest.mark.db
+async def test_squads_read_from_the_article_alone(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    comps = wikipedia_only([c for c in fixture_competitions if c.wikidata == WC])
+    await sync_with(comps, fixture_teams, FakeSquadsWiki())
+    async with get_sessionmaker()() as session:
+        entries = (await session.scalars(select(PlayerTeamSeason).order_by(PlayerTeamSeason.listed_name))).all()
+        assert sorted(e.listed_name for e in entries) == sorted(
+            ["Guido Rodríguez", "Julián Álvarez", "Lionel Messi", "Luka Modrić", "No Item Anywhere", "Not In The File", "Ángel Di María"]
+        )
+        messi = next(e for e in entries if e.listed_name == "Lionel Messi")
+        assert (messi.shirt_number, messi.position, messi.dob, messi.birth_year) == (10, "FW", date(1987, 6, 24), 1987)
+        assert (messi.wikipedia_name, messi.wikipedia_dob, messi.wikidata_id, messi.nationality) == ("Lionel Messi", date(1987, 6, 24), "Q615", "AR")
+        assert await wikidata_of(session, messi.player_id) == ["Q615"]
+        coaches = (await session.scalars(select(CoachTeamSeason).order_by(CoachTeamSeason.listed_name))).all()
+        assert [c.listed_name for c in coaches] == ["Lionel Scaloni", "Zlatko Dalić"]
+    before = await groups_in_db()
+    again = FakeSquadsWiki()
+    await sync_with(comps, fixture_teams, again)
+    assert again.requests == [] and await groups_in_db() == before
+
+
+ATLANTIS_HTML = SQUADS_HTML.replace(
+    "</body>", squads_section("Atlantis", "Nemo", [squads_row(1, "FW", "Fish 1", "2000-01-01")]) + "</body>"
+)
+ATLANTIS_SEED = SQUADS_SEED | dict.fromkeys(["Nemo", "Fish 1"])
+
+
+@pytest.mark.db
+async def test_section_of_no_team_fails_unless_the_seed_leaves_it_out(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    """Euro 1992's squads article keeps expelled Yugoslavia's squad (euro-and-copa-america-squads D2)."""
+    wc = [c for c in fixture_competitions if c.wikidata == WC]
+    report = await run_sync(
+        competitions=wikipedia_only(wc), teams=fixture_teams, players=PlayerSeeds(), refresh_sources=False,
+        wikipedia=FakeSquadsWiki(ATLANTIS_HTML), wikipedia_qids=TitleQids(ATLANTIS_SEED),
+    )
+    assert [str(exc) for *_, exc in report.failed] == [f"{SQUADS_TITLE}: section 'Atlantis' names no team of the season"]
+    report = await run_sync(
+        competitions=wikipedia_only(wc, {"Atlantis": None}), teams=fixture_teams, players=PlayerSeeds(), refresh_sources=False,
+        wikipedia=FakeSquadsWiki(ATLANTIS_HTML), wikipedia_qids=TitleQids(ATLANTIS_SEED),
+    )
+    assert not report.failed
+    async with get_sessionmaker()() as session:
+        assert await session.scalar(select(func.count()).select_from(PlayerTeamSeason).where(PlayerTeamSeason.listed_name == "Fish 1")) == 0
+
+
+@pytest.mark.db
+async def test_section_renamed_to_a_team_by_the_seed(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    """`West Germany` is Germany's spelling; a heading that is no spelling, such as `FR Yugoslavia`, takes the seed's QID."""
+    argentina = next(t for t in fixture_teams if t.name == "Argentina")
+    html = SQUADS_HTML.replace("<h3>Argentina</h3>", "<h3>Argentine Republic</h3>")
+    wc = [c for c in fixture_competitions if c.wikidata == WC]
+    await sync_with(wikipedia_only(wc, {"Argentine Republic": argentina.wikidata or ""}), fixture_teams, FakeSquadsWiki(html))
+    async with get_sessionmaker()() as session:
+        messi = await session.scalar(select(PlayerTeamSeason).where(PlayerTeamSeason.listed_name == "Lionel Messi"))
+        team = await session.get(Team, messi.team_id) if messi else None
+        assert team is not None and team.name == "Argentina"
+

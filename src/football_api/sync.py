@@ -58,6 +58,7 @@ from football_api.ingestion.openfootball.events import MatchEvents, SideEvents, 
 from football_api.ingestion.openfootball.json_reader import is_current, read_json
 from football_api.ingestion.openfootball.names import (
     SIMILAR,
+    PersonName,
     fold,
     short_name_matches,
     similarity,
@@ -373,37 +374,55 @@ async def upsert_venue(session: AsyncSession, name: str | None, city: str | None
     return venue.id
 
 
+Annotation = tuple[str, date | None, str | None]  # Wikipedia's name, date of birth and QID for an entry
+Coaches = dict[tuple[uuid.UUID, int], tuple[str, CoachRole, str | None]]  # (team, ordinal) → name, role, QID
+
+
 async def sync_squads(session: AsyncSession, ctx: SeasonContext) -> None:
     squad_src = ctx.src.squads
     if squad_src is None:
         return
-    players: list[SquadPlayer] = []
-    for pattern, paths in zip(squad_src.files, squad_paths(ctx.src, ctx.sources), strict=True):
-        if not paths:
-            raise SyncError(f"squad pattern matched no files: {pattern}")
-        for path in paths:
-            text = path.read_text(encoding="utf-8")
-            players += parse_more_squads(text) if squad_src.style == "more" else parse_per_team_squad(text)
+    # (team, squad line, external ref source and key, what Wikipedia says of it if known yet)
+    listed: list[tuple[uuid.UUID, SquadPlayer, str, Annotation | None]] = []
+    coaches: Coaches | None = None
+    if squad_src.style == "wikipedia":
+        rows, coaches = await wikipedia_squads(session, ctx)
+        twice = {k for k, n in Counter((t, sp.name.display) for t, sp, _ in rows).items() if n > 1}
+        for team_id, sp, wiki in rows:
+            name = with_shirt(sp.name.display, sp.shirt_number) if (team_id, sp.name.display) in twice else sp.name.display
+            sp = replace(sp, name=replace(sp.name, display=name))
+            listed.append((team_id, sp, f"{squad_src.wikipedia.title if squad_src.wikipedia else ''}#{sp.team}#{name}", wiki))
+    else:
+        players: list[SquadPlayer] = []
+        for pattern, paths in zip(squad_src.files, squad_paths(ctx.src, ctx.sources), strict=True):
+            if not paths:
+                raise SyncError(f"squad pattern matched no files: {pattern}")
+            for path in paths:
+                text = path.read_text(encoding="utf-8")
+                players += parse_more_squads(text) if squad_src.style == "more" else parse_per_team_squad(text)
+        twice = {k for k, n in Counter((sp.team, sp.name.display) for sp in players).items() if n > 1}
+        for sp in players:
+            team_id = await resolve_team(session, squad_src.files[0], 0, sp.team, ctx.src.start_year)
+            if (sp.team, sp.name.display) in twice:
+                # Two players of one squad with one name (North Korea 2010's Pak Nam Chol): the shirt
+                # number tells their entries apart (squad-file-rows D4).
+                sp = replace(sp, name=replace(sp.name, display=with_shirt(sp.name.display, sp.shirt_number)))
+            listed.append((team_id, sp, f"{ctx.src.file}#{sp.team}#{sp.name.display}", None))
+    ref_source = WIKIPEDIA if squad_src.style == "wikipedia" else OPENFOOTBALL
 
     existing: dict[tuple[uuid.UUID, str], PlayerTeamSeason] = {
         (e.team_id, e.listed_name): e
         for e in await session.scalars(select(PlayerTeamSeason).where(PlayerTeamSeason.season_id == ctx.season.id))
     }
     kept: set[tuple[uuid.UUID, str]] = set()
-    twice = {k for k, n in Counter((sp.team, sp.name.display) for sp in players).items() if n > 1}
-    for sp in players:
-        team_id = await resolve_team(session, squad_src.files[0], 0, sp.team, ctx.src.start_year)
+    annotated: dict[tuple[uuid.UUID, str], Annotation] = {}
+    for team_id, sp, key, wiki in listed:
         name = sp.name.display
-        if (sp.team, name) in twice:
-            # Two players of one squad with one name (North Korea 2010's Pak Nam Chol): the shirt
-            # number tells their entries apart (squad-file-rows D4).
-            name = with_shirt(name, sp.shirt_number)
-        key = f"{ctx.src.file}#{sp.team}#{name}"
         entry = existing.get((team_id, name))
-        if entry is None and (listed := await lookup_ref(session, EntityType.PLAYER, OPENFOOTBALL, key)):
+        if entry is None and (listed_as := await lookup_ref(session, EntityType.PLAYER, ref_source, key)):
             # The same squad listing, now resolving to another team (a spelling scoped by years in
             # teams.yaml): the entry follows it, keeping its person.
-            entry = next((e for e in existing.values() if e.player_id == listed and e.listed_name == name), None)
+            entry = next((e for e in existing.values() if e.player_id == listed_as and e.listed_name == name), None)
             if entry is not None:
                 del existing[(entry.team_id, name)]
                 entry.team_id = team_id
@@ -428,53 +447,132 @@ async def sync_squads(session: AsyncSession, ctx: SeasonContext) -> None:
         entry.nationality = await squad_nationality(session, ctx, team_id, sp)
         entry.shirt_number = sp.shirt_number
         kept.add((team_id, name))
-        await point_ref(session, EntityType.PLAYER, entry.player_id, OPENFOOTBALL, key)
+        if wiki is not None:
+            annotated[(team_id, name)] = wiki
+        await point_ref(session, EntityType.PLAYER, entry.player_id, ref_source, key)
         ctx.squads.setdefault(team_id, []).append((entry.player_id, name))
     for k, entry in existing.items():
         if k not in kept:  # no longer listed; a person left without entries goes in the identity pass
             await session.delete(entry)
     await session.flush()
-    await annotate_squads(session, ctx, {k: e for k, e in existing.items() if k in kept})
+    entries = {k: e for k, e in existing.items() if k in kept}
+    if coaches is None:
+        annotated, coaches = await annotate_squads(ctx, entries)
+    await store_annotations(session, ctx, entries, annotated, coaches)
+
+
+async def wikipedia_squads(
+    session: AsyncSession, ctx: SeasonContext
+) -> tuple[list[tuple[uuid.UUID, SquadPlayer, Annotation]], Coaches]:
+    """A season's squads read from its pinned squads article alone: one entry per row, in the squad
+    of the team its section heading names, and the section's coaches (euro-and-copa-america-squads D1, D2)."""
+    squad_src = ctx.src.squads
+    assert squad_src is not None and squad_src.wikipedia is not None
+    pin = squad_src.wikipedia
+    if ctx.revisions is None:
+        raise SyncError(f"{ctx.seed.name} {ctx.src.label}: a squads article is pinned, but no Wikipedia reader was given")
+    sections = parse_squad_sections(await ctx.revisions.html(pin))
+    qids = await ctx.revisions.qids(pin, squad_titles(sections))
+    playing = set(await session.scalars(select(TeamSeason.team_id).where(TeamSeason.season_id == ctx.season.id)))
+    given = squad_src.sections or {}
+    if stale := sorted(set(given) - {s.heading for s in sections}):
+        raise SyncError(f"{pin.title}: `sections` names {', '.join(map(repr, stale))}, which no section has")
+    rows: list[tuple[uuid.UUID, SquadPlayer, Annotation]] = []
+    coaches: Coaches = {}
+    taken: set[uuid.UUID] = set()
+    for section in sections:
+        if section.heading in given:
+            qid = given[section.heading]
+            if qid is None:  # a squad the season leaves out
+                continue
+            team_id = await lookup_ref(session, EntityType.TEAM, WIKIDATA, qid)
+        else:
+            team_id = await heading_team(session, section.heading, ctx.src.start_year, playing)
+        if team_id is None or team_id not in playing:
+            raise SyncError(f"{pin.title}: section {section.heading!r} names no team of the season")
+        if team_id in taken:
+            raise SyncError(f"{pin.title}: section {section.heading!r} names a team an earlier section has")
+        taken.add(team_id)
+        for row in section.rows:
+            sp = SquadPlayer(
+                team=section.heading,
+                name=PersonName(row.name),
+                shirt_number=row.shirt,
+                position=row.position,
+                birth_year=row.dob.year if row.dob else None,
+                dob=row.dob,
+                nationality_code=None,
+            )
+            rows.append((team_id, sp, (row.name, row.dob, qids.get(row.title) if row.title else None)))
+        for ordinal, coach in enumerate(section.coaches, start=1):
+            coaches[(team_id, ordinal)] = (coach.name, coach.role, qids.get(coach.title) if coach.title else None)
+    log.info("%s %s: %d squad entries and %d coaches from %s", ctx.seed.name, ctx.src.label, len(rows), len(coaches), pin.title)
+    return rows, coaches
+
+
+async def heading_team(session: AsyncSession, heading: str, year: int, playing: set[uuid.UUID]) -> uuid.UUID | None:
+    """The season's team a squads section heading names: through its source spellings, as a squad
+    file's team line is read, or else by its name."""
+    try:
+        team_id = await resolve_team(session, heading, 0, heading, year)
+    except UnknownTeamError:
+        team_id = None
+    if team_id in playing:
+        return team_id
+    named = list(await session.scalars(select(Team.id).where(Team.name == heading, Team.id.in_(playing))))
+    return named[0] if len(named) == 1 else team_id
 
 
 async def annotate_squads(
-    session: AsyncSession, ctx: SeasonContext, entries: dict[tuple[uuid.UUID, str], PlayerTeamSeason]
-) -> None:
-    """What the season's pinned Wikipedia squads article says: each row on the squad entry it
-    matches, and each section's coaches as coaching entries (wikipedia-squads-and-coaches D3, D5, D8).
-    Without a pin, the season has neither."""
+    ctx: SeasonContext, entries: dict[tuple[uuid.UUID, str], PlayerTeamSeason]
+) -> tuple[dict[tuple[uuid.UUID, str], Annotation], Coaches]:
+    """What the season's pinned Wikipedia squads article says of squad entries read from files: each
+    row on the entry it matches, and each section's coaches (wikipedia-squads-and-coaches D3, D5, D8).
+    Without a pin, nothing."""
     pin = ctx.src.squads.wikipedia if ctx.src.squads else None
-    annotated: dict[tuple[uuid.UUID, str], tuple[str, date | None, str | None]] = {}
-    coaches: dict[tuple[uuid.UUID, int], tuple[str, CoachRole, str | None]] = {}
-    if pin is not None:
-        if ctx.revisions is None:
-            raise SyncError(f"{ctx.seed.name} {ctx.src.label}: a squads article is pinned, but no Wikipedia reader was given")
-        sections = parse_squad_sections(await ctx.revisions.html(pin))
-        qids = await ctx.revisions.qids(pin, squad_titles(sections))
-        by_team: dict[uuid.UUID, list[tuple[tuple[uuid.UUID, str], EntryFacts]]] = defaultdict(list)
-        for key, entry in entries.items():
-            by_team[entry.team_id].append((key, EntryFacts(entry.listed_name, entry.shirt_number, entry.dob)))
-        facts = {team: [f for _, f in items] for team, items in by_team.items()}
-        taken: set[uuid.UUID] = set()
-        left_rows = 0
-        for section in sections:
-            team = section_team(section, facts, taken)
-            if team is None:
-                raise SyncError(f"{pin.title}: section {section.heading!r} matches no squad of the season")
-            taken.add(team)
-            matched = match_rows(section.rows, by_team[team])
-            left_rows += len(section.rows) - len(matched)
-            for key, row in matched.items():
-                annotated[key] = (row.name, row.dob, qids.get(row.title) if row.title else None)
-            for ordinal, coach in enumerate(section.coaches, start=1):
-                coaches[(team, ordinal)] = (coach.name, coach.role, qids.get(coach.title) if coach.title else None)
-        left = [entries[k].listed_name for k in entries if k not in annotated]
-        log.info(
-            "%s %s: %d of %d squad entries matched a Wikipedia row (%d rows left), %d coaches",
-            ctx.seed.name, ctx.src.label, len(annotated), len(entries), left_rows, len(coaches),
-        )
-        if left:
-            log.debug("%s %s: entries without a Wikipedia row: %s", ctx.seed.name, ctx.src.label, ", ".join(sorted(left)))
+    annotated: dict[tuple[uuid.UUID, str], Annotation] = {}
+    coaches: Coaches = {}
+    if pin is None:
+        return annotated, coaches
+    if ctx.revisions is None:
+        raise SyncError(f"{ctx.seed.name} {ctx.src.label}: a squads article is pinned, but no Wikipedia reader was given")
+    sections = parse_squad_sections(await ctx.revisions.html(pin))
+    qids = await ctx.revisions.qids(pin, squad_titles(sections))
+    by_team: dict[uuid.UUID, list[tuple[tuple[uuid.UUID, str], EntryFacts]]] = defaultdict(list)
+    for key, entry in entries.items():
+        by_team[entry.team_id].append((key, EntryFacts(entry.listed_name, entry.shirt_number, entry.dob)))
+    facts = {team: [f for _, f in items] for team, items in by_team.items()}
+    taken: set[uuid.UUID] = set()
+    left_rows = 0
+    for section in sections:
+        team = section_team(section, facts, taken)
+        if team is None:
+            raise SyncError(f"{pin.title}: section {section.heading!r} matches no squad of the season")
+        taken.add(team)
+        matched = match_rows(section.rows, by_team[team])
+        left_rows += len(section.rows) - len(matched)
+        for key, row in matched.items():
+            annotated[key] = (row.name, row.dob, qids.get(row.title) if row.title else None)
+        for ordinal, coach in enumerate(section.coaches, start=1):
+            coaches[(team, ordinal)] = (coach.name, coach.role, qids.get(coach.title) if coach.title else None)
+    left = [entries[k].listed_name for k in entries if k not in annotated]
+    log.info(
+        "%s %s: %d of %d squad entries matched a Wikipedia row (%d rows left), %d coaches",
+        ctx.seed.name, ctx.src.label, len(annotated), len(entries), left_rows, len(coaches),
+    )
+    if left:
+        log.debug("%s %s: entries without a Wikipedia row: %s", ctx.seed.name, ctx.src.label, ", ".join(sorted(left)))
+    return annotated, coaches
+
+
+async def store_annotations(
+    session: AsyncSession,
+    ctx: SeasonContext,
+    entries: dict[tuple[uuid.UUID, str], PlayerTeamSeason],
+    annotated: dict[tuple[uuid.UUID, str], Annotation],
+    coaches: Coaches,
+) -> None:
+    """Wikipedia's name, date of birth and QID on each squad entry, and the coaching entries."""
     for key, entry in entries.items():
         name, dob, qid = annotated.get(key, (None, None, None))
         if (entry.wikipedia_name, entry.wikipedia_dob, entry.wikidata_id) != (name, dob, qid):

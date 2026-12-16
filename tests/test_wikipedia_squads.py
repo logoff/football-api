@@ -140,3 +140,11 @@ def test_interim_coach_after_a_slash() -> None:
         Coach("Paul Posa", "Paul Posa", CoachRole.HEAD_COACH),
         Coach("Ivan Vicelich", "Ivan Vicelich", CoachRole.CARETAKER),
     )
+
+
+def test_coach_lines_naming_nobody() -> None:
+    """Early Copa América articles: `n/i` (no information), `n/a`, and a committee (euro-and-copa-america-squads D4)."""
+    for line in ("Head Coach: n/i", "Head coach: n/a", "Manager: unknown", "Head coach: Federal Technical Committee"):
+        assert _one_section(line).coaches == (), line
+    section = _one_section('Head coaches: <a href="./Ana_Bel" title="Ana Bel">Ana Bel</a> and Selection Committee')
+    assert section.coaches == (Coach("Ana Bel", "Ana Bel", CoachRole.HEAD_COACH),)
