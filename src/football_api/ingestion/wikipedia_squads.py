@@ -20,6 +20,10 @@ from football_api.ingestion.openfootball.names import fold
 _COACH_LINE = re.compile(r"^\s*(?P<label>(?:caretaker\s+)?(?:head\s+)?(?:coach|coaches|manager|managers))\s*:\s*(?P<names>.+)$", re.I)
 _NAME_SEPARATORS = re.compile(r"(?:\s+and\s+|\s*[,&/]\s*)(?![^(]*\))")  # not inside a note in parentheses
 _NOTES = re.compile(r"\(([^)]*)\)")
+# A coach line that names nobody: `n/i` (no information), `n/a`, `unknown`, `none`, a dash or `?`; and a
+# committee, which isn't a person (euro-and-copa-america-squads D4).
+_NO_COACH = re.compile(r"^(?:n\s*/\s*[ai]|unknown|none|\?|[-–—])$", re.I)
+_COMMITTEE = re.compile(r"\bcommittee\b", re.I)
 _INTERIM = re.compile(r"^\s*(?:interim|caretaker)\s*$", re.I)
 # `Cha Bum-kun (fired after two matches, replaced by Kim Pyung-seok for the final match)`
 _REPLACED_BY = re.compile(r"\breplaced by\s+(?P<name>.+?)(?:\s+for\b.*)?$", re.I)
@@ -140,10 +144,12 @@ def _coaches(heading: Tag, table: Tag) -> tuple[Coach, ...]:
             return Coach(name=name, title=title, role=role)
 
         coaches: list[Coach] = []
+        if _NO_COACH.match(_PARENS.sub("", line["names"]).strip(" .;")):
+            return ()
         for raw in _NAME_SEPARATORS.split(line["names"]):
             notes = _NOTES.findall(raw)
             name = _PARENS.sub("", raw).strip(" .;")
-            if not name:
+            if not name or _COMMITTEE.search(name):
                 continue
             interim = any(_INTERIM.match(n) for n in notes)
             coaches.append(coach(name, CoachRole.CARETAKER if interim else role))

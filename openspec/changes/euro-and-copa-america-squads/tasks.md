@@ -2,10 +2,10 @@
 
 ## 1. Code
 
-- [ ] 1.1 Squads style `wikipedia` and `sections` in the seed model, with validation: the pin and no files for that style, files for the others, `sections` only for it, and allowed on a season read from Wikipedia (D1). Seed tests.
-- [ ] 1.2 Read a `wikipedia` season's squads from its article: entries from rows, headings to teams through spellings, names and `sections`, coaches, external refs (D1, D2). DB tests: entries and coaches from the article, a re-sync with no requests, a heading of no team failing unless `sections` leaves it out, a heading mapped by `sections`.
-- [ ] 1.3 Coach lines naming nobody (D4), with a test. No stored coaching entry matches.
-- [ ] 1.4 `just test` and pyright pass.
+- [x] 1.1 Squads style `wikipedia` and `sections` in the seed model, with validation: the pin and no files for that style, files for the others, `sections` only for it, and allowed on a season read from Wikipedia (D1). Seed tests.
+- [x] 1.2 Read a `wikipedia` season's squads from its article: entries from rows, headings to teams through spellings, names and `sections`, coaches, external refs (D1, D2). DB tests: entries and coaches from the article, a re-sync with no requests, a heading of no team failing unless `sections` leaves it out, a heading mapped by `sections`.
+- [x] 1.3 Coach lines naming nobody (D4), with a test. No stored coaching entry matches.
+- [x] 1.4 `just test` and pyright pass.
 
 ## 2. Data
 

@@ -86,13 +86,32 @@ class WikipediaPin(_Seed):
 
 
 class SquadSource(_Seed):
-    style: Literal["more", "per-team"]
-    files: list[str]
+    style: Literal["more", "per-team", "wikipedia"] = Field(
+        description="The squad files' format, or `wikipedia`: the squads article is the only source of the "
+        "season's squads (euro-and-copa-america-squads D1)"
+    )
+    files: list[str] = Field(default_factory=lambda: list[str]())
     wikipedia: WikipediaPin | None = Field(
         default=None,
         description="The season's English Wikipedia squads article, pinned: its rows annotate the squad entries "
         "and its coach lines give the coaches (wikipedia-squads-and-coaches)",
     )
+    sections: dict[str, str | None] | None = Field(
+        default=None,
+        description="With style `wikipedia`: the team QID a section heading names when the heading isn't one of the "
+        "season's teams' names, or null for a squad the season leaves out (euro-and-copa-america-squads D2)",
+    )
+
+    @model_validator(mode="after")
+    def _source(self) -> "SquadSource":
+        if self.style == "wikipedia":
+            if self.wikipedia is None or self.files:
+                raise ValueError("squads with style `wikipedia` need a `wikipedia` pin and no files")
+        elif not self.files:
+            raise ValueError(f"squads with style `{self.style}` need files")
+        elif self.sections is not None:
+            raise ValueError("`sections` is only for squads with style `wikipedia`")
+        return self
 
 
 _OPENFOOTBALL_FIELDS = ("file", "tz", "json_file", "events", "squads")
@@ -187,6 +206,8 @@ class SeasonSource(_Seed):
     def _one_source(self) -> "SeasonSource":
         if self.wikipedia_source is not None:
             given = [f for f in (*_OPENFOOTBALL_FIELDS, "wikipedia") if f in self.model_fields_set]
+            if self.squads is not None and self.squads.style == "wikipedia":  # euro-and-copa-america-squads D1
+                given.remove("squads")
             if given:
                 raise ValueError(f"season {self.label}: `wikipedia_source` excludes {', '.join(given)}")
             titles = [p.title for p in self.wikipedia_source]

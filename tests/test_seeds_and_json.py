@@ -260,3 +260,37 @@ def test_year_scoped_spellings_that_meet_load() -> None:
     teams = {t.name: t for t in load_teams()}
     assert teams["Yugoslavia"].spelling_keys == ["Yugoslavia @-1992"]
     assert "Yugoslavia @1993-" in teams["Serbia and Montenegro"].spelling_keys
+
+
+def test_squads_from_wikipedia_alone() -> None:
+    """Style `wikipedia` needs the pin and no files; `sections` belongs to it only (euro-and-copa-america-squads D1)."""
+    import pytest
+    from pydantic import ValidationError
+
+    from football_api.ingestion.seeds import SquadSource
+
+    pin = {"title": "UEFA Euro 1992 squads", "revision": 1}
+    SquadSource.model_validate({"style": "wikipedia", "wikipedia": pin, "sections": {"FR Yugoslavia": None}})
+    for bad in (
+        {"style": "wikipedia"},
+        {"style": "wikipedia", "wikipedia": pin, "files": ["a.txt"]},
+        {"style": "per-team"},
+        {"style": "per-team", "files": ["a.txt"], "sections": {"X": None}},
+    ):
+        with pytest.raises(ValidationError):
+            SquadSource.model_validate(bad)
+
+
+def test_wikipedia_season_takes_squads_from_wikipedia_only() -> None:
+    import pytest
+    from pydantic import ValidationError
+
+    from football_api.ingestion.seeds import SeasonSource
+
+    pins = [{"title": "1916 South American Championship", "revision": 1}]
+    squads = {"style": "wikipedia", "wikipedia": {"title": "1916 South American Championship squads", "revision": 2}}
+    SeasonSource.model_validate({"label": "1916", "start_year": 1916, "wikipedia_source": pins, "squads": squads})
+    with pytest.raises(ValidationError, match="excludes squads"):
+        SeasonSource.model_validate(
+            {"label": "1916", "start_year": 1916, "wikipedia_source": pins, "squads": {"style": "more", "files": ["a.txt"]}}
+        )
