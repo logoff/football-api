@@ -120,6 +120,20 @@ class LineupRow:
 
 
 @dataclass(frozen=True)
+class BoxGoal:
+    """One goal of a box's scorer cells, listed under the side it counts for: an own goal under the
+    side that benefits, as Wikipedia lists it (scorers-from-match-boxes D1)."""
+
+    home: bool
+    name: str | None  # as the box shows it; None for `?` or `Unknown`
+    minute: int | None  # None when the box gives none, or only a half (`2T`)
+    added_minute: int | None
+    penalty: bool
+    own_goal: bool
+    article: str | None = None  # the scorer's article, when the box links it
+
+
+@dataclass(frozen=True)
 class MatchBox:
     """One match of a cup article: a "Football box collapsible" or a "Football box"."""
 
@@ -134,6 +148,8 @@ class MatchBox:
     extra_time: bool = field(default=False, compare=False)  # the score cell says `a.e.t.`
     # The headings of the sections the box sits in, outermost first: ("First round", "First leg").
     heading: tuple[str, ...] = field(default=(), compare=False)
+    # The scorers, home first; None when the box lists none or not as many as the score.
+    goals: tuple[BoxGoal, ...] | None = field(default=None, compare=False)
 
 
 _MONTHS = {m: i for i, m in enumerate(
@@ -227,6 +243,113 @@ def _collapsible_box(table: Tag, linked: Linked) -> MatchBox | None:
     return MatchBox(_box_day(cells[0]), home, away, score, shootout, awarded, extra_time=bool(_BOX_EXTRA_TIME.search(text)))
 
 
+_GOAL_MINUTE = re.compile(r"^(\d+)(?:\s*\+\s*(\d+)?)?\s*['′]")
+_PENALTY = re.compile(r"\bpen\b", re.I)
+_OWN_GOAL = re.compile(r"\bo\.?\s?g\b", re.I)
+_UNKNOWN_SCORER = re.compile(r"^(?:\?+|unknown)$", re.I)
+_NAME_EDGE = " \t\n\u00a0,;:()'′+*•–-0123456789"
+
+
+_GOLDEN = re.compile(r"^(?:golden|silver)(?: own)? goal$", re.I)
+
+
+def _golden_icon(tag: Tag) -> bool:
+    """A golden or silver goal's icon, `<span><span title="Golden goal">`: it isn't a `fb-goal`."""
+    inner = [c for c in tag.children if isinstance(c, Tag)]
+    for t in [tag, *inner[:1]] if len(inner) == 1 else [tag]:
+        if _GOLDEN.match(str(t.get("title", ""))):
+            return True
+    return False
+
+
+@dataclass
+class _ScorerLine:
+    texts: list[str] = field(default_factory=lambda: list[str]())
+    link: Tag | None = None
+    goals: list[str] = field(default_factory=lambda: list[str]())  # each goal icon's minutes: `25', 65'`
+    after_icon: bool = False  # the text that follows a golden goal icon is its minute
+
+
+def _scorer_lines(cell: Tag) -> list[_ScorerLine]:
+    """A scorer cell's lines (`<br>`, list items): each a scorer's name and their goal icons, a
+    golden or silver goal's icon followed by its minute. Card icons, with their minutes, are left
+    out (scorers-from-match-boxes D1)."""
+    lines = [_ScorerLine()]
+
+    def text(value: str) -> None:
+        line = lines[-1]
+        if line.after_icon:
+            line.goals[-1] += value
+        else:
+            line.texts.append(value)
+
+    def walk(node: Tag) -> None:
+        for child in node.children:
+            if isinstance(child, NavigableString):
+                text(str(child))
+            elif isinstance(child, Tag):
+                classes = child.get_attribute_list("class")
+                if child.name == "br":
+                    lines.append(_ScorerLine())
+                elif "fb-goal" in classes:
+                    lines[-1].goals.append(child.get_text("", strip=True))
+                    lines[-1].after_icon = False
+                elif _golden_icon(child):
+                    lines[-1].goals.append("")
+                    lines[-1].after_icon = True
+                elif child.name == "img" or "flagicon" in classes:
+                    continue
+                elif child.select_one("a.mw-file-description") is not None and child.select_one(".fb-goal") is None:
+                    continue  # a card or substitution
+                elif child.name == "a":
+                    lines[-1].link = lines[-1].link or child
+                    text(child.get_text())
+                else:
+                    block = child.name in ("li", "p", "div", "ul", "ol")
+                    if block:
+                        lines.append(_ScorerLine())
+                    walk(child)
+                    if block:
+                        lines.append(_ScorerLine())
+
+    walk(cell)
+    return [line for line in lines if line.goals]
+
+
+def _scorer_goals(cell: Tag, home: bool) -> list[BoxGoal]:
+    """The goals of one side's scorer cell: a goal icon followed by `25', 65'`, `45+2' (pen.)`,
+    `17' (o.g.)`, `(2T)` or nothing at all, each comma-separated item one goal."""
+    out: list[BoxGoal] = []
+    for line in _scorer_lines(cell):
+        shown = line.link.get_text() if line.link is not None else "".join(line.texts)
+        name = " ".join(shown.strip(_NAME_EDGE).split()) or None
+        article = _anchor_title(line.link) if line.link is not None else None
+        if name is not None and _UNKNOWN_SCORER.match(name):
+            name = None
+        for minutes in line.goals:
+            for item in minutes.strip(" ,").split(","):
+                m = _GOAL_MINUTE.match(item.strip())
+                out.append(BoxGoal(
+                    home, name, int(m[1]) if m else None, int(m[2]) if m and m[2] else None,
+                    bool(_PENALTY.search(item)), bool(_OWN_GOAL.search(item)), article,
+                ))
+    return out
+
+
+def _box_goals(box: Tag, score: tuple[int, int] | None, awarded: bool) -> tuple[BoxGoal, ...] | None:
+    """The box's goals when its scorer cells list as many for each side as the score; a goalless
+    draw lists none. An awarded score isn't goals, so it has none (scorers-from-match-boxes D1)."""
+    if score is None or awarded:
+        return None
+    if score == (0, 0):
+        return ()
+    home_cell, away_cell = box.select_one(".fhgoal"), box.select_one(".fagoal")
+    if home_cell is None or away_cell is None:
+        return None
+    home, away = _scorer_goals(home_cell, True), _scorer_goals(away_cell, False)
+    return tuple(home + away) if (len(home), len(away)) == score else None
+
+
 def _football_box(box: Tag, linked: Linked) -> MatchBox | None:
     table = box.select_one("table.fevent")
     home_cell, score_cell, away_cell = (box.select_one(c) for c in (".fhome", ".fscore", ".faway"))
@@ -243,7 +366,10 @@ def _football_box(box: Tag, linked: Linked) -> MatchBox | None:
             shootout_text = middle[1].get_text(" ", strip=True) if len(middle) == 3 else None
     text = score_cell.get_text(" ", strip=True)
     score, shootout, awarded = _box_result(text, shootout_text)
-    return MatchBox(_box_day(box), home, away, score, shootout, awarded, extra_time=bool(_BOX_EXTRA_TIME.search(text)))
+    return MatchBox(
+        _box_day(box), home, away, score, shootout, awarded,
+        extra_time=bool(_BOX_EXTRA_TIME.search(text)), goals=_box_goals(box, score, awarded),
+    )
 
 
 def _heading(node: Tag) -> tuple[str, ...]:
@@ -617,7 +743,8 @@ def merge_boxes(groups: Iterable[list[MatchBox]]) -> list[MatchBox]:
     """One box per (date, home, away): the season article first, then sub-articles (design D2).
     The line-ups come from the copy that records the most (verify-match-events D1): a knockout
     stage article can repeat the final's line-ups without its cards, which the final's own
-    article has."""
+    article has. The scorers come from the first copy that lists them (scorers-from-match-boxes D1):
+    a season article's collapsible box has none."""
     seen: dict[tuple[date | None, str, str], int] = {}
     out: list[MatchBox] = []
     for boxes in groups:
@@ -626,8 +753,11 @@ def merge_boxes(groups: Iterable[list[MatchBox]]) -> list[MatchBox]:
             if key not in seen:
                 seen[key] = len(out)
                 out.append(box)
-            elif _detail(box) > _detail(out[seen[key]]):
+                continue
+            if _detail(box) > _detail(out[seen[key]]):
                 out[seen[key]] = replace(out[seen[key]], lineups=box.lineups)
+            if out[seen[key]].goals is None and box.goals is not None and box.score == out[seen[key]].score:
+                out[seen[key]] = replace(out[seen[key]], goals=box.goals)
     return out
 
 

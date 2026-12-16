@@ -13,8 +13,8 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Protocol
 
-from football_api.domain.enums import DecidedBy, License, MatchStatus, Publisher, Stage
-from football_api.ingestion.openfootball.text_parser import ParsedMatch, ParsedScore, normalize_stage
+from football_api.domain.enums import DecidedBy, License, MatchStatus, Publisher, Side, Stage
+from football_api.ingestion.openfootball.text_parser import ParsedGoal, ParsedMatch, ParsedScore, normalize_stage
 from football_api.ingestion.seeds import SeasonSource, TeamSeed, WikipediaPin
 from football_api.ingestion.title_qids import TitleQids
 from football_api.ingestion.wikipedia import MatchBox, SeasonGrid, merge_boxes, parse_match_boxes, parse_result_tables, parse_season_grids
@@ -177,14 +177,41 @@ def check_bracket(matches: list[ParsedMatch], where: str) -> None:
             raise WikipediaSourceError(f"{where}: {label} has {len(ties)} ties but {on} of its clubs play {rounds[after][0]}")
 
 
-def _parsed(box: MatchBox, line_no: int, label: str, home: str, away: str) -> ParsedMatch:
+def _parsed(box: MatchBox, line_no: int, label: str, home: str, away: str, scorers: dict[str, str]) -> ParsedMatch:
     if box.score is None:  # a walkover or withdrawal: no match result (design D4)
         return ParsedMatch(line_no, label, box.day, None, None, home, away, None, status=MatchStatus.CANCELLED)
     if box.shootout is not None:
         score = ParsedScore(*box.score, DecidedBy.PENALTIES, *box.shootout)
     else:
         score = ParsedScore(*box.score, DecidedBy.EXTRA_TIME if box.extra_time else DecidedBy.REGULAR)
-    return ParsedMatch(line_no, label, box.day, None, None, home, away, score, awarded=box.awarded)
+    return ParsedMatch(
+        line_no, label, box.day, None, None, home, away, score, awarded=box.awarded,
+        goals=box_goals(box, scorers), goals_listed=box.goals is not None,
+    )
+
+
+def box_goals(box: MatchBox, scorers: dict[str, str], swapped: bool = False) -> list[ParsedGoal]:
+    """The box's goals, each with its scorer's QID from `scorers` (article → QID); `swapped` when the
+    match is kept with the box's sides the other way round."""
+    return [
+        ParsedGoal(
+            Side.HOME if g.home != swapped else Side.AWAY, g.name, g.minute, g.added_minute, g.penalty, g.own_goal,
+            scorers.get(g.article) if g.article else None,
+        )
+        for g in box.goals or ()
+    ]
+
+
+def keep_scorers_if_complete(matches: list[ParsedMatch]) -> int:
+    """A season keeps its box scorers only when every match played lists them, as many as its score,
+    since scorer coverage is the season's: otherwise no match keeps them (scorers-from-match-boxes D2).
+    An awarded or unplayed match has none to list. Returns the number of matches without scorers."""
+    played = [m for m in matches if m.score is not None and not m.awarded]
+    missing = sum(not m.goals_listed for m in played)
+    for m in matches:
+        if missing or m.awarded or m.score is None:
+            m.goals, m.goals_listed = [], False
+    return missing
 
 
 def seeded_qids(teams: list[TeamSeed]) -> dict[str, str]:
@@ -252,6 +279,13 @@ async def read_season(
         if lookup := titles.get(pin.title, set()) - given.keys():
             qid_of |= await store.qids(pin, lookup)
 
+    # A season with squads links each scorer to their entry by the article the box links
+    # (scorers-from-match-boxes D3); the titles are in the title seed like the clubs'.
+    scorers: dict[str, str] = {}
+    if src.squads is not None:
+        if articles := {g.article for b in boxes for g in b.goals or () if g.article}:
+            scorers = await store.qids(pins[0], articles)
+
     # Abandoned and replayed: no result, the replay is the result (euro-and-copa-america-from-wikipedia D4).
     abandoned = {(a.day, a.home, a.away) for a in src.wikipedia_abandoned or []}
     matches: list[ParsedMatch] = []
@@ -261,7 +295,8 @@ async def read_season(
     # A match two pages box with different titles for a club (a redirect, or the sides swapped at a
     # neutral venue) is the same match: the same day, clubs and goals. Read once, as the first page gives
     # it (libertadores-history-from-wikipedia D4). A replay the source misdates keeps its other score.
-    seen_boxes: set[tuple[object, frozenset[tuple[str, int | None]]]] = set()
+    # When the first lists no scorers and another does, the match takes that one's (scorers-from-match-boxes D1).
+    seen_boxes: dict[tuple[object, frozenset[tuple[str, int | None]]], int] = {}
     first = round_key(cup_label(src.wikipedia_from)) if src.wikipedia_from is not None else None
     items = [(box, pin_of[(box.day, box.home, box.away)], False) for box in boxes] + [(r, pin, True) for r, pin in rows]
     for line_no, (box, pin, row) in enumerate(items, 1):
@@ -297,14 +332,17 @@ async def read_season(
             goals = box.score or (None, None)
             same = (box.day, frozenset(zip(sides, goals)))
             if box.day is not None and same in seen_boxes:
+                first_box = matches[seen_boxes[same]]
+                if not first_box.goals_listed and box.goals is not None and not box.awarded:
+                    first_box.goals, first_box.goals_listed = box_goals(box, scorers, swapped=first_box.home != home), True
                 continue
-            seen_boxes.add(same)
+            seen_boxes[same] = len(matches)
             from_boxes.setdefault((label, home, away), []).append(len(matches))
         if (box.day, home, away) in abandoned:
             abandoned.discard((box.day, home, away))
             matches.append(ParsedMatch(line_no, label, box.day, None, None, home, away, None, status=MatchStatus.CANCELLED))
             continue
-        matches.append(_parsed(box, line_no, label, *sides))
+        matches.append(_parsed(box, line_no, label, *sides, scorers=scorers))
     if abandoned:
         listed = ", ".join(f"{home} v {away} on {day}" for day, home, away in sorted(abandoned))
         raise WikipediaSourceError(f"{main}: `wikipedia_abandoned` lists {listed}, which no box holds")
@@ -430,7 +468,7 @@ async def _grid_season_boxes(
                 qid = seeded.get(qid_of[title], qid_of[title])
                 clubs.setdefault(qid, title)
                 sides.append(qid)
-            matches.append(_parsed(box, first_line + len(matches) + 1, label, *sides))
+            matches.append(_parsed(box, first_line + len(matches) + 1, label, *sides, scorers={}))
     if missing := sorted(s for s in src.wikipedia_boxes or [] if s.lower() not in found):
         raise WikipediaSourceError(f"{src.label}: no match boxes under the section(s) {', '.join(map(repr, missing))}")
     return matches

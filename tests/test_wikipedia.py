@@ -15,6 +15,7 @@ from football_api.ingestion.wikipedia import (
     WikipediaClient,
     WikipediaUnavailable,
     StandingsLine,
+    BoxGoal,
     merge_boxes,
     merge_standings,
     parse_match_boxes,
@@ -507,3 +508,73 @@ def test_subarticles_skip_red_links() -> None:
         f'<a href="./{SEASON.replace(" ", "_")}_Group_A">Group A</a></body></html>'
     )
     assert parse_subarticle_titles(html, SEASON) == [f"{SEASON} Group A"]
+
+
+_BALL = '<span typeof="mw:File"><span title="Goal"><img alt="" src="ball.png"/></span></span><span> </span>'
+_RED = '<span style="white-space:nowrap;"><span><a class="mw-file-description" href="./File:Red_card.svg" title="Sent off"><img alt="Red card"/></a></span> 80\'</span>'
+
+
+def _goal(*minutes: str) -> str:
+    """A rendered `{{goal}}`: the ball icon, then each minute, comma-separated."""
+    return f'<span class="fb-goal">{_BALL}{", ".join(f"<span>{m}</span>" for m in minutes)}</span>'
+
+
+def _scored(score: str, home: str, away: str) -> str:
+    """A box with its scorer row, as rendered from `goals1` and `goals2`."""
+    plain = _linked_fb("2031-08-01", "Alpha", "Beta", score)
+    row = f'<tr class="fgoals"><td class="fhgoal">{home}</td><td></td><td class="fagoal">{away}</td></tr>'
+    return plain.replace("</tbody>", row + "</tbody>")
+
+
+def test_box_scorers_with_minutes_penalties_own_goals_and_unknowns() -> None:
+    """Each item after a goal icon is a goal: `45+2'`, `(pen.)`, `(o.g.)`, a half (`2T`) or nothing
+    (scorers-from-match-boxes D1). A card's minute is no goal; `?` names no scorer."""
+    penalty = "45+2'<span> </span>(<a title=\"Penalty kick\">pen.</a>)"
+    home = (
+        '<a href="./Ann_Alpha" title="Ann Alpha">Alpha</a> ' + _goal("25'", penalty) + " " + _RED + "<br/>"
+        + '<a href="./Bo_Beta" title="Bo Beta">Beta</a> ' + _goal("17'<span> </span>(o.g.)") + "<br/>"
+        + "? " + _goal() + "<br/>"
+        + "Carl Gamma " + _goal("(2T)")
+    )
+    away = '<div class="plainlist"><ul><li><a title="Dee Delta">Delta</a> ' + _goal("90+'") + "</li></ul></div>"
+    [box] = parse_match_boxes(_scored("5–1", home, away))
+    assert box.goals == (
+        BoxGoal(True, "Alpha", 25, None, False, False, "Ann Alpha"),
+        BoxGoal(True, "Alpha", 45, 2, True, False, "Ann Alpha"),
+        BoxGoal(True, "Beta", 17, None, False, True, "Bo Beta"),
+        BoxGoal(True, None, None, None, False, False),
+        BoxGoal(True, "Carl Gamma", None, None, False, False),
+        BoxGoal(False, "Delta", 90, None, False, False, "Dee Delta"),
+    )
+
+
+def test_golden_goal_after_its_own_icon() -> None:
+    """A golden or silver goal has its own icon, outside `fb-goal`, followed by its minute."""
+    golden = '<span><span title="Golden own goal"><img alt=""/></span></span><span> </span><span>116\'<span> </span>(o.g.)</span>'
+    home = '<a title="Ann Alpha">Alpha</a> ' + _goal("3'") + '<br/><a title="Bo Beta">Beta</a> ' + golden
+    [box] = parse_match_boxes(_scored("2–0 (a.e.t. / g.g.)", home, ""))
+    assert box.goals == (
+        BoxGoal(True, "Alpha", 3, None, False, False, "Ann Alpha"), BoxGoal(True, "Beta", 116, None, False, True, "Bo Beta"),
+    )
+
+
+@pytest.mark.parametrize(
+    ("score", "home", "listed"),
+    [
+        ("2–0", "Ann " + _goal("3'"), False),  # one goal short of the score
+        ("0–0", "", True),  # a goalless draw lists none
+        ("0–3 (awd.)", "Ann " + _goal("3'"), False),  # an awarded score isn't goals
+    ],
+)
+def test_box_scorers_kept_only_as_many_as_the_score(score: str, home: str, listed: bool) -> None:
+    [box] = parse_match_boxes(_scored(score, home, ""))
+    assert (box.goals is not None) is listed
+
+
+def test_scorers_come_from_the_copy_that_lists_them() -> None:
+    """A season article's box without scorers takes them from a sub-article's copy of the match."""
+    bare = _linked_fb("2031-08-01", "Alpha", "Beta", "1–0")
+    scored = _scored("1–0", "Ann " + _goal("9'"), "")
+    [box] = merge_boxes([parse_match_boxes(bare), parse_match_boxes(scored)])
+    assert box.goals == (BoxGoal(True, "Ann", 9, None, False, False),)
+
