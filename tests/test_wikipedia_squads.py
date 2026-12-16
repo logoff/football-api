@@ -14,6 +14,7 @@ from football_api.ingestion.wikipedia_squads import (
     match_strength,
     parse_squad_sections,
     section_team,
+    shared_qids,
 )
 
 FIXTURE = Path(__file__).parent / "fixtures" / "wikipedia" / "squads.html"
@@ -148,3 +149,15 @@ def test_coach_lines_naming_nobody() -> None:
         assert _one_section(line).coaches == (), line
     section = _one_section('Head coaches: <a href="./Ana_Bel" title="Ana Bel">Ana Bel</a> and Selection Committee')
     assert section.coaches == (Coach("Ana Bel", "Ana Bel", CoachRole.HEAD_COACH),)
+
+
+def test_qid_linked_from_two_teams_is_no_players() -> None:
+    """The 2000 Africa Cup of Nations article links four players of three teams to redirects back to
+    itself; within one team a shared QID stays, as for Hienghène 2019 (afcon-squads D2)."""
+    def sec(heading: str, *titles: str) -> SquadSection:
+        return SquadSection(heading, tuple(SquadRow(None, "FW", t, t, None, None) for t in titles), ())
+
+    sections = [sec("Gabon", "Eric Ondo", "Yves Nza-Boutamba", "Kai"), sec("Morocco", "Abderrafie Gassi"), sec("Togo", "Lea", "Lia")]
+    qids = {"Eric Ondo": "Q286309", "Yves Nza-Boutamba": "Q286309", "Abderrafie Gassi": "Q286309", "Kai": "Q1", "Lea": "Q2", "Lia": "Q2"}
+    assert shared_qids(sections, qids) == {"Q286309"}
+

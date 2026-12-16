@@ -84,7 +84,7 @@ from football_api.ingestion.sources import ensure_sources, openfootball_source
 from football_api.ingestion.wikidata import WikidataUnavailable, verify_qids
 from football_api.ingestion.title_qids import TitleQids, load_title_qids
 from football_api.ingestion.wikipedia import WikipediaClient
-from football_api.ingestion.wikipedia_squads import EntryFacts, match_rows, parse_squad_sections, section_team, squad_titles
+from football_api.ingestion.wikipedia_squads import EntryFacts, match_rows, parse_squad_sections, section_team, shared_qids, squad_titles
 from football_api.ingestion.wikipedia_season import (
     WIKIPEDIA,
     RevisionClient,
@@ -473,6 +473,7 @@ async def wikipedia_squads(
         raise SyncError(f"{ctx.seed.name} {ctx.src.label}: a squads article is pinned, but no Wikipedia reader was given")
     sections = parse_squad_sections(await ctx.revisions.html(pin))
     qids = await ctx.revisions.qids(pin, squad_titles(sections))
+    shared = shared_qids(sections, qids)
     playing = set(await session.scalars(select(TeamSeason.team_id).where(TeamSeason.season_id == ctx.season.id)))
     given = squad_src.sections or {}
     if stale := sorted(set(given) - {s.heading for s in sections}):
@@ -503,11 +504,17 @@ async def wikipedia_squads(
                 dob=row.dob,
                 nationality_code=None,
             )
-            rows.append((team_id, sp, (row.name, row.dob, qids.get(row.title) if row.title else None)))
+            rows.append((team_id, sp, (row.name, row.dob, row_qid(row.title, qids, shared))))
         for ordinal, coach in enumerate(section.coaches, start=1):
             coaches[(team_id, ordinal)] = (coach.name, coach.role, qids.get(coach.title) if coach.title else None)
     log.info("%s %s: %d squad entries and %d coaches from %s", ctx.seed.name, ctx.src.label, len(rows), len(coaches), pin.title)
     return rows, coaches
+
+
+def row_qid(title: str | None, qids: dict[str, str], shared: set[str]) -> str | None:
+    """The QID of a row's linked article, unless rows of several teams link it (afcon-squads D2)."""
+    qid = qids.get(title) if title else None
+    return qid if qid not in shared else None
 
 
 async def heading_team(session: AsyncSession, heading: str, year: int, playing: set[uuid.UUID]) -> uuid.UUID | None:
@@ -538,6 +545,7 @@ async def annotate_squads(
         raise SyncError(f"{ctx.seed.name} {ctx.src.label}: a squads article is pinned, but no Wikipedia reader was given")
     sections = parse_squad_sections(await ctx.revisions.html(pin))
     qids = await ctx.revisions.qids(pin, squad_titles(sections))
+    shared = shared_qids(sections, qids)
     by_team: dict[uuid.UUID, list[tuple[tuple[uuid.UUID, str], EntryFacts]]] = defaultdict(list)
     for key, entry in entries.items():
         by_team[entry.team_id].append((key, EntryFacts(entry.listed_name, entry.shirt_number, entry.dob)))
@@ -552,7 +560,7 @@ async def annotate_squads(
         matched = match_rows(section.rows, by_team[team])
         left_rows += len(section.rows) - len(matched)
         for key, row in matched.items():
-            annotated[key] = (row.name, row.dob, qids.get(row.title) if row.title else None)
+            annotated[key] = (row.name, row.dob, row_qid(row.title, qids, shared))
         for ordinal, coach in enumerate(section.coaches, start=1):
             coaches[(team, ordinal)] = (coach.name, coach.role, qids.get(coach.title) if coach.title else None)
     left = [entries[k].listed_name for k in entries if k not in annotated]

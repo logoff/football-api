@@ -5,6 +5,7 @@ Pure functions over rendered HTML (REST `page/html`) and plain values; the sync 
 """
 
 import re
+from collections import defaultdict
 from collections.abc import Hashable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
@@ -161,6 +162,19 @@ def _coaches(heading: Tag, table: Tag) -> tuple[Coach, ...]:
 
 def _copy(node: Tag) -> Tag:
     return BeautifulSoup(str(node), "html.parser")  # type: ignore[return-value]
+
+
+def shared_qids(sections: list[SquadSection], qids: Mapping[str, str]) -> set[str]:
+    """QIDs that rows of more than one section link: no player plays for two teams of one
+    tournament, so such a QID is no player's own (the 2000 Africa Cup of Nations article links
+    four players' redirects back to the squads article itself), and its rows count as unlinked
+    (afcon-squads D2)."""
+    sections_of: dict[str, set[int]] = defaultdict(set)
+    for i, section in enumerate(sections):
+        for row in section.rows:
+            if row.title and (qid := qids.get(row.title)):
+                sections_of[qid].add(i)
+    return {q for q, found in sections_of.items() if len(found) > 1}
 
 
 def squad_titles(sections: list[SquadSection]) -> set[str]:

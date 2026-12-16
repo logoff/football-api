@@ -2,7 +2,7 @@
 
 ## 1. Code
 
-- [ ] 1.1 A QID that rows of two sections link counts as unlinked, in both squad paths (D2), with a unit test. `just test` and pyright pass; no stored season has a QID shared across teams.
+- [x] 1.1 A QID that rows of two sections link counts as unlinked, in both squad paths (D2), with a unit test. `just test` and pyright pass; no stored season has a QID shared across teams.
 
 ## 2. Data
 
