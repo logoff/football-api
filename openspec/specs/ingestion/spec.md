@@ -339,7 +339,7 @@ The sync command SHALL accept `--full`, which re-syncs every requested season wh
 
 ### Requirement: Wikipedia season source
 
-A season seeded with `wikipedia_source` SHALL be read from the match boxes, or for a league season the results grids, of the English Wikipedia pages it lists, each pinned to a revision ID, and SHALL NOT be read from the live pages. The pages are the season article and the sub-articles it needs. Each box is used once. A season seeded with both a Wikipedia source and an openfootball file SHALL fail the seed load.
+A season seeded with `wikipedia_source` SHALL be read from the match boxes, or for a league season the results grids, of the English Wikipedia pages it lists, each pinned to a revision ID, and SHALL NOT be read from the live pages. The pages are the season article and the sub-articles it needs. Each box is used once, and a match boxed on two of the season's pages with the same date, the same two clubs after their titles resolve to teams, and the same goals for each club, is one match: the first page's box is kept, whichever titles or home side the other gives. A box's date is read from its {{Start date}}, or from its text as `14 November 2023`, `November 14, 2023` or `2023-11-14`. A season seeded with both a Wikipedia source and an openfootball file SHALL fail the seed load.
 
 #### Scenario: Season read from pinned revisions
 
@@ -366,6 +366,24 @@ A season seeded with `wikipedia_source` SHALL be read from the match boxes, or f
 - **THEN** the season has 90 `COMPLETED` matches with stage `LEAGUE`, one per filled cell, each with its score and no date
 - **AND** the two relegation play-off boxes on the same page are not stored
 
+#### Scenario: Final boxed in the edition and its finals article
+
+- **GIVEN** the 1966 Copa Libertadores pinned with its article, which boxes the final's three matches linking `C.A. Peñarol`, and its `Finals` sub-article, which links `Peñarol` and gives the play-off with the sides swapped
+- **WHEN** it is synced
+- **THEN** the season has three `FINAL` matches, not six
+
+#### Scenario: Misdated replay
+
+- **GIVEN** the FA Cup 2013-14, whose article dates the Oldham Athletic v Wolverhampton Wanderers first-round match (1–1) and its replay (Wolverhampton Wanderers v Oldham Athletic, 1–2) the same day
+- **WHEN** it is synced
+- **THEN** both matches are stored
+
+#### Scenario: Box dated with a bare ISO date
+
+- **GIVEN** a 2007 Copa Libertadores first-stage box whose date cell reads `2007-01-30`
+- **WHEN** it is read
+- **THEN** the match is dated 30 January 2007
+
 ### Requirement: Pinned revisions are cached
 
 A pinned revision SHALL be fetched from Wikipedia at most once and kept under `SOURCES_DIR`. If a revision can't be fetched, that season's sync SHALL fail and leave its stored data as it was, as for a source file that can't be parsed.
@@ -384,7 +402,7 @@ A pinned revision SHALL be fetched from Wikipedia at most once and kept under `S
 
 ### Requirement: Stage from section headings
 
-Each match box SHALL take its stage, and its group or round number where there is one, from the section heading above it: preliminary round, numbered round, group, quarter-finals, semi-finals, third place (`Third place play-off`, `Third-place match`), final (`Final`, `Finals`), and their variants. A replay or play-off of a tie SHALL keep the stage of that tie. A heading that only wraps rounds (`Knockout phase`, `Final phase`, `Final stages`, `Tournament phase`, `Qualifying phase`) SHALL name no stage, so the round under it decides. In a `SUPER_CUP` competition, a box whose headings name no stage once those are set aside (none left, or only `Match`, `Match details` or `Details`) SHALL be the final, at stage `FINAL`. Elsewhere, a box under a heading that maps to no stage SHALL fail the season.
+Each match box SHALL take its stage, and its group or round number where there is one, from the section heading above it: preliminary round, numbered round, group, quarter-finals, semi-finals, third place (`Third place play-off`, `Third-place match`), final (`Final`, `Finals`), and their variants. A replay or play-off of a tie SHALL keep the stage of that tie. A heading that only wraps rounds (`Knockout phase`, `Final phase`, `Final stages`, `Tournament phase`, `Qualifying phase`) SHALL name no stage, so the round under it decides. A heading that names a single tie of its round (`Match A`, `Match G1`, `Match S4`) SHALL name no stage either, so the round above it decides. In a `SUPER_CUP` competition, a box whose headings name no stage once those are set aside (none left, or only `Match`, `Match details` or `Details`) SHALL be the final, at stage `FINAL`. Elsewhere, a box under a heading that maps to no stage SHALL fail the season.
 
 #### Scenario: Numbered rounds and groups
 
@@ -439,6 +457,12 @@ Each match box SHALL take its stage, and its group or round number where there i
 - **GIVEN** a cup season's article with a box under `Match details`
 - **WHEN** the season is read
 - **THEN** the season fails with an error naming the heading
+
+#### Scenario: Tie headings
+
+- **GIVEN** the 2010 Copa Libertadores boxes under `Round of 16 / Match A` and `Quarterfinals / Match S1`, and its `First Stage` sub-article's boxes under `Matches / Match G1`, seeded with `rounds: {First Stage: Round 1}`
+- **WHEN** they are read
+- **THEN** their stages are `R16`, `QF` and `ROUND` with matchday 1
 
 ### Requirement: Teams resolved by Wikidata QID
 
