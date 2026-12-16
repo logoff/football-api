@@ -482,6 +482,8 @@
   kind: CLUB
   country: "NL"
   wikidata: Q24904
+  openfootball:
+    - "ADO Den Haag"
 
 - name: "Adriese"
   kind: CLUB
@@ -540,6 +542,7 @@
   wikidata: Q81888
   openfootball:
     - "AFC Ajax (NED)"
+    - "AFC Ajax"
 
 - name: "AFC Bournemouth"
   kind: CLUB
@@ -785,6 +788,13 @@
   kind: CLUB
   country: "IT"
   wikidata: Q1052316
+
+- name: "Almere City"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q653119
+  openfootball:
+    - "Almere City FC"
 
 - name: "Altay"
   kind: CLUB
@@ -1668,6 +1678,8 @@
   wikidata: Q191264
   openfootball:
     - "AZ Alkmaar (NED)"
+    - "AZ"
+    - "AZ Alkmaar"
 
 - name: "B36 Tórshavn"
   kind: CLUB
@@ -2064,6 +2076,11 @@
   wikidata: Q882316
   openfootball:
     - "Blau-Weiß Lohne"
+
+- name: "Blauw-Wit Amsterdam"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q629344
 
 - name: "Blois Football 41"
   kind: CLUB
@@ -2577,6 +2594,11 @@
   wikidata: Q18286
   openfootball:
     - "Buxton FC"
+
+- name: "BV Veendam"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q648382
 
 - name: "Békéscsaba 1912 Előre"
   kind: CLUB
@@ -5266,6 +5288,18 @@
   country: "GB-ENG"
   wikidata: Q5230301
 
+- name: "De Graafschap"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q221927
+  openfootball:
+    - "De Graafschap"
+
+- name: "De Volewijckers"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q15874169
+
 - name: "Debreceni VSC"
   kind: CLUB
   country: "HU"
@@ -6505,6 +6539,11 @@
   openfootball:
     - "FC Bressuire"
 
+- name: "FC Den Bosch"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q875169
+
 - name: "FC Denzlingen"
   kind: CLUB
   country: "DE"
@@ -6522,6 +6561,11 @@
   country: "GE"
   wikidata: Q1346756
 
+- name: "FC Dordrecht"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1045811
+
 - name: "FC Dunav Ruse"
   kind: CLUB
   country: "BG"
@@ -6531,6 +6575,11 @@
   kind: CLUB
   country: "RU"
   wikidata: Q17497
+
+- name: "FC Eindhoven"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q876699
 
 - name: "FC Einheit Wernigerode"
   kind: CLUB
@@ -6545,6 +6594,13 @@
   wikidata: Q831602
   openfootball:
     - "Eintracht Norderstedt"
+
+- name: "FC Emmen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1061627
+  openfootball:
+    - "FC Emmen"
 
 - name: "FC Emmendingen"
   kind: CLUB
@@ -6632,6 +6688,8 @@
   kind: CLUB
   country: "NL"
   wikidata: Q24711
+  openfootball:
+    - "FC Groningen"
 
 - name: "FC Gueugnon"
   kind: CLUB
@@ -7249,6 +7307,8 @@
   wikidata: Q19603
   openfootball:
     - "FC Twente (NED)"
+    - "FC Twente"
+    - "FC Twente '65"
 
 - name: "FC United of Manchester"
   kind: CLUB
@@ -7266,6 +7326,8 @@
   kind: CLUB
   country: "NL"
   wikidata: Q24680
+  openfootball:
+    - "FC Utrecht"
 
 - name: "FC Vaduz"
   kind: CLUB
@@ -7312,10 +7374,22 @@
   openfootball:
     - "Viktoria Köln"
 
+- name: "FC Volendam"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q738060
+  openfootball:
+    - "FC Volendam"
+
 - name: "FC Vorskla Poltava"
   kind: CLUB
   country: "UA"
   wikidata: Q274762
+
+- name: "FC Wageningen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q516795
 
 - name: "FC Wegberg-Beeck"
   kind: CLUB
@@ -7442,6 +7516,8 @@
   openfootball:
     - "Feyenoord Rotterdam (NED)"
     - "Feyenoord (NED)"
+    - "Feyenoord"
+    - "Feyenoord Rotterdam"
 
 - name: "FH"
   kind: CLUB
@@ -7790,6 +7866,11 @@
     - "Fortaleza EC (BRA)"
     - "Fortaleza CE (BRA)"
 
+- name: "Fortuna '54"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14919844
+
 - name: "Fortuna Düsseldorf"
   kind: CLUB
   country: "DE"
@@ -7806,6 +7887,8 @@
   kind: CLUB
   country: "NL"
   wikidata: Q854167
+  openfootball:
+    - "Fortuna Sittard"
 
 - name: "Fram"
   kind: CLUB
@@ -8229,6 +8312,8 @@
   kind: CLUB
   country: "NL"
   wikidata: Q749589
+  openfootball:
+    - "Go Ahead Eagles"
 
 - name: "Godoy Cruz Antonio Tomba"
   kind: CLUB
@@ -8721,6 +8806,9 @@
   kind: CLUB
   country: "NL"
   wikidata: Q200321
+  openfootball:
+    - "SC Heerenveen"
+    - "sc Heerenveen"
 
 - name: "Heider SV 1925"
   kind: CLUB
@@ -8741,6 +8829,11 @@
   openfootball:
     - "Hellas Verona FC"
     - "Hellas Verona"
+
+- name: "Helmond Sport"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q636315
 
 - name: "Helsingborgs IF"
   kind: CLUB
@@ -8766,6 +8859,13 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q16840557
+
+- name: "Heracles Almelo"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q11961
+  openfootball:
+    - "Heracles Almelo"
 
 - name: "Hereford"
   kind: CLUB
@@ -8895,6 +8995,11 @@
   kind: CLUB
   country: "DK"
   wikidata: Q1624308
+
+- name: "Holland Sport"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2549217
 
 - name: "Holstein Kiel"
   kind: CLUB
@@ -10796,6 +10901,11 @@
   openfootball:
     - "Mushuc Runa (ECU)"
 
+- name: "MVV Maastricht"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q876568
+
 - name: "MYPA"
   kind: CLUB
   country: "FI"
@@ -10837,6 +10947,8 @@
   kind: CLUB
   country: "NL"
   wikidata: Q332642
+  openfootball:
+    - "NAC Breda"
 
 - name: "Nacional Potosí"
   kind: CLUB
@@ -10878,6 +10990,9 @@
   kind: CLUB
   country: "NL"
   wikidata: Q318348
+  openfootball:
+    - "NEC"
+    - "NEC Nijmegen"
 
 - name: "Neckarsulmer SU"
   kind: CLUB
@@ -11653,6 +11768,13 @@
   openfootball:
     - "Peña Deportiva"
 
+- name: "PEC Zwolle"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q269151
+  openfootball:
+    - "PEC Zwolle"
+
 - name: "Penrith"
   kind: CLUB
   country: "GB-ENG"
@@ -11990,6 +12112,8 @@
   openfootball:
     - "PSV (NED)"
     - "PSV Eindhoven (NED)"
+    - "PSV"
+    - "PSV Eindhoven"
 
 - name: "Puebla"
   kind: CLUB
@@ -12235,6 +12359,11 @@
   wikidata: Q985272
   openfootball:
     - "RB Linense"
+
+- name: "RBC Roosendaal"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1053450
 
 - name: "RC Besançon"
   kind: CLUB
@@ -12618,6 +12747,18 @@
   wikidata: Q2030810
   openfootball:
     - "River Plate (PAR)"
+
+- name: "RKC Waalwijk"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q24699
+  openfootball:
+    - "RKC Waalwijk"
+
+- name: "RKSV Sittardia"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2257778
 
 - name: "Rochdale"
   kind: CLUB
@@ -13056,12 +13197,21 @@
   country: "IT"
   wikidata: Q1681805
 
+- name: "SBV Excelsior"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q370712
+  openfootball:
+    - "SBV Excelsior"
+
 - name: "SBV Vitesse"
   kind: CLUB
   country: "NL"
   wikidata: Q219233
   openfootball:
     - "Vitesse (NED)"
+    - "SBV Vitesse"
+    - "Vitesse"
 
 - name: "SC Anduzien"
   kind: CLUB
@@ -13088,6 +13238,14 @@
   openfootball:
     - "Sporting Braga (POR)"
     - "Sporting Clube de Braga (POR)"
+
+- name: "SC Cambuur"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q875120
+  openfootball:
+    - "SC Cambuur"
+    - "SC Cambuur-Leeuwarden"
 
 - name: "SC Concordia Hamburg"
   kind: CLUB
@@ -13240,6 +13398,11 @@
   openfootball:
     - "FC Schalke 04"
     - "FC Schalke 04 (GER)"
+
+- name: "Schiedamse Voetbal Vereniging"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2658098
 
 - name: "Schwarz-Weiss Essen"
   kind: CLUB
@@ -13944,6 +14107,8 @@
   kind: CLUB
   country: "NL"
   wikidata: Q209895
+  openfootball:
+    - "Sparta Rotterdam"
 
 - name: "Spartak Moscow"
   kind: CLUB
@@ -14014,6 +14179,11 @@
   wikidata: Q18418676
   openfootball:
     - "Sport Rosario (PER)"
+
+- name: "Sportclub Enschede"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1426276
 
 - name: "Sportfreunde Baumberg"
   kind: CLUB
@@ -14899,6 +15069,13 @@
   country: "MX"
   wikidata: Q1023185
 
+- name: "Telstar"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1071713
+  openfootball:
+    - "Telstar 1963"
+
 - name: "Tennis Borussia Berlin"
   kind: CLUB
   country: "DE"
@@ -15262,6 +15439,11 @@
   wikidata: Q537301
   openfootball:
     - "TSV Havelse"
+
+- name: "TSV NOAD"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1649277
 
 - name: "TSV Schott Mainz"
   kind: CLUB
@@ -16189,6 +16371,11 @@
   openfootball:
     - "USSA Vertou"
 
+- name: "USV Elinkwijk"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3213032
+
 - name: "UTA Arad"
   kind: CLUB
   country: "RO"
@@ -16626,6 +16813,13 @@
   country: "SK"
   wikidata: Q693909
 
+- name: "VVV-Venlo"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q24689
+  openfootball:
+    - "VVV-Venlo"
+
 - name: "Vác"
   kind: CLUB
   country: "HU"
@@ -16889,6 +17083,9 @@
   kind: CLUB
   country: "NL"
   wikidata: Q332664
+  openfootball:
+    - "Willem II"
+    - "Willem II Tilburg"
 
 - name: "Willenhall Town"
   kind: CLUB
@@ -17084,6 +17281,11 @@
   wikidata: Q17632968
   openfootball:
     - "Xerez DFC"
+
+- name: "XerxesDZB"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2219963
 
 - name: "Yate Town"
   kind: CLUB

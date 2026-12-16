@@ -342,6 +342,32 @@ adjustments:
     reason: "Firecracker thrown at Montpellier v Clermont (8 October 2023), LFP disciplinary committee (a second point suspended)"
     source: https://fr.soccerway.com/actualites/football-ligue-1-montpellier-clermont-rejoue-a-huis-clos-et-retrait-d-un-point-pour-le-mhsc-atal-suspendu/6s4q0pEc
 
+  # --- Eredivisie (Q167541) ------------------------------------------------------------------
+  - competition: Q167541
+    season: "2010-11"
+    team: Q332642 # NAC Breda
+    points: -1
+    reason: "KNVB deduction; Wikipedia's final table carries it"
+    source: https://en.wikipedia.org/wiki/2010%E2%80%9311_Eredivisie
+  - competition: Q167541
+    season: "2014-15"
+    team: Q19603 # FC Twente
+    points: -6
+    reason: "Three points deducted twice for not meeting the KNVB's financial standards"
+    source: https://en.wikipedia.org/wiki/2014%E2%80%9315_Eredivisie
+  - competition: Q167541
+    season: "2015-16"
+    team: Q19603 # FC Twente
+    points: -3
+    reason: "Breaking the KNVB's financial standards"
+    source: https://en.wikipedia.org/wiki/2015%E2%80%9316_Eredivisie
+  - competition: Q167541
+    season: "2023-24"
+    team: Q219233 # SBV Vitesse
+    points: -18
+    reason: "Breaking the KNVB's licence requirements"
+    source: https://www.vi.nl/nieuws/vitesse-degradeert-door-enorme-puntenstraf-na-35-jaar-uit-de-eredivisie
+
   # --- UEFA Champions League (Q18756) -------------------------------------------------------
   # No official decision found online; RSSSF's season page.
   - competition: Q18756

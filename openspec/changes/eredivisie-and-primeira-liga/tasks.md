@@ -9,10 +9,10 @@
 
 ## 2. Eredivisie
 
-- [ ] 2.1 The competition in `competitions.yaml`: 1956-57 to 2017-18 pinned (`wikipedia_grids: [Match table]` for 2007-08; `wikipedia_qids` for 1958-59; `wikipedia_row_qids` for 1959-60 to 1967-68), then 2018-19 to 2026-27 from `europe/netherlands`. Verify that `just sync-competition Q167541` stores 71 seasons.
-- [ ] 2.2 New clubs in `teams.yaml` by QID, with the openfootball spellings, and `just wikipedia-qids` for the new titles. Verify that the sync fails on no unknown spelling or QID.
-- [ ] 2.3 Eras (two points for a win until 1994-95) and the table check against Wikipedia's tables. Put play-offs and deductions into `standings.yaml` with sources, and list the tables that still differ in the PR.
-- [ ] 2.4 README coverage and known gaps. Verify with `just test`, mdformat, then open the PR.
+- [x] 2.1 The competition in `competitions.yaml`: 1956-57 to 2017-18 pinned (`wikipedia_grids: [Match table]` for 2007-08; `wikipedia_qids` for 1958-59; `wikipedia_row_qids` for 1959-60 to 1967-68), then 2018-19 to 2026-27 from `europe/netherlands`. Verify that `just sync-competition Q167541` stores 71 seasons.
+- [x] 2.2 New clubs in `teams.yaml` by QID, with the openfootball spellings, and `just wikipedia-qids` for the new titles. Verify that the sync fails on no unknown spelling or QID.
+- [x] 2.3 Eras (two points for a win until 1994-95) and the table check against Wikipedia's tables. Put play-offs and deductions into `standings.yaml` with sources, and list the tables that still differ in the PR.
+- [x] 2.4 README coverage and known gaps. Verify with `just test`, mdformat, then open the PR.
 
 ## 3. Primeira Liga
 
