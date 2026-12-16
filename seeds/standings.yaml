@@ -368,6 +368,21 @@ adjustments:
     reason: "Breaking the KNVB's licence requirements"
     source: https://www.vi.nl/nieuws/vitesse-degradeert-door-enorme-puntenstraf-na-35-jaar-uit-de-eredivisie
 
+  # --- Primeira Liga (Q182994) ---------------------------------------------------------------
+  - competition: Q182994
+    season: "2007-08"
+    team: Q128446 # FC Porto
+    points: -6
+    effective: 2008-05-09
+    reason: "Apito Final: attempted bribery of referees in 2003-04, Liga disciplinary committee; Wikipedia's table leaves it out"
+    source: https://web.archive.org/web/20080512145908/http://www.uefa.com/footballeurope/news/kind%3D2/newsid%3D693942.html
+  - competition: Q182994
+    season: "2007-08"
+    team: Q216510 # CF Os Belenenses
+    points: -3
+    reason: "Fielding an ineligible player"
+    source: https://en.wikipedia.org/wiki/2007%E2%80%9308_Primeira_Liga
+
   # --- UEFA Champions League (Q18756) -------------------------------------------------------
   # No official decision found online; RSSSF's season page.
   - competition: Q18756
