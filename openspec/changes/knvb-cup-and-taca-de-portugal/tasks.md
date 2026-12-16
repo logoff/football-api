@@ -10,7 +10,7 @@
 
 ## 3. Taça de Portugal
 
-- [ ] 3.1 Taça de Portugal 1938-39 to 2023-24 from Wikipedia and 2024-25 from openfootball. New clubs, including the overseas clubs of the 1960s. Sync. README. PR.
+- [x] 3.1 Taça de Portugal 1938-39 to 2023-24 from Wikipedia and 2024-25 from openfootball. New clubs, including the overseas clubs of the 1960s. Sync. README. PR.
 
 ## 4. Close
 

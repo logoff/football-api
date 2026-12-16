@@ -27,11 +27,11 @@ FIXTURE_SEEDS = Path(__file__).parent / "fixtures" / "seeds"
 def test_real_seed_files_are_valid() -> None:
     competitions = load_competitions()
     teams = load_teams()  # also rejects duplicate aliases and QIDs
-    assert len(competitions) == 34
-    assert len({c.wikidata for c in competitions}) == 34
+    assert len(competitions) == 35
+    assert len({c.wikidata for c in competitions}) == 35
     # Only amateur cup clubs with no unambiguous Wikidata item go without a QID (add-domestic-cups D4).
     without_qid = [t for t in teams if not t.wikidata]
-    assert all(t.kind is TeamKind.CLUB for t in without_qid) and len(without_qid) <= 71
+    assert all(t.kind is TeamKind.CLUB for t in without_qid) and len(without_qid) <= 80
     assert all(s.tz for c in competitions for s in c.seasons)
     assert len(teams) > 250
     assert not [t.name for t in teams if re.fullmatch(r"Q\d+", t.name)]  # a Wikidata ID is never a name

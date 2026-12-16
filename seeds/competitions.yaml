@@ -6986,6 +6986,341 @@
       rounds: {"1. Vorrunde": "Preliminary round 1", "2. Vorrunde": "Preliminary round 2"}
       wikipedia: "2024–25 KNVB Cup"
 
+- name: Taça de Portugal
+  country: "PT"
+  team_kind: CLUB
+  scope: DOMESTIC
+  format: CUP
+  wikidata: Q29224
+  # The seasons English Wikipedia has an article for, 1938-39 to 2023-24, from their match boxes and results
+  # tables, each from the earliest round its bracket is complete and every club has a Wikidata item
+  # (knvb-cup-and-taca-de-portugal). Then the only season openfootball/europe has (2024-25).
+  seasons:
+    - label: 1938-39
+      start_year: 1938
+      wikipedia_tables: true
+      wikipedia_from: "Quarterfinals"
+      wikipedia_source:
+        - {title: "1938–39 Taça de Portugal", revision: 1379435124}
+    - label: 1939-40
+      start_year: 1939
+      wikipedia_tables: true
+      wikipedia_from: "First round"
+      wikipedia_source:
+        - {title: "1939–40 Taça de Portugal", revision: 1379434923}
+    - label: 1940-41
+      start_year: 1940
+      wikipedia_tables: true
+      wikipedia_from: "Quarterfinals"
+      wikipedia_source:
+        - {title: "1940–41 Taça de Portugal", revision: 1351788294}
+    - label: 1941-42
+      start_year: 1941
+      wikipedia_tables: true
+      wikipedia_from: "Quarterfinals"
+      wikipedia_source:
+        - {title: "1941–42 Taça de Portugal", revision: 1379435020}
+    - label: 1942-43
+      start_year: 1942
+      wikipedia_tables: true
+      wikipedia_from: "Quarterfinals"
+      wikipedia_source:
+        - {title: "1942–43 Taça de Portugal", revision: 1351788374}
+    - label: 1943-44
+      start_year: 1943
+      wikipedia_tables: true
+      wikipedia_from: "Quarterfinal play-off"
+      wikipedia_source:
+        - {title: "1943–44 Taça de Portugal", revision: 1351788393}
+    - label: 1944-45
+      start_year: 1944
+      wikipedia_tables: true
+      wikipedia_from: "First round play-off"
+      wikipedia_source:
+        - {title: "1944–45 Taça de Portugal", revision: 1294860329}
+    - label: 1945-46
+      start_year: 1945
+      wikipedia_tables: true
+      wikipedia_from: "First round"
+      wikipedia_source:
+        - {title: "1945–46 Taça de Portugal", revision: 1351788448}
+    - label: 1947-48
+      start_year: 1947
+      wikipedia_tables: true
+      wikipedia_from: "Quarterfinals"
+      wikipedia_source:
+        - {title: "1947–48 Taça de Portugal", revision: 1351788512}
+    - label: 1962-63
+      start_year: 1962
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "1962–63 Taça de Portugal", revision: 1351942592}
+    - label: 1963-64
+      start_year: 1963
+      wikipedia_tables: true
+      wikipedia_from: "Semi-finals"
+      wikipedia_source:
+        - {title: "1963–64 Taça de Portugal", revision: 1367552294}
+    - label: 1964-65
+      start_year: 1964
+      wikipedia_tables: true
+      wikipedia_from: "Semi-finals"
+      wikipedia_source:
+        - {title: "1964–65 Taça de Portugal", revision: 1351942676}
+    - label: 1965-66
+      start_year: 1965
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "1965–66 Taça de Portugal", revision: 1351942715}
+    - label: 1966-67
+      start_year: 1966
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "1966–67 Taça de Portugal", revision: 1351942754}
+    - label: 1967-68
+      start_year: 1967
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "1967–68 Taça de Portugal", revision: 1351943484}
+    - label: 1968-69
+      start_year: 1968
+      wikipedia_tables: true
+      wikipedia_from: "Fifth round"
+      wikipedia_source:
+        - {title: "1968–69 Taça de Portugal", revision: 1391680255}
+    - label: 1982-83
+      start_year: 1982
+      wikipedia_tables: true
+      wikipedia_from: "Fifth round"
+      wikipedia_source:
+        - {title: "1982–83 Taça de Portugal", revision: 1351943412}
+    - label: 1990-91
+      start_year: 1990
+      wikipedia_tables: true
+      wikipedia_from: "Round 7"
+      wikipedia_qids: {"Arsenal de Braga": Q75684}
+      wikipedia_source:
+        - {title: "1990–91 Taça de Portugal", revision: 1351944175}
+    - label: 1991-92
+      start_year: 1991
+      wikipedia_tables: true
+      wikipedia_from: "Semi-finals"
+      wikipedia_source:
+        - {title: "1991–92 Taça de Portugal", revision: 1351945375}
+    - label: 1992-93
+      start_year: 1992
+      wikipedia_tables: true
+      wikipedia_from: "Round 6"
+      wikipedia_qids: {"Associação Académica de Coimbra–O.A.F.": Q243235}
+      wikipedia_source:
+        - {title: "1992–93 Taça de Portugal", revision: 1351946616}
+    - label: 1993-94
+      start_year: 1993
+      wikipedia_tables: true
+      wikipedia_from: "Round 6"
+      wikipedia_source:
+        - {title: "1993–94 Taça de Portugal", revision: 1351943846}
+    - label: 1994-95
+      start_year: 1994
+      wikipedia_tables: true
+      wikipedia_from: "Round 6"
+      wikipedia_source:
+        - {title: "1994–95 Taça de Portugal", revision: 1351944143}
+    - label: 1995-96
+      start_year: 1995
+      wikipedia_tables: true
+      wikipedia_from: "Round 6"
+      wikipedia_source:
+        - {title: "1995–96 Taça de Portugal", revision: 1351943958}
+    - label: 1996-97
+      start_year: 1996
+      wikipedia_tables: true
+      wikipedia_from: "Round 6"
+      wikipedia_source:
+        - {title: "1996–97 Taça de Portugal", revision: 1386964368}
+    - label: 1997-98
+      start_year: 1997
+      wikipedia_tables: true
+      wikipedia_from: "Round 6"
+      wikipedia_source:
+        - {title: "1997–98 Taça de Portugal", revision: 1382436477}
+    - label: 1998-99
+      start_year: 1998
+      wikipedia_tables: true
+      wikipedia_from: "Round 6"
+      wikipedia_qids: {"Associação Académica de Coimbra–O.A.F.": Q243235}
+      wikipedia_source:
+        - {title: "1998–99 Taça de Portugal", revision: 1360890746}
+    - label: 1999-00
+      start_year: 1999
+      wikipedia_tables: true
+      wikipedia_from: "Round 6"
+      wikipedia_source:
+        - {title: "1999–2000 Taça de Portugal", revision: 1351947625}
+    - label: 2000-01
+      start_year: 2000
+      wikipedia_tables: true
+      wikipedia_from: "Round 6"
+      wikipedia_source:
+        - {title: "2000–01 Taça de Portugal", revision: 1353246888}
+    - label: 2001-02
+      start_year: 2001
+      wikipedia_tables: true
+      wikipedia_from: "Quarter-finals"
+      wikipedia_qids: {"Sporting de Pombal": Q3494103}
+      wikipedia_source:
+        - {title: "2001–02 Taça de Portugal", revision: 1360809034}
+    - label: 2002-03
+      start_year: 2002
+      wikipedia_tables: true
+      wikipedia_from: "Round 6"
+      wikipedia_qids: {"Associação Académica de Coimbra–O.A.F.": Q243235, "Sporting de Pombal": Q3494103}
+      wikipedia_source:
+        - {title: "2002–03 Taça de Portugal", revision: 1391525464}
+    - label: 2003-04
+      start_year: 2003
+      wikipedia_tables: true
+      wikipedia_from: "Quarter-finals"
+      wikipedia_qids: {"Associação Académica de Coimbra–O.A.F.": Q243235, "Sporting de Pombal": Q3494103}
+      wikipedia_source:
+        - {title: "2003–04 Taça de Portugal", revision: 1360808913}
+    - label: 2004-05
+      start_year: 2004
+      wikipedia_tables: true
+      wikipedia_from: "Round 6"
+      wikipedia_qids: {"Associação Académica de Coimbra–O.A.F.": Q243235, "Sporting de Pombal": Q3494103}
+      wikipedia_source:
+        - {title: "2004–05 Taça de Portugal", revision: 1351946999}
+    - label: 2005-06
+      start_year: 2005
+      wikipedia_tables: true
+      wikipedia_from: "Round 6"
+      wikipedia_qids: {"Associação Académica de Coimbra–O.A.F.": Q243235}
+      wikipedia_source:
+        - {title: "2005–06 Taça de Portugal", revision: 1378502382}
+    - label: 2006-07
+      start_year: 2006
+      wikipedia_tables: true
+      wikipedia_from: "Round 6"
+      wikipedia_qids: {"Associação Académica de Coimbra–O.A.F.": Q243235, "Sporting de Pombal": Q3494103}
+      wikipedia_source:
+        - {title: "2006–07 Taça de Portugal", revision: 1351944351}
+    - label: 2007-08
+      start_year: 2007
+      wikipedia_tables: true
+      wikipedia_from: "Round 6"
+      wikipedia_qids: {"Associação Académica de Coimbra–O.A.F.": Q243235}
+      wikipedia_source:
+        - {title: "2007–08 Taça de Portugal", revision: 1382800655}
+    - label: 2008-09
+      start_year: 2008
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_qids: {"S.C. Coimbrőes": Q10373925}
+      wikipedia_source:
+        - {title: "2008–09 Taça de Portugal", revision: 1351948045}
+    - label: 2009-10
+      start_year: 2009
+      wikipedia_tables: true
+      wikipedia_from: "Fifth round"
+      wikipedia_qids: {"Sp. Pombal": Q3494103}
+      wikipedia_source:
+        - {title: "2009–10 Taça de Portugal", revision: 1351946900}
+    - label: 2010-11
+      start_year: 2010
+      wikipedia_tables: true
+      wikipedia_from: "Quarter-finals"
+      wikipedia_source:
+        - {title: "2010–11 Taça de Portugal", revision: 1351944615}
+    - label: 2011-12
+      start_year: 2011
+      wikipedia_tables: true
+      wikipedia_from: "Quarterfinals"
+      wikipedia_source:
+        - {title: "2011–12 Taça de Portugal", revision: 1382810237}
+    - label: 2012-13
+      start_year: 2012
+      wikipedia_tables: true
+      wikipedia_from: "Fifth round"
+      wikipedia_source:
+        - {title: "2012–13 Taça de Portugal", revision: 1371373547}
+    - label: 2013-14
+      start_year: 2013
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "2013–14 Taça de Portugal", revision: 1351947758}
+    - label: 2014-15
+      start_year: 2014
+      wikipedia_tables: true
+      wikipedia_from: "Fifth round"
+      wikipedia_source:
+        - {title: "2014–15 Taça de Portugal", revision: 1378637679}
+    - label: 2015-16
+      start_year: 2015
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "2015–16 Taça de Portugal", revision: 1373058724}
+    - label: 2016-17
+      start_year: 2016
+      wikipedia_tables: true
+      wikipedia_from: "Third round"
+      wikipedia_source:
+        - {title: "2016–17 Taça de Portugal", revision: 1356253492}
+    - label: 2017-18
+      start_year: 2017
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "2017–18 Taça de Portugal", revision: 1372906638}
+    - label: 2018-19
+      start_year: 2018
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "2018–19 Taça de Portugal", revision: 1378836890}
+    - label: 2019-20
+      start_year: 2019
+      wikipedia_tables: true
+      wikipedia_from: "Fifth round"
+      wikipedia_source:
+        - {title: "2019–20 Taça de Portugal", revision: 1385006139}
+    - label: 2020-21
+      start_year: 2020
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "2020–21 Taça de Portugal", revision: 1391526702}
+    - label: 2021-22
+      start_year: 2021
+      wikipedia_tables: true
+      wikipedia_from: "Fifth round"
+      wikipedia_source:
+        - {title: "2021–22 Taça de Portugal", revision: 1351945302}
+    - label: 2022-23
+      start_year: 2022
+      wikipedia_tables: true
+      wikipedia_from: "Fifth round"
+      wikipedia_qids: {"S.C Pombal": Q3494103}
+      wikipedia_source:
+        - {title: "2022–23 Taça de Portugal", revision: 1384555788}
+    - label: 2023-24
+      start_year: 2023
+      wikipedia_tables: true
+      wikipedia_from: "Fourth round"
+      wikipedia_source:
+        - {title: "2023–24 Taça de Portugal", revision: 1384555924}
+    - label: 2024-25
+      start_year: 2024
+      file: europe/portugal/2024-25_ptcup.txt
+      tz: Europe/Lisbon
+      wikipedia: "2024–25 Taça de Portugal"
+
 - name: FA Community Shield
   country: "GB-ENG"
   team_kind: CLUB
