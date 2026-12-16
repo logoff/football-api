@@ -67,11 +67,12 @@ class ParsedScore:
 @dataclass(frozen=True)
 class ParsedGoal:
     side: Side
-    name: str
-    minute: int
+    name: str | None  # None: the source lists the goal without its scorer (a Wikipedia box's `?`)
+    minute: int | None  # None: the source gives no minute (a Wikipedia box)
     added_minute: int | None
     is_penalty: bool
     is_own_goal: bool
+    qid: str | None = None  # the scorer's Wikidata item, when a Wikipedia box links their article
 
 
 @dataclass
