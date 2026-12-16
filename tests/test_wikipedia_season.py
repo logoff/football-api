@@ -951,7 +951,10 @@ def test_a_standings_table_is_no_results_table() -> None:
      ("First round / Northern section", "First round"), ("Last 32", "Round of 32"),
      ("Bracket / Elimination rounds / Section 1 / First round", "First round"), ("First round / Zone A", "First round"),
      ("First round / North-East", "First round"), ("Final stage / Round of 16", "Round of 16"),
-     ("Round 7 / Ties involving overseas teams", "Round 7"), ("Round 8 / Overseas ties", "Round 8")],
+     ("Round 7 / Ties involving overseas teams", "Round 7"), ("Round 8 / Overseas ties", "Round 8"),
+     ("Main tournament / First round", "First round"), ("First round / District 3", "First round"), ("First round / District North", "First round"),
+     ("First round / Central Zone", "First round"), ("First round / Azores Zone", "First round"), ("First round / Southern District", "First round"),
+     ("Second round / Série D", "Second round")],
 )
 def test_cup_labels(label: str, expected: str) -> None:
     assert cup_label(label) == expected
