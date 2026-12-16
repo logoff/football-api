@@ -13,4 +13,4 @@
 
 ## Workflow follow-up
 
-- Archive the change after the code and data PRs.
+- Archived on top of the code and data PRs.
