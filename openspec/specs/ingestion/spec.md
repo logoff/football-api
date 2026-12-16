@@ -829,7 +829,7 @@ A season with squads MAY name its English Wikipedia squads article in `squads.wi
 
 ### Requirement: Squad rows annotate entries
 
-Within a team, each article row SHALL annotate the squad entry it matches most strongly by name, date of birth and shirt number, if that entry is unique and not taken by an earlier row. An annotated entry SHALL store the row's name as Wikipedia writes it, its date of birth, and the linked article's Wikidata QID. Leftover rows and entries SHALL be logged. The squad file stays the only source of squad membership.
+Within a team, each article row SHALL annotate the squad entry it matches most strongly by name, date of birth and shirt number, if that entry is unique and not taken by an earlier row. An annotated entry SHALL store the row's name as Wikipedia writes it, its date of birth, and the linked article's Wikidata QID. Leftover rows and entries SHALL be logged. For a season with squad files, the squad file stays the only source of squad membership.
 
 #### Scenario: Shirt number and a shared name word
 
@@ -873,7 +873,7 @@ The titles a pinned squads article links SHALL resolve to Wikidata QIDs from `se
 
 ### Requirement: Coaching entries from squad articles
 
-For each team section matched to a team, the sync SHALL store one coaching entry per coach the section's coach line names (`Head coach`, `Head coaches`, `Coach`, `Manager` or a caretaker label): the name as written, a role (`HEAD_COACH`, or `CARETAKER` for a caretaker label or a coach noted `(interim)` or `(caretaker)`) and the QID of the coach's linked article. A coach replaced during the tournament, whose note names the replacement (`replaced by …`), SHALL be followed by a coaching entry for the replacement, as `CARETAKER`. Flag links in the line SHALL NOT be taken for coaches.
+For each team section matched to a team, the sync SHALL store one coaching entry per coach the section's coach line names (`Head coach`, `Head coaches`, `Coach`, `Manager` or a caretaker label): the name as written, a role (`HEAD_COACH`, or `CARETAKER` for a caretaker label or a coach noted `(interim)` or `(caretaker)`) and the QID of the coach's linked article. A coach replaced during the tournament, whose note names the replacement (`replaced by …`), SHALL be followed by a coaching entry for the replacement, as `CARETAKER`. Flag links in the line SHALL NOT be taken for coaches. A line whose names, notes aside, are a placeholder for nobody (`n/i`, `n/a`, `unknown`, `none`, a dash or `?`) SHALL give no coaching entry, and neither SHALL a name with the word `committee`.
 
 #### Scenario: Two head coaches
 
@@ -898,6 +898,12 @@ For each team section matched to a team, the sync SHALL store one coaching entry
 - **GIVEN** the pinned `2025 FIFA Club World Cup squads` coach line for Auckland City, `Manager: Paul Posa / Ivan Vicelich (interim)`
 - **WHEN** the sync runs
 - **THEN** Paul Posa is `HEAD_COACH` and Ivan Vicelich `CARETAKER`
+
+#### Scenario: Coach line naming nobody
+
+- **GIVEN** the pinned `1921 South American Championship squads` article, whose Argentina section reads `Head Coach: n/i`, and whose 1919 Argentina section names a `Federal Technical Committee`
+- **WHEN** the sync runs
+- **THEN** Argentina has no coaching entry in either season
 
 ### Requirement: Linked titles resolve from the seed
 
@@ -925,3 +931,37 @@ A command SHALL add to `seeds/wikipedia_qids.yaml` the titles that the pinned re
 - **GIVEN** that same new pin
 - **WHEN** the command that fills the map runs
 - **THEN** the map gains `Treaty United F.C.` with its current QID, every other entry stays as it was, and the next sync stores the season
+
+### Requirement: Squads from the squads article alone
+
+A season seeded with squads of style `wikipedia` SHALL have no squad files, and SHALL take its squads from its pinned squads article. Each row SHALL be a squad entry of its section's team, with the row's name as listed and Wikipedia name, its shirt number, position and date of birth, the team's country, and the linked article's QID. Two rows of one section with one name SHALL be told apart by shirt number. A season read from Wikipedia MAY have squads of this style and no other.
+
+#### Scenario: Euro squads from the article
+
+- **GIVEN** Euro 1984 seeded with squads of style `wikipedia` pinned to `UEFA Euro 1984 squads`
+- **WHEN** the sync runs
+- **THEN** each of the 8 teams has the squad its section lists, 160 entries, each with its date of birth and QID
+- **AND** France's coaching entry is Michel Hidalgo
+
+#### Scenario: Scorer linked through the article's squad
+
+- **GIVEN** Euro 1988, whose openfootball file lists Marco van Basten's goals, with its squads from the article
+- **WHEN** the sync runs
+- **THEN** his goals link to the person of his Euro 1988 squad entry, who is the same person as his 1990 World Cup entry
+
+### Requirement: Squad sections name their teams
+
+In a season with squads of style `wikipedia`, a section SHALL go to the season's team whose source spelling or name its heading is, unless the seed's `sections` maps the heading to a team QID, or to null for a squad the season leaves out. A heading that names no team of the season, a team an earlier section named, or a `sections` key that no section has, SHALL fail the season's squads read.
+
+#### Scenario: Heading that is a spelling
+
+- **GIVEN** the `UEFA Euro 1980 squads` section `West Germany`, and Germany seeded with the spelling `West Germany`
+- **WHEN** the sync runs
+- **THEN** the section's rows are Germany's 1980 squad
+
+#### Scenario: Squad of a team that didn't play
+
+- **GIVEN** the `UEFA Euro 1992 squads` article, whose `FR Yugoslavia` section lists the expelled team's squad, seeded with `sections: {FR Yugoslavia: null}`
+- **WHEN** the sync runs
+- **THEN** the season has the squads of its 8 teams and no other
+- **AND** without that seed entry the season's squads read fails, naming the section

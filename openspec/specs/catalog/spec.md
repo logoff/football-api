@@ -290,7 +290,7 @@ Team identity is defined by the curated seed file `seeds/teams.yaml`, which list
 
 ### Requirement: Player catalog
 
-The system SHALL maintain a catalog of players, created **only** from Open Football squad files. A player is a person: one record for every squad entry the identity rule (ingestion: Player identity) finds to be the same person, across teams, seasons and competitions.
+The system SHALL maintain a catalog of players, created **only** from Open Football squad files and, for seasons without them, from their pinned Wikipedia squads articles. A player is a person: one record for every squad entry the identity rule (ingestion: Player identity) finds to be the same person, across teams, seasons and competitions.
 
 A player has:
 
@@ -308,7 +308,8 @@ External identifiers for a player are stored exclusively in `external_ref`.
 Player coverage is:
 
 - **complete** for every FIFA World Cup (1930–2026) and FIFA Club World Cup (2000–2025), and for Euro 2021 and 2024 and Copa América 2021 and 2024: Open Football publishes full squad lists for them.
-- **none** for the other seasons, including every domestic league and cup: Open Football publishes no squads for them.
+- **complete** for every other Euro (1960–2016) and Copa América (1916–2019): their squads come from English Wikipedia's squads articles.
+- **none** for the other seasons, including every domestic league and cup: neither source has squads for them.
 
 #### Scenario: Listing players for a team-season
 
