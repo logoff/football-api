@@ -59,7 +59,7 @@ Three seasons start later than the spike found, because of errors in the article
 
 ### D4. openfootball names without a Wikidata item
 
-openfootball's 2024-25 files name about 110 clubs each. Each is matched to the club the season's Wikipedia article links, by QID, and checked by hand where the names differ. 16 clubs have no article, such as `DAW Schaijk` and `SC Régua`. They are seeded with only their openfootball spelling and country. `TeamSeed` already allows that: a team needs a spelling or a QID.
+openfootball's 2024-25 files name about 110 clubs each. Each is matched to the club the season's Wikipedia article links, by QID, and checked by hand where the names differ. 16 clubs have no article, such as `DAW Schaijk` and `SC Régua`. They are seeded with only their openfootball spelling and country. `TeamSeed` already allows that: a team needs a spelling or a QID. The seed test's cap on teams without a QID (add-domestic-cups D4) rises from 64 to 80: 7 Dutch clubs and 9 Portuguese ones.
 
 - *Alternative:* leave 2024-25 out until every club has an item. Rejected: it's the only season with dates, and the unmatched clubs only play the early rounds.
 

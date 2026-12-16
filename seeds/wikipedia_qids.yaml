@@ -202,6 +202,7 @@
 "ACF Gloria Bistrița": Q377621
 "ACR Messina": Q29390
 "ACR. Messina": null
+"ACV Assen": Q3262828
 "AD Alcorcón": Q10383
 "AD Almería": Q290781
 "AD Arganda": Q290791
@@ -220,6 +221,7 @@
 "AD Sanjoanense": Q2868240
 "AD Torrejón": Q3913144
 "AD Unión Adarve": Q4651246
+"ADO '20": Q4651163
 "ADO Den Haag": Q24904
 "AE Prat": Q2701803
 "AEC Manlleu": Q2362460
@@ -232,6 +234,8 @@
 "AF Saint-Nazaire": null
 "AF Virois": Q2867678
 "AFC Ajax": Q81888
+"AFC Ajax (amateurs)": Q108749732
+"AFC Amsterdam": Q2588082
 "AFC Bournemouth": Q19568
 "AFC Compiègne": Q2867249
 "AFC Creil": null
@@ -244,6 +248,8 @@
 "AGL Drapeau Fougères": null
 "AGL Fougère": null
 "AGL Fougères": null
+"AGOVV": Q292618
+"AGOVV Apeldoorn": Q292618
 "AIK Fotboll": Q221602
 "AJ Auxerre": Q182876
 "AJ Biguglia": null
@@ -390,8 +396,13 @@
 "ASPTT Lons-le-Saunier": null
 "ASPV Strasbourg": Q584658
 "ASV Bergedorf 85": Q179060
+"ASV De Dijk": Q2458465
 "ASV Durlach": Q298116
 "ASV Neumarkt": Q298153
+"ASWH": Q3613199
+"AVV RAP": Q914527
+"AVV Swift": Q2621671
+"AZ '67": Q191264
 "AZ (football club)": Q191264
 "AZ Alkmaar": Q191264
 "AaB Fodbold": Q11492669
@@ -718,6 +729,8 @@
 "Achille Emaná": Q311657
 "Achille Pensy": Q2823092
 "Achille Rouga": Q2823097
+"Achilles '29": Q2426022
+"Achilles Veen": Q2681185
 "Achito Vivas": Q3604453
 "Achmad Nawir": Q2525999
 "Achraf Bencharki": Q20065264
@@ -1739,6 +1752,7 @@
 "Alma Juventus Fano 1906": Q1052316
 "Almamy Schuman Bah": Q3475563
 "Almamy Sogoba": Q2839079
+"Almere City FC": Q653119
 "Almike N'Diaye": Q107120965
 "Almir (footballer, born 1969)": Q217974
 "Almir Da Silva": Q9148706
@@ -1758,6 +1772,7 @@
 "Aloysius Atuegbu": Q4734689
 "Aloísio Chulapa": Q2400390
 "Alpay Özalan": Q435749
+"Alphense Boys": Q3324578
 "Alphonse Areola": Q2839693
 "Alphonse Tchami": Q941812
 "Alphonse Yombi": Q266851
@@ -1893,6 +1908,9 @@
 "Amr Gamal": Q16526511
 "Amr Warda": Q16235966
 "Amr Zaki": Q365965
+"Amsterdam Gençler Birliği": Q16828149
+"Amsterdamsche FC": Q2588082
+"Amsterdamsche Football Club": Q2588082
 "Amurrio Club": Q697509
 "Amândio Felipe da Costa": Q3462283
 "América de Cali": Q391987
@@ -2673,6 +2691,7 @@
 "Assan Ouédraogo": Q114825245
 "Assane Diao": Q120509822
 "Assane N'Diaye": Q2574743
+"Asser Christelijke Voetbalvereniging": Q3262828
 "Assim Madibo": Q21000530
 "Assimiou Touré": Q700964
 "Associazione Calcio Chioggia Sottomarina": Q3625861
@@ -2922,6 +2941,7 @@
 "BV 08 Lüttringhausen": Q533609
 "BV Veendam": Q648382
 "BVC Amsterdam": Q478766
+"BVV Barendrecht": Q1770402
 "Baba Adamu": Q1971592
 "Baba Alhassan": Q101286671
 "Baba Otu Mohammed": null
@@ -3100,6 +3120,7 @@
 "Bayern Munich II": Q994701
 "Bayeux FC": Q2892242
 "Bazoumana Touré": Q125805788
+"Be Quick 1887": Q2599914
 "Beaune FC": Q2893252
 "Beb Bakhuys": Q813518
 "Bebeto": Q204825
@@ -3421,6 +3442,7 @@
 "Blau-Weiß 69 Parchim": null
 "Blau-Weiß 90 Berlin": Q3163786
 "Blau-Weiß Brühl": Q18616764
+"Blauw Geel '38": Q1974241
 "Blauw-Wit Amsterdam": Q629344
 "Blerim Džemaili": Q253348
 "Blois Foot 41": Q2656996
@@ -4170,7 +4192,10 @@
 "CSM Jiul Petroșani": Q1689705
 "CSO 1919 Amnéville": Q1024402
 "CSO Amnéville": Q1024402
+"CSV Apeldoorn": Q2140396
+"CSV BOL": Q2291832
 "CUF Barreiro": Q808788
+"CVV de Jodan Boys": Q5014802
 "Cabeção (footballer)": Q2712984
 "Cacau": Q57148
 "Cachela Boane": Q106772726
@@ -5407,10 +5432,19 @@
 "Côte-Chaude Sportif Foot": null
 "Cúcuta Deportivo": Q616380
 "Cătălin Hîldan": Q1151147
+"D'Olde Veste": Q2516601
+"DETO Twenterand": Q2778229
+"DHC Delft": Q1153560
 "DHSC (football club)": Q2127983
 "DJK Waldberg": Q1154002
+"DOS Kampen": Q2233740
+"DOS'37": null
+"DOSKO": Q2262783
 "DR Congo national football team": Q270080
 "DSC Arminia Bielefeld": Q105844
+"DVS '33": Q13430365
+"DVS'33 Ermelo": Q13430365
+"DZC '68": Q4394443
 "DaMarcus Beasley": Q313035
 "Daaf Drok": Q2382275
 "Dado Pršo": Q296467
@@ -5876,6 +5910,7 @@
 "Dayro Moreno": Q2271271
 "Dazzy Kapenya": Q9202975
 "De Graafschap": Q221927
+"De Treffers": Q2229157
 "De Volewijckers": Q15874169
 "DeAndre Yedlin": Q6381120
 "Dean Bouzanis": Q902974
@@ -6158,6 +6193,7 @@
 "Dieudonné Minoungou": Q2697058
 "Dieumerci Mbokani": Q552597
 "Digenis Akritas Morphou FC": Q937213
+"Dijkse Boys": Q581282
 "Dijon FCO": Q503317
 "Dikete Tampungu": Q3027912
 "Dikilu Bageta": Q3479291
@@ -6350,8 +6386,10 @@
 "Donou Kokou": Q11694840
 "Donovan Ricketts": Q426615
 "Donyell Malen": Q24084301
+"Door Ons Vrienden Opgericht": Q653600
 "Dorchester Town": Q2975925
 "Dorchester Town F.C.": Q2975925
+"Dordrechtse Football Club": Q1045811
 "Dorgeles Nene": Q105459235
 "Dorian Jr.": Q109606555
 "Dorin Goian": Q381281
@@ -6381,6 +6419,7 @@
 "Dover Athletic F.C.": Q2658370
 "Dover F.C.": Q5302484
 "Dové Womé": Q2741316
+"Drachtster Boys": Q13135753
 "Dragan Džajić": Q297357
 "Dragan Holcer": Q1254590
 "Dragan Jakovljević": Q2089021
@@ -6519,6 +6558,8 @@
 "EF Reims Sainte-Anne": Q7310187
 "EFC Stahl": Q693371
 "EGC Wirges": Q325223
+"EHC (voetbalclub)": null
+"EHC Hoensbroek": Q2454955
 "EPA Larnaca FC": Q2317850
 "ES Blanquefort": null
 "ES Bonchamp": Q5324397
@@ -6558,6 +6599,7 @@
 "ESM Gonfreville": Q5324184
 "ESOF La Roche-sur-Yon": Q39059809
 "ESOF Vendée La Roche-sur-Yon": Q3592525
+"EVV Eindhoven": Q876699
 "Eagley F.C. (1875)": Q134514075
 "Eamonn Bannon": Q2440556
 "Earnie Stewart": Q594176
@@ -7451,7 +7493,9 @@
 "Ewald Dytko": Q1382788
 "Ewerthon": Q528590
 "Excellent Walaza": Q2747108
+"Excelsior '31": Q3296577
 "Excelsior AC Roubaix": Q1383478
+"Excelsior Maassluis": Q2335607
 "Excelsior Rotterdam": Q370712
 "Exequiel Palacios": Q19345715
 "Exequiel Zeballos": Q71735627
@@ -7523,6 +7567,7 @@
 "FB Île-Rousse": Q3063004
 "FBC Melgar": Q602542
 "FBK Kaunas": Q331650
+"FC 's-Gravenzande": Q13632310
 "FC 08 Homburg": Q137499
 "FC 08 Villingen": Q566653
 "FC Aarau": Q603271
@@ -7583,6 +7628,7 @@
 "FC Carl Zeiss Jena": Q155186
 "FC Carl Zeiss Jena II": Q155186
 "FC Cartagena": Q611653
+"FC Chabab": Q4320662
 "FC Challans": null
 "FC Chalon": Q3076561
 "FC Chamalières": Q71287104
@@ -7602,6 +7648,8 @@
 "FC Cruseilles": null
 "FC DAC 1904 Dunajská Streda": Q841378
 "FC Den Bosch": Q875169
+"FC Den Bosch '67": Q875169
+"FC Den Haag": Q24904
 "FC Denzlingen": Q836847
 "FC Dieppe": Q2722551
 "FC Dijon Parc": null
@@ -7619,6 +7667,7 @@
 "FC Eindhoven": Q876699
 "FC Eintracht Norderstedt 03": Q831602
 "FC Elmshorn 1920": null
+"FC Emmen": Q1061627
 "FC Emmendingen": Q316899
 "FC Energie Cottbus": Q107818
 "FC Energie Cottbus II": Q107818
@@ -7643,6 +7692,7 @@
 "FC Hansa Lüneburg": Q325291
 "FC Hansa Rostock": Q142005
 "FC Hennef 05": Q1387158
+"FC Hilversum": Q2339638
 "FC Homburg": Q137499
 "FC Honka": Q385042
 "FC Hradec Králové": Q581423
@@ -7676,10 +7726,12 @@
 "FC Libourne": Q1387311
 "FC Libourne Saint-Seurin": Q1387311
 "FC Libourne-Saint-Seurin": Q1387311
+"FC Lienden": Q1843430
 "FC Lille Sud": null
 "FC Limonest Dardilly Saint-Didier": Q85760224
 "FC Limonest Saint-Didier": Q85760224
 "FC Linz": Q595792
+"FC Lisse": Q978325
 "FC Locomotive Tbilisi": Q605756
 "FC Lokomotiv 1929 Sofia": Q309025
 "FC Lokomotiv Moscow": Q29115
@@ -7726,6 +7778,8 @@
 "FC Oberneuland": Q782387
 "FC Oleksandriya": Q128390
 "FC Olympia Bocholt": null
+"FC Omniworld": Q653119
+"FC Oss": Q1149034
 "FC Pacy-Menilles": null
 "FC Palafrugell": Q139449
 "FC Pamiers": null
@@ -7734,6 +7788,7 @@
 "FC Petržalka": Q39877
 "FC Politehnica Timișoara": Q723542
 "FC Porto": Q128446
+"FC Presikhaaf": Q130073
 "FC Progresul București": Q1195647
 "FC Progrès Niedercorn": Q933046
 "FC Progrès Niederkorn": Q933046
@@ -7746,6 +7801,7 @@
 "FC Red Star Saint-Ouen": Q522283
 "FC Remscheid": Q533609
 "FC Rhône Vallées": null
+"FC Rijnvogels": Q1928457
 "FC Roche Saint-Genest": null
 "FC Rostov": Q182930
 "FC Rot-Weiß Erfurt": Q170107
@@ -8343,6 +8399,7 @@
 "Fleetwood Town F.C.": Q48941
 "Flemming Christensen": Q2709965
 "Flemming Povlsen": Q502937
+"Flevo Boys": Q2403769
 "Florea Dumitrache": Q1429343
 "Florencio Amarilla": Q1333373
 "Florencio Barrera": Q107370472
@@ -8411,6 +8468,7 @@
 "Fortuna Düsseldorf II": Q151747
 "Fortuna Köln": Q310608
 "Fortuna Sittard": Q854167
+"Fortuna Vlaardingen": Q2611378
 "Fortunato Castillo": Q9261837
 "Foster Bastios": Q8564912
 "Fouad Bachirou": Q5474048
@@ -8813,6 +8871,9 @@
 "GS Consolat Marseille": Q3117572
 "GSI Pontivy": Q3095380
 "GV San José": Q111162309
+"GVAV-Rapiditas": Q2300913
+"GVV Unitas": Q2001457
+"GVVV": Q1487578
 "Gabadinho Mhango": Q5515247
 "Gabala SC": Q908477
 "Gabi (footballer, born 1983)": Q358688
@@ -9816,13 +9877,28 @@
 "Günther Herrmann (footballer)": Q535656
 "Gōtoku Sakai": Q558820
 "Gżira United F.C.": Q393302
+"HBS Craeyenhout": Q2713355
+"HBS Craeyenhout (football club)": Q2713355
+"HBS-Craeyenhout": Q2713355
+"HFC EDO": Q2881145
 "HFC Haarlem": Q854141
+"HHC Hardenberg": Q1769496
 "HIFK Fotboll": Q11336634
 "HNK Hajduk Split": Q181216
 "HNK Rijeka": Q318969
+"HSC '21": Q1777791
 "HSV Barmbek-Uhlenhorst": Q566169
+"HSV De Zuidvogels": Q2007246
+"HSV Hoek": Q1770651
+"HV & CV Quick": Q519999
+"HVCH": Q1938539
+"HVV Den Haag": Q138655
+"HVV Hollandia": Q2605219
+"HVV Te Werve": Q1855455
+"HZVV": Q1820076
 "Ha Dae-sung": Q626249
 "Ha Seok-ju": Q484393
+"Haaglandia": Q1769381
 "Habib Achour (footballer)": Q36585635
 "Habib Al-Wotayan": Q22673885
 "Habib Baldé": Q782890
@@ -10009,6 +10085,7 @@
 "Haris Seferovic": Q283762
 "Haris Tabaković": Q15257381
 "Haris Zeb": Q135917067
+"Harkemase Boys": Q2718487
 "Harles Bourdier": Q5658701
 "Harlington Shereni": Q3127497
 "Harlow Town": Q5212694
@@ -10272,6 +10349,7 @@
 "Herbert Prohaska": Q257492
 "Herbert Wimmer": Q383106
 "Herbert Zimmermann (footballer)": Q512956
+"Hercules (football club)": Q4489033
 "Herculez Gomez": Q439918
 "Hereford F.C.": Q18711379
 "Hereford United": Q18516
@@ -10288,6 +10366,7 @@
 "Hermann Nuber": Q535529
 "Hermann Springer": Q535130
 "Hermen Benítez": Q3731962
+"Hermes DVS": Q2855775
 "Hermes F.C. (French football club)": null
 "Hermes González": Q3785262
 "Hermidio Barrantes": Q927437
@@ -10672,6 +10751,7 @@
 "IFK Malmö Fotboll": Q3146651
 "IFK Norrkoping": Q329607
 "IFK Norrköping": Q329607
+"IJsselmeervogels": Q1956680
 "IK Brage": Q1140076
 "IK Start": Q737947
 "Iacob Felecan": Q2464897
@@ -11214,6 +11294,7 @@
 "J3S Amilly": Q6107575
 "JA Armentières": Q779582
 "JA Drancy": Q3176205
+"JOS Watergraafsmeer": Q2021247
 "JS Chemin Bas d'Avignon": Q109974227
 "JS Cugnaux": null
 "JS Longuenesse": null
@@ -11221,6 +11302,8 @@
 "JS Saint-Pierroise": Q2347256
 "JS Vieux-Habitants": Q3156965
 "JSC Bellevue Nantes": null
+"JSV Nieuwegein": null
+"JVC Cuijk": Q1771190
 "Jaap Mol": Q2376959
 "Jaap Stam": Q216917
 "Jaba Mujiri": Q1058480
@@ -12024,6 +12107,7 @@
 "Jocelyn Angloma": Q460700
 "Jock Aird": Q3179891
 "Jock Stein": Q355378
+"Jodan Boys": Q5014802
 "Jodel Dossou": Q15908493
 "Joe Addo": Q3784564
 "Joe Allen": Q313250
@@ -12303,6 +12387,7 @@
 "Jonay Hernández": Q1748240
 "Jones Chilengi": Q6275162
 "Jones Mwewa": Q535152
+"Jong Ajax": Q1770361
 "Jong Tae-se": Q310673
 "Joni (footballer, born 1970)": Q26251371
 "Joni Kauko": Q2058319
@@ -14178,6 +14263,7 @@
 "Kondwani Mtonga": Q17478672
 "Kongsvinger IL Toppfotball": Q837205
 "Koni De Winter": Q108200391
+"Koninklijke HFC": Q1781676
 "Konrad Laimer": Q18670270
 "Konrad Weise": Q680657
 "Konstantin Beskov": Q715307
@@ -14212,6 +14298,7 @@
 "Kouko Guehi": Q3199263
 "Kourouma Fatoukouma": Q3880443
 "Koussay Maacha": Q133130622
+"Kozakken Boys": Q2097336
 "Kpassagnon Gneto": Q27537159
 "Krasimir Balakov": Q313380
 "Krasimir Borisov": Q3657226
@@ -14321,9 +14408,11 @@
 "LD St. Maur Lusi": null
 "LDU Quito": Q249643
 "LES Uzès Pont du Gard": Q1276059
+"LONGA '30": null
 "LOSC Lille": Q19516
 "LR Ahlen": Q170125
 "LR Vicenza": Q56542463
+"LRC Leerdam": Q970919
 "La Bañeza FC": Q55640297
 "La Berrichonne de Châteauroux": Q845067
 "La Flèche RC": Q3416257
@@ -15398,6 +15487,7 @@
 "MTK Budapest FC": Q208406
 "MTK Hungária FC": Q208406
 "MTV Ingolstadt": Q447934
+"MVV Alcides": Q2021042
 "MVV Maastricht": Q876568
 "Ma Mingyu": Q2731855
 "Maad Ibrahim": Q3841882
@@ -15448,6 +15538,7 @@
 "Magny FC": null
 "Magny Renaussance S": null
 "Magomed Ozdoyev": Q113575
+"Magreb '90": Q2601995
 "Mahamadou Diarra": Q219768
 "Mahamadou Dissa": Q652611
 "Mahamadou Doumbia": Q124399399
@@ -17723,6 +17814,7 @@
 "N'Golo Kanté": Q16665941
 "N.E.C.": Q318348
 "N.E.C. (football club)": Q318348
+"N.E.C. Nijmegen": Q318348
 "NAC Breda": Q332642
 "ND Gorica": Q637514
 "NEC (football club)": Q318348
@@ -17743,6 +17835,7 @@
 "NK Zagreb": Q462411
 "NK Široki Brijeg": Q263258
 "NSC Marathon 02": Q830653
+"NVC (football club)": null
 "Na Sang-ho": Q29844122
 "Nabil Baha": Q1996694
 "Nabil Bentaleb": Q15410320
@@ -18096,6 +18189,7 @@
 "Nicușor Bancu": Q18637140
 "Niek Michel": Q1856693
 "Niel Hans": Q3874298
+"Nieuw Woensel": null
 "Nigel Clough": Q1989584
 "Nigel Martyn": Q291022
 "Nigel Worthington": Q979353
@@ -18355,17 +18449,25 @@
 "OC Cesson": null
 "OC Cesson Sévigné": null
 "OC Perpignan": null
+"ODIN '59": Q4513664
 "OFC Charleville": Q2006188
 "OFC Les Mureaux": null
+"OFC Oostzaan": Q2861236
 "OFC Pirin Blagoevgrad": Q2096853
 "OFC Sliven 2000": Q25474890
 "OFI Crete F.C.": Q931704
 "OFK Beograd": Q209619
 "OGC Nice": Q185163
+"OJC Rosmalen": Q597980
+"OJC Rosmalen (voetbal)": null
+"ONS Boso Sneek": Q670162
+"ONS Sneek": Q670162
 "OS Aire": null
 "OS Aire-sur-la-Lys": null
 "OSC Bremerhaven": Q639551
+"OSS '20": Q2197680
 "OSV Hannover": Q472214
+"OWIOS": null
 "Obafemi Martins": Q207548
 "Obaid Khalifa": Q7074580
 "Obaid Mohamed": Q3880440
@@ -18446,6 +18548,8 @@
 "Old Wykehamists": Q6592865
 "Old Wykehamists F.C.": Q112205896
 "Oldbury Town F.C.": Q113395663
+"Olde Veste": Q2516601
+"Olde Veste '54": Q2516601
 "Oldham Athletic": Q19601
 "Oldham Athletic A.F.C": Q19601
 "Oldham Athletic A.F.C.": Q19601
@@ -18731,6 +18835,7 @@
 "Osmar Mares": Q2346166
 "Osmar Molinas": Q2467483
 "Osny Augusto Werner": Q11800506
+"Oss '20": Q2197680
 "Ossama Khalil": Q3357337
 "Oston Urunov": Q65030956
 "Osvaldo Aquino": Q7108037
@@ -18897,7 +19002,10 @@
 "PFC Slavia Sofia": Q643434
 "PFC Spartak 1918": Q1635778
 "PFC Spartak Plovdiv": Q654407
+"PKC '83": null
 "POFC Botev Vratsa": Q634701
+"PSV (football club)": Q11938
+"PSV (voetbalclub)": Q11938
 "PSV Eindhoven": Q11938
 "Pa Konate": Q11355490
 "Pa Modou Jagne": Q924533
@@ -19820,6 +19928,10 @@
 "Queen's Park F.C.": Q852753
 "Queens Park Rangers": Q18723
 "Queens Park Rangers F.C.": Q18723
+"Quick '20": Q2426060
+"Quick 1888": Q1969376
+"Quick Boys": Q2108810
+"Quick Den Haag": Q519999
 "Quim (footballer, born 1975)": Q206247
 "Quimper CFC": Q1431996
 "Quimper Cornouaille FC": Q1431996
@@ -19842,6 +19954,7 @@
 "R.S.C. Anderlecht": Q187528
 "R.W.D. Molenbeek (1909)": Q2312558
 "RAF Jelgava": Q30115743
+"RAP Amsterdam": Q914527
 "RB Leipzig": Q702455
 "RB Linense": Q985272
 "RBC Roosendaal": Q1053450
@@ -19878,7 +19991,23 @@
 "RCO Agde": Q3416260
 "RCS La Chapelle": Q3415104
 "RFC Liège": Q1347229
+"RKAV Volendam": Q2729734
+"RKAVV": Q2664043
 "RKC Waalwijk": Q24699
+"RKHVV": Q3224591
+"RKSV Groene Ster": Q2178405
+"RKSV Groene Ster Heerlerheide": null
+"RKSV Halsteren": Q2486075
+"RKSV Leonidas": Q2397357
+"RKSV Minor": Q2096420
+"RKSV Nemelaer": null
+"RKSV Nuenen": Q2671601
+"RKSV Volkel": null
+"RKVV DEM": Q2057034
+"RKVV DESO": Q2394300
+"RKVV EVV": Q2120165
+"RKVV STEVO": Q2524647
+"RKVV Westlandia": Q1815552
 "RS Gimnastica de Torrelavega": Q389712
 "RS Magny": null
 "RSA Stadium de Zaragoza": Q29859817
@@ -19886,6 +20015,7 @@
 "RSD Alcalá": Q2420558
 "RSG Courseulles": null
 "RSV Würges": Q874668
+"RVVH": Q7278026
 "Raad Hammoudi": Q331433
 "Raafat Attia": Q7278381
 "Rabah Djenadi": Q3415848
@@ -19918,6 +20048,7 @@
 "Rachid Taoussi": Q551858
 "Racing Besançon": Q1515369
 "Racing Club Agathois": Q3416260
+"Racing Club Heemstede": Q2039916
 "Racing Club Portuense": Q3098282
 "Racing Club Vichy Football": Q3416265
 "Racing Club de Avellaneda": Q276533
@@ -20614,6 +20745,7 @@
 "Rigobert Song": Q215533
 "Rigoberto Cisneros": Q1335010
 "Rigoberto Felandro": Q105376902
+"Rijnsburgse Boys": Q1926269
 "Riki Van Steeden": Q3817152
 "Riki van Steeden": Q3817152
 "Rikito Inoue": Q22961562
@@ -20839,6 +20971,7 @@
 "Rock Embingou": Q2160386
 "Rocky Bushiri": Q46312338
 "Rocky Nyikeine": Q9070150
+"Roda '46": Q2251004
 "Roda JC": Q24719
 "Roda JC Kerkrade": Q24719
 "Roderick Kabwe": Q18758212
@@ -20956,6 +21089,7 @@
 "Rogers Torach": Q135842456
 "Roguy Méyé": Q1049012
 "Rogério Ceni": Q1249859
+"Rohda Raalte": Q2228733
 "Rolan Gusev": Q561553
 "Rolan de la Cruz": Q2060366
 "Roland Andersson": Q549367
@@ -21441,11 +21575,13 @@
 "SBV Excelsior": Q370712
 "SBV Vitesse": Q219233
 "SC 08 Bamberg": Q1744509
+"SC Amersfoort": Q1819930
 "SC Baie-Mahault": null
 "SC Bastia": Q208399
 "SC Bastidienne": null
 "SC Bocognano Gravona": null
 "SC Cambuur": Q875120
+"SC Cambuur-Leeuwarden": Q875120
 "SC Charlottenburg": Q322879
 "SC Clémenceau Besançon": null
 "SC Concordia Hamburg": Q819510
@@ -21454,11 +21590,14 @@
 "SC Draguignan": Q3494078
 "SC Ebersheim": null
 "SC Feignies": Q2948398
+"SC Feyenoord": Q2916246
 "SC Fives": Q1514915
 "SC Fortuna Köln": Q310608
 "SC Freiburg": Q106394
 "SC Freiburg II": Q20631356
 "SC Geislingen": Q319826
+"SC Genemuiden": Q1964582
+"SC Gooiland": Q14942410
 "SC Großrosseln": null
 "SC Halberg Brebach": null
 "SC Hauenstein": Q479357
@@ -21482,9 +21621,12 @@
 "SC Saint-Cyr": null
 "SC Schiltigheim": Q1554303
 "SC Selongey": Q2364284
+"SC Silvolde": Q3230210
+"SC Susteren": null
 "SC Sète": Q940001
 "SC Tasmania 1900 Berlin": Q819332
 "SC Tavriya Simferopol": Q326156
+"SC Telstar": Q1071713
 "SC Toulon": Q1056987
 "SC Veendam": Q648382
 "SC Verl": Q666010
@@ -21529,6 +21671,7 @@
 "SD Tenisca": Q657160
 "SD Vetusta": Q3331395
 "SDC Michelín": null
+"SDO Bussum": Q2110715
 "SEC Bastia": Q208399
 "SF Hamborn 07": Q445051
 "SF Verdun Belleville": null
@@ -21585,12 +21728,22 @@
 "SU Dives-Cabourg": Q3493961
 "SV 1910 Kahla": null
 "SV 1920 Mettlach": Q831591
+"SV ARC": Q2509595
 "SV Alemannia Waldalgesheim": Q204207
 "SV Alsenborn": Q466604
+"SV Argon": Q1770370
+"SV Babberich": Q2683478
 "SV Babelsberg 03": Q571553
+"SV Blerick": null
 "SV Bonlanden": Q874689
 "SV Böblingen": Q2208356
+"SV DFS": Q2672610
+"SV DFS (Opheusden)": null
+"SV DOSKO": Q2262783
 "SV Darmstadt 98": Q479351
+"SV Deltasport": null
+"SV Deltasport Vlaardingen": null
+"SV Deurne": Q2079677
 "SV Drochtersen/Assel": Q1425370
 "SV Edenkoben": Q1552973
 "SV Eichede": Q2208389
@@ -21598,13 +21751,18 @@
 "SV Elversberg": Q692691
 "SV Falkensee-Finkenkrug": Q324990
 "SV Heidingsfeld": Q1422579
+"SV Huizen": Q13430398
+"SV Limburgia": Q4569904
 "SV Linx": Q318129
 "SV Lippstadt": Q325014
 "SV Ludweiler": null
+"SV Meerssen": Q2549785
 "SV Meppen": Q819400
 "SV Mettlach": Q831591
 "SV Morlautern": Q25303518
 "SV Niederauerbach": Q325249
+"SV OSS '20": Q2197680
+"SV Panningen": null
 "SV Ried": Q457460
 "SV Roßbach/Wied": Q325195
 "SV Röchling Völklingen": Q520602
@@ -21613,10 +21771,16 @@
 "SV Sandhausen": Q639525
 "SV Schalding-Heining": Q326960
 "SV Schwetzingen": Q2208304
+"SV Someren": Q14294743
+"SV Spakenburg": Q2426009
 "SV St. Ingbert": Q1423206
 "SV Stockerau": Q533974
 "SV Straelen": Q479273
 "SV Südwest Ludwigshafen": Q457816
+"SV TEC": Q2485796
+"SV TOP": Q14294770
+"SV Urk": Q2197250
+"SV Venray": Q2554814
 "SV Viktoria Herxheim": null
 "SV Wacker Burghausen": Q161034
 "SV Waldhof Mannheim": Q170134
@@ -21629,7 +21793,9 @@
 "SV Wilhelmshaven": Q1501893
 "SV Yeşilyurt": Q479310
 "SV Zulte Waregem": Q376635
+"SV Zwaluwen Wierden": Q927406
 "SVN Zweibrücken": Q325249
+"SVV Scheveningen": Q2008976
 "Saad Al Sheeb": Q3944165
 "Saad Al-Harthi": Q531541
 "Saad Al-Houti": Q3944134
@@ -22677,6 +22843,7 @@
 "Spal 1907": Q13385
 "Spalding United": Q5330540
 "Spandauer SV": Q639574
+"Sparta Nijkerk": Q1771248
 "Sparta Rotterdam": Q209895
 "Spartaco Landini": Q2519143
 "Spasoje Bulajič": Q2166258
@@ -22694,7 +22861,9 @@
 "Sport Club do Recife": Q219098
 "Sport Clube Beira-Mar": Q688300
 "Sport Comércio e Salgueiros": Q1754163
+"Sport Vereniging Langbroek": Q2222680
 "Sportclub Enschede": Q1426276
+"Sportclub N.E.C.": null
 "Sportfreunde Baumberg": Q764358
 "Sportfreunde Dorfmerkingen": Q2312455
 "Sportfreunde Eisbachtal": Q187267
@@ -22721,6 +22890,7 @@
 "Sporting de Gijón B": Q2982210
 "Sportivo Ameliano": Q15294976
 "Sportivo Luqueño": Q602515
+"Sportlust '46": Q2619206
 "Spyros Marangos": Q2734190
 "Srboljub Krivokuća": Q1623107
 "Srečko Katanec": Q177511
@@ -22825,6 +22995,7 @@
 "Stanton Fredericks": Q7600241
 "Staple Hill F.C.": Q7600446
 "Staveley F.C.": Q7604805
+"SteDoCo": Q2566220
 "Steen Thychosen": Q1384558
 "Steeve Yago": Q798370
 "Stefan Abadzhiev": Q1479715
@@ -22891,6 +23062,7 @@
 "Stephen Ward (footballer)": Q334576
 "Stephen Warnock": Q241321
 "Stere Adamache": Q1377714
+"Sterk Door Combinatie Putten": Q2181449
 "Stern John": Q445801
 "Steve Ambri": Q38454815
 "Steve Archibald": Q522325
@@ -23156,7 +23328,12 @@
 "Søren Lerby": Q435337
 "Sławomir Peszko": Q402320
 "Sōta Kitano": Q101198640
+"T.S.V. LONGA": null
 "TA Rennes": null
+"TEC Tiel": null
+"TEC VV": Q2485796
+"TOGB": Q2407507
+"TOP Oss": Q1149034
 "TSF Ditzingen": Q316620
 "TSG 1899 Hoffenheim": Q22707
 "TSG Giengen": null
@@ -23372,6 +23549,8 @@
 "Teodoro Alcalde": Q4063472
 "Teodoro Fernández": Q379969
 "Teofilo Spasojević": Q2539600
+"Ter Leede": Q3501788
+"Ter Leede (voetbalclub)": null
 "Teramo Calcio": Q2524107
 "Terem Moffi": Q65261290
 "Terence Kongolo": Q218858
@@ -24029,6 +24208,7 @@
 "UD Villa de Santa Brígida": Q1957273
 "UDA Gramenet": Q2220788
 "UDC Chantrea": Q3752096
+"UDI '19": Q14942630
 "UE Cornellà": Q765016
 "UE Figueres": Q742953
 "UE Llagostera": Q2504228
@@ -24193,6 +24373,7 @@
 "USSA Vertou": Q16682015
 "UST Lunéville": null
 "USV Elinkwijk": Q3213032
+"USV Hercules": Q4489033
 "Ubaldo Cruche": Q640956
 "Ubaldo Fillol": Q140319
 "Uche Ikpeazu": Q16202368
@@ -24204,6 +24385,7 @@
 "Uganda national football team": Q242845
 "Ugo Ferrante": Q679495
 "Ugo Locatelli": Q535491
+"Uit Vriendschap Saam": null
 "Ulf Kirsten": Q310519
 "Uli Borowka": Q529556
 "Uli Hoeneß": Q44340
@@ -24269,10 +24451,60 @@
 "Uxbridge F.C.": Q7904018
 "Uğur Boral": Q2505360
 "Uğurcan Çakır": Q19610875
+"VC Vlissingen": Q3404946
+"VCK (football club)": null
 "VFC Plauen": Q700029
+"VPV Purmersteijn": Q2254901
 "VS La Ferté-Bernard": null
 "VS Rugby F.C.": Q7378249
+"VSV TONEGIDO": Q2013223
+"VV Actief": null
+"VV Altius": null
+"VV Alverna": Q2227574
+"VV Appingedam": null
+"VV Baronie": Q256415
+"VV Bennekom": Q2100280
+"VV Berkum": Q1819926
+"VV Buitenpost": Q2732462
+"VV Capelle": Q1769491
+"VV Chevremont": Q2780853
 "VV DOS": Q2127983
+"VV DOVO": Q653600
+"VV DUNO": Q2471339
+"VV De Meern": Q14512259
+"VV De Valk": Q1965120
+"VV De Zouaven": Q3099178
+"VV Dongen": Q1940777
+"VV Dubbeldam": null
+"VV Eemdijk": Q2778494
+"VV GOES": Q2457135
+"VV Gemert": Q1771415
+"VV Goes": Q2457135
+"VV Hoogeveen": Q2554482
+"VV Hoogland": Q1985815
+"VV Internos": null
+"VV Jubbega": Q2572184
+"VV Katwijk": Q2267313
+"VV Kloetinge": Q2243583
+"VV Montfoort": Q83213549
+"VV Noordwijk": Q7907662
+"VV SCM": null
+"VV SJC": Q2413529
+"VV SVBO": null
+"VV Scherpenzeel": Q2359851
+"VV Sittard": null
+"VV Sliedrecht": Q2450811
+"VV Smitshoek": Q2755128
+"VV Sneek Wit Zwart": Q2346261
+"VV Spijkenisse": Q3504592
+"VV Staphorst": Q1961978
+"VV Ter Leede": Q3501788
+"VV UNA": Q280128
+"VV Young Boys": Q9920
+"VV Zwaluwen": Q13430429
+"VVOG": Q2189028
+"VVSB": Q1810633
+"VVV Venlo": Q24689
 "VVV-Venlo": Q24689
 "Vadim Evseev": Q2548154
 "Vadym Yevtushenko": Q948046
@@ -24671,6 +24903,7 @@
 "Volodymyr Onyshchenko": Q969342
 "Volodymyr Yezerskiy": Q471196
 "Voltigeurs de Châteaubriant": Q3562988
+"Voorschoten '97": Q9207352
 "Voro (footballer)": Q460497
 "Voyn Voynov": Q572605
 "Vozinha": Q3018091
@@ -24678,6 +24911,9 @@
 "Vujadin Boškov": Q373776
 "Vujadin Stanojković": Q2311833
 "Vuyo Mere": Q779452
+"Vv Capelle": Q1769491
+"Vv Noordwijk": null
+"Vv SHO": Q2674502
 "Vyacheslav Chanov": Q2118380
 "Vyacheslav Dayev": Q2618148
 "Vyacheslav Karavayev": Q16661570
@@ -24761,6 +24997,8 @@
 "Vítor Saba": Q10513369
 "Vítězslav Jaroš": Q112503285
 "Vīts Rimkus": Q943616
+"WHC Wezep": Q2782770
+"WKE": Q1770237
 "Wacker 04 Berlin": Q9369607
 "Wacker Burghausen": Q161034
 "Wacker Nordhausen": Q319900
@@ -24997,6 +25235,7 @@
 "Wilhelm Hahnemann": Q519099
 "Wilhelm Kreuz": Q671919
 "Wilhelm Piec": Q1382190
+"Wilhelmina '08": null
 "Wilker Ángel": Q9096005
 "Will Grigg": Q5660741
 "Willard Katsande": Q8003437
@@ -25563,6 +25802,8 @@
 "Yūsuke Matsuo": Q65271456
 "Yūto Nagatomo": Q281734
 "ZFC Meuselwitz": Q136089
+"ZSV": null
+"ZVV Zaanlandia": null
 "Zafer Özgültekin": Q140168
 "Zagouli Gbolié": Q116875218
 "Zagłębie Lubin": Q140497
@@ -25712,6 +25953,7 @@
 "Zvonimir Soldo": Q231470
 "Zvonimir Vukić": Q231482
 "Zvonko Živković": Q2461168
+"Zwaluwen '30": Q8075615
 "Zygmunt Kalinowski": Q245337
 "Zygmunt Kukla (footballer)": Q2000751
 "Zygmunt Maszczyk": Q245360
@@ -25736,6 +25978,20 @@
 "es:Real Unión Club \"B\"": null
 "es:Unión Deportiva Teruel": null
 "es:Úbeda Club de Fútbol": null
+"nl:MASV": null
+"nl:RKSV Bekkerveld": null
+"nl:RKSV Cluzona": null
+"nl:RKSV Heeze": null
+"nl:RKSV Mierlo-Hout": null
+"nl:RKSV Wittenhorst": null
+"nl:S.V. Fortuna Wormerveer": null
+"nl:SV Marvilde": null
+"nl:VEV '67": null
+"nl:VV Brielle": null
+"nl:VV Uno Animo": null
+"nl:VV Winsum": null
+"nl:Vroomshoopse Boys": null
+"nl:ZVV Zaanlandia": null
 "Ádám Bogdán": Q687198
 "Ádám Lang": Q8076518
 "Ádám Nagy": Q21034826
