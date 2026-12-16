@@ -220,7 +220,54 @@ def group_people(entries: Iterable[Entry]) -> list[list[Entry]]:
             people += split
         else:
             people.append(group)
-    return people
+    return join_yearless(people)
+
+
+YEARLESS_WINDOW = 10  # years between two squads of a team that a year-less entry's name may join
+
+
+def _yearless(e: Entry) -> bool:
+    """A squad row with neither a QID nor a birth year: early squad articles often give only a name."""
+    return e.role == PLAYER and e.qid is None and e.year is None
+
+
+def join_yearless(people: list[list[Entry]]) -> list[list[Entry]]:
+    """A year-less entry is the person of its team's other entries with its folded name within
+    YEARLESS_WINDOW years, when they are one person, or when only year-less entries have it: one
+    who plays for a national team in 1922 and 1926 under one name is one player
+    (join-yearless-squad-entries D1). Two people with a year or QID there leave it its own, and a
+    person never plays twice in one season."""
+    owner = {e.key: i for i, group in enumerate(people) for e in group}
+    parent = list(range(len(people)))
+    seasons = [_Group(group).seasons for group in people]
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    named: dict[tuple[uuid.UUID, str], list[Entry]] = defaultdict(list)
+    for group in people:
+        for e in group:
+            if e.role == PLAYER:
+                named[(e.key[0], fold(e.name))].append(e)
+    for same in named.values():
+        for e in (x for x in same if _yearless(x)):
+            year = e.recency[0].year
+            near = [x for x in same if x is not e and abs(x.recency[0].year - year) <= YEARLESS_WINDOW]
+            anchored = {find(owner[x.key]) for x in near if not _yearless(x)}
+            if len(anchored) > 1:
+                continue
+            for target in sorted(anchored or {find(owner[x.key]) for x in near}):
+                mine, theirs = find(owner[e.key]), target
+                if mine != theirs and seasons[mine].isdisjoint(seasons[theirs]):
+                    parent[theirs] = mine
+                    seasons[mine] |= seasons[theirs]
+    joined: dict[int, list[Entry]] = defaultdict(list)
+    for i, group in enumerate(people):
+        joined[find(i)].extend(group)
+    return list(joined.values())
 
 
 def group_entries(entries: Sequence[Entry], seeds: PlayerSeeds) -> list[list[Entry]]:

@@ -52,7 +52,7 @@ def entry(
     name: str,
     label: str,
     *,
-    year: int,
+    year: int | None,
     dob: date | None = None,
     nat: str | None = None,
     team: str = "T",
@@ -857,3 +857,44 @@ async def test_section_renamed_to_a_team_by_the_seed(
         team = await session.get(Team, messi.team_id) if messi else None
         assert team is not None and team.name == "Argentina"
 
+
+# --- year-less entries (join-yearless-squad-entries) ---------------------------------------
+
+
+def test_yearless_entries_of_a_team_join_by_name_nearby() -> None:
+    """Chile's Manuel Ramírez in 1922 and 1926, with no QID or birth year in either squad."""
+    entries = [entry("Manuel Ramírez", "COPA 1922", year=None), entry("Manuel Ramirez", "COPA 1926", year=None)]
+    assert people(entries) == {frozenset({"Manuel Ramírez@COPA 1922", "Manuel Ramirez@COPA 1926"})}
+
+
+def test_yearless_entry_joins_the_one_dated_person() -> None:
+    entries = [
+        entry("Roque Centurión", "COPA 1922", year=1900, qid="Q1"),
+        entry("Roque Centurión", "COPA 1923", year=None),
+        entry("Roque Centurión", "COPA 1924", year=None, qid="Q1"),
+    ]
+    assert len(people(entries)) == 1
+
+
+@pytest.mark.parametrize(
+    "others",
+    [
+        [("Jair", "COPA 1945", 1921, "Q1"), ("Jair", "COPA 1949", 1953, "Q2")],  # two people have the name
+        [("Jair", "COPA 1960", 1940, None)],  # further than 10 years away
+    ],
+)
+def test_yearless_entry_stays_its_own(others: list[tuple[str, str, int, str | None]]) -> None:
+    entries = [entry(n, label, year=y, qid=q) for n, label, y, q in others] + [entry("Jair", "COPA 1947", year=None)]
+    assert frozenset({"Jair@COPA 1947"}) in people(entries)
+
+
+def test_yearless_entries_of_other_teams_or_one_season_stay_apart() -> None:
+    entries = [
+        entry("Juan Pérez", "COPA 1920", year=None, team="Uruguay"),
+        entry("Juan Pérez", "COPA 1921", year=None, team="Chile"),
+        entry("Juan Perez", "COPA 1921", year=None, team="Uruguay"),
+        entry("Juan PEREZ", "COPA 1921", year=None, team="Uruguay"),  # the same squad lists the name twice
+    ]
+    groups = people(entries)
+    assert frozenset({"Juan Pérez@COPA 1921"}) in groups  # Chile's
+    assert len(groups) == 3  # Uruguay's 1920 joins one of its two 1921 entries, never both
