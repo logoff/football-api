@@ -16,4 +16,4 @@
 
 ## Workflow follow-up
 
-- Archive the change once the code and data PRs are merged.
+- Archived once the code and data PRs were stacked on the proposal.
