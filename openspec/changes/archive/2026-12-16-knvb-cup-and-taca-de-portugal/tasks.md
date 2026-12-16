@@ -14,4 +14,4 @@
 
 ## 4. Close
 
-- [ ] 4.1 `openspec/config.yaml` context: two new cups and their ranges.
+- [x] 4.1 `openspec/config.yaml` context: two new cups and their ranges.

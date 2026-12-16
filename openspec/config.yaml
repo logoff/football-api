@@ -17,7 +17,7 @@ context: |
   aliases). External IDs live only in external_ref; no source is
   privileged.
 
-  Scope: 33 competitions. Domestic club leagues (9): every season
+  Scope: 35 competitions. Domestic club leagues (9): every season
   openfootball has, up to 2026-27 (in progress), each score verified
   against the English Wikipedia season grid: Premier League from
   1992-93, Bundesliga 2010-11, La Liga 2012-13, Serie A 2013-14, Ligue 1
@@ -37,7 +37,7 @@ context: |
   `wikipedia_row_qids`); Segunda
   División 2012-13 to 2024-25, complete seasons only (change
   add-segunda-division).
-  Domestic cups (6): FA Cup, EFL Cup (league cup) and DFB-Pokal
+  Domestic cups (8): FA Cup, EFL Cup (league cup) and DFB-Pokal
   2018-19 to 2024-25, Copa del Rey and Coppa Italia 2020-21 to 2024-25,
   Coupe de France 2024-25 (change add-domestic-cups), each score
   verified against the Wikipedia match boxes (verify-domestic-cups).
@@ -48,6 +48,12 @@ context: |
   1960-61, DFB-Pokal 1952-53 and Coupe de France 1917-18 (each to the
   season before openfootball), Copa del Rey 1903 and Coppa Italia 1922
   (to 2019-20).
+  KNVB Cup and Taça de Portugal (change knvb-cup-and-taca-de-portugal):
+  2024-25 from openfootball/europe; before that, the same way, only the
+  seasons English Wikipedia has an article for, KNVB Cup 1898-99 and
+  Taça de Portugal 1938-39 to 2023-24, with gaps; a round is kept only
+  if every club has a Wikidata item. 16 amateur clubs of the 2024-25
+  files have no item and are seeded by openfootball name only.
   Competitions have a format: LEAGUE, CUP, LEAGUE_CUP, SUPER_CUP,
   TOURNAMENT. Super cups (7), every edition from English Wikipedia
   edition articles' match boxes, unverified (change
