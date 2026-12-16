@@ -9653,130 +9653,215 @@
         - {title: "1957 African Cup of Nations", revision: 1388581192}
         - {title: "1957 African Cup of Nations final", revision: 1376618778}
         - {title: "1957 African Cup of Nations knockout stage", revision: 1377809673}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1957 African Cup of Nations squads", revision: 1388610369}
     - label: "1959"
       start_year: 1959
       rounds: {Final tournament: Group stage}
       wikipedia_source:
         - {title: "1959 African Cup of Nations", revision: 1388581204}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1959 African Cup of Nations squads", revision: 1388610425}
     - label: "1962"
       start_year: 1962
       wikipedia_source:
         - {title: "1962 African Cup of Nations", revision: 1388581215}
         - {title: "1962 African Cup of Nations final", revision: 1377805009}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1962 African Cup of Nations squads", revision: 1388611306}
+        sections: {"United Arab Republic": Q28089}
     - label: "1963"
       start_year: 1963
       wikipedia_source:
         - {title: "1963 African Cup of Nations", revision: 1388581231}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1963 African Cup of Nations squads", revision: 1388611311}
+        sections: {"United Arab Republic": Q28089}
     - label: "1965"
       start_year: 1965
       wikipedia_source:
         - {title: "1965 African Cup of Nations", revision: 1388581252}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1965 African Cup of Nations squads", revision: 1388611315}
+        sections: {"Congo-Léopoldville": Q270080}
     - label: "1968"
       start_year: 1968
       wikipedia_source:
         - {title: "1968 African Cup of Nations", revision: 1388581262}
         - {title: "1968 African Cup of Nations final", revision: 1382478329}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1968 African Cup of Nations squads", revision: 1388614437}
+        sections: {"Congo-Brazzaville": Q330056, "Congo-Kinshasa": Q270080}
     - label: "1970"
       start_year: 1970
       wikipedia_source:
         - {title: "1970 African Cup of Nations", revision: 1388581276}
         - {title: "1970 African Cup of Nations final", revision: 1342261689}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1970 African Cup of Nations squads", revision: 1388616831}
+        sections: {"Congo-Kinshasa": Q270080, "United Arab Republic": Q28089}
     - label: "1972"
       start_year: 1972
       wikipedia_source:
         - {title: "1972 African Cup of Nations", revision: 1388581293}
         - {title: "1972 African Cup of Nations Final", revision: 1342261356}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1972 African Cup of Nations squads", revision: 1388607804}
     - label: "1974"
       start_year: 1974
       wikipedia_source:
         - {title: "1974 African Cup of Nations", revision: 1388581306}
         - {title: "1974 African Cup of Nations final", revision: 1382478335}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1974 African Cup of Nations squads", revision: 1388616854}
     - label: "1976"
       start_year: 1976
       rounds: {Final round: Second group stage}
       wikipedia_source:
         - {title: "1976 African Cup of Nations", revision: 1388581321}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1976 African Cup of Nations squads", revision: 1388616864}
     - label: "1978"
       start_year: 1978
       wikipedia_source:
         - {title: "1978 African Cup of Nations", revision: 1388581332}
         - {title: "1978 African Cup of Nations final", revision: 1345501985}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1978 African Cup of Nations squads", revision: 1388590246}
+        sections: {"Upper Volta": Q44270}
     - label: "1980"
       start_year: 1980
       wikipedia_source:
         - {title: "1980 African Cup of Nations", revision: 1388581348}
         - {title: "1980 African Cup of Nations final", revision: 1377817944}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1980 African Cup of Nations squads", revision: 1389658227}
     - label: "1982"
       start_year: 1982
       wikipedia_source:
         - {title: "1982 African Cup of Nations", revision: 1388581358}
         - {title: "1982 African Cup of Nations final", revision: 1377810843}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1982 African Cup of Nations squads", revision: 1388590255}
     - label: "1984"
       start_year: 1984
       wikipedia_source:
         - {title: "1984 African Cup of Nations", revision: 1388581373}
         - {title: "1984 African Cup of Nations final", revision: 1377817914}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1984 African Cup of Nations squads", revision: 1388606603}
     - label: "1986"
       start_year: 1986
       wikipedia_source:
         - {title: "1986 African Cup of Nations", revision: 1388581390}
         - {title: "1986 African Cup of Nations final", revision: 1377811369}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1986 African Cup of Nations squads", revision: 1388606449}
     - label: "1988"
       start_year: 1988
       wikipedia_source:
         - {title: "1988 African Cup of Nations", revision: 1388581403}
         - {title: "1988 African Cup of Nations final", revision: 1377812004}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1988 African Cup of Nations squads", revision: 1388601318}
     - label: "1990"
       start_year: 1990
       wikipedia_source:
         - {title: "1990 African Cup of Nations", revision: 1388581418}
         - {title: "1990 African Cup of Nations final", revision: 1377814822}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1990 African Cup of Nations squads", revision: 1388594163}
     - label: "1992"
       start_year: 1992
       wikipedia_source:
         - {title: "1992 African Cup of Nations", revision: 1388581430}
         - {title: "1992 African Cup of Nations final", revision: 1377815661}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1992 African Cup of Nations squads", revision: 1388591001}
     - label: "1994"
       start_year: 1994
       wikipedia_source:
         - {title: "1994 African Cup of Nations", revision: 1388581445}
         - {title: "1994 African Cup of Nations final", revision: 1377817869}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1994 African Cup of Nations squads", revision: 1388590706}
     - label: "1996"
       start_year: 1996
       wikipedia_source:
         - {title: "1996 African Cup of Nations", revision: 1388581462}
         - {title: "1996 African Cup of Nations final", revision: 1377819397}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1996 African Cup of Nations squads", revision: 1388590313}
     - label: "1998"
       start_year: 1998
       wikipedia_source:
         - {title: "1998 African Cup of Nations", revision: 1388581512}
         - {title: "1998 African Cup of Nations final", revision: 1377819792}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1998 African Cup of Nations squads", revision: 1388589735}
+        sections: {"Cote d'Ivoire": Q175145}
     - label: "2000"
       start_year: 2000
       wikipedia_source:
         - {title: "2000 African Cup of Nations", revision: 1388581477}
         - {title: "2000 African Cup of Nations final", revision: 1376618359}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2000 African Cup of Nations squads", revision: 1388586314}
     - label: "2002"
       start_year: 2002
       wikipedia_skip: [Match details]
       wikipedia_source:
         - {title: "2002 African Cup of Nations", revision: 1388581495}
         - {title: "2002 African Cup of Nations final", revision: 1376618371}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2002 African Cup of Nations squads", revision: 1388588206}
     - label: "2004"
       start_year: 2004
       wikipedia_source:
         - {title: "2004 African Cup of Nations", revision: 1388581536}
         - {title: "2004 African Cup of Nations final", revision: 1383748929}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2004 African Cup of Nations squads", revision: 1388581753}
     - label: "2006"
       start_year: 2006
       wikipedia_source:
         - {title: "2006 Africa Cup of Nations", revision: 1388581523}
         - {title: "2006 Africa Cup of Nations Final", revision: 1337571675}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2006 Africa Cup of Nations squads", revision: 1388584141}
     - label: "2008"
       start_year: 2008
       wikipedia_source:
         - {title: "2008 Africa Cup of Nations", revision: 1388584692}
         - {title: "2008 Africa Cup of Nations Final", revision: 1342261491}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2008 Africa Cup of Nations squads", revision: 1388593289}
     - label: "2010"
       start_year: 2010
       wikipedia_source:
@@ -9787,6 +9872,9 @@
         - {title: "2010 Africa Cup of Nations Group C", revision: 1371441906}
         - {title: "2010 Africa Cup of Nations Group D", revision: 1371442385}
         - {title: "2010 Africa Cup of Nations Final", revision: 1342259756}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2010 Africa Cup of Nations squads", revision: 1388600058}
     - label: "2012"
       start_year: 2012
       wikipedia_source:
@@ -9797,6 +9885,9 @@
         - {title: "2012 Africa Cup of Nations Group B", revision: 1364286048}
         - {title: "2012 Africa Cup of Nations Group C", revision: 1348419700}
         - {title: "2012 Africa Cup of Nations Group D", revision: 1349928683}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2012 Africa Cup of Nations squads", revision: 1388607930}
     - label: "2013"
       start_year: 2013
       wikipedia_source:
@@ -9807,6 +9898,9 @@
         - {title: "2013 Africa Cup of Nations Group B", revision: 1371434683}
         - {title: "2013 Africa Cup of Nations Group C", revision: 1371434691}
         - {title: "2013 Africa Cup of Nations Group D", revision: 1371434695}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2013 Africa Cup of Nations squads", revision: 1388610581}
     - label: "2015"
       start_year: 2015
       wikipedia_source:
@@ -9817,6 +9911,9 @@
         - {title: "2015 Africa Cup of Nations Group B", revision: 1320066780}
         - {title: "2015 Africa Cup of Nations Group C", revision: 1371696762}
         - {title: "2015 Africa Cup of Nations Group D", revision: 1371696949}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2015 Africa Cup of Nations squads", revision: 1388614284}
     - label: "2017"
       start_year: 2017
       wikipedia_source:
@@ -9827,6 +9924,9 @@
         - {title: "2017 Africa Cup of Nations Group C", revision: 1300666464}
         - {title: "2017 Africa Cup of Nations Group D", revision: 1263779777}
         - {title: "2017 Africa Cup of Nations knockout stage", revision: 1379938284}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2017 Africa Cup of Nations squads", revision: 1388617480}
     - label: "2019"
       start_year: 2019
       wikipedia_source:
@@ -9839,6 +9939,9 @@
         - {title: "2019 Africa Cup of Nations Group E", revision: 1358894508}
         - {title: "2019 Africa Cup of Nations Group F", revision: 1317141712}
         - {title: "2019 Africa Cup of Nations Final", revision: 1383879389}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2019 Africa Cup of Nations squads", revision: 1388621750}
     - label: "2021"
       start_year: 2022
       wikipedia_source:
@@ -9851,6 +9954,9 @@
         - {title: "2021 Africa Cup of Nations Group D", revision: 1377834234}
         - {title: "2021 Africa Cup of Nations Group E", revision: 1377834363}
         - {title: "2021 Africa Cup of Nations Group F", revision: 1377834447}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2021 Africa Cup of Nations squads", revision: 1388622779}
     - label: "2023"
       start_year: 2024
       wikipedia_source:
@@ -9863,6 +9969,9 @@
         - {title: "2023 Africa Cup of Nations Group D", revision: 1377838780}
         - {title: "2023 Africa Cup of Nations Group E", revision: 1377840273}
         - {title: "2023 Africa Cup of Nations Group F", revision: 1377935887}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2023 Africa Cup of Nations squads", revision: 1388627724}
     - label: "2025"
       start_year: 2025
       wikipedia_source:
@@ -9875,3 +9984,6 @@
         - {title: "2025 Africa Cup of Nations Group B", revision: 1377821791}
         - {title: "2025 Africa Cup of Nations Group E", revision: 1377822188}
         - {title: "2025 Africa Cup of Nations Group A", revision: 1377821705}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2025 Africa Cup of Nations squads", revision: 1388631736}
