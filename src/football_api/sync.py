@@ -20,7 +20,7 @@ import logging
 import sys
 import uuid
 from collections import Counter, defaultdict
-from collections.abc import AsyncGenerator, Callable, Iterable, Mapping, Sequence
+from collections.abc import AsyncGenerator, Callable, Mapping, Sequence
 from contextlib import AsyncExitStack, asynccontextmanager
 from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, time, timedelta
@@ -81,8 +81,9 @@ from football_api.ingestion.seeds import (
 )
 from football_api.ingestion.sources import ensure_sources, openfootball_source
 from football_api.ingestion.wikidata import WikidataUnavailable, verify_qids
+from football_api.ingestion.title_qids import TitleQids, load_title_qids
 from football_api.ingestion.wikipedia import WikipediaClient
-from football_api.ingestion.wikipedia_squads import EntryFacts, match_rows, parse_squad_sections, section_team
+from football_api.ingestion.wikipedia_squads import EntryFacts, match_rows, parse_squad_sections, section_team, squad_titles
 from football_api.ingestion.wikipedia_season import (
     WIKIPEDIA,
     RevisionClient,
@@ -94,10 +95,12 @@ from football_api.ingestion.wikipedia_season import (
 from football_api.season_check import (
     record_sync,
     season_fingerprint,
+    season_pins,
     season_id,
     squad_paths,
     stored_checks,
     teams_fingerprint,
+    with_titles,
 )
 from football_api.verification import ResultsReference, verify_seasons
 
@@ -447,8 +450,7 @@ async def annotate_squads(
         if ctx.revisions is None:
             raise SyncError(f"{ctx.seed.name} {ctx.src.label}: a squads article is pinned, but no Wikipedia reader was given")
         sections = parse_squad_sections(await ctx.revisions.html(pin))
-        titles = {r.title for s in sections for r in s.rows if r.title} | {c.title for s in sections for c in s.coaches if c.title}
-        qids = await ctx.revisions.qids(pin, titles)
+        qids = await ctx.revisions.qids(pin, squad_titles(sections))
         by_team: dict[uuid.UUID, list[tuple[tuple[uuid.UUID, str], EntryFacts]]] = defaultdict(list)
         for key, entry in entries.items():
             by_team[entry.team_id].append((key, EntryFacts(entry.listed_name, entry.shirt_number, entry.dob)))
@@ -1018,6 +1020,7 @@ async def run_sync(
     full: bool = False,
     reference: ResultsReference | None = None,
     wikipedia: RevisionClient | None = None,
+    wikipedia_qids: TitleQids | None = None,
 ) -> SyncReport:
     """Sync every season of `competitions`; a failing season is logged and reported, not raised.
 
@@ -1026,20 +1029,22 @@ async def run_sync(
     verified against it (`reference` defaults to English Wikipedia), each only when something
     it depends on changed, unless `full`. Verification never fails the run.
     Seasons sourced from Wikipedia read their pinned revisions through `wikipedia` (default: English
-    Wikipedia, opened only when a revision isn't cached yet).
+    Wikipedia, opened only when a revision isn't cached yet), and the QIDs of the titles they link
+    from `wikipedia_qids` (default: `seeds/wikipedia_qids.yaml`).
     """
     settings = get_settings()
     competitions = competitions if competitions is not None else load_competitions()
     teams = teams if teams is not None else load_teams()
     awarded = awarded if awarded is not None else load_awarded()
     players = players if players is not None else load_players()
+    title_qids = wikipedia_qids if wikipedia_qids is not None else load_title_qids()
     sources = settings.sources_dir
     await check_schema()
     report = SyncReport()
     async with run_lock(), AsyncExitStack() as stack:
         if wikipedia is None:
             wikipedia = _LazyWikipedia(stack, settings.wikipedia_rest, settings.wikipedia_api)
-        wiki_seasons = WikipediaSeasons(RevisionStore(sources / "wikipedia", wikipedia), seeded_qids(teams))
+        wiki_seasons = WikipediaSeasons(RevisionStore(sources / "wikipedia", wikipedia, title_qids), seeded_qids(teams))
         if refresh_sources:
             ensure_sources(sources, competitions)
 
@@ -1069,7 +1074,13 @@ async def run_sync(
                         ],
                     )
                     last = stored.get((comp_seed.wikidata, src.label))
-                    if not full and last is not None and last.source_fingerprint == fingerprint:
+                    # The titles its pinned revisions linked last time, as the seed resolves them now (D3).
+                    if (
+                        not full
+                        and last is not None
+                        and last.linked_titles is not None
+                        and last.source_fingerprint == with_titles(fingerprint, title_qids.qids_of(last.linked_titles))
+                    ):
                         log.info("%s %s: unchanged, %d matches", comp_seed.name, src.label, last.matches)
                         report.unchanged.append((comp_seed, src))
                         targets.append((comp_seed, src))
@@ -1078,7 +1089,9 @@ async def run_sync(
                         count = await sync_season(session, comp_seed, src, sources, awarded, wiki_seasons, players)
                         synced_id = await season_id(session, comp_seed, src)
                         assert synced_id is not None
-                        await record_sync(session, synced_id, fingerprint, datetime.now(UTC))
+                        linked = wiki_seasons.store.linked_titles(season_pins(src))
+                        synced_fp = with_titles(fingerprint, title_qids.qids_of(linked))
+                        await record_sync(session, synced_id, synced_fp, datetime.now(UTC), linked)
                 except Exception as exc:  # noqa: BLE001 — one bad season must not block the rest
                     log.error("%s %s: FAILED: %s", comp_seed.name, src.label, exc)
                     report.failed.append((comp_seed, src, exc))
@@ -1122,8 +1135,6 @@ class _LazyWikipedia:
     async def revision_html(self, title: str, revision: int) -> str:
         return await (await self._get()).revision_html(title, revision)
 
-    async def qids(self, titles: Iterable[str]) -> dict[str, str]:
-        return await (await self._get()).qids(titles)
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:

@@ -1,0 +1,51 @@
+"""Add to `seeds/wikipedia_qids.yaml` the titles the pinned revisions link and the seed lacks, each
+with its current QID (pinned-wikipedia-qids D2). Entries already there are never changed.
+
+Reads every pinned season and squads article, from the revision cache or Wikipedia, as the sync would.
+A season that fails to read for another reason is reported: its titles are added once it reads.
+"""
+
+import argparse
+import asyncio
+import sys
+
+from football_api.infra.settings import get_settings
+from football_api.ingestion.seeds import load_competitions, load_teams
+from football_api.ingestion.title_qids import load_title_qids, write_title_qids
+from football_api.ingestion.wikipedia import WikipediaClient
+from football_api.ingestion.wikipedia_season import RevisionStore, seeded_qids
+from football_api.ingestion.wikipedia_squads import parse_squad_sections, squad_titles
+from football_api.wikipedia_pins import read
+
+
+async def run() -> int:
+    settings = get_settings()
+    competitions, seeded = load_competitions(), seeded_qids(load_teams())
+    async with WikipediaClient(rest=settings.wikipedia_rest, api=settings.wikipedia_api) as wiki:
+        titles = load_title_qids(lookup=wiki)
+        store = RevisionStore(settings.sources_dir / "wikipedia", wiki, titles)
+        failed = 0
+        for comp in competitions:
+            for src in comp.seasons:
+                try:
+                    if src.wikipedia_source:
+                        await read(src, store, comp.format, seeded)
+                    if src.squads and (pin := src.squads.wikipedia):
+                        await store.qids(pin, squad_titles(parse_squad_sections(await store.html(pin))))
+                except Exception as exc:  # noqa: BLE001 — report every season that can't be read
+                    failed += 1
+                    print(f"# {comp.name} {src.label}: {exc}", file=sys.stderr)
+    if titles.added:
+        write_title_qids(titles)
+    without = sum(1 for q in titles.added.values() if q is None)
+    print(f"# {len(titles.added)} title(s) added ({without} without an item), {len(titles)} in all", file=sys.stderr)
+    return 1 if failed else 0
+
+
+def main(argv: list[str] | None = None) -> None:
+    argparse.ArgumentParser(prog="python -m football_api.wikipedia_qids", description=__doc__).parse_args(argv)
+    sys.exit(asyncio.run(run()))
+
+
+if __name__ == "__main__":
+    main()

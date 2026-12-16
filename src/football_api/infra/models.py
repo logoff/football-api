@@ -359,6 +359,8 @@ class SeasonCheck(Base):
     reference_fingerprint: Mapped[str | None] = mapped_column(String(64))
     unpaired: Mapped[int | None]  # stored matches no reference match box paired with (cups and tournaments)
     verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # The titles the season's pinned Wikipedia revisions linked at its last sync (pinned-wikipedia-qids D3)
+    linked_titles: Mapped[list[str] | None] = mapped_column(JSONB)
 
 
 class MatchVerification(Base):

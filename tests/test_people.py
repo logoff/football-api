@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from football_api.domain.enums import CoachRole, EntityType
 
+from football_api.ingestion.title_qids import TitleQids
 from football_api.infra.db import get_sessionmaker
 from football_api.infra.models import (
     CoachTeamSeason,
@@ -538,6 +539,8 @@ SQUADS_QIDS = {
     "Lionel Scaloni": "Q311097",
     "Zlatko Dalić": "Q732693",
 }
+# The title seed (pinned-wikipedia-qids): every title the article links, `No Item Anywhere` without an item.
+SQUADS_SEED: dict[str, str | None] = {**SQUADS_QIDS, "No Item Anywhere": None}
 
 
 class FakeSquadsWiki:
@@ -569,7 +572,7 @@ def with_squads_pin(competitions: list[CompetitionSeed]) -> list[CompetitionSeed
 
 
 async def sync_with(competitions: list[CompetitionSeed], teams: list[TeamSeed], wiki: FakeSquadsWiki) -> None:
-    report = await run_sync(competitions=competitions, teams=teams, players=PlayerSeeds(), refresh_sources=False, wikipedia=wiki)
+    report = await run_sync(competitions=competitions, teams=teams, players=PlayerSeeds(), refresh_sources=False, wikipedia=wiki, wikipedia_qids=TitleQids(SQUADS_SEED))
     assert not report.failed, report.failed
 
 
@@ -636,7 +639,10 @@ async def test_squads_section_matching_no_team_fails_the_season(
         squads_section("Atlantis", "Nemo", [squads_row(i, "FW", f"Fish {i}", "2000-01-01") for i in range(1, 4)]) + "</body>",
     )
     comps = with_squads_pin([c for c in fixture_competitions if c.wikidata == WC])
-    report = await run_sync(competitions=comps, teams=fixture_teams, players=PlayerSeeds(), refresh_sources=False, wikipedia=FakeSquadsWiki(html))
+    report = await run_sync(
+        competitions=comps, teams=fixture_teams, players=PlayerSeeds(), refresh_sources=False, wikipedia=FakeSquadsWiki(html),
+        wikipedia_qids=TitleQids(SQUADS_SEED | dict.fromkeys(["Nemo", "Fish 1", "Fish 2", "Fish 3"])),
+    )
     assert [str(exc) for *_, exc in report.failed] == [f"{SQUADS_TITLE}: section 'Atlantis' matches no squad of the season"]
 
 

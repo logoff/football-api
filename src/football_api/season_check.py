@@ -9,7 +9,7 @@ inputs always produce the same rows, so an equal fingerprint means re-syncing ch
 import hashlib
 import json
 import uuid
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from functools import cache
@@ -23,7 +23,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 import football_api
 from football_api.domain.enums import EntityType
 from football_api.infra.models import ExternalRef, Match, Season, SeasonCheck
-from football_api.ingestion.seeds import OPTIONAL_FIELDS, CompetitionSeed, SeasonSource, TeamSeed
+from football_api.ingestion.seeds import OPTIONAL_FIELDS, CompetitionSeed, SeasonSource, TeamSeed, WikipediaPin
 
 WIKIDATA = "wikidata"
 SeasonKey = tuple[str, str]  # (competition QID, season label)
@@ -69,6 +69,20 @@ def season_inputs(src: SeasonSource, sources: Path) -> list[str]:
     return files + [str(p.relative_to(sources)) for paths in squad_paths(src, sources) for p in paths]
 
 
+def season_pins(src: SeasonSource) -> list[WikipediaPin]:
+    """Every Wikipedia revision the season is pinned to: its pages and its squads article."""
+    pins = list(src.wikipedia_source or [])
+    if src.squads and src.squads.wikipedia:
+        pins.append(src.squads.wikipedia)
+    return pins
+
+
+def with_titles(fingerprint: str, qids: Mapping[str, str | None]) -> str:
+    """The season's fingerprint with the QIDs the seed gives for the titles its pinned revisions link
+    (pinned-wikipedia-qids D3): a corrected entry re-syncs only the seasons that link its title."""
+    return _digest([fingerprint.encode(), _canonical(sorted(qids.items()))])
+
+
 def season_fingerprint(
     seed: CompetitionSeed, src: SeasonSource, teams: str, sources: Path, awarded: Sequence[BaseModel] = ()
 ) -> str:
@@ -110,6 +124,7 @@ class StoredCheck:
     reference_fingerprint: str | None
     verified_at: datetime | None
     unpaired: int | None = None
+    linked_titles: list[str] | None = None  # titles its pinned revisions linked at its last sync
 
 
 async def stored_checks(session: AsyncSession) -> dict[SeasonKey, StoredCheck]:
@@ -131,17 +146,26 @@ async def stored_checks(session: AsyncSession) -> dict[SeasonKey, StoredCheck]:
             check.reference_fingerprint if check else None,
             check.verified_at if check else None,
             check.unpaired if check else None,
+            check.linked_titles if check else None,
         )
         for qid, label, sid, n, check in rows
     }
 
 
-async def record_sync(session: AsyncSession, season: uuid.UUID, fingerprint: str, now: datetime) -> None:
-    stmt = insert(SeasonCheck).values(season_id=season, source_fingerprint=fingerprint, synced_at=now)
+async def record_sync(
+    session: AsyncSession, season: uuid.UUID, fingerprint: str, now: datetime, linked_titles: Sequence[str] = ()
+) -> None:
+    stmt = insert(SeasonCheck).values(
+        season_id=season, source_fingerprint=fingerprint, synced_at=now, linked_titles=list(linked_titles)
+    )
     await session.execute(
         stmt.on_conflict_do_update(
             index_elements=[SeasonCheck.season_id],
-            set_={"source_fingerprint": stmt.excluded.source_fingerprint, "synced_at": stmt.excluded.synced_at},
+            set_={
+                "source_fingerprint": stmt.excluded.source_fingerprint,
+                "synced_at": stmt.excluded.synced_at,
+                "linked_titles": stmt.excluded.linked_titles,
+            },
         )
     )
 
