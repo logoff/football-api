@@ -2274,6 +2274,11 @@
   openfootball:
     - "Bowers & Pitsea FC"
 
+- name: "Boyacá Chicó"
+  kind: CLUB
+  country: "CO"
+  wikidata: Q332863
+
 - name: "Brackley Town"
   kind: CLUB
   country: "GB-ENG"
@@ -3825,6 +3830,11 @@
   openfootball:
     - "CE Sabadell"
 
+- name: "Centro Deportivo Olmedo"
+  kind: CLUB
+  country: "EC"
+  wikidata: Q276341
+
 - name: "Cercle Brugge"
   kind: CLUB
   country: "BE"
@@ -4152,6 +4162,11 @@
   openfootball:
     - "Chesterfield FC"
 
+- name: "Chiapas"
+  kind: CLUB
+  country: "MX"
+  wikidata: Q1426348
+
 - name: "Chichester City"
   kind: CLUB
   country: "GB-ENG"
@@ -4438,6 +4453,11 @@
   wikidata: Q113995678
   openfootball:
     - "CD Diocesano"
+
+- name: "Club Deportivo Everest"
+  kind: CLUB
+  country: "EC"
+  wikidata: Q2146549
 
 - name: "Club Deportivo Extremadura"
   kind: CLUB
@@ -4799,6 +4819,11 @@
   country: "IE"
   wikidata: Q659110
 
+- name: "Coronel Bolognesi"
+  kind: CLUB
+  country: "PE"
+  wikidata: Q578721
+
 - name: "Correggese Calcio 1948"
   kind: CLUB
   country: "IT"
@@ -5116,6 +5141,11 @@
   openfootball:
     - "Cuba"
 
+- name: "Cúcuta Deportivo"
+  kind: CLUB
+  country: "CO"
+  wikidata: Q616380
+
 - name: "Cuiabá"
   kind: CLUB
   country: "BR"
@@ -5328,6 +5358,11 @@
   openfootball:
     - "Deportivo Cuenca (ECU)"
 
+- name: "Deportivo Galicia"
+  kind: CLUB
+  country: "VE"
+  wikidata: Q1117689
+
 - name: "Deportivo Garcilaso"
   kind: CLUB
   country: "PE"
@@ -5373,6 +5408,11 @@
   openfootball:
     - "CD Maldonado (URU)"
 
+- name: "Deportivo Municipal de La Paz"
+  kind: CLUB
+  country: "BO"
+  wikidata: Q2983683
+
 - name: "Deportivo Murcia"
   kind: CLUB
   country: "ES"
@@ -5393,6 +5433,16 @@
   wikidata: Q515178
   openfootball:
     - "Deportivo Pereira (COL)"
+
+- name: "Deportivo Petare"
+  kind: CLUB
+  country: "VE"
+  wikidata: Q1191699
+
+- name: "Deportivo Portugués"
+  kind: CLUB
+  country: "VE"
+  wikidata: Q261035
 
 - name: "Deportivo Santaní"
   kind: CLUB
@@ -6052,6 +6102,11 @@
     - "Espérance de Tunisie (TUN)"
     - "ES Tunis (TUN)"
     - "Espérance Tunis (TUN)"
+
+- name: "ESPOLI"
+  kind: CLUB
+  country: "EC"
+  wikidata: Q1023182
 
 - name: "Este"
   kind: CLUB
@@ -9657,6 +9712,11 @@
   openfootball:
     - "La Equidad (COL)"
 
+- name: "La Paz FC"
+  kind: CLUB
+  country: "BO"
+  wikidata: Q127945
+
 - name: "La Roche VF"
   kind: CLUB
   country: "FR"
@@ -9685,6 +9745,11 @@
   kind: CLUB
   country: "SE"
   wikidata: Q863273
+
+- name: "Lara FC"
+  kind: CLUB
+  country: "VE"
+  wikidata: Q3217815
 
 - name: "Larne"
   kind: CLUB
@@ -10562,6 +10627,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q6864154
+
+- name: "Minervén"
+  kind: CLUB
+  country: "VE"
+  wikidata: Q289432
 
 - name: "Mirassol Futebol Clube"
   kind: CLUB
@@ -11505,6 +11575,11 @@
   wikidata: Q172020
   openfootball:
     - "Paraguay"
+
+- name: "Paraná Clube"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q838534
 
 - name: "Paris FC"
   kind: CLUB
@@ -12851,6 +12926,11 @@
   openfootball:
     - "CA San Lorenzo de Almagro (ARG)"
     - "San Lorenzo (ARG)"
+
+- name: "San Luis"
+  kind: CLUB
+  country: "MX"
+  wikidata: Q1103153
 
 - name: "San Marino Calcio"
   kind: CLUB
@@ -14814,6 +14894,11 @@
   openfootball:
     - "Team Wellington FC (NZL)"
 
+- name: "Tecos"
+  kind: CLUB
+  country: "MX"
+  wikidata: Q1023185
+
 - name: "Tennis Borussia Berlin"
   kind: CLUB
   country: "DE"
@@ -15617,6 +15702,11 @@
   openfootball:
     - "Unami CP"
 
+- name: "Unión Atlético Maracaibo"
+  kind: CLUB
+  country: "VE"
+  wikidata: Q1584996
+
 - name: "Union Luxembourg"
   kind: CLUB
   country: "LU"
@@ -15685,6 +15775,8 @@
   kind: CLUB
   country: "PE"
   wikidata: Q602582
+  # Wikipedia's Copa Libertadores boxes link the university's article for the club.
+  reference_wikidata: [Q3438435]
   openfootball:
     - "Universidad San Martín (PER)"
 
