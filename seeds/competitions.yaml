@@ -9003,31 +9003,49 @@
       file: euro/1960--france/euro.txt
       tz: Etc/GMT-1
       wikipedia: '1960 European Nations'' Cup'
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1960 European Nations' Cup squads", revision: 1362075831}
     - label: "1964"
       start_year: 1964
       file: euro/1964--spain/euro.txt
       tz: Etc/GMT-1
       wikipedia: '1964 European Nations'' Cup'
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1964 European Nations' Cup squads", revision: 1362075995}
     - label: "1968"
       start_year: 1968
       file: euro/1968--italy/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 1968"
+      squads:
+        style: wikipedia
+        wikipedia: {title: "UEFA Euro 1968 squads", revision: 1343532336}
     - label: "1972"
       start_year: 1972
       file: euro/1972--belgium/euro.txt
       tz: Etc/GMT-1
       wikipedia: "UEFA Euro 1972"
+      squads:
+        style: wikipedia
+        wikipedia: {title: "UEFA Euro 1972 squads", revision: 1391876358}
     - label: "1976"
       start_year: 1976
       file: euro/1976--yugoslavia/euro.txt
       tz: Etc/GMT-1
       wikipedia: "UEFA Euro 1976"
+      squads:
+        style: wikipedia
+        wikipedia: {title: "UEFA Euro 1976 squads", revision: 1376655032}
     - label: "1980"
       start_year: 1980
       file: euro/1980--italy/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 1980"
+      squads:
+        style: wikipedia
+        wikipedia: {title: "UEFA Euro 1980 squads", revision: 1391865022}
     - label: "1984"
       start_year: 1984
       wikipedia_source:
@@ -9037,11 +9055,17 @@
         - {title: "UEFA Euro 1984 knockout stage", revision: 1366758879}
         - {title: "UEFA Euro 1984 final", revision: 1365864357}
         - {title: "UEFA Euro 1984 Final", revision: 1365864357}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "UEFA Euro 1984 squads", revision: 1375918127}
     - label: "1988"
       start_year: 1988
       file: euro/1988--west-germany/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 1988"
+      squads:
+        style: wikipedia
+        wikipedia: {title: "UEFA Euro 1988 squads", revision: 1367508074}
     - label: "1992"
       start_year: 1992
       wikipedia_source:
@@ -9053,36 +9077,59 @@
         - {title: "UEFA Euro 1992 final", revision: 1368657278}
         - {title: "UEFA Euro 1992 Group B", revision: 1347046639}
         - {title: "UEFA Euro 1992 Group A", revision: 1358137936}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "UEFA Euro 1992 squads", revision: 1382902388}
+        sections: {"FR Yugoslavia": null}
     - label: "1996"
       start_year: 1996
       file: euro/1996--england/euro.txt
       tz: Etc/GMT-1
       wikipedia: "UEFA Euro 1996"
+      squads:
+        style: wikipedia
+        wikipedia: {title: "UEFA Euro 1996 squads", revision: 1384429730}
     - label: "2000"
       start_year: 2000
       file: euro/2000--belgium-netherlands/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 2000"
+      squads:
+        style: wikipedia
+        wikipedia: {title: "UEFA Euro 2000 squads", revision: 1365271618}
+        sections: {"FR Yugoslavia": Q1131732}
     - label: "2004"
       start_year: 2004
       file: euro/2004--portugal/euro.txt
       tz: Etc/GMT-1
       wikipedia: "UEFA Euro 2004"
+      squads:
+        style: wikipedia
+        wikipedia: {title: "UEFA Euro 2004 squads", revision: 1386715165}
     - label: "2008"
       start_year: 2008
       file: euro/2008--austria-switzerland/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 2008"
+      squads:
+        style: wikipedia
+        wikipedia: {title: "UEFA Euro 2008 squads", revision: 1367792502}
     - label: "2012"
       start_year: 2012
       file: euro/2012--poland-ukraine/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 2012"
+      squads:
+        style: wikipedia
+        wikipedia: {title: "UEFA Euro 2012 squads", revision: 1386715173}
     - label: "2016"
       start_year: 2016
       file: euro/2016--france/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 2016"
+      squads:
+        style: wikipedia
+        wikipedia: {title: "UEFA Euro 2016 squads", revision: 1383845064}
     - label: "2021"
       start_year: 2021
       file: euro/2021--europe/euro.txt

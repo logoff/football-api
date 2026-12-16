@@ -89,3 +89,16 @@ names:
     name: "Haidar Ali"
     entry: "Haidar Mohamed"
     source: https://en.wikipedia.org/wiki/2010_FIFA_Club_World_Cup_squads#Al_Wahda
+  # --- UEFA European Championship (Q260858) -------------------------------------------
+  - competition: Q260858
+    season: "1988"
+    team: Q131785 # Denmark
+    name: "M.Laudrup"
+    entry: "Michael Laudrup"
+    source: https://en.wikipedia.org/wiki/UEFA_Euro_1988_squads#Denmark
+  - competition: Q260858
+    season: "1988"
+    team: Q47050 # Netherlands; Erwin Koeman was in the squad too, Ronald scored the semi-final penalty
+    name: "R.Koeman"
+    entry: "Ronald Koeman"
+    source: https://en.wikipedia.org/wiki/UEFA_Euro_1988#Semi-finals
