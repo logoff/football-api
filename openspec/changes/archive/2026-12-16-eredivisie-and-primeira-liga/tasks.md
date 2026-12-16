@@ -23,7 +23,7 @@
 
 ## 4. Close
 
-- [ ] 4.1 `openspec/config.yaml` context: the two new leagues and their ranges. Verify with `openspec validate eredivisie-and-primeira-liga`.
+- [x] 4.1 `openspec/config.yaml` context: the two new leagues and their ranges. Verify with `openspec validate eredivisie-and-primeira-liga`.
 
 ## Workflow follow-up
 
