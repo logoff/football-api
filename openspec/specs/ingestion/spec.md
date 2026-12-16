@@ -631,6 +631,7 @@ After every sync, the system SHALL group all squad entries and coaching entries 
 - Entries with the same Wikidata QID SHALL be the same person, and entries with different QIDs SHALL NOT be.
 - Two squad entries, at least one without a QID, SHALL be the same person when their names match ignoring case, accents and punctuation, their birth years are equal, and either both dates of birth are known and equal, or at least one is unknown and their nationalities are equal. An entry's date of birth is the one its Wikipedia row gives, or else the one its squad file gives.
 - A coaching entry without a QID SHALL be a person of its own.
+- A squad entry with neither a QID nor a birth year SHALL be the same person as its team's other squad entries with its name, ignoring case, accents and punctuation, in squads at most 10 years apart, when those entries are one person, or when none of them has a QID or a birth year either.
 
 An entry that would join more than one person SHALL stay its own.
 
@@ -681,6 +682,18 @@ An entry that would join more than one person SHALL stay its own.
 - **GIVEN** a squad entry `Didier Deschamps` for France in 1998 and a coaching entry for France in 2018, both linked to Q508711
 - **WHEN** the identity pass runs
 - **THEN** they are one person, who is both a player and a coach, with one UUID
+
+#### Scenario: Name alone in two editions
+
+- **GIVEN** Chile's Copa América squads of 1922 and 1926, each listing `Manuel Ramírez` with no linked article and no date of birth, and no other Chile entry of that name
+- **WHEN** the identity pass runs
+- **THEN** both entries are one person
+
+#### Scenario: Name alone next to two people
+
+- **GIVEN** an entry `Jair` with no QID or birth year in a 1947 squad of Brazil, and Brazil entries `Jair` of two different QIDs in 1945 and 1949
+- **WHEN** the identity pass runs
+- **THEN** the 1947 entry is a person of its own
 
 ### Requirement: Merged players keep a UUID
 
