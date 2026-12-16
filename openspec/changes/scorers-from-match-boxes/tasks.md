@@ -8,8 +8,8 @@
 
 ## 2. Data
 
-- [ ] 2.1 Four forfeits in `seeds/awarded.yaml` with sources (D4).
-- [ ] 2.2 README (coverage table, how box scorers are read, player links, sources) and `openspec/config.yaml`. Local sync: Copa América 2,520 of 2,529 goals linked, AFCON 1,985 of 2,007, Euro 414 of 415.
+- [x] 2.1 Four forfeits in `seeds/awarded.yaml` with sources (D4).
+- [x] 2.2 README (coverage table, how box scorers are read, player links, sources) and `openspec/config.yaml`. Local sync: Copa América 2,520 of 2,529 goals linked, AFCON 1,985 of 2,007, Euro 414 of 415.
 
 ## Workflow follow-up
 

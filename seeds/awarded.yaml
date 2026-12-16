@@ -153,6 +153,14 @@ matches:
     source: https://www.fff.fr/article/13900-lorient-qualifie-pour-les-16es-de-finale.html
 
   # --- UEFA Champions League (Q18756) ------------------------------------------------
+  # No official record found online; RSSSF's season page.
+  - competition: Q18756
+    season: "1987-88"
+    home: Q845772 # Partizani Tirana
+    away: Q131499 # Benfica
+    played: NONE
+    reason: "Not played: UEFA expelled Partizani for their players' and officials' behaviour in the first leg, with four sent off; awarded 0-3 to Benfica"
+    source: https://rsssf.org/ec/ec198788.html
   # No official record found online; RSSSF's match details.
   - competition: Q18756
     season: "1990-91"
@@ -193,6 +201,28 @@ matches:
     source: https://rsssf.org/ec/ec200405.html
 
   # --- UEFA Europa League (Q18760) ----------------------------------------------------
+  # No official record found online; RSSSF's season pages.
+  - competition: Q18760
+    season: "1975-76"
+    home: Q2609 # Lazio
+    away: Q7156 # Barcelona
+    played: NONE
+    reason: "Not played: Lazio refused to host it for fear of political demonstrations against Spain; UEFA awarded it 0-3 to Barcelona"
+    source: https://rsssf.org/ec/ec197576.html
+  - competition: Q18760
+    season: "1989-90"
+    home: Q81888 # Ajax
+    away: Q131209 # Austria Wien
+    played: PARTIAL
+    reason: "Abandoned after 104 minutes at 1-1 when Austria Wien's goalkeeper was hit by an iron bar thrown from the stand; awarded 0-3"
+    source: https://rsssf.org/ec/ec198990.html
+  - competition: Q18760
+    season: "1992-93"
+    home: Q204888 # PAOK
+    away: Q483020 # Paris Saint-Germain
+    played: PARTIAL
+    reason: "Abandoned after 51 minutes with Paris Saint-Germain 2-0 up; awarded 0-3 to Paris Saint-Germain"
+    source: https://rsssf.org/ec/ec199293.html
   - competition: Q18760
     season: "1998-99"
     home: Q2052 # Fiorentina
