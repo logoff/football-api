@@ -21,8 +21,8 @@
 
 ## 5. End to end
 
-- [ ] 5.1 Local full sync from an empty database and empty `SOURCES_DIR` HTML-cached only: all seasons sync, including the six Limerick ones, with the same match counts as the last successful CI run. Verify: compare `sync.log` counts and the verification summary
-- [ ] 5.2 Manual run of the full sync workflow on the branch succeeds. Verify: run conclusion `success`
+- [x] 5.1 Local full sync from an empty database and empty `SOURCES_DIR` HTML-cached only: all seasons sync, including the six Limerick ones, with the same match counts as the last successful CI run. Verify: compare `sync.log` counts and the verification summary. Done in CI instead of locally: the full sync on main after #126 (run 49779453560) synced 1,688 seasons (the 1,682 of the run before plus the six Limerick ones) with no errors, and verified 258 seasons
+- [x] 5.2 Manual run of the full sync workflow on the branch succeeds. Verify: run conclusion `success`. The branch run was cancelled when #126 merged; the run on main it triggered ended `success` in 68 minutes
 
 ## Workflow follow-up
 
