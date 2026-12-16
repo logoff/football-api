@@ -2415,6 +2415,345 @@
       json: football.json/2026-27/fr.1.json
       wikipedia: "2026–27 Ligue 1"
 
+- name: Eredivisie
+  country: "NL"
+  team_kind: CLUB
+  scope: DOMESTIC
+  format: LEAGUE
+  wikidata: Q167541
+  standings:
+    # Two points for a win; goal difference, then goals scored (eredivisie-and-primeira-liga D4)
+    - from: 1956
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+    # Three points for a win from 1995-96
+    - from: 1995
+      points: {win: 3, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+  # 1956-57 to 2017-18 from English Wikipedia's results grids (no dates), then every season
+  # openfootball/europe/netherlands has (2018-19 onwards) (eredivisie-and-primeira-liga D1).
+  seasons:
+    - label: 1956-57
+      start_year: 1956
+      wikipedia_qids: {"Fortuna '54": Q14919844}
+      wikipedia_source:
+        - {title: "1956–57 Eredivisie", revision: 1391247279}
+    - label: 1957-58
+      start_year: 1957
+      wikipedia_row_qids: {"Fortuna '54": Q14919844, "DOS": Q2127983}
+      wikipedia_source:
+        - {title: "1957–58 Eredivisie", revision: 1391247282}
+    - label: 1958-59
+      start_year: 1958
+      wikipedia_qids: {"Scheveningen Holland Sport": Q2549217}
+      wikipedia_row_qids: {"Fortuna '54": Q14919844}
+      wikipedia_source:
+        - {title: "1958–59 Eredivisie", revision: 1391247288}
+    - label: 1959-60
+      start_year: 1959
+      wikipedia_row_qids: {"Fortuna '54": Q14919844, "Sittardia": Q2257778}
+      wikipedia_source:
+        - {title: "1959–60 Eredivisie", revision: 1391247293}
+    - label: 1960-61
+      start_year: 1960
+      wikipedia_row_qids: {"Fortuna '54": Q14919844}
+      wikipedia_source:
+        - {title: "1960–61 Eredivisie", revision: 1391247298}
+    - label: 1961-62
+      start_year: 1961
+      wikipedia_row_qids: {"Fortuna '54": Q14919844}
+      wikipedia_source:
+        - {title: "1961–62 Eredivisie", revision: 1391247302}
+    - label: 1962-63
+      start_year: 1962
+      wikipedia_row_qids: {"Fortuna '54": Q14919844}
+      wikipedia_source:
+        - {title: "1962–63 Eredivisie", revision: 1391247304}
+    - label: 1963-64
+      start_year: 1963
+      wikipedia_row_qids: {"Fortuna '54": Q14919844}
+      wikipedia_source:
+        - {title: "1963–64 Eredivisie", revision: 1391247308}
+    - label: 1964-65
+      start_year: 1964
+      wikipedia_row_qids: {"Fortuna '54": Q14919844, "Sittardia": Q2257778}
+      wikipedia_source:
+        - {title: "1964–65 Eredivisie", revision: 1391239737}
+    - label: 1965-66
+      start_year: 1965
+      wikipedia_row_qids: {"Fortuna '54": Q14919844, "Elinkwijk": Q3213032}
+      wikipedia_source:
+        - {title: "1965–66 Eredivisie", revision: 1391239745}
+    - label: 1966-67
+      start_year: 1966
+      wikipedia_row_qids: {"Fortuna '54": Q14919844, "Sittardia": Q2257778, "Elinkwijk": Q3213032}
+      wikipedia_source:
+        - {title: "1966–67 Eredivisie", revision: 1391239752}
+    - label: 1967-68
+      start_year: 1967
+      wikipedia_qids: {"NEC": Q318348}
+      wikipedia_row_qids: {"Fortuna '54": Q14919844, "Sittardia": Q2257778}
+      wikipedia_source:
+        - {title: "1967–68 Eredivisie", revision: 1391239760}
+    - label: 1968-69
+      start_year: 1968
+      wikipedia_qids: {"Holland Sport": Q2549217}
+      wikipedia_source:
+        - {title: "1968–69 Eredivisie", revision: 1391239767}
+    - label: 1969-70
+      start_year: 1969
+      wikipedia_qids: {"Holland Sport": Q2549217}
+      wikipedia_source:
+        - {title: "1969–70 Eredivisie", revision: 1391239776}
+    - label: 1970-71
+      start_year: 1970
+      wikipedia_qids: {"Holland Sport": Q2549217}
+      wikipedia_source:
+        - {title: "1970–71 Eredivisie", revision: 1391239782}
+    - label: 1971-72
+      start_year: 1971
+      wikipedia_source:
+        - {title: "1971–72 Eredivisie", revision: 1391239788}
+    - label: 1972-73
+      start_year: 1972
+      wikipedia_source:
+        - {title: "1972–73 Eredivisie", revision: 1391239796}
+    - label: 1973-74
+      start_year: 1973
+      wikipedia_source:
+        - {title: "1973–74 Eredivisie", revision: 1391239802}
+    - label: 1974-75
+      start_year: 1974
+      wikipedia_source:
+        - {title: "1974–75 Eredivisie", revision: 1391247310}
+    - label: 1975-76
+      start_year: 1975
+      wikipedia_source:
+        - {title: "1975–76 Eredivisie", revision: 1391247316}
+    - label: 1976-77
+      start_year: 1976
+      wikipedia_source:
+        - {title: "1976–77 Eredivisie", revision: 1391247320}
+    - label: 1977-78
+      start_year: 1977
+      wikipedia_source:
+        - {title: "1977–78 Eredivisie", revision: 1391247323}
+    - label: 1978-79
+      start_year: 1978
+      wikipedia_source:
+        - {title: "1978–79 Eredivisie", revision: 1391247325}
+    - label: 1979-80
+      start_year: 1979
+      wikipedia_source:
+        - {title: "1979–80 Eredivisie", revision: 1391240710}
+    - label: 1980-81
+      start_year: 1980
+      wikipedia_source:
+        - {title: "1980–81 Eredivisie", revision: 1391240721}
+    - label: 1981-82
+      start_year: 1981
+      wikipedia_source:
+        - {title: "1981–82 Eredivisie", revision: 1391239834}
+    - label: 1982-83
+      start_year: 1982
+      wikipedia_source:
+        - {title: "1982–83 Eredivisie", revision: 1391239842}
+    - label: 1983-84
+      start_year: 1983
+      wikipedia_source:
+        - {title: "1983–84 Eredivisie", revision: 1391239848}
+    - label: 1984-85
+      start_year: 1984
+      wikipedia_source:
+        - {title: "1984–85 Eredivisie", revision: 1391240293}
+    - label: 1985-86
+      start_year: 1985
+      wikipedia_source:
+        - {title: "1985–86 Eredivisie", revision: 1391240300}
+    - label: 1986-87
+      start_year: 1986
+      wikipedia_source:
+        - {title: "1986–87 Eredivisie", revision: 1391240119}
+    - label: 1987-88
+      start_year: 1987
+      wikipedia_source:
+        - {title: "1987–88 Eredivisie", revision: 1391240126}
+    - label: 1988-89
+      start_year: 1988
+      wikipedia_source:
+        - {title: "1988–89 Eredivisie", revision: 1391240135}
+    - label: 1989-90
+      start_year: 1989
+      wikipedia_source:
+        - {title: "1989–90 Eredivisie", revision: 1391240140}
+    - label: 1990-91
+      start_year: 1990
+      wikipedia_source:
+        - {title: "1990–91 Eredivisie", revision: 1391240148}
+    - label: 1991-92
+      start_year: 1991
+      wikipedia_source:
+        - {title: "1991–92 Eredivisie", revision: 1391240153}
+    - label: 1992-93
+      start_year: 1992
+      wikipedia_source:
+        - {title: "1992–93 Eredivisie", revision: 1391240163}
+    - label: 1993-94
+      start_year: 1993
+      wikipedia_source:
+        - {title: "1993–94 Eredivisie", revision: 1391247329}
+    - label: 1994-95
+      start_year: 1994
+      wikipedia_source:
+        - {title: "1994–95 Eredivisie", revision: 1391247332}
+    - label: 1995-96
+      start_year: 1995
+      wikipedia_source:
+        - {title: "1995–96 Eredivisie", revision: 1391247337}
+    - label: 1996-97
+      start_year: 1996
+      wikipedia_source:
+        - {title: "1996–97 Eredivisie", revision: 1391247342}
+    - label: 1997-98
+      start_year: 1997
+      wikipedia_source:
+        - {title: "1997–98 Eredivisie", revision: 1391247345}
+    - label: 1998-99
+      start_year: 1998
+      wikipedia_source:
+        - {title: "1998–99 Eredivisie", revision: 1391247350}
+    - label: 1999-00
+      start_year: 1999
+      wikipedia_source:
+        - {title: "1999–2000 Eredivisie", revision: 1391247353}
+    - label: 2000-01
+      start_year: 2000
+      wikipedia_source:
+        - {title: "2000–01 Eredivisie", revision: 1391247360}
+    - label: 2001-02
+      start_year: 2001
+      wikipedia_source:
+        - {title: "2001–02 Eredivisie", revision: 1391702175}
+    - label: 2002-03
+      start_year: 2002
+      wikipedia_source:
+        - {title: "2002–03 Eredivisie", revision: 1391247369}
+    - label: 2003-04
+      start_year: 2003
+      wikipedia_source:
+        - {title: "2003–04 Eredivisie", revision: 1391238406}
+    - label: 2004-05
+      start_year: 2004
+      wikipedia_qids: {"Den Bosch": Q875169}
+      wikipedia_source:
+        - {title: "2004–05 Eredivisie", revision: 1391237667}
+    - label: 2005-06
+      start_year: 2005
+      wikipedia_source:
+        - {title: "2005–06 Eredivisie", revision: 1391232262}
+    - label: 2006-07
+      start_year: 2006
+      wikipedia_source:
+        - {title: "2006–07 Eredivisie", revision: 1391232915}
+    - label: 2007-08
+      start_year: 2007
+      wikipedia_grids: [Match table]
+      wikipedia_source:
+        - {title: "2007–08 Eredivisie", revision: 1391234706}
+    - label: 2008-09
+      start_year: 2008
+      wikipedia_source:
+        - {title: "2008–09 Eredivisie", revision: 1391239407}
+    - label: 2009-10
+      start_year: 2009
+      wikipedia_source:
+        - {title: "2009–10 Eredivisie", revision: 1391255067}
+    - label: 2010-11
+      start_year: 2010
+      wikipedia_source:
+        - {title: "2010–11 Eredivisie", revision: 1391259322}
+    - label: 2011-12
+      start_year: 2011
+      wikipedia_source:
+        - {title: "2011–12 Eredivisie", revision: 1391262619}
+    - label: 2012-13
+      start_year: 2012
+      wikipedia_source:
+        - {title: "2012–13 Eredivisie", revision: 1391267585}
+    - label: 2013-14
+      start_year: 2013
+      wikipedia_source:
+        - {title: "2013–14 Eredivisie", revision: 1391270626}
+    - label: 2014-15
+      start_year: 2014
+      wikipedia_source:
+        - {title: "2014–15 Eredivisie", revision: 1391273592}
+    - label: 2015-16
+      start_year: 2015
+      wikipedia_source:
+        - {title: "2015–16 Eredivisie", revision: 1391276465}
+    - label: 2016-17
+      start_year: 2016
+      wikipedia_source:
+        - {title: "2016–17 Eredivisie", revision: 1391279830}
+    - label: 2017-18
+      start_year: 2017
+      wikipedia_source:
+        - {title: "2017–18 Eredivisie", revision: 1391282703}
+    - label: 2018-19
+      start_year: 2018
+      file: europe/netherlands/2018-19_nl1.txt
+      tz: Europe/Amsterdam
+      json: football.json/2018-19/nl.1.json
+      wikipedia: "2018–19 Eredivisie"
+    - label: 2019-20
+      start_year: 2019
+      file: europe/netherlands/2019-20_nl1.txt
+      tz: Europe/Amsterdam
+      json: football.json/2019-20/nl.1.json
+      wikipedia: "2019–20 Eredivisie"
+    - label: 2020-21
+      start_year: 2020
+      file: europe/netherlands/2020-21_nl1.txt
+      tz: Europe/Amsterdam
+      json: football.json/2020-21/nl.1.json
+      wikipedia: "2020–21 Eredivisie"
+    - label: 2021-22
+      start_year: 2021
+      file: europe/netherlands/2021-22_nl1.txt
+      tz: Europe/Amsterdam
+      json: football.json/2021-22/nl.1.json
+      wikipedia: "2021–22 Eredivisie"
+    - label: 2022-23
+      start_year: 2022
+      file: europe/netherlands/2022-23_nl1.txt
+      tz: Europe/Amsterdam
+      json: football.json/2022-23/nl.1.json
+      wikipedia: "2022–23 Eredivisie"
+    - label: 2023-24
+      start_year: 2023
+      file: europe/netherlands/2023-24_nl1.txt
+      tz: Europe/Amsterdam
+      json: football.json/2023-24/nl.1.json
+      wikipedia: "2023–24 Eredivisie"
+    - label: 2024-25
+      start_year: 2024
+      file: europe/netherlands/2024-25_nl1.txt
+      tz: Europe/Amsterdam
+      json: football.json/2024-25/nl.1.json
+      wikipedia: "2024–25 Eredivisie"
+    - label: 2025-26
+      start_year: 2025
+      file: europe/netherlands/2025-26_nl1.txt
+      tz: Europe/Amsterdam
+      json: football.json/2025-26/nl.1.json
+      wikipedia: "2025–26 Eredivisie"
+    - label: 2026-27
+      start_year: 2026
+      file: europe/netherlands/2026-27_nl1.txt
+      tz: Europe/Amsterdam
+      json: football.json/2026-27/nl.1.json
+      wikipedia: "2026–27 Eredivisie"
 - name: FA Cup
   country: "GB-ENG"
   team_kind: CLUB

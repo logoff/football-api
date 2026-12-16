@@ -47,7 +47,7 @@ None.
 
 - **Seeds:** `competitions.yaml` gets two competitions and 164 seasons, `teams.yaml` about 74 clubs and the openfootball spellings, `standings.yaml` play-offs and deductions, `wikipedia_qids.yaml` the titles the new pins link.
 - **Code:** the grid reader keeps each row's displayed name, checks that no two rows share a club, and reads `wikipedia_row_qids`.
-- **Sources:** the `europe` openfootball repository joins the checkout.
+- **Sources:** the `europe` openfootball repository, which Ligue 1 already reads.
 - **Data:** about 37,200 matches without dates, and about 2,800 with dates.
 - **Docs:** README coverage table and known gaps.
 - **PRs:** this proposal, then the code, then the Eredivisie, then the Primeira Liga, then the archive.
