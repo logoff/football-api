@@ -157,6 +157,11 @@ def _copy(node: Tag) -> Tag:
     return BeautifulSoup(str(node), "html.parser")  # type: ignore[return-value]
 
 
+def squad_titles(sections: list[SquadSection]) -> set[str]:
+    """The articles a squads article's rows and coach lines link."""
+    return {r.title for s in sections for r in s.rows if r.title} | {c.title for s in sections for c in s.coaches if c.title}
+
+
 def parse_squad_sections(html: str) -> list[SquadSection]:
     """One section per heading that has squad tables (`No.`, `Pos.`, `Player` columns), in article
     order; two tables under one heading (a club squad split in columns) are one section."""

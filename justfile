@@ -52,3 +52,7 @@ graphql-schema:
 # Print the Wikipedia pins of a season article; with a competition QID and season label, also diff against the seeded pins
 wikipedia-pins title *args:
     uv run python -m football_api.wikipedia_pins "{{title}}" {{args}}
+
+# Add to seeds/wikipedia_qids.yaml the titles the pinned Wikipedia revisions link and it lacks, with their current QIDs
+wikipedia-qids:
+    uv run python -m football_api.wikipedia_qids

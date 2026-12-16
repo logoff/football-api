@@ -3,11 +3,10 @@
 (la-liga-history-from-wikipedia D4).
 
 Unlike `wikipedia.py`'s verification reads, what is read here is stored and served, under
-CC BY-SA 4.0 (season-sources). Each revision and the QIDs of the clubs it links are fetched once
-and kept under the sources directory, so a season whose pins haven't moved needs no network.
+CC BY-SA 4.0 (season-sources). Each revision is fetched once and kept under the sources directory, and
+the QIDs of the titles it links come from a seed, so a season whose pins haven't moved needs no network.
 """
 
-import json
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
@@ -17,6 +16,7 @@ from typing import Any, Protocol
 from football_api.domain.enums import DecidedBy, License, MatchStatus, Publisher, Stage
 from football_api.ingestion.openfootball.text_parser import ParsedMatch, ParsedScore, normalize_stage
 from football_api.ingestion.seeds import SeasonSource, TeamSeed, WikipediaPin
+from football_api.ingestion.title_qids import TitleQids
 from football_api.ingestion.wikipedia import MatchBox, SeasonGrid, merge_boxes, parse_match_boxes, parse_result_tables, parse_season_grids
 
 WIKIPEDIA = "wikipedia"  # external_ref source of the seasons and matches read here
@@ -40,14 +40,16 @@ class WikipediaSourceError(Exception):
 
 class RevisionClient(Protocol):
     async def revision_html(self, title: str, revision: int) -> str: ...
-    async def qids(self, titles: Iterable[str]) -> dict[str, str]: ...
 
 
 class RevisionStore:
-    """Pinned revisions and the QIDs of the clubs they link, fetched once and kept under `cache` (D2, D5)."""
+    """Pinned revisions, fetched once and kept under `cache` (D2, D5), and the QIDs of the titles
+    they link, from `seeds/wikipedia_qids.yaml` (pinned-wikipedia-qids D1). `linked` keeps the titles
+    each revision was asked for in this run, for the seasons' fingerprints (pinned-wikipedia-qids D3)."""
 
-    def __init__(self, cache: Path, client: RevisionClient) -> None:
-        self._cache, self._client = cache, client
+    def __init__(self, cache: Path, client: RevisionClient, titles: TitleQids) -> None:
+        self._cache, self._client, self.titles = cache, client, titles
+        self.linked: dict[int, set[str]] = {}
 
     async def html(self, pin: WikipediaPin) -> str:
         path = self._cache / f"{pin.revision}.html"
@@ -58,17 +60,17 @@ class RevisionStore:
         return html
 
     async def qids(self, pin: WikipediaPin, titles: set[str]) -> dict[str, str]:
-        """Title → QID for the club articles a revision links. Looked up live once (a title may
-        redirect), then cached next to the revision so the season stays reproducible."""
-        path = self._cache / f"{pin.revision}.qids.json"
-        # A title without a Wikidata item is cached as null, so it isn't looked up again.
-        cached: dict[str, str | None] = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-        missing = titles - cached.keys()
-        if missing:
-            found = await self._client.qids(sorted(missing))
-            cached |= {t: found.get(t) for t in missing}
-            self._write(path, json.dumps(cached, ensure_ascii=False, indent=1, sort_keys=True))
-        return {t: qid for t in titles if (qid := cached.get(t)) is not None}
+        """Title → QID for the titles a revision links that have an item. A title missing from the
+        seed fails the read, naming the revision."""
+        self.linked.setdefault(pin.revision, set()).update(titles)
+        return await self.titles.resolve(f"{pin.title} (revision {pin.revision})", titles)
+
+    def linked_titles(self, pins: Iterable[WikipediaPin]) -> list[str]:
+        """Every title these revisions were asked for in this run, sorted."""
+        titles: set[str] = set()
+        for pin in pins:
+            titles |= self.linked.get(pin.revision, set())
+        return sorted(titles)
 
     def _write(self, path: Path, text: str) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)

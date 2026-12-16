@@ -1,23 +1,23 @@
 ## 1. Seed
 
-- [ ] 1.1 Write a builder: titles linked by today's pins → QIDs from the local `*.qids.json` cache, live lookup for any missing. Verify: no title has two QIDs, `Limerick F.C.` and `Limerick United F.C.` → Q1552212
-- [ ] 1.2 Commit `seeds/wikipedia_qids.yaml` and its loader, which rejects a malformed QID or a duplicate title. Verify: loader tests
+- [x] 1.1 Write a builder: titles linked by today's pins → QIDs from the local `*.qids.json` cache, live lookup for any missing. Verify: no title has two QIDs, `Limerick F.C.` and `Limerick United F.C.` → Q1552212
+- [x] 1.2 Commit `seeds/wikipedia_qids.yaml` and its loader, which rejects a malformed QID or a duplicate title. Verify: loader tests
 
 ## 2. Resolution
 
-- [ ] 2.1 `RevisionStore.qids` reads from the map, fails naming title and revision when one is missing, and no longer reads or writes `.qids.json`. Verify: unit tests, including a moved article (the Limerick case) and a missing title
-- [ ] 2.2 Squads reads use the same map. Verify: squads tests pass with an empty sources directory and no Wikipedia client calls for QIDs
-- [ ] 2.3 Season `wikipedia_qids` still takes priority over the map. Verify: the Khazri Buzovna test
+- [x] 2.1 `RevisionStore.qids` reads from the map, fails naming title and revision when one is missing, and no longer reads or writes `.qids.json`. Verify: unit tests, including a moved article (the Limerick case) and a missing title
+- [x] 2.2 Squads reads use the same map. Verify: squads tests pass with an empty sources directory and no Wikipedia client calls for QIDs
+- [x] 2.3 Season `wikipedia_qids` still takes priority over the map. Verify: the Khazri Buzovna test
 
 ## 3. Skip check
 
-- [ ] 3.1 Migration adding `season_check.linked_titles`; record the titles on each successful sync. Verify: migration up/down test
-- [ ] 3.2 Fingerprint adds the map's QIDs for the stored titles. Verify: tests for "Title map entry corrected" (only seasons linking it re-sync) and "Title map grows" (none re-sync but the new pin's)
+- [x] 3.1 Migration adding `season_check.linked_titles`; record the titles on each successful sync. Verify: migration up/down test
+- [x] 3.2 Fingerprint adds the map's QIDs for the stored titles. Verify: tests for "Title map entry corrected" (only seasons linking it re-sync) and "Title map grows" (none re-sync but the new pin's)
 
 ## 4. Tooling and docs
 
-- [ ] 4.1 `just wikipedia-qids` fills missing titles without touching existing ones; `just wikipedia-pins` warns about titles a new pin adds. Verify: tool test with a fake client
-- [ ] 4.2 README and CLAUDE.md mention the map and the recipe. Verify: mdformat clean
+- [x] 4.1 `just wikipedia-qids` fills missing titles without touching existing ones; `just wikipedia-pins` warns about titles a new pin adds. Verify: tool test with a fake client
+- [x] 4.2 README mentions the map and the recipe (the repo has no CLAUDE.md). Verify: mdformat clean
 
 ## 5. End to end
 

@@ -21,7 +21,8 @@ from football_api.ingestion.openfootball.text_parser import ParsedMatch
 from football_api.domain.enums import CompetitionFormat
 from football_api.ingestion.seeds import SeasonSource, WikipediaPin, load_competitions
 from football_api.ingestion.wikipedia import WikipediaClient
-from football_api.ingestion.wikipedia_squads import parse_squad_sections
+from football_api.ingestion.title_qids import TitleQids, load_title_qids
+from football_api.ingestion.wikipedia_squads import parse_squad_sections, squad_titles
 from football_api.ingestion.wikipedia_season import RevisionStore, WikipediaSeason, read_grid_season, read_season
 
 Row = tuple[str, str, str, str, str]  # stage label, date, home, away, result
@@ -59,10 +60,12 @@ def seeded_season(qid: str, label: str) -> tuple[SeasonSource, CompetitionFormat
     return (src, comp.format) if comp and src else None
 
 
-async def read(src: SeasonSource, store: RevisionStore, fmt: CompetitionFormat) -> WikipediaSeason:
+async def read(
+    src: SeasonSource, store: RevisionStore, fmt: CompetitionFormat, seeded: dict[str, str] | None = None
+) -> WikipediaSeason:
     if fmt is CompetitionFormat.LEAGUE:
-        return await read_grid_season(src, store, {})
-    return await read_season(src, store, {}, super_cup=fmt is CompetitionFormat.SUPER_CUP)
+        return await read_grid_season(src, store, seeded or {})
+    return await read_season(src, store, seeded or {}, super_cup=fmt is CompetitionFormat.SUPER_CUP)
 
 
 async def run(title: str, qid: str | None, label: str | None) -> int:
@@ -79,14 +82,21 @@ async def run(title: str, qid: str | None, label: str | None) -> int:
             print(f"\n# {qid} {label} has no seeded pins to compare with", file=sys.stderr)
             return 0
         old, fmt = seeded
-        store = RevisionStore(settings.sources_dir / "wikipedia", wiki)
+        store = RevisionStore(settings.sources_dir / "wikipedia", wiki, load_title_qids(lookup=wiki))
         new = old.model_copy(update={"wikipedia_source": pins})
         diff = box_diff(rows(await read(old, store, fmt)), rows(await read(new, store, fmt)))
         grids = fmt is CompetitionFormat.LEAGUE
         print(f"\n# {len(diff)} {'grid cell' if grids else 'box'} change(s) from the seeded pins", file=sys.stderr)
         for line in diff:
             print(f"# {line}", file=sys.stderr)
+        new_titles(store.titles)
     return 0
+
+
+def new_titles(titles: TitleQids) -> None:
+    """Remind that the titles a new pin links must be in the seed before the sync can read it."""
+    if titles.added:
+        print(f"\n# {len(titles.added)} linked title(s) not in seeds/wikipedia_qids.yaml: run `just wikipedia-qids` after pinning", file=sys.stderr)
 
 
 def squad_rows(html: str) -> set[Row]:
@@ -115,9 +125,12 @@ async def run_squads(title: str, qid: str | None, label: str | None) -> int:
             return 1
         pin = WikipediaPin(title=title, revision=revision)
         print(f'wikipedia: {{title: "{pin.title}", revision: {pin.revision}}}')
-        store = RevisionStore(settings.sources_dir / "wikipedia", wiki)
+        titles = load_title_qids()
+        store = RevisionStore(settings.sources_dir / "wikipedia", wiki, titles)
         new_html = await store.html(pin)
         sections = parse_squad_sections(new_html)
+        if missing := [t for t in squad_titles(sections) if t not in titles]:
+            print(f"# {len(missing)} linked title(s) not in seeds/wikipedia_qids.yaml: run `just wikipedia-qids` after pinning", file=sys.stderr)
         print(
             f"# {len(sections)} sections, {sum(len(s.rows) for s in sections)} rows, "
             f"{sum(len(s.coaches) for s in sections)} coaches",

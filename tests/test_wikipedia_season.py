@@ -3,7 +3,7 @@
 Walkovers, Results grid cells, Grid sections, Awarded matches in grids; design D2–D5, and
 la-liga-history-from-wikipedia D4, D5)."""
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from datetime import date
 from pathlib import Path
 
@@ -15,6 +15,7 @@ from football_api.infra.db import get_sessionmaker
 from football_api.infra.models import ExternalRef, Match, Season, Team, TeamSeason
 from football_api.ingestion.openfootball.text_parser import normalize_stage
 from football_api.ingestion.seeds import AwardedSeeds, CompetitionSeed, SeasonSource, TeamSeed, WikipediaPin
+from football_api.ingestion.title_qids import MissingTitlesError, TitleQids
 from football_api.ingestion.wikipedia import (
     WikipediaUnavailable,
     parse_match_boxes,
@@ -80,7 +81,7 @@ QIDS = {"Alpha F.C.": "Q1", "Beta F.C.": "Q2", "Gamma F.C.": "Q3", "Delta F.C.":
 
 
 class FakeWikipedia:
-    def __init__(self, pages: dict[tuple[str, int], str], qids: dict[str, str]) -> None:
+    def __init__(self, pages: dict[tuple[str, int], str], qids: Mapping[str, str | None]) -> None:
         self.pages, self.qid_map = pages, qids
         self.requests: list[str] = []
 
@@ -93,7 +94,12 @@ class FakeWikipedia:
     async def qids(self, titles: Iterable[str]) -> dict[str, str]:
         titles = list(titles)
         self.requests.append(f"qids {len(titles)}")
-        return {t: self.qid_map[t] for t in titles if t in self.qid_map}
+        return {t: q for t in titles if (q := self.qid_map.get(t)) is not None}
+
+
+def store_of(cache: Path, wiki: FakeWikipedia) -> RevisionStore:
+    """The fake's QIDs as the title seed (pinned-wikipedia-qids D1)."""
+    return RevisionStore(cache, wiki, TitleQids(wiki.qid_map))
 
 
 def season(*pins: tuple[str, int]) -> SeasonSource:
@@ -188,18 +194,18 @@ SUPER_FOUR = (
 async def test_super_cup_box_under_details_is_the_final(tmp_path: Path, html: str, stages: list[Stage]) -> None:
     """european-super-cups-from-wikipedia D2: `Match`, `Match details` and `Details` name no stage."""
     src = season((SUPER, 100))
-    read = await read_season(src, RevisionStore(tmp_path, FakeWikipedia({(SUPER, 100): html}, QIDS)), {}, super_cup=True)
+    read = await read_season(src, store_of(tmp_path, FakeWikipedia({(SUPER, 100): html}, QIDS)), {}, super_cup=True)
     assert [normalize_stage(m.round_label)[0] for m in read.matches] == stages
 
 
 async def test_details_heading_fails_outside_a_super_cup(tmp_path: Path) -> None:
     src = season((SUPER, 100))
     with pytest.raises(WikipediaSourceError, match="'Match details' names no stage"):
-        await read_season(src, RevisionStore(tmp_path, FakeWikipedia({(SUPER, 100): SUPER_HTML}, QIDS)), {})
+        await read_season(src, store_of(tmp_path, FakeWikipedia({(SUPER, 100): SUPER_HTML}, QIDS)), {})
 
 
 async def test_read_season_from_pins(tmp_path: Path) -> None:
-    read = await read_season(season((MAIN, 100), (GROUPS, 200)), RevisionStore(tmp_path, fake()), {})
+    read = await read_season(season((MAIN, 100), (GROUPS, 200)), store_of(tmp_path, fake()), {})
     got = [(m.round_label, m.day, m.home, m.away, m.status, m.score, m.awarded) for m in read.matches]
     assert [g[:4] for g in got] == [
         ("First round", date(1960, 9, 14), "Q1", "Q2"),
@@ -219,36 +225,56 @@ async def test_read_season_from_pins(tmp_path: Path) -> None:
     assert (read.path, read.clubs["Q1"]) == (MAIN, "Alpha F.C.")
 
 
-async def test_revisions_and_qids_are_fetched_once(tmp_path: Path) -> None:
+async def test_revisions_are_fetched_once_and_titles_never_looked_up(tmp_path: Path) -> None:
     wiki = fake()
     src = season((MAIN, 100), (GROUPS, 200))
-    first = await read_season(src, RevisionStore(tmp_path, wiki), {})
-    assert wiki.requests == [f"html {MAIN} 100", f"html {GROUPS} 200", "qids 4", "qids 2"]
+    first = await read_season(src, store_of(tmp_path, wiki), {})
+    assert wiki.requests == [f"html {MAIN} 100", f"html {GROUPS} 200"]
     wiki.requests.clear()
-    again = await read_season(src, RevisionStore(tmp_path, wiki), {})
+    again = await read_season(src, store_of(tmp_path, wiki), {})
     assert wiki.requests == [] and again == first
+
+
+async def test_article_moved_after_the_pin_keeps_the_seeded_qid(tmp_path: Path) -> None:
+    """Wikipedia now sends `Alpha F.C.` to a disambiguation page; the seed still says Q1 (the Limerick case)."""
+    wiki = FakeWikipedia({(MAIN, 100): MAIN_HTML}, QIDS | {"Alpha F.C.": "Q999"})
+    read = await read_season(season((MAIN, 100)), RevisionStore(tmp_path, wiki, TitleQids(QIDS)), {})
+    assert read.matches[0].home == "Q1" and wiki.requests == [f"html {MAIN} 100"]
+
+
+async def test_title_missing_from_the_seed_fails_naming_it(tmp_path: Path) -> None:
+    store = RevisionStore(tmp_path, fake(), TitleQids({t: q for t, q in QIDS.items() if t != "Delta F.C."}))
+    with pytest.raises(MissingTitlesError, match=r"1960–61 European Cup \(revision 100\): 1 linked title\(s\) not in seeds/wikipedia_qids.yaml: 'Delta F.C.'; run `just wikipedia-qids`"):
+        await read_season(season((MAIN, 100)), store, {})
+
+
+async def test_linked_titles_are_kept_per_revision(tmp_path: Path) -> None:
+    store = store_of(tmp_path, fake())
+    await read_season(season((MAIN, 100), (GROUPS, 200)), store, {})
+    assert store.linked_titles([WikipediaPin(title=GROUPS, revision=200)]) == ["Beta F.C.", "Delta F.C."]
+    assert store.linked_titles([WikipediaPin(title=MAIN, revision=100)]) == sorted(QIDS)
 
 
 async def test_unreachable_revision_fails(tmp_path: Path) -> None:
     with pytest.raises(WikipediaUnavailable):
-        await read_season(season((MAIN, 101)), RevisionStore(tmp_path, fake()), {})
+        await read_season(season((MAIN, 101)), store_of(tmp_path, fake()), {})
 
 
 async def test_unknown_heading_fails_naming_page_and_revision(tmp_path: Path) -> None:
     wiki = FakeWikipedia({(MAIN, 100): section("Trivia", box("1960-09-14", "Alpha F.C.", "Beta F.C.", "1–0"))}, QIDS)
     with pytest.raises(WikipediaSourceError, match=r"1960–61 European Cup \(revision 100\): heading 'Trivia'"):
-        await read_season(season((MAIN, 100)), RevisionStore(tmp_path, wiki), {})
+        await read_season(season((MAIN, 100)), store_of(tmp_path, wiki), {})
 
 
 async def test_club_without_qid_fails(tmp_path: Path) -> None:
-    wiki = FakeWikipedia({(MAIN, 100): MAIN_HTML}, {k: v for k, v in QIDS.items() if k != "Gamma F.C."})
+    wiki = FakeWikipedia({(MAIN, 100): MAIN_HTML}, QIDS | {"Gamma F.C.": None})  # an article without an item
     with pytest.raises(WikipediaSourceError, match="'Gamma F.C.' has no Wikidata QID"):
-        await read_season(season((MAIN, 100)), RevisionStore(tmp_path, wiki), {})
+        await read_season(season((MAIN, 100)), store_of(tmp_path, wiki), {})
 
 
 async def test_reference_qids_fold_to_the_seeded_team(tmp_path: Path) -> None:
     teams = [TeamSeed(name="Alpha", kind=TeamKind.CLUB, country=None, wikidata="Q10", reference_wikidata=["Q1"])]
-    read = await read_season(season((MAIN, 100)), RevisionStore(tmp_path, fake()), seeded_qids(teams))
+    read = await read_season(season((MAIN, 100)), store_of(tmp_path, fake()), seeded_qids(teams))
     assert read.matches[0].home == "Q10"
 
 
@@ -301,7 +327,7 @@ def season_of(label: str, *pins: tuple[str, int]) -> SeasonSource:
 
 
 async def wiki_sync(competitions: list[CompetitionSeed], teams: list[TeamSeed], wiki: FakeWikipedia) -> SyncReport:
-    return await run_sync(competitions=competitions, teams=teams, refresh_sources=False, wikipedia=wiki)
+    return await run_sync(competitions=competitions, teams=teams, refresh_sources=False, wikipedia=wiki, wikipedia_qids=TitleQids(wiki.qid_map))
 
 
 @pytest.mark.db
@@ -330,6 +356,23 @@ async def test_unseeded_qid_fails_the_season(fresh_db: Path, fixture_teams: list
 
 
 @pytest.mark.db
+async def test_title_seed_changes_resync_only_the_seasons_linking_them(fresh_db: Path, fixture_teams: list[TeamSeed]) -> None:
+    """pinned-wikipedia-qids D3: a corrected entry re-syncs the seasons that link its title; a new entry, none."""
+    wiki = fake()
+    older, newer = season_of("1959-60", (GROUPS, 200)), season_of("1960-61", (MAIN, 100))  # GROUPS links no Alpha
+    teams = [*fixture_teams, *CLUBS, TeamSeed(name="Alpha (other item)", kind=TeamKind.CLUB, country=None, wikidata="Q10")]
+
+    async def sync_with(qids: Mapping[str, str | None]) -> SyncReport:
+        return await run_sync(competitions=cup(older, newer), teams=teams, refresh_sources=False, wikipedia=wiki, wikipedia_qids=TitleQids(qids))
+
+    assert len((await sync_with(dict(QIDS))).synced) == 2
+    grown = await sync_with(QIDS | {"Epsilon F.C.": "Q5"})
+    assert (grown.synced, len(grown.unchanged)) == ([], 2)
+    corrected = await sync_with(QIDS | {"Alpha F.C.": "Q10"})
+    assert [s.label for _, s in corrected.synced] == ["1960-61"] and [s.label for _, s in corrected.unchanged] == ["1959-60"]
+
+
+@pytest.mark.db
 async def test_pinned_seasons_resync_only_when_a_pin_moves(fresh_db: Path, fixture_teams: list[TeamSeed]) -> None:
     wiki = fake()
     wiki.pages[(MAIN, 101)] = MAIN_HTML.replace("2–1", "2–0")
@@ -348,7 +391,7 @@ async def test_pinned_seasons_resync_only_when_a_pin_moves(fresh_db: Path, fixtu
 async def test_pins_tool_lists_box_changes(tmp_path: Path) -> None:
     wiki = fake()
     wiki.pages[(MAIN, 101)] = MAIN_HTML.replace("2–1", "2–0")
-    store = RevisionStore(tmp_path, wiki)
+    store = store_of(tmp_path, wiki)
     old = rows(await read_season(season((MAIN, 100)), store, {}))
     new = rows(await read_season(season((MAIN, 101)), store, {}))
     assert box_diff(old, new) == [
@@ -394,7 +437,7 @@ def grid_fake(html: str, revision: int = 100) -> FakeWikipedia:
 
 
 async def read_grid(tmp_path: Path, html: str, grids: list[str] | None = None) -> list[tuple[str, str, str, str]]:
-    got = await read_grid_season(grid_season(grids=grids), RevisionStore(tmp_path, grid_fake(html)), {})
+    got = await read_grid_season(grid_season(grids=grids), store_of(tmp_path, grid_fake(html)), {})
     return [
         (m.round_label, m.home, m.away, f"{m.score.home}–{m.score.away}" if m.score else m.status.value) for m in got.matches
     ]
@@ -440,11 +483,11 @@ async def test_grid_club_without_an_article_takes_its_qid_from_the_seed(tmp_path
         "label": "1979-80", "start_year": 1979, "wikipedia_source": [{"title": LIGA, "revision": 100}],
         "wikipedia_qids": {"Nowhere CF": "Q9"},
     }
-    got = await read_grid_season(SeasonSource.model_validate(data), RevisionStore(tmp_path, grid_fake(html)), {})
+    got = await read_grid_season(SeasonSource.model_validate(data), store_of(tmp_path, grid_fake(html)), {})
     assert [(m.home, m.away) for m in got.matches] == [("Q1", "Q9"), ("Q9", "Q1")]
     data["wikipedia_qids"] = {"Nowhere CF": "Q9", "Elsewhere CF": "Q8"}
     with pytest.raises(WikipediaSourceError, match="Elsewhere CF"):
-        await read_grid_season(SeasonSource.model_validate(data), RevisionStore(tmp_path, grid_fake(html)), {})
+        await read_grid_season(SeasonSource.model_validate(data), store_of(tmp_path, grid_fake(html)), {})
 
 
 async def test_group_grids_and_a_final_box(tmp_path: Path) -> None:
@@ -459,7 +502,7 @@ async def test_group_grids_and_a_final_box(tmp_path: Path) -> None:
         "label": "1979-80", "start_year": 1979, "wikipedia_source": [{"title": LIGA, "revision": 100}],
         "wikipedia_grids": ["Results"], "wikipedia_boxes": ["Final"],
     }
-    got = await read_grid_season(SeasonSource.model_validate(data), RevisionStore(tmp_path, grid_fake(html)), {})
+    got = await read_grid_season(SeasonSource.model_validate(data), store_of(tmp_path, grid_fake(html)), {})
     labels = [(m.round_label, m.home, m.away, m.day) for m in got.matches]
     assert labels[:2] == [("Group A", "Q1", "Q2", None), ("Group A", "Q2", "Q1", None)]
     assert labels[-1] == ("Final", "Q1", "Q3", date(1933, 5, 14))
@@ -468,7 +511,7 @@ async def test_group_grids_and_a_final_box(tmp_path: Path) -> None:
     # A listed section without boxes fails.
     data["wikipedia_boxes"] = ["Final", "Replay"]
     with pytest.raises(WikipediaSourceError, match="Replay"):
-        await read_grid_season(SeasonSource.model_validate(data), RevisionStore(tmp_path, grid_fake(html)), {})
+        await read_grid_season(SeasonSource.model_validate(data), store_of(tmp_path, grid_fake(html)), {})
 
 
 def test_named_groups_map_to_their_group() -> None:
@@ -542,7 +585,7 @@ def test_grids_need_a_wikipedia_league_season() -> None:
 
 async def test_pins_tool_lists_cell_changes(tmp_path: Path) -> None:
     wiki = FakeWikipedia({(LIGA, 100): grid_page(LIGA_HTML), (LIGA, 101): grid_page(LIGA_HTML.replace("3–2", "3–3"))}, GRID_QIDS)
-    store = RevisionStore(tmp_path, wiki)
+    store = store_of(tmp_path, wiki)
     old = rows(await read_grid_season(grid_season(100), store, {}))
     new = rows(await read_grid_season(grid_season(101), store, {}))
     assert box_diff(old, new) == [
@@ -564,7 +607,7 @@ def league(src: SeasonSource) -> list[CompetitionSeed]:
 async def grid_sync(teams: list[TeamSeed], awarded: AwardedSeeds | None = None, html: str = grid_page(LIGA_HTML)) -> SyncReport:
     # Never the shipped awarded.yaml, whose real La Liga 1979-80 entry this fake season would trip.
     return await run_sync(
-        competitions=league(grid_season()), teams=teams, awarded=awarded or AwardedSeeds(), refresh_sources=False, wikipedia=grid_fake(html)
+        competitions=league(grid_season()), teams=teams, awarded=awarded or AwardedSeeds(), refresh_sources=False, wikipedia=grid_fake(html), wikipedia_qids=TitleQids(GRID_QIDS)
     )
 
 
@@ -611,28 +654,28 @@ def with_options(src: SeasonSource, **options: object) -> SeasonSource:
 
 async def test_skipped_sections_are_not_read(tmp_path: Path) -> None:
     src = with_options(season((MAIN, 100)), wikipedia_skip=["Quarter-finals"])
-    read = await read_season(src, RevisionStore(tmp_path, fake()), {})
+    read = await read_season(src, store_of(tmp_path, fake()), {})
     assert {m.round_label for m in read.matches} == {"First round", "Final"}
 
 
 async def test_skipped_section_that_isnt_there_fails(tmp_path: Path) -> None:
     src = with_options(season((MAIN, 100)), wikipedia_skip=["Quarter-finals", "Preliminary round"])
     with pytest.raises(WikipediaSourceError, match="no boxes under the skipped section\\(s\\) 'Preliminary round'"):
-        await read_season(src, RevisionStore(tmp_path, fake()), {})
+        await read_season(src, store_of(tmp_path, fake()), {})
 
 
 async def test_seeded_qid_for_a_club_without_an_article(tmp_path: Path) -> None:
-    wiki = FakeWikipedia({(MAIN, 100): MAIN_HTML}, {t: q for t, q in QIDS.items() if t != "Delta F.C."})
+    wiki = FakeWikipedia({(MAIN, 100): MAIN_HTML}, QIDS | {"Delta F.C.": None})
     with pytest.raises(WikipediaSourceError, match="'Delta F.C.' has no Wikidata QID"):
-        await read_season(season((MAIN, 100)), RevisionStore(tmp_path / "a", wiki), {})
-    read = await read_season(with_options(season((MAIN, 100)), wikipedia_qids={"Delta F.C.": "Q4"}), RevisionStore(tmp_path / "b", wiki), {})
+        await read_season(season((MAIN, 100)), store_of(tmp_path / "a", wiki), {})
+    read = await read_season(with_options(season((MAIN, 100)), wikipedia_qids={"Delta F.C.": "Q4"}), store_of(tmp_path / "b", wiki), {})
     assert "Q4" in {m.away for m in read.matches} | {m.home for m in read.matches}
 
 
 async def test_seeded_qid_no_box_links_fails(tmp_path: Path) -> None:
     src = with_options(season((MAIN, 100)), wikipedia_qids={"Nobody F.C.": "Q9"})
     with pytest.raises(WikipediaSourceError, match="names 'Nobody F.C.', which no box links"):
-        await read_season(src, RevisionStore(tmp_path, fake()), {})
+        await read_season(src, store_of(tmp_path, fake()), {})
 
 
 @pytest.mark.parametrize("option", [{"wikipedia_skip": ["Qualifying round"]}, {"wikipedia_qids": {"X": "Q1"}}])
@@ -645,7 +688,7 @@ def test_wikipedia_options_need_a_wikipedia_season(option: dict[str, object]) ->
 async def test_pins_tool_reads_seeded_options(tmp_path: Path) -> None:
     wiki = fake()
     wiki.pages[(MAIN, 101)] = MAIN_HTML.replace("2–1", "2–0")
-    store = RevisionStore(tmp_path, wiki)
+    store = store_of(tmp_path, wiki)
     old = with_options(season((MAIN, 100)), wikipedia_skip=["Quarter-finals"])
     new = old.model_copy(update={"wikipedia_source": [WikipediaPin(title=MAIN, revision=101)]})
     diff = box_diff(rows(await pins_read(old, store, CompetitionFormat.CUP)), rows(await pins_read(new, store, CompetitionFormat.CUP)))
@@ -688,22 +731,22 @@ def test_round_robin_heading_renamed_to_a_group_stage() -> None:
 
 async def test_renamed_heading_gives_the_round_label(tmp_path: Path) -> None:
     src = with_options(season((ROBIN, 300)), rounds={"results": "Group stage"})
-    read = await read_season(src, RevisionStore(tmp_path, robin()), {})
+    read = await read_season(src, store_of(tmp_path, robin()), {})
     assert len(read.matches) == 8 and {m.round_label for m in read.matches} == {"Group stage"}
 
 
 async def test_unrenamed_round_robin_names_no_stage(tmp_path: Path) -> None:
     with pytest.raises(WikipediaSourceError, match="heading 'Results' names no stage"):
-        await read_season(season((ROBIN, 300)), RevisionStore(tmp_path, robin()), {})
+        await read_season(season((ROBIN, 300)), store_of(tmp_path, robin()), {})
 
 
 async def test_final_round_renamed_to_a_second_group_stage(tmp_path: Path) -> None:
     html = ROBIN_HTML.replace("<h2>Results</h2>", "<h2>Final round</h2>")
     wiki = FakeWikipedia({(ROBIN, 300): html}, QIDS)
-    plain = await read_season(season((ROBIN, 300)), RevisionStore(tmp_path / "a", wiki), {})
+    plain = await read_season(season((ROBIN, 300)), store_of(tmp_path / "a", wiki), {})
     assert {normalize_stage(m.round_label)[0] for m in plain.matches} == {Stage.FINAL}
     src = with_options(season((ROBIN, 300)), rounds={"Final round": "Second group stage"})
-    read = await read_season(src, RevisionStore(tmp_path / "b", wiki), {})
+    read = await read_season(src, store_of(tmp_path / "b", wiki), {})
     assert {m.round_label for m in read.matches} == {"Second group stage"}
 
 
@@ -713,7 +756,7 @@ async def test_sub_article_suffix_renamed(tmp_path: Path) -> None:
     html = section("Matches", box("1960-08-01", "Alpha F.C.", "Delta F.C.", "1–0"))
     wiki = FakeWikipedia({(MAIN, 100): MAIN_HTML, (first, 400): html}, QIDS)
     src = with_options(season((MAIN, 100), (first, 400)), rounds={"First stage": "Preliminary round"})
-    read = await read_season(src, RevisionStore(tmp_path, wiki), {})
+    read = await read_season(src, store_of(tmp_path, wiki), {})
     renamed = [m for m in read.matches if m.day == date(1960, 8, 1)]
     assert [m.round_label for m in renamed] == ["Preliminary round"]
     assert normalize_stage(renamed[0].round_label) == (Stage.PRELIMINARY, None)
@@ -722,12 +765,12 @@ async def test_sub_article_suffix_renamed(tmp_path: Path) -> None:
 async def test_renamed_heading_that_isnt_there_fails(tmp_path: Path) -> None:
     src = with_options(season((MAIN, 100)), rounds={"Results": "Group stage"})
     with pytest.raises(WikipediaSourceError, match="no boxes under the renamed section\\(s\\) 'Results'"):
-        await read_season(src, RevisionStore(tmp_path, fake()), {})
+        await read_season(src, store_of(tmp_path, fake()), {})
 
 
 async def test_abandoned_match_is_cancelled_and_its_replay_kept(tmp_path: Path) -> None:
     src = with_options(season((ROBIN, 300)), rounds={"Results": "Group stage"}, wikipedia_abandoned=[ABANDONED])
-    read = await read_season(src, RevisionStore(tmp_path, robin()), {})
+    read = await read_season(src, store_of(tmp_path, robin()), {})
     gamma_alpha = [m for m in read.matches if (m.home, m.away) == ("Q3", "Q1")]
     assert [(m.day, m.status, m.score) for m in gamma_alpha] == [
         (date(1916, 7, 16), MatchStatus.CANCELLED, None),
@@ -740,7 +783,7 @@ async def test_abandoned_match_no_box_holds_fails(tmp_path: Path) -> None:
     stale = {**ABANDONED, "date": "1916-07-15"}
     src = with_options(season((ROBIN, 300)), rounds={"Results": "Group stage"}, wikipedia_abandoned=[stale])
     with pytest.raises(WikipediaSourceError, match="lists Q3 v Q1 on 1916-07-15, which no box holds"):
-        await read_season(src, RevisionStore(tmp_path, robin()), {})
+        await read_season(src, store_of(tmp_path, robin()), {})
 
 
 def test_abandoned_matches_need_a_wikipedia_season() -> None:
@@ -751,13 +794,13 @@ def test_abandoned_matches_need_a_wikipedia_season() -> None:
 async def test_grid_season_rejects_rounds(tmp_path: Path) -> None:
     src = with_options(grid_season(), rounds={"Results": "Group stage"})
     with pytest.raises(WikipediaSourceError, match="a league's grids have none"):
-        await read_grid_season(src, RevisionStore(tmp_path, grid_fake(grid_page(LIGA_HTML))), {})
+        await read_grid_season(src, store_of(tmp_path, grid_fake(grid_page(LIGA_HTML))), {})
 
 
 async def test_pins_tool_reads_renames_and_abandoned_matches(tmp_path: Path) -> None:
     wiki = robin()
     wiki.pages[(ROBIN, 301)] = ROBIN_HTML.replace("4–0", "3–0")
-    store = RevisionStore(tmp_path, wiki)
+    store = store_of(tmp_path, wiki)
     old = with_options(season((ROBIN, 300)), rounds={"Results": "Group stage"}, wikipedia_abandoned=[ABANDONED])
     new = old.model_copy(update={"wikipedia_source": [WikipediaPin(title=ROBIN, revision=301)]})
     assert "Group stage | 1916-07-16 | Gamma F.C. | Alpha F.C. | no result" in {" | ".join(r) for r in rows(await pins_read(old, store, CompetitionFormat.CUP))}
@@ -791,7 +834,7 @@ async def test_awarded_yaml_flags_a_box_that_doesnt_say_so(fresh_db: Path, fixtu
     src = with_options(season((ROBIN, 300)), rounds={"Results": "Group stage"}, wikipedia_abandoned=[ABANDONED])
     entry = {"competition": "Q18756", "season": "1960-61", "home": "Q3", "away": "Q2", "played": "PARTIAL", "reason": "r", "source": "s"}
     report = await run_sync(
-        competitions=cup(src), teams=fixture_teams + CLUBS, awarded=AwardedSeeds.model_validate({"matches": [entry]}), refresh_sources=False, wikipedia=robin()
+        competitions=cup(src), teams=fixture_teams + CLUBS, awarded=AwardedSeeds.model_validate({"matches": [entry]}), refresh_sources=False, wikipedia=robin(), wikipedia_qids=TitleQids(QIDS)
     )
     assert not report.failed, report.failed
     async with get_sessionmaker()() as session:
@@ -873,12 +916,12 @@ def cup_season(**options: object) -> SeasonSource:
 
 
 async def test_tables_are_opt_in(tmp_path: Path) -> None:
-    read = await read_season(cup_season(), RevisionStore(tmp_path, FakeWikipedia({(FA_CUP, 100): CUP_HTML}, CUP_QIDS)), {})
+    read = await read_season(cup_season(), store_of(tmp_path, FakeWikipedia({(FA_CUP, 100): CUP_HTML}, CUP_QIDS)), {})
     assert [(m.round_label, m.home, m.away) for m in read.matches] == [("Final", "Q1", "Q5")]
 
 
 async def test_tables_with_boxes(tmp_path: Path) -> None:
-    store = RevisionStore(tmp_path, FakeWikipedia({(FA_CUP, 100): CUP_HTML}, CUP_QIDS))
+    store = store_of(tmp_path, FakeWikipedia({(FA_CUP, 100): CUP_HTML}, CUP_QIDS))
     read = await read_season(cup_season(wikipedia_tables=True), store, {})
     got = [(m.round_label, m.day, m.home, m.away) for m in read.matches]
     assert got == [
@@ -891,7 +934,7 @@ async def test_tables_with_boxes(tmp_path: Path) -> None:
 
 
 async def test_kept_rounds_and_a_complete_bracket(tmp_path: Path) -> None:
-    store = RevisionStore(tmp_path, FakeWikipedia({(FA_CUP, 100): CUP_HTML}, CUP_QIDS))
+    store = store_of(tmp_path, FakeWikipedia({(FA_CUP, 100): CUP_HTML}, CUP_QIDS))
     kept = await read_season(cup_season(wikipedia_tables=True, wikipedia_from="Semi-finals"), store, {})
     assert {m.round_label for m in kept.matches} == {"Semi-finals", "Final"}
 
@@ -904,7 +947,7 @@ async def test_a_missing_tie_fails_the_bracket(tmp_path: Path) -> None:
         + section("Final", box("1959-05-02", "Alpha F.C.", "Epsilon F.C.", "2–1"))
         + "</body></html>"
     )
-    store = RevisionStore(tmp_path, FakeWikipedia({(FA_CUP, 100): html}, CUP_QIDS))
+    store = store_of(tmp_path, FakeWikipedia({(FA_CUP, 100): html}, CUP_QIDS))
     with pytest.raises(WikipediaSourceError, match="First round has 2 ties but 1 of its clubs play Final"):
         await read_season(cup_season(wikipedia_tables=True, wikipedia_from="First round"), store, {})
 
@@ -912,7 +955,7 @@ async def test_a_missing_tie_fails_the_bracket(tmp_path: Path) -> None:
 async def test_clubs_of_dropped_rounds_need_no_qid(tmp_path: Path) -> None:
     """A round before `wikipedia_from` isn't kept, so its clubs aren't resolved."""
     html = CUP_HTML.replace(club("Beta F.C."), club("Nowhere F.C."), 1)  # first round only
-    store = RevisionStore(tmp_path, FakeWikipedia({(FA_CUP, 100): html}, CUP_QIDS))
+    store = store_of(tmp_path, FakeWikipedia({(FA_CUP, 100): html}, CUP_QIDS | {"Nowhere F.C.": None}))
     kept = await read_season(cup_season(wikipedia_tables=True, wikipedia_from="Semi-finals"), store, {})
     assert {m.round_label for m in kept.matches} == {"Semi-finals", "Final"}
     with pytest.raises(WikipediaSourceError, match="'Nowhere F.C.' has no Wikidata QID"):
