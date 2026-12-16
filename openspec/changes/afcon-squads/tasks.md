@@ -6,8 +6,8 @@
 
 ## 2. Data
 
-- [ ] 2.1 The 35 editions pinned to their squads articles, `sections` for the old country names (D1), the linked titles in `seeds/wikipedia_qids.yaml`. Local sync: 35 seasons with squads, 9,530 entries, 433 coaches, no "one person twice in a season" warning for Q286309.
-- [ ] 2.2 README (squads column, how squads are read, known gap, sources) and `openspec/config.yaml`. `just test` passes.
+- [x] 2.1 The 35 editions pinned to their squads articles, `sections` for the old country names (D1), the linked titles in `seeds/wikipedia_qids.yaml`. Local sync: 35 seasons with squads, 9,530 entries, 433 coaches, no "one person twice in a season" warning for Q286309.
+- [x] 2.2 README (squads column, how squads are read, known gap, sources) and `openspec/config.yaml`. `just test` passes.
 
 ## Workflow follow-up
 
