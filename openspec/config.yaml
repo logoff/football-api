@@ -71,11 +71,14 @@ context: |
   Data depth: entities + schedule + final scores (incl. extra time and
   penalty shootouts); awarded matches flagged, with how much was played
   (FULL/PARTIAL/NONE) curated in seeds/awarded.yaml
-  (record-how-awarded-matches-ended). Goal scorers and squads: full for WC, Euro,
-  Copa América, Club World Cup; none elsewhere. Euro 1960-2016 and Copa América
+  (record-how-awarded-matches-ended). Squads: WC, Euro, Copa América, Club
+  World Cup, AFCON; none elsewhere. Euro 1960-2016 and Copa América
   1916-2019 squads come from the Wikipedia squads articles alone (change
-  euro-and-copa-america-squads), and so do every AFCON's (squads only, no
-  scorers; change afcon-squads). Lineups, substitutions,
+  euro-and-copa-america-squads), and so do every AFCON's (change
+  afcon-squads). Goal scorers: openfootball's where its files list them,
+  and for Wikipedia seasons the match boxes' scorer lines, kept only when
+  every match played lists as many as its score (change
+  scorers-from-match-boxes). Lineups, substitutions,
   cards, referee and attendance (change add-match-events): every World
   Cup and Club World Cup, and the 2025-26 seasons of the five leagues,
   from openfootball `-full` files named per season as `events:`.
