@@ -10,8 +10,8 @@
 ## 2. Data
 
 - [x] 2.1 Euro 1960–2016 pinned to their squads articles (`sections` for 1992 and 2000), the linked titles in `seeds/wikipedia_qids.yaml`, the Euro 1988 `names` overrides. Local sync: 15 seasons with squads, 3,393 entries, 161 coaches, and 339 of 342 Euro goals linked.
-- [ ] 2.2 Copa América 1916–2019 pinned to their squads articles (`sections` for 2001), the linked titles. Local sync: 46 seasons with squads, 7,372 entries, 348 coaches, and every Copa América goal linked.
-- [ ] 2.3 README (squads column, player links, how squads are read, a known gap, sources) and the `openspec/config.yaml` context. `just test` passes.
+- [x] 2.2 Copa América 1916–2019 pinned to their squads articles (`sections` for 2001), the linked titles. Local sync: 46 seasons with squads, 7,372 entries, 348 coaches, and every Copa América goal linked.
+- [x] 2.3 README (squads column, player links, how squads are read, a known gap, sources) and the `openspec/config.yaml` context. `just test` passes.
 
 ## Workflow follow-up
 
