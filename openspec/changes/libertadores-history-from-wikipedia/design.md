@@ -36,7 +36,7 @@ After the titles resolve, a box with the same date, the same two teams and the s
 
 ### D5. Stages as the articles give them
 
-The early editions' rounds are read as headed: 1960's first round is `Preliminary round / Group 1` to `3` (two-club groups, so stage `GROUP`), and 1962–1965's semi-finals are `Semifinals / Group A` and `B` (stage `SF`). The seed renames only what wouldn't otherwise read, or would read in the wrong phase: `First Stage` → `Round 1` (2007–2011), 1968's `Second round` → `Second group stage` and 1966's `Semifinals` → `Second group stage`, whose two groups of three and four clubs were round robins, so they get tables in phase 2.
+The early editions' rounds are read as headed: 1960's first round is `Preliminary round / Group 1` to `3` (two-club groups, so stage `GROUP`), and 1962, 1964 and 1965's semi-finals are `Semifinals / Group A` and `B` (stage `SF`). The seed renames only what wouldn't otherwise read, or would read in the wrong stage or phase: `First Stage` → `Round 1` (2007–2011), 1963's `Knockout stage` → `Semifinals` (its semi-final ties sit under that wrapper, so they would read as groups), 1968's `Second round` → `Second group stage` and 1966's `Semifinals` → `Second group stage`, whose two groups of three and four clubs were round robins, so they get tables in phase 2.
 
 ### D6. Checked against every stored Wikipedia season
 
