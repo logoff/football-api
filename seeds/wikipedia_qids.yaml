@@ -38,10 +38,15 @@
 "1996–97 Atalanta B.C. season": Q3627831
 "1st Surrey Rifles F.C.": Q19576741
 "93rd Highland Regiment F.C.": Q21003836
+"A. Beneditense C.D.": Q2868230
+"A. Estudantes Africanos de Bragança": null
+"A.A. Avanca": Q4647020
+"A.C. Alcanenense": Q9636730
 "A.C. Ancona": Q20706646
 "A.C. Arezzo": Q297430
 "A.C. Asti": Q3625740
 "A.C. Belluno 1905": Q3625751
+"A.C. Cacém": null
 "A.C. Cantù G.S. San Paolo": Q3625800
 "A.C. Cesena": Q6664
 "A.C. ChievoVerona": Q2037
@@ -56,7 +61,9 @@
 "A.C. Legnano": Q289289
 "A.C. Lumezzane": Q63994855
 "A.C. Maceratese": Q39604
+"A.C. Malveira": Q16495104
 "A.C. Mantova": Q430993
+"A.C. Marinhense": Q289367
 "A.C. Martina": Q2314607
 "A.C. Meda 1913": Q3626071
 "A.C. Mestre": Q1130870
@@ -79,24 +86,58 @@
 "A.C. Sangiovannese 1927": Q289696
 "A.C. Savoia 1908": Q2158769
 "A.C. Siena": Q2756
+"A.C. São João de Ver": null
+"A.C. Toja": null
 "A.C. Trento S.C.S.D.": Q638882
 "A.C. Tuttocuoio 1957 San Miniato": Q4647348
+"A.C. Vila Meã": Q2869504
 "A.C. Voghera": Q1087549
 "A.C.D. Campodarsego": Q20990733
 "A.C.D. Guidonia Montecelio": Q3625875
+"A.C.D. Pedrógão de São Pedro": null
+"A.C.D. Penedo Gordo": null
 "A.C.D. Treviso": Q611222
 "A.C.D. Virtus Entella": Q2276413
+"A.C.D.R. Coutada": null
 "A.C.R. Messina": Q29390
+"A.D. Camacha": Q82105
+"A.D. Carregado": Q261737
+"A.D. Castro Daire": Q98348779
+"A.D. Esposende": Q3446148
 "A.D. Fafe": Q290860
+"A.D. Fazendense": Q109258830
+"A.D. Fornos de Algodres": Q30101278
+"A.D. Limianos": Q290854
+"A.D. Lousada": Q2868242
+"A.D. Machico": Q2868243
+"A.D. Manteigas": null
+"A.D. Mação": null
+"A.D. Messinense": null
+"A.D. Nogueirense": Q9634133
+"A.D. Oeiras": Q16494890
+"A.D. Oliveirense": Q17507120
+"A.D. Os Limianos": Q290854
+"A.D. Os Xavelhas": null
+"A.D. Ovarense": Q290884
+"A.D. Pontassolense": Q2868236
+"A.D. Ponte da Barca": Q16494892
+"A.D. Porto da Cruz": null
+"A.D. Portomosense": Q2868237
+"A.D. Prais Milfontes": null
 "A.D. Sanjoanense": Q2868240
 "A.D. Valdinievole Montecatini": null
+"A.D.C. Rebordelo": null
+"A.D.R.C. Aguiar da Beira": null
 "A.F.C. Bournemouth": Q19568
 "A.F.C. Fylde": Q18280
 "A.F.C. Hornchurch": Q4500008
+"A.F.C. Santa Marta de Penaguião": null
 "A.F.C. Sudbury": Q2613806
 "A.F.C. Telford United": Q18505
 "A.F.C. Totton": Q4390395
 "A.G. Nocerina 1910": Q297680
+"A.R. São Martinho": null
+"A.R.C. Oleiros": Q56351620
 "A.S. Andria BAT": Q287695
 "A.S. Avellino 1912": Q298217
 "A.S. Bari": Q6641
@@ -167,7 +208,9 @@
 "A.S.D.C. Pomigliano": Q3626857
 "A.S.D.P. Ciliverghe di Mazzano": Q18207714
 "A.S.G. Nocerina": Q297680
+"AA Avanca": Q4647020
 "AC Ajaccio": Q270051
+"AC Alcanenense": Q9636730
 "AC Amiens": Q1933334
 "AC Ancona": Q20706646
 "AC Arezzo": Q297430
@@ -182,6 +225,7 @@
 "AC Fiorentina": Q2052
 "AC Lugano": Q633521
 "AC Lumezzane": Q63994855
+"AC Marinhense": Q289367
 "AC Milan": Q1543
 "AC Mons-en-Barœul": null
 "AC Omonia": Q240783
@@ -198,6 +242,8 @@
 "AC Siena": Q2756
 "AC Sparta Prague": Q193481
 "AC Torino": Q2768
+"AC Vila Meã": Q2869504
+"ACDR Lamelas": Q122609090
 "ACF Fiorentina": Q2052
 "ACF Gloria Bistrița": Q377621
 "ACR Messina": Q29390
@@ -206,23 +252,37 @@
 "AD Alcorcón": Q10383
 "AD Almería": Q290781
 "AD Arganda": Q290791
+"AD Camacha": Q82105
+"AD Carregado": Q261737
 "AD Cerro de Reyes Badajoz Atlético": Q213359
 "AD Ceuta": Q290841
 "AD Ceuta FC": Q5773365
+"AD Esposende": Q3446148
+"AD Fafe": Q290860
+"AD Fazendense": Q109258830
 "AD Ferroviaria": Q431421
 "AD Ferroviaria de Madrid": Q431421
+"AD Grijó": Q4651228
 "AD Lobón": Q104878307
+"AD Lousada": Q2868242
 "AD Mar Menor-San Javier": Q8191763
+"AD Nogueirense": Q9634133
+"AD Oeiras": Q16494890
+"AD Oliveirense": Q17507120
+"AD Os Limianos": Q290854
 "AD Parla": Q431453
 "AD Plus Ultra": Q12217
+"AD Ponte da Barca": Q16494892
 "AD Rayo Vallecano": Q10300
 "AD Sabiñánigo": Q4651235
 "AD San Juan": Q3756304
 "AD Sanjoanense": Q2868240
 "AD Torrejón": Q3913144
 "AD Unión Adarve": Q4651246
+"AD Valonguense": null
 "ADO '20": Q4651163
 "ADO Den Haag": Q24904
+"ADRC Aguiar da Beira": null
 "AE Prat": Q2701803
 "AEC Manlleu": Q2362460
 "AEK Athens F.C.": Q201584
@@ -266,6 +326,7 @@
 "APM Metz FC": null
 "APOEL F.C.": Q131378
 "APOEL FC": Q131378
+"ARC Oleiros": Q56351620
 "AS Aix": Q298188
 "AS Aixoise": Q298188
 "AS Angoulême": Q1386860
@@ -400,6 +461,7 @@
 "ASV Durlach": Q298116
 "ASV Neumarkt": Q298153
 "ASWH": Q3613199
+"AVS Futebol SAD": Q120775987
 "AVV RAP": Q914527
 "AVV Swift": Q2621671
 "AZ '67": Q191264
@@ -703,6 +765,7 @@
 "Abraham Nava": Q4669108
 "Abraham Romero": Q41200143
 "Abraham Shatimuene": Q2821855
+"Abrantes F.C.": Q4669421
 "Absalom Iimbondi": Q64843050
 "Abu Bakerr Kamara": Q19956308
 "Abu Dumbuya": Q110320336
@@ -721,7 +784,9 @@
 "Academia de Infantería": null
 "Académica de Coimbra (football)": Q243235
 "Académico F.C.": Q337429
+"Académico de Viseu": Q2410944
 "Académico de Viseu F.C.": Q2410944
+"Académico de Viseu FC": Q2410944
 "Accrington F.C.": Q580259
 "Accrington Stanley F.C.": Q48843
 "Accrington Stanley F.C. (1891)": Q3290087
@@ -1279,6 +1344,7 @@
 "Alcides Silveira": Q2067463
 "Alcides Sosa": Q17620300
 "Alcindo": Q2629254
+"Alcochetense": Q10291731
 "Alcoyano": Q837238
 "Aldair": Q297721
 "Aldair Baldé": Q4713419
@@ -1619,6 +1685,7 @@
 "Algemesí CF": null
 "Algeria national football team": Q181903
 "Alhaji Kamara": Q4724420
+"Alhandra S.C.": null
 "Alhassan Yusuf": Q63301912
 "Alhassane Bangoura": Q2408067
 "Alhassane Issoufou": Q2700820
@@ -1692,7 +1759,11 @@
 "Ali Thani Jumaa": Q2426464
 "Ali Yousif": Q96654340
 "Ali Zitouni": Q918983
+"Aliados FC de Lordelo": null
+"Aliados Lordelo F.C.": Q4725548
+"Aliados de Lordelo": null
 "Alianza Lima": Q572957
+"Aliança F.C. de Gandra": null
 "Alicante CF": Q527487
 "Alicio Solalinde": Q4427561
 "Alidu Seidu": Q102426988
@@ -1750,8 +1821,10 @@
 "Ally McCoist": Q317417
 "Ally Mtoni": Q65030918
 "Alma Juventus Fano 1906": Q1052316
+"Almada A.C.": Q4733635
 "Almamy Schuman Bah": Q3475563
 "Almamy Sogoba": Q2839079
+"Almancilense": Q10372793
 "Almere City FC": Q653119
 "Almike N'Diaye": Q107120965
 "Almir (footballer, born 1969)": Q217974
@@ -1838,6 +1911,9 @@
 "Amara Traoré": Q2603207
 "Amaral (footballer, born 1954)": Q2563823
 "Amaral (footballer, born 1973)": Q1342612
+"Amarante F.C.": Q2841205
+"Amarante FC": Q2841205
+"Amarante Futebol Clube": Q2841205
 "Amari'i Bell": Q16203642
 "Amarildo Tavares da Silveira": Q454934
 "Amaro da Silveira": Q9149396
@@ -1900,6 +1976,7 @@
 "Ammar Taifour": Q109880403
 "Amor Jebali": Q954197
 "Amora F.C.": Q2843873
+"Amora FC": Q2843873
 "Amosa Gbadamosi": Q17340601
 "Amour Patrick Tignyemb": Q1765929
 "Ampelea Isola": Q1981142
@@ -1926,6 +2003,9 @@
 "An Yong-Hak": Q312943
 "An Yong-hak": Q312943
 "Anad Abid": Q3617882
+"Anadia F.C.": Q2845081
+"Anadia FC": Q2845081
+"Anadia Futebol Clube": Q2845081
 "Ananias Gebhardt": Q58413447
 "Anas Badawi": Q135971385
 "Anas Seidu": Q139659350
@@ -2419,6 +2499,7 @@
 "Antônio Wilson Vieira Honório": Q612073
 "Anzor Kavazashvili": Q974382
 "Anzor Mekvabishvili": Q112228977
+"Ançã F.C.": null
 "Aníbal Alzate": Q3620530
 "Aníbal Ciocca": Q2857936
 "Aníbal Godoy": Q2759958
@@ -2580,6 +2661,7 @@
 "Arras Football Association": Q699286
 "Arrigo Sacchi": Q294259
 "Arroyo CP": Q2654963
+"Arsenal Bessa": null
 "Arsenal F.C.": Q9617
 "Arsenal de Sarandí": Q476836
 "Arsenio Erico": Q470395
@@ -2655,6 +2737,7 @@
 "Arístides Masi": Q3624715
 "Arístides Rojas": Q1772414
 "Arístides del Puerto": Q107542807
+"Arões S.C.": Q22583630
 "Asa Hartford": Q2571967
 "Asamoah Gyan": Q222746
 "Asavela Mbekile": Q15637579
@@ -2701,7 +2784,21 @@
 "Associação Académica de Coimbra - OAF": Q243235
 "Associação Académica de Coimbra - Organismo Autónomo de Futebol": Q243235
 "Associação Académica de Coimbra – O.A.F.": Q243235
+"Associação Académica de Coimbra – Organismo Autónomo de Futebol": Q243235
+"Associação Beneditense de Cultura e Desporto": Q2868230
+"Associação Cultural e Recreativa Alvorense 1º Dezembro": Q4810226
+"Associação Desportiva Camacha": null
+"Associação Desportiva Limianos": Q290854
+"Associação Desportiva Sanjoanense": Q2868240
+"Associação Desportiva de Castro Daire": null
+"Associação Desportiva de Fafe": Q290860
+"Associação Desportiva de Marco de Canaveses 09": Q25419602
+"Associação Futebol Clube de Santa Marta de Penaguião": null
+"Associação Lusitano de Évora": null
 "Associação Naval 1º de Maio": Q846008
+"Associação Recreativa São Martinho": null
+"Associação Recreativa de São Martinho": null
+"Assosiação Desportiva Castro Daire": null
 "Aster Vranckx": Q65794770
 "Asteras Tripolis F.C.": Q757320
 "Asti Calcio F.C.": Q3625740
@@ -2751,8 +2848,12 @@
 "Atlético Baleares": Q855199
 "Atlético Bilbao": Q8687
 "Atlético Bucaramanga": Q757418
+"Atlético CP": Q757422
 "Atlético Club Mineros de Guayana": Q289407
+"Atlético Clube Marinhense": Q289367
+"Atlético Clube da Malveira": Q16495104
 "Atlético Clube de Portugal": Q757422
+"Atlético Clube de Vila Meã": Q2869504
 "Atlético Granadilla": Q4816973
 "Atlético Grau": Q3288724
 "Atlético Junior": Q332524
@@ -2765,12 +2866,17 @@
 "Atlético Monzón": Q1769458
 "Atlético Nacional": Q332605
 "Atlético Porcuna CF": Q92468043
+"Atlético S.C.": Q757464
 "Atlético Saguntino": Q1966527
 "Atlético Sanluqueño CF": Q1956993
+"Atlético Sport Aviação": Q1492330
+"Atlético Sport Clube": Q757464
 "Atlético Tetuán": Q757467
 "Atlético Tomelloso": Q9088182
 "Atlético de Bilbao": Q8687
 "Atlético de Madrid": Q8701
+"Atlético do Cacém": null
+"Atlético dos Arcos - Associação Desportiva": null
 "Atromitos F.C.": Q757754
 "Atsuhiro Miura": Q530844
 "Atsuki Ito": Q105258332
@@ -2927,6 +3033,7 @@
 "Azzedine Rahim": Q2875295
 "Aïssa Laïdouni": Q26838702
 "Aïssa Mandi": Q2876432
+"B-SAD": Q59212899
 "B36 Tórshavn": Q330978
 "B68 Toftir": Q516425
 "BFC Dynamo": Q159930
@@ -3142,6 +3249,7 @@
 "Behrang Safari": Q329348
 "Behtash Fariba": Q2639014
 "Beighton Miners Welfare": Q16836649
+"Beira-Mar de Monte Gordo": Q109258835
 "Beitar Jerusalem F.C.": Q223727
 "Bekhitemba Ndlovu": Q9168412
 "Bekhruz Karimov": Q131470768
@@ -3149,6 +3257,8 @@
 "Bekithemba Ndlovu": Q9168412
 "Bekuretsion Gebre-Hiwot": null
 "Bela Palfi": Q2532038
+"Belenenses": Q216510
+"Belenenses SAD": Q59212899
 "Belgium national football team": Q166776
 "Belhassen Aloui": Q16020966
 "Belper Town F.C.": Q18467
@@ -3175,6 +3285,7 @@
 "Ben Waine": Q62629839
 "Ben White (footballer)": Q27839155
 "Ben Wijnstekers": Q817883
+"Benavilense": null
 "Bendegúz Bolla": Q69760022
 "Benedict Akwuegbu": Q144684
 "Benedict Chepeshi": Q109621824
@@ -3183,8 +3294,11 @@
 "Benedicto (footballer)": Q685301
 "Benedicto Godoy Véizaga": Q2482190
 "Benedikt Höwedes": Q152897
+"Beneditense": Q2868230
+"Beneditense CD": Q2868230
 "Benedito Aparecido dos Santos": Q9168706
 "Benevento Calcio": Q652516
+"Benfica e Castelo Branco": Q7579302
 "Bengali-Fodé Koita": Q2467934
 "Bengally Sylla": Q4887702
 "Bengt Berndtsson": Q817210
@@ -3318,6 +3432,8 @@
 "Bertus Caldenhove": Q828683
 "Bertus de Harder": Q828691
 "Bertuğ Yıldırım": Q108304158
+"Berço S.C.": Q98349026
+"Berço Sport Clube": Q98349026
 "Besançon F.C.": null
 "Besançon FC": Q28406265
 "Besançon Football": Q28406265
@@ -3343,6 +3459,7 @@
 "Bianco Spartaco Gambini": Q4132995
 "Bibiano Zapirain": Q2308777
 "Bideford F.C.": Q4904095
+"Bidoeirense": null
 "Biggleswade Town F.C.": Q4906935
 "Bigode": Q859743
 "Bijou Kisombe Mundaba": Q1952671
@@ -3455,6 +3572,8 @@
 "Bo Larsson": Q887423
 "Boavista F.C.": Q219703
 "Boavista Futebol Clube": Q219703
+"Boavista Ribeirinha": null
+"Boavista de São Mateus": null
 "Bob Bradley": Q442325
 "Bob Gansler": Q713161
 "Bob Glendenning": Q887951
@@ -3756,6 +3875,8 @@
 "Bristol Rovers": Q48925
 "Bristol Rovers F.C.": Q48925
 "Brito (footballer, born 1939)": Q705942
+"Brito S.C.": Q19608063
+"Brito Sport Clube": Q19608063
 "Britt Assombalonga": Q4971532
 "Britto (footballer)": Q1935010
 "Bromley F.C.": Q1584552
@@ -3890,55 +4011,141 @@
 "Bănel Nicoliță": Q455328
 "Břetislav Dolejší": Q2453945
 "C'Chartres Football": Q3076568
+"C. Caçadores das Taipas": Q18471280
 "C.A. Cerro": Q719344
+"C.A. Macedo de Cavaleiros": Q2980324
+"C.A. Mirandense": Q106543356
 "C.A. Nacional Potosí": Q676897
 "C.A. Peñarol": Q16320
+"C.A. Pêro Pinheiro": Q9779407
+"C.A. Riachense": null
+"C.A. Valdevez": Q8459483
+"C.C. Taipas": Q18471280
+"C.C.D. Minas Argozelo": null
+"C.C.D. Minas de Argozelo": Q23763797
+"C.C.D. Santa Eulália": null
+"C.C.D.R. Vila Cortez": null
+"C.C.D.R. Vila Cortês do Mondego": null
+"C.C.R. Alqueidão da Serra": null
+"C.D Cinfães": null
+"C.D. 1º de Maio": null
+"C.D. Alcains": Q56316667
+"C.D. Almodôvar": null
+"C.D. Amiense": null
+"C.D. Arrifanense": Q5006022
 "C.D. Aves": Q1023163
+"C.D. Beja": Q5006037
+"C.D. Candal": Q9780437
+"C.D. Carapinheirense": Q106325419
+"C.D. Cerveira": Q5010058
+"C.D. Cinfães": Q17507162
+"C.D. Cova da Piedade": Q17524289
 "C.D. ESPOLI": Q1023182
 "C.D. El Nacional": Q249633
 "C.D. Endesa As Pontes": Q1968955
+"C.D. Estarreja": Q9780295
 "C.D. Feirense": Q671042
+"C.D. Fátima": Q176099
+"C.D. Gouveia": null
 "C.D. Guadalajara": Q503321
 "C.D. Guadalajara (Spain)": Q11955
 "C.D. Jorge Wilstermann": Q127921
+"C.D. Lousanense": Q109284451
+"C.D. Mafra": Q618990
+"C.D. Maxaquene": Q1023202
 "C.D. Montijo": Q2980349
 "C.D. Nacional": Q216459
+"C.D. Olivais e Moscavide": Q925147
+"C.D. Operário": Q2980351
+"C.D. Paços de Brandão": Q5006063
+"C.D. Pinhalnovense": Q2980334
+"C.D. Portalegrense": Q141831048
+"C.D. Portalegrense 1925": null
+"C.D. Portosantense": Q3393247
+"C.D. Praia de Milfontes": null
+"C.D. Rabo Peixe": null
+"C.D. Rabo de Peixe": Q5010128
+"C.D. Ribeira Brava": Q2487919
+"C.D. Ribeira Brava (Madeira)": null
 "C.D. San Antonio Bulo Bulo": Q123925120
 "C.D. Santa Clara": Q740637
+"C.D. Santo António": null
 "C.D. Tondela": Q1023227
+"C.D. Torres Novas": null
 "C.D. Trofense": Q1023233
 "C.D. Universidad Católica del Ecuador": Q2308911
+"C.D. União Micaelense": Q5014743
+"C.D.C. Carção": null
+"C.D.C. Montalegre": Q18483763
+"C.D.R. Moimenta da Beira": null
+"C.D.R. Quarteirense": Q5010002
+"C.D.R.C. Vila Velha de Ródão": null
+"C.F. Benfica": Q5010930
+"C.F. Canelas 2010": Q18480063
+"C.F. Caniçal": Q1023528
+"C.F. Esperança": null
+"C.F. Esperança de Lagos": Q5136511
 "C.F. Estrela da Amadora": Q838134
 "C.F. Estrela da Amadora (1932)": Q108457563
+"C.F. Fão": Q5010932
 "C.F. Lorca Deportiva (1969)": Q661383
 "C.F. Monterrey": Q768253
+"C.F. Oliveira do Douro": Q109409436
+"C.F. Os Armacenenses": Q5136512
 "C.F. Os Belenenses": Q216510
+"C.F. Os Gavionenses": null
+"C.F. Os Marialvas": Q108887878
 "C.F. Os Unidos": Q1023552
 "C.F. Pachuca": Q736937
+"C.F. Santa Iria": Q9782693
+"C.F. Serzedo": null
 "C.F. Universidad de Chile": Q737753
 "C.F. União": Q1762119
+"C.F. União da Madeira": Q1762119
 "C.F. União de Coimbra": Q1601698
+"C.F. União de Lamas": Q844323
+"C.F. Vasco Gama": null
+"C.F. Vasco da Gama": null
+"C.F. Vasco da Gama Vidigueira": Q11680774
+"C.F. Vasco da Gama de Vila Franca do Campo": null
+"C.O. Montijo": Q2980349
+"C.R. Ferreira das Aves": null
+"C.R. Ferreira de Aves": null
+"C.R.P.P. Barrosas": null
 "C.S. Emelec": Q249612
+"C.S. Juventude Gaula": null
 "C.S. Marítimo": Q216503
+"C.S.D. Câmara de Lobos": Q18484063
+"C.S.D. de Câmara de Lobos": null
+"C.U. Culatrense": null
+"C.U. Idanhense": Q106543363
+"C.U. Micaelense": Q5014743
 "CA Antoniano": Q5008936
 "CA Artajonés": Q16300503
 "CA Bastia": Q670795
 "CA Bembibre": Q5008938
 "CA Ceuta": Q5773365
 "CA Cirbonero": Q5008939
+"CA Macedo de Cavaleiros": Q2980324
 "CA Marbella": Q613222
+"CA Mirandense": Q106543356
 "CA Montreuil": null
 "CA Osasuna": Q10286
 "CA Osasuna B": Q2657829
 "CA Paris-Charenton": Q1022931
+"CA Pero Pinheiro": Q9779407
 "CA Pontarlier": Q2980061
+"CA Pêro Pinheiro": Q9779407
 "CA Rilhac-Rancon": null
 "CA Spora Luxembourg": Q2329903
 "CB Ramón y Cajal": Q107395005
 "CCD Cerceda": Q2044610
+"CCD O Desportivo de Ronfe": null
+"CCD Santa Eulália": null
 "CD Abarán": Q55590579
 "CD Acero": Q5010029
 "CD Alavés": Q223620
+"CD Alcains": Q56316667
 "CD Alcalá": Q922618
 "CD Alcoyano": Q837238
 "CD Alfaro": Q2979851
@@ -3963,9 +4170,12 @@
 "CD Béjar Industrial": Q60785810
 "CD Calahorra": Q1834397
 "CD Calvià": null
+"CD Carapinheirense": Q106325419
 "CD Castellón": Q743557
+"CD Cerveira": Q5010058
 "CD Ciempozuelos": Q2191759
 "CD Cieza": Q5010063
+"CD Cinfães": Q17507162
 "CD Colonia Moscardó": Q643014
 "CD Comarca de Níjar": Q5010067
 "CD Comillas": Q134722377
@@ -3973,6 +4183,7 @@
 "CD Constancia": Q269156
 "CD Corralejo": Q44909401
 "CD Corralejo (1975)": Q5010070
+"CD Cova da Piedade": Q17524289
 "CD Don Benito": Q5010076
 "CD Dénia": Q1023177
 "CD Díter Zafra": Q2979871
@@ -3982,12 +4193,15 @@
 "CD Eldense": Q600232
 "CD Ensidesa": Q756934
 "CD España Industrial": Q856083
+"CD Estarreja": Q9780295
 "CD Estepona": Q104869555
 "CD Estradense": Q2416689
 "CD Europa": Q856024
 "CD Extremeño": null
+"CD Feirense": Q671042
 "CD Ferriolense": Q5010078
 "CD Fuengirola": Q5010081
+"CD Fátima": Q176099
 "CD Getxo": Q1648756
 "CD Guadalajara": Q503321
 "CD Guadalajara (Spain)": Q11955
@@ -4012,6 +4226,7 @@
 "CD Logroñés": Q657865
 "CD Los Boliches": Q55639390
 "CD Lugo": Q11984
+"CD Mafra": Q618990
 "CD Mairena": Q2878363
 "CD Malgrat": null
 "CD Manacor": Q2638194
@@ -4030,6 +4245,7 @@
 "CD Málaga": Q124518
 "CD Mármol Macael": Q24185282
 "CD Móstoles": Q731425
+"CD Nacional": Q216459
 "CD Nacional de Madrid": Q765400
 "CD Naval": Q5773951
 "CD Numancia": Q12158
@@ -4038,6 +4254,7 @@
 "CD Olimpic Xàtiva": Q2629592
 "CD Olímpic de Xàtiva": Q2629592
 "CD Olímpico": Q2629592
+"CD Operário": Q2980351
 "CD Orense": Q856137
 "CD Ourense": Q856137
 "CD Palencia": Q17461005
@@ -4046,6 +4263,7 @@
 "CD Pegaso": Q5519517
 "CD Peña Azagresa": Q5010114
 "CD Peña Sport": Q537097
+"CD Pinhalnovense": Q2980334
 "CD Plasencia": Q3330941
 "CD Pontejos": Q5010120
 "CD Pontellas": Q20541571
@@ -4053,6 +4271,8 @@
 "CD Puerta Bonita": Q2166279
 "CD Puertollano": Q856148
 "CD Quintanar del Rey": Q5010126
+"CD Rabo de Peixe": Q5010128
+"CD Ribeira Brava": Q2487919
 "CD Roldán": Q110723032
 "CD Ronda": Q5010130
 "CD Roquetas": Q2213874
@@ -4065,6 +4285,8 @@
 "CD San Fernando de Henares": Q16849304
 "CD San Roque": Q5010133
 "CD San Roque de Lepe": Q1023220
+"CD Santa Clara": Q740637
+"CD Santo António Nordestinho": Q5010135
 "CD Santurtzi": Q519501
 "CD Sariñena": Q3572544
 "CD Segarra": null
@@ -4072,9 +4294,12 @@
 "CD Tenerife": Q216661
 "CD Teruel": Q2128712
 "CD Toledo": Q856179
+"CD Tondela": Q1023227
+"CD Torres Novas": null
 "CD Torrevieja": Q2601806
 "CD Tortosa": Q2580710
 "CD Touring": Q8347088
+"CD Trofense": Q1023233
 "CD Tropezón": Q2518580
 "CD Tudelano": Q633564
 "CD Tuilla": Q1995433
@@ -4087,8 +4312,11 @@
 "CD Villanueva": Q583697
 "CD Villena": Q19973569
 "CDA Navalcarnero": Q840620
+"CDC Montalegre": Q18483763
 "CDC Moscardó": Q643014
 "CDFN Palencia": null
+"CDR Penelense": Q106543357
+"CDR Quarteirense": Q5010002
 "CE Andratx": Q5010391
 "CE Constància": Q269156
 "CE Espanya": Q96149051
@@ -4101,14 +4329,20 @@
 "CE Sabadell": Q12260
 "CE Sabadell CF": Q12260
 "CE Sabadell FC": Q12260
+"CF Andorinha": Q3434146
 "CF Atlético Ciudad": Q3487562
 "CF Badalona": Q856280
 "CF Balaguer": Q2578091
 "CF Barcelona": Q7156
+"CF Benfica": Q5010930
 "CF Calella": Q11914287
+"CF Canelas 2010": Q18480063
+"CF Esperança de Lagos": Q5136511
+"CF Estrela Amadora": Q838134
 "CF Extremadura": Q732742
 "CF Figueruelas": Q5010934
 "CF Fuenlabrada": Q108708
+"CF Fão": Q5010932
 "CF Gandía": Q2633360
 "CF Gavà": Q2506877
 "CF Gimnástico Alcázar": Q5010936
@@ -4128,7 +4362,9 @@
 "CF Talavera de la Reina": Q2743097
 "CF Trival Valderas": Q5010948
 "CF Trujillo": Q5010949
+"CF União de Lamas": Q844323
 "CF Valdepeñas": Q60786132
+"CF Vasco da Gama": null
 "CF Villanovense": Q652255
 "CFJ Mollerussa": Q771725
 "CFR Cluj": Q205998
@@ -4153,7 +4389,9 @@
 "CP Sanvicenteño": Q5013786
 "CP Villarrobledo": Q847206
 "CPBB Rennes": null
+"CR O Grandolense": null
 "CR Vasco da Gama": Q5014111
+"CRC Souropires": null
 "CS Avion": Q2979982
 "CS Blénod": Q2932023
 "CS Brétigny Foot": null
@@ -4166,8 +4404,10 @@
 "CS Louhans-Cuiseaux": Q747693
 "CS Mainvilliers": null
 "CS Mars Bischheim": null
+"CS Marítimo": Q216503
 "CS Meaux": Q2932033
 "CS Minaur Baia Mare (football)": Q135627364
+"CS Mindelense": Q2417530
 "CS Moulien": Q2932043
 "CS Neuhof Strasbourg": null
 "CS Neuville": null
@@ -4183,6 +4423,7 @@
 "CSC 03 Kassel": null
 "CSC Cayenne": Q661661
 "CSC de Cayenne": Q661661
+"CSD Câmara de Lobos": Q18484063
 "CSF Brétigny": null
 "CSF Feytiat": null
 "CSKA Sofia": Q136433
@@ -4194,8 +4435,10 @@
 "CSO Amnéville": Q1024402
 "CSV Apeldoorn": Q2140396
 "CSV BOL": Q2291832
+"CU Micaelense": Q5014743
 "CUF Barreiro": Q808788
 "CVV de Jodan Boys": Q5014802
+"Cabeceirense": Q16495099
 "Cabeção (footballer)": Q2712984
 "Cacau": Q57148
 "Cachela Boane": Q106772726
@@ -4217,6 +4460,7 @@
 "Calcio Portogruaro Summaga": Q913041
 "Calcio Portogruaro-Summaga": Q913041
 "Caldas S.C.": Q2933726
+"Caldas Sport Clube": Q2933726
 "Caleb Ekuban": Q16236115
 "Caleb Yirenkyi": Q130337999
 "Calixte Zagre": Q106521751
@@ -4258,6 +4502,7 @@
 "Can Uzun": Q118799181
 "Canalli (footballer)": Q2538606
 "Canary Islands": Q5813
+"Canedo F.C.": Q5032244
 "Caner Erkin": Q946447
 "Canet Roussillon FC": Q674263
 "Canisius Bizimana": Q9184425
@@ -4265,6 +4510,8 @@
 "Canterbury City F.C.": Q5033634
 "Canvey Island F.C.": Q2029340
 "Cape Verde national football team": Q330039
+"Capelense S.C.": Q5035252
+"Capelense SC": Q5035252
 "Captain Bashir": Q110836821
 "Capucho (footballer)": Q1337793
 "Caracas F.C.": Q1130244
@@ -4546,6 +4793,7 @@
 "Cartagonova CF": Q611653
 "Carvalho Leite": Q261000
 "Casa Pia A.C.": Q1046440
+"Casa Pia AC": Q1046440
 "Casale F.B.C.": Q16334
 "Casemiro": Q616664
 "Casemiro do Amaral": Q3661682
@@ -4575,6 +4823,7 @@
 "Cavese 1919": Q1520422
 "Cayetano Ré": Q598115
 "Cayetano Saporiti": Q2634987
+"Caçadores das Taipas": Q18471280
 "Cebio Soukou": Q22342788
 "Cecil Jones Attuquayefio": Q5056166
 "Cecilio Domínguez": Q5056492
@@ -4609,6 +4858,8 @@
 "Cenk Tosun": Q377432
 "Central Córdoba de Santiago del Estero": Q5060684
 "Centro Deportivo Olmedo": Q276341
+"Centro Desportivo de Fátima": Q176099
+"Centro Desportivo e Cultural de Montalegre": Q18483763
 "Cephas Chimedza": Q2390070
 "Cercle Brugge KSV": Q364698
 "Cergy Pontoise FC": Q109507656
@@ -4692,6 +4943,7 @@
 "Charlton Athletic F.C.": Q19462
 "Charly Moussono": Q5086378
 "Charly Musonda (footballer, born 1969)": Q2264132
+"Charneca Caparica F.C.": null
 "Chasetown F.C.": Q18470
 "Chassieu Decines FC": null
 "Chassieu Décines FC": null
@@ -5102,7 +5354,9 @@
 "Club Santa Fe": Q1424072
 "Club Santiago": Q125101918
 "Club Siero": Q2782837
+"Club Sintra Football": null
 "Club Sport Emelec": Q249612
+"Club Sport Marítimo": Q216503
 "Club Sportif et Culturel de Cayenne": Q661661
 "Club Sportivo Luqueño": Q602515
 "Club Toluca": Q670186
@@ -5112,9 +5366,31 @@
 "Club de Futbol Calella": null
 "Club de Gimnasia y Esgrima La Plata": Q18640
 "Clube Atlético Mineiro": Q270995
+"Clube Atlético Pêro Pinheiro": Q9779407
+"Clube Atlético de Macedo de Cavaleiros": Q2980324
+"Clube Atlético dos Arcos - Associação Desportiva": null
+"Clube Caçadores das Taipas": Q18471280
+"Clube Desportivo Alcains": Q56316667
+"Clube Desportivo Pinhalnovense": Q2980334
+"Clube Desportivo Portosantense": Q113588205
+"Clube Desportivo Rabo de Peixe": Q5010128
+"Clube Desportivo Trofense": Q1023233
+"Clube Desportivo de Gouveia": null
+"Clube Desportivo dos Olivais e Moscavide": Q925147
+"Clube Ferroviário de Maputo": Q1408057
 "Clube Náutico Capibaribe": Q73971
+"Clube Olímpico do Montijo": Q9781481
 "Clube Oriental de Lisboa": Q2749186
+"Clube Recreativo de Ferreira de Aves": null
+"Clube União Idanhense": Q106543363
+"Clube União Micaelense": Q5014743
+"Clube de Condeixa A.C.D.": Q98348094
+"Clube de Condeixa Associação Cultural e Desportiva": Q98348094
+"Clube de Futebol \"Os Belenenses\"": Q216510
+"Clube de Futebol Esperança de Lagos": Q5136511
 "Clube de Futebol Os Belenenses": Q216510
+"Clube de Futebol União de Coimbra": Q1601698
+"Clube de Futebol de Oliveira do Douro": Q109409436
 "Clube de Regatas Flamengo": Q17479
 "Clube de Regatas do Flamengo": Q17479
 "Clydesdale F.C.": Q737876
@@ -5217,6 +5493,7 @@
 "Cornell Glen": Q1134058
 "Coronel Bolognesi": Q578721
 "Corry Evans": Q853594
+"Coruchense": null
 "Coruxo FC": Q1100891
 "Cosenza Calcio": Q1136016
 "Cosenza Calcio 1914": Q5775768
@@ -6076,6 +6353,7 @@
 "Deshorn Brown": Q10554003
 "Desiderio Medina": Q107358475
 "Desmond Armstrong": Q1200809
+"Desportivo de Monção": null
 "Desta Yohannes": Q110251229
 "Dever Orgill": Q3706272
 "Deveron Fonville": Q116215237
@@ -6435,6 +6713,7 @@
 "Dragoslav Šekularac": Q470366
 "Dragoș Grigore": Q961203
 "Dragutin Najdanović": Q534612
+"Dragões Sandinenses": Q10373875
 "Drake Callender": Q86315871
 "Dramane Coulibaly": Q3038925
 "Dramane Nikièma": Q73676679
@@ -6473,6 +6752,7 @@
 "Dulwich F.C.": Q111972956
 "Dulwich Hamlet": Q5313546
 "Dulwich Hamlet F.C.": Q5313546
+"Dumiense F.C.": null
 "Dumisa Ngobe": Q2062755
 "Dumisani Mpofu": Q9212921
 "Dumitru Moraru": Q1265048
@@ -6997,6 +7277,8 @@
 "Elyas Bouzaiene": Q113272697
 "Elye Wahi": Q104215027
 "Elzo Coelho": Q533007
+"Eléctrico F.C.": Q5368649
+"Eléctrico FC": Q5368649
 "Elías Figueroa": Q310981
 "Elías Hernández": Q539660
 "Elías Montiel": Q123494607
@@ -7285,6 +7567,7 @@
 "Ermedin Demirović": Q47067481
 "Ermen Benítez": Q3731962
 "Ermes Muccinelli": Q1355925
+"Ermesinde S.C.": Q108402630
 "Ermin Bičakčić": Q75993
 "Ermin Mahmić": Q123139564
 "Ermin Šiljak": Q928486
@@ -7401,6 +7684,9 @@
 "Esteban Valencia (footballer, born 1972)": Q3733394
 "Eston Mulenga": Q5401421
 "Estrela (footballer)": Q17612542
+"Estrela da Calheta F.C.": Q5401789
+"Estrela da Calheta Futebol Clube": Q5401789
+"Estrela de Vendas Novas": Q9169200
 "Estudiantes Tecos": Q1023185
 "Estudiantes de La Plata": Q214940
 "Estêvão Willian": Q115332579
@@ -7515,36 +7801,58 @@
 "Ezzaki Badou": Q264657
 "Eñaut Zubikarai": Q2468719
 "F.B.C. Unione Venezia": Q501245
+"F.C. Alpendorada": Q1133498
 "F.C. Alverca": Q1386850
 "F.C. AlzanoCene 1909": Q1153687
+"F.C. Amares": Q5424814
 "F.C. Arouca": Q1386869
 "F.C. Atlas": Q1023532
 "F.C. Bari 1908": Q6641
 "F.C. Barreirense": Q1386912
+"F.C. Bom Sucesso": null
 "F.C. Casertana": Q1886341
+"F.C. Castrense": Q10286698
 "F.C. Catanzaro": Q501372
+"F.C. Cesarense": Q1386979
 "F.C. Copenhagen": Q188430
+"F.C. Crato": null
 "F.C. Crotone": Q6690
 "F.C. Esperia Viareggio": Q1380971
 "F.C. Famalicão": Q1387105
 "F.C. Felgueiras": Q1387110
+"F.C. Felgueiras 1932": Q17505449
+"F.C. Ferreiras": Q10286713
+"F.C. Flamengos": null
 "F.C. Forlì": Q3077308
+"F.C. Foz": null
 "F.C. Francavilla": Q5423691
 "F.C. Grosseto S.S.D.": Q6721
 "F.C. Hansa Rostock": Q142005
 "F.C. Hansa Rostock II": Q142005
+"F.C. Infesta": Q429345
 "F.C. Internazionale Milano": Q631
 "F.C. Juventus": Q1422
+"F.C. Lixa": Q3091243
 "F.C. Lumezzane V.G.Z. A.S.D.": Q63994855
+"F.C. Madalena": null
+"F.C. Maia": Q1387336
+"F.C. Marco": Q1387353
+"F.C. Marinhas": Q5425053
 "F.C. Matera": Q1082290
+"F.C. Mosteirense": null
+"F.C. Oliveira do Hospital": Q3091245
+"F.C. Pampilhosa": Q1387443
 "F.C. Pavia": Q289521
 "F.C. Paços de Ferreira": Q371136
+"F.C. Pedras Rubras": Q5423706
+"F.C. Pedroso": null
 "F.C. Penafiel": Q1387471
 "F.C. Ponsacco 1920 S.S.D.": Q2650690
 "F.C. Porto": Q128446
 "F.C. Pro Vercelli 1892": Q8455
 "F.C. Rieti": Q2246447
 "F.C. Savoia 1908": Q2158769
+"F.C. Serpa": Q10286716
 "F.C. Südtirol": Q1387710
 "F.C. Südtirol-Alto Adige": Q1387710
 "F.C. Tirsense": Q2955908
@@ -7554,7 +7862,11 @@
 "F.C. United of Manchester": Q18274
 "F.C. Universitario de Vinto": Q110123008
 "F.C. Vado": Q949799
+"F.C. Vale Formoso": Q60775725
+"F.C. Vilarinho": null
+"F.C. Vinhais": null
 "F.C. Vizela": Q1387855
+"F.C. da Madalena": Q3091238
 "F.C.D. Altovicentino": Q17509881
 "F.K. Bodø/Glimt": Q478167
 "F.S. Sestrese Calcio 1919": Q1088962
@@ -7574,6 +7886,8 @@
 "FC Admira Wacker Mödling": Q698702
 "FC Ailly-sur-Somme Samara": null
 "FC Akhmat Grozny": Q240444
+"FC Alverca": Q1386850
+"FC Amares": Q5424814
 "FC Amsterdam": Q386241
 "FC Andorra": Q1386854
 "FC Anker Wismar": Q202615
@@ -7586,6 +7900,7 @@
 "FC Argeş Piteşti": Q841245
 "FC Argeș Pitești": Q841245
 "FC Aris Bonnevoie": Q663266
+"FC Arouca": Q1386869
 "FC Arsenal Kyiv": Q44295
 "FC Ascó": Q2033195
 "FC Astana": Q779698
@@ -7615,6 +7930,7 @@
 "FC Besançon": null
 "FC Bischheim Soleil": null
 "FC Blauw-Wit Amsterdam": Q629344
+"FC Boavista": Q219703
 "FC Borgo": Q48755796
 "FC Bourg-Perronas": Q74030
 "FC Bourg-Péronnas": Q74030
@@ -7628,6 +7944,8 @@
 "FC Carl Zeiss Jena": Q155186
 "FC Carl Zeiss Jena II": Q155186
 "FC Cartagena": Q611653
+"FC Castrense": Q10286698
+"FC Cesarense": Q1386979
 "FC Chabab": Q4320662
 "FC Challans": null
 "FC Chalon": Q3076561
@@ -7675,6 +7993,10 @@
 "FC Espaly": Q118566433
 "FC Espanya de Barcelona": Q636457
 "FC Etar (Veliko Tarnovo)": Q3655311
+"FC Famalicão": Q1387105
+"FC Felgueiras": Q1387110
+"FC Felgueiras 1932": Q17505449
+"FC Flamengos": null
 "FC Flers": Q3076666
 "FC Fleury 91 (men)": Q18214766
 "FC Foix": null
@@ -7698,6 +8020,7 @@
 "FC Hradec Králové": Q581423
 "FC Hénin-Beaumont": null
 "FC Ilves": Q2608062
+"FC Infesta": Q429345
 "FC Ingolstadt 04": Q170117
 "FC Ismaning": Q831887
 "FC Issy-les-Moulineaux": null
@@ -7750,6 +8073,7 @@
 "FC Mantes": Q3076604
 "FC Mantois 78": Q3076604
 "FC Marek Dupnitsa": Q1520817
+"FC Marinhas": Q5425053
 "FC Marmande 47": Q3076521
 "FC Marquette": null
 "FC Martigues": Q1132418
@@ -7777,12 +8101,16 @@
 "FC Nöttingen": Q464066
 "FC Oberneuland": Q782387
 "FC Oleksandriya": Q128390
+"FC Oliveira do Hospital": Q3091245
 "FC Olympia Bocholt": null
 "FC Omniworld": Q653119
 "FC Oss": Q1149034
 "FC Pacy-Menilles": null
 "FC Palafrugell": Q139449
 "FC Pamiers": null
+"FC Pampilhosa": Q1387443
+"FC Pedras Rubras": Q5423706
+"FC Penafiel": Q1387471
 "FC Petit-Bard Montpellier": null
 "FC Petrolul Ploiești": Q1322550
 "FC Petržalka": Q39877
@@ -7830,6 +8158,7 @@
 "FC Schüttorf 09": null
 "FC Seclin": null
 "FC Sens": Q3076588
+"FC Serpa": Q10286716
 "FC Shakhtar Donetsk": Q172969
 "FC Shakhter Karagandy": Q740666
 "FC Sheriff Tiraspol": Q210768
@@ -7865,6 +8194,7 @@
 "FC Thun": Q464775
 "FC Tiraspol": Q775469
 "FC Tirol Innsbruck": Q2387559
+"FC Tirsense": Q2955908
 "FC Torpedo Kutaisi": Q38781
 "FC Torpedo Moscow": Q324338
 "FC Tours": Q822021
@@ -7892,6 +8222,7 @@
 "FC Villefranche Beaujolais": Q3076548
 "FC Villenave": null
 "FC Villepinte": null
+"FC Vizela": Q1387855
 "FC Volendam": Q738060
 "FC Vorskla Poltava": Q274762
 "FC Vorwärts Frankfurt": Q286577
@@ -8154,11 +8485,13 @@
 "Fawzi Gamal": Q16196472
 "Fawzi Moussouni": Q5438827
 "Fay Coyle": Q2056646
+"Fayal S.C.": Q10280370
 "Faycal Rherras": Q17428192
 "Faysal Ben Ahmed": Q2429080
 "Fayçal Badji": Q1342558
 "Fayçal Fajr": Q3067712
 "Fayçal Hamdani": Q9258234
+"Fazendense": Q109258830
 "Faïz Selemani": Q21055233
 "Federico Balzaretti": Q294293
 "Federico Bergara": Q3741625
@@ -8384,6 +8717,7 @@
 "Fiston Mayele": Q117287348
 "Fitsum Alemu": Q110305376
 "Fitzroy Simpson": Q1775621
+"Fiães S.C.": Q5456467
 "Flaminio Silva": Q5457304
 "Flaminio Sosa": Q17329055
 "Flamurtari FC": Q60495
@@ -8460,6 +8794,7 @@
 "Ford United F.C.": Q2962908
 "Forest Green Rovers F.C.": Q18512
 "Forest School F.C.": Q21181136
+"Forjães Sport Clube": null
 "Forlì F.C.": Q3077308
 "Formby F.C.": Q5290382
 "Formose Mendy (footballer, born 2001)": Q64433241
@@ -8814,6 +9149,12 @@
 "Furo Iyenemi": Q3156439
 "Fuseini Salifu": Q107580081
 "Futebol Clube Barreirense": Q1386912
+"Futebol Clube Paços de Ferreira": Q371136
+"Futebol Clube Tirsense": Q2955908
+"Futebol Clube da Madalena": Q3091238
+"Futebol Clube de Alverca": Q1386850
+"Futebol Clube de Oliveira do Hospital": Q3091245
+"Futebol Clube de Serpa": null
 "Futebol Clube do Porto": Q128446
 "Fylkir": Q291723
 "Fyllingen Fotball": Q2168942
@@ -8854,14 +9195,87 @@
 "Fútbol Alcobendas Sport": Q2265172
 "G. Van Den Burgh": Q648005
 "G.C. Alcobaça": Q1164584
+"G.C. Figueirense": null
+"G.C.D. Vila Caiz": Q141858417
+"G.D. Alcochetense": Q10291731
+"G.D. Beira-Mar": Q109258835
+"G.D. Bragança": Q3118231
+"G.D. Calvão": null
+"G.D. Cerva": null
 "G.D. Chaves": Q543467
+"G.D. Coruchense": null
 "G.D. Estoril Praia": Q634829
+"G.D. Estoril-Praia": Q634829
 "G.D. Fabril": Q808788
+"G.D. Fontinhas": Q108195431
+"G.D. Gafanha": Q10291758
+"G.D. Gafanha da Nazaré": Q10291758
+"G.D. Joane": Q5513107
+"G.D. Lagoa": Q5512000
+"G.D. Mangualde": Q10291764
+"G.D. Milheiroense": Q5512004
+"G.D. Mirandês": null
+"G.D. Monte do Trigo": null
+"G.D. O Coruchense": null
+"G.D. Oliveira de Frades": null
+"G.D. Pampilhosense": null
+"G.D. Peniche": Q3118230
+"G.D. Prado": null
+"G.D. Resende": Q106468347
+"G.D. Ribeirão": Q3084434
 "G.D. Riopele": Q1485052
+"G.D. Sendim": null
+"G.D. Serzedelo": Q5513109
+"G.D. Sesimbra": Q2474559
+"G.D. Sourense": Q10291750
+"G.D. São Roque": null
+"G.D. São Roque (Açores)": null
+"G.D. Torre de Moncorvo": Q3118228
+"G.D. Tourizense": Q1343596
+"G.D. Trancoso": null
+"G.D. Velense": null
+"G.D. Vilar de Perdizes": null
+"G.D. Vitorino dos Piães": null
+"G.D. Vitória de Sernache": Q10291756
+"G.D. Águias do Moradal": null
+"G.D.C.R.S. Vila de Silgueiros": null
+"G.D.P. Costa de Caparica": Q3118233
+"G.D.R. Canaviais": null
+"G.D.R. Gafetense": Q106468272
+"G.D.R. Monsanto": Q1485009
+"G.D.R.C. Os Sandinenses": Q10291744
+"G.D.U. Ericeirense": Q10291755
+"G.D.U. Torcatense": null
+"G.D.V. Sernache": Q10291756
+"G.R. Amigos da Paz": null
+"G.R. Cruzado Canicense": null
+"G.R. Vigor Mocidade": null
+"G.S. Loures": Q10291934
 "G.S.D. RapalloBogliasco": Q3867402
 "G.S.F. Giovanni Grion Pola": Q961663
+"G.U.S Montemor": null
+"G.U.S. Montemor": null
 "GAIS": Q391789
+"GC Alcobaça": Q1164584
 "GC Lucciana": Q109507628
+"GD Bragança": Q3118231
+"GD Chaves": Q543467
+"GD Estoril Praia": Q634829
+"GD Joane": Q5513107
+"GD Lagoa": null
+"GD Monte do Trigo": null
+"GD Oliveira de Frades": null
+"GD Parada": null
+"GD Peniche": Q3118230
+"GD Resende": Q106468347
+"GD Ribeirão": Q3084434
+"GD Samora Correia": Q18481425
+"GD Serzedelo": Q5513109
+"GD Sesimbra": Q2474559
+"GD Sourense": Q10291750
+"GD Tourizense": Q1343596
+"GD Vitória de Sernache": Q10291756
+"GDR Gafetense": Q106468272
 "GFA Rumilly-Vallières": Q17628438
 "GFC Ajaccio": Q627334
 "GKS Katowice": Q925935
@@ -8869,7 +9283,9 @@
 "GNK Dinamo Zagreb": Q172803
 "GS Consolat": Q3117572
 "GS Consolat Marseille": Q3117572
+"GS Loures": Q10291934
 "GSI Pontivy": Q3095380
+"GUS Montemor": null
 "GV San José": Q111162309
 "GVAV-Rapiditas": Q2300913
 "GVV Unitas": Q2001457
@@ -9340,6 +9756,7 @@
 "Gil Burón": Q18223387
 "Gil Merrick": Q1523838
 "Gil Vicente F.C.": Q926438
+"Gil Vicente FC": Q926438
 "Gila-Michael Tekle Mariam": Q17629057
 "Gilbert Baruti": Q108783459
 "Gilbert Bodart": Q2716019
@@ -9394,6 +9811,7 @@
 "Gino Iorgulescu": Q175499
 "Gino Pariani": Q1376724
 "Gino Pivatelli": Q945747
+"Ginásio C. Figueirense": null
 "Giora Spiegel": Q2408898
 "Giorgi Chakvetadze": Q36641637
 "Giorgi Gocholeishvili": Q115268173
@@ -9517,6 +9935,9 @@
 "Goldenhill Wanderers F.C.": Q112740934
 "Gomes (footballer, born 1956)": Q11696107
 "Gomezgani Chirwa": Q110317081
+"Gondomar S.C.": Q1256652
+"Gondomar SC": Q1256652
+"Gondomar Sport Clube": Q1256652
 "Gonville & Caius A.F.C.": Q5582121
 "Gonzalo Carrasco": Q107137623
 "Gonzalo Castañeda": Q107646194
@@ -9573,6 +9994,7 @@
 "Gottlieb Göller": Q323366
 "Gottlieb Nakuta": Q3111540
 "Grace AS": null
+"Graciosa F.C.": null
 "Grady Diangana": Q56761319
 "Graeme Le Saux": Q360616
 "Graeme Rutjes": Q1282363
@@ -9640,8 +10062,18 @@
 "Grimsby Town": Q18515
 "Grimsby Town F.C.": Q18515
 "Griseldo Cobo": Q107529526
+"Grupo Desportivo Alcochetense": Q10291731
 "Grupo Desportivo Fabril": Q808788
 "Grupo Desportivo Fabril do Barreiro": Q808788
+"Grupo Desportivo O Coruchense": null
+"Grupo Desportivo Santa Cruz de Alvarenga": Q104868698
+"Grupo Desportivo Vitória de Sernache": Q10291756
+"Grupo Desportivo de Bragança": Q3118231
+"Grupo Desportivo de Peniche": Q3118230
+"Grupo Desportivo dos Pescadores da Costa de Caparica": Q3118233
+"Grupo Recreativo Amigos da Paz": null
+"Grupo Recreativo Vigor Mocidade": null
+"Grupo União Sport": Q10291950
 "Grzegorz Krychowiak": Q1354322
 "Grzegorz Lato": Q271557
 "Grzegorz Rasiak": Q444453
@@ -9657,6 +10089,8 @@
 "Guadix CF": Q5887022
 "Gualberto Fernández": Q3778106
 "Gualberto Mojica": Q960139
+"Guarda Desportiva F.C.": null
+"Guarda Desportiva FC": null
 "Guery Agreda": Q107541439
 "Guessouma Fofana": Q27671181
 "Guga (footballer, born 1998)": Q55613051
@@ -10855,6 +11289,7 @@
 "Ibréhima Coulibaly": Q56043863
 "Ibson": Q938963
 "Idalino Monges": Q10299782
+"Idanhense": Q106543363
 "Iddrisu Baba": Q56223995
 "Iddy Nado": Q68224393
 "Idris Kanu": Q27978963
@@ -10989,6 +11424,9 @@
 "Imed Mhedhebi": Q2517420
 "Imed Mizouri": Q58174660
 "Imolese Calcio 1919": Q3149156
+"Imortal D.C.": Q3030204
+"Imortal DC": Q3030204
+"Imortal Desportivo Clube": Q3030204
 "Imperio CF": Q5914457
 "Imran Louza": Q60676070
 "Imre Garaba": Q937089
@@ -11291,6 +11729,7 @@
 "Iñaki Sáez": Q372351
 "Iñaki Williams": Q18608497
 "J. Ramírez": null
+"J.D. Lajense": null
 "J3S Amilly": Q6107575
 "JA Armentières": Q779582
 "JA Drancy": Q3176205
@@ -13497,6 +13936,13 @@
 "Juvencio Osorio": Q17044882
 "Juventud Cambados": Q51881495
 "Juventud Unión Montañesa": Q134429277
+"Juventude S.C.": Q1714697
+"Juventude SC": null
+"Juventude Sport Clube": Q1714697
+"Juventude de Pedras Salgadas": Q17505255
+"Juventude de Ronfe": null
+"Juventude de Évora": Q1714697
+"Juventude Évora": Q1714697
 "Juventus": Q1422
 "Juventus FC": Q1422
 "Juwon Oshaniwa": Q3078601
@@ -14397,6 +14843,7 @@
 "L'Etoile de Morne-à-l'Eau": Q290486
 "L'Etrat La Tour Sportif": null
 "L'Étoile de Morne-à-l'Eau": Q290486
+"L.G.C. Moncarapachense": Q56351615
 "L.R. Vicenza": Q56542463
 "L.R. Vicenza Virtus": Q56542463
 "LA Clermont-L'Hérault": null
@@ -14709,6 +15156,7 @@
 "Leiston F.C.": Q6416901
 "Leivinha": Q2306110
 "Leixões S.C.": Q623730
+"Leixões SC": Q623730
 "Leixões Sport Club": Q623730
 "Leiz": Q3830045
 "Lelo Mbele": Q742566
@@ -14838,6 +15286,8 @@
 "Leyton Orient F.C.": Q19595
 "Leytonstone F.C.": Q6538163
 "Leça F.C.": Q1822470
+"Leça FC": Q1822470
+"Leça Futebol Clube": Q1822470
 "León Strembel": Q6538254
 "León Villa": Q1984167
 "León de Huánuco": Q602607
@@ -15005,8 +15455,12 @@
 "Louis-Paul Mfédé": Q2438942
 "Loukas Vyntra": Q318553
 "Loukima Tamoukini": Q6689608
+"Louletano D.C.": Q618128
+"Louletano DC": Q618128
+"Louletano Desportos Clube": Q618128
 "Lounès Bendahmane": Q3263946
 "Lounès Gaouaoui": Q462508
+"Lousanense": Q109284451
 "Love (footballer)": Q704669
 "Lovells Athletic F.C.": Q6692209
 "Lovre Kalinić": Q10512869
@@ -15372,9 +15826,18 @@
 "Lupo Quiñónez": Q6704800
 "Lusajo Mwaikenda": Q125390774
 "Lusitano F.C. (Portugal)": Q3267804
+"Lusitano FCV": Q10321025
 "Lusitano Futebol Clube": Q3267804
+"Lusitano Futebol Clube de Vildemoinhos": null
 "Lusitano G.C.": Q3267802
 "Lusitano Ginásio Clube": Q3267802
+"Lusitano Ginásio Clube Moncarapachense": null
+"Lusitano VRSA": Q3267804
+"Lusitano Évora": Q3267802
+"Lusitânia F.C.": Q6705180
+"Lusitânia Lourosa": Q6705180
+"Luso F.C.": null
+"Luso S.C.": null
 "Luton Town": Q18520
 "Luton Town F.C": Q18520
 "Luton Town F.C.": Q18520
@@ -16054,6 +16517,7 @@
 "Marin Tufan": Q2475817
 "Marina de Cudeyo CF": Q139940210
 "Marine F.C.": Q18297
+"Marinhense A.C.": null
 "Marinho (footballer, born 1990)": Q3869209
 "Marinho Chagas": Q929290
 "Marinho Peres": Q617528
@@ -16333,6 +16797,7 @@
 "Maryan Wisnieski": Q964973
 "Maryan Wisniewski": Q964973
 "Marzotto Valdagno": Q16836858
+"Marítimo Graciosa": Q10373869
 "Masaaki Higashiguchi": Q210054
 "Masahiko Inoha": Q558814
 "Masahiro Ando (footballer)": Q1982546
@@ -16538,6 +17003,7 @@
 "Mauro Tassotti": Q312999
 "Maurício (footballer, born 2001)": Q65718498
 "Maurício Antônio": Q18358167
+"Mavegro FC": Q3301938
 "Mavuba Mafuila": Q650282
 "Mavó": Q100307867
 "Mavó Vulande Jorge J Messa": Q100307867
@@ -16663,6 +17129,8 @@
 "Mengálvio Pedro Figueiró": Q2565981
 "Mensur Mujdža": Q129045
 "Merchas Doski": Q100774865
+"Merelinense F.C.": Q6819023
+"Merelinense FC": Q6819023
 "Merih Demiral": Q29047921
 "Merlin Mpiana": Q946466
 "Merlin Tandjigora": Q3306560
@@ -16683,6 +17151,7 @@
 "Messan Ametekodo": Q11777547
 "Messaoud Aït Abderrahmane": Q3306989
 "Messaoud Belloucif": Q106686208
+"Messinense": null
 "Mesud Mohammed": Q3318705
 "Mesut Özil": Q83488
 "Metacha Mnata": Q65030916
@@ -16698,6 +17167,7 @@
 "Miala Nkulukutu": Q3056340
 "Miano Danilo Van den Bos": Q108592259
 "Micael (footballer, born 2000)": Q110449941
+"Micaelense F.C.": null
 "Micah Hamilton": Q123785557
 "Micah Lea'alafa": Q16606830
 "Michael (footballer, born March 1996)": Q60048692
@@ -17073,6 +17543,7 @@
 "Miodrag Belodedici": Q443750
 "Miodrag Jovanović (footballer born 1922)": Q2635823
 "Miquel Soler": Q919720
+"Mira Mar SC": Q6872220
 "Miralem Pjanić": Q146907
 "Miran Pavlin": Q725580
 "Miranda (footballer, born 1984)": Q318119
@@ -17082,6 +17553,7 @@
 "Mircea Lucescu": Q342698
 "Mircea Rednic": Q515750
 "Mirel Rădoi": Q455384
+"Mirense": Q3551887
 "Mirko Jozić": Q383512
 "Mirko Stojanović": Q3858880
 "Mirlind Daku": Q55759760
@@ -17484,6 +17956,9 @@
 "Moncef Zerka": Q937669
 "Moncloa Football Club": Q6021626
 "Mondher Kebaier": Q16665070
+"Mondinense F.C": null
+"Mondinense F.C.": Q10331803
+"Mondinense Futebol Clube": Q10331803
 "Monduone N'Kama": Q6898835
 "Mongi Delhoum": null
 "Mons-en-Barœul": Q841686
@@ -17507,6 +17982,7 @@
 "Mordon Malitoli": Q5395855
 "Morecambe F.C.": Q48944
 "Moreirense F.C.": Q1346314
+"Moreirense FC": Q1346314
 "Morena Ramoreboli": Q110819886
 "Moreno Torricelli": Q371904
 "Moreto Cassamá": Q41138583
@@ -17531,6 +18007,8 @@
 "Morten Wieghorst": Q442170
 "Morteza Pouraliganji": Q6914597
 "Morton Rangers F.C.": Q112205002
+"Mortágua F.C.": Q17520938
+"Mortágua FC": Q17520938
 "Mory Diaw": Q17686992
 "Mory Konaté": Q93165182
 "Mosa Lebusa": Q16234740
@@ -17591,6 +18069,9 @@
 "Mounir El Hamdaoui": Q62869
 "Mounir Obbadi": Q60421
 "Mounir Zeghdoud": Q655532
+"Moura A.C": null
+"Moura A.C.": Q10332750
+"Moura AC": Q10332750
 "Mourad Amara": Q1995420
 "Mourad Fahmy": Q16665408
 "Mourad Gharbi": Q28112205
@@ -18292,6 +18773,7 @@
 "Noel Brotherston": Q2634120
 "Noel Sanvicente": Q6044343
 "Noel Valladares": Q439899
+"Nogueirense": Q9634133
 "Noh Jung-yoon": Q483776
 "Noh Soo-jin": Q487311
 "Noham Kamara": Q134311556
@@ -18446,6 +18928,7 @@
 "Nîmes Olympique": Q730809
 "Núrio Fortuna": Q16236746
 "O Elvas C.A.D.": Q3347784
+"O Elvas Clube Alentejano de Desportos": Q3347784
 "OC Cesson": null
 "OC Cesson Sévigné": null
 "OC Perpignan": null
@@ -18502,6 +18985,7 @@
 "Odin Thiago Holm": Q78347960
 "Odion Ighalo": Q928969
 "Odise Roshi": Q978923
+"Odivelas F.C.": Q3349296
 "Odra Opole": Q958856
 "Odvan": Q1433020
 "Ofei Dodoo": Q140324564
@@ -18593,6 +19077,7 @@
 "Olimpia Asunción": Q604589
 "Olisa Ndah": Q105743129
 "Oliveira Gonçalves": Q523788
+"Oliveira do Bairro S.C.": Q9171519
 "Oliver Acquah": Q17340544
 "Oliver Baumann": Q129116
 "Oliver Bierhoff": Q152844
@@ -18721,6 +19206,7 @@
 "Onyekachi Apam": Q554309
 "Onyekachi Okonkwo": Q117034
 "Opa Sanganté": Q38460244
+"Operário de Lisboa": null
 "Opoku Afriyie": Q3354340
 "Opoku Nti": Q931521
 "Oppe Quiñónez": Q107509091
@@ -18737,6 +19223,9 @@
 "Orhan Çıkırıkçı": Q944236
 "Oribe Peralta": Q456834
 "Orient F.C.": Q19595
+"Oriental Dragon F.C.": Q98383485
+"Oriental Dragon FC": Q98383485
+"Oriental Lisboa": Q2749186
 "Oriente Petrolero": Q127923
 "Orihuela CF": Q637427
 "Orihuela Deportiva CF": Q650797
@@ -18764,6 +19253,7 @@
 "Orly Klínger": Q108068720
 "Orvar Bergmark": Q721360
 "Orvault SF": null
+"Os Sandinenses": Q10291744
 "Osaid Marah": Q55391296
 "Osama Al Harbi": Q3886358
 "Osama Chtiba": Q3356911
@@ -18923,6 +19413,8 @@
 "Oumed Oukri": Q2855155
 "Oupa Manyisa": Q3539395
 "Ouparine Djoco": Q99482665
+"Ourique DC": Q109237249
+"Ouriquense": null
 "Ouro-Nimini Tchagnirou": Q1383749
 "Ousmane Bangoura": Q727382
 "Ousmane Barry": Q2060237
@@ -19069,8 +19561,12 @@
 "Pacy Vallée-d'Eure": Q654486
 "Pacy Vallée-d'Eure Football": Q654486
 "Paddy McNair": Q18142105
+"Padernense Clube": Q108402603
 "Padiham F.C. (1878)": Q134044384
 "Padova Calcio": Q8428
+"Padroense": Q2046024
+"Padroense F.C.": Q2046024
+"Padroense FC": Q2046024
 "Paganese Calcio 1926": Q521360
 "Pagny-sur-Moselle AS": null
 "Paik Seung-ho": Q12597820
@@ -19539,12 +20035,15 @@
 "Pedro Zingone": Q2947261
 "Pedro de Araújo Simão": Q10347763
 "Pedro de la Vega": Q57022136
+"Pedrouços A.C.": Q7160082
 "Pejman Montazeri": Q7161009
 "Pelayo Ayala": Q107644646
 "Pele Kaimana": Q58009853
 "Pelegrino Adelmo Begliomini": Q10348005
 "Pelé": Q12897
 "Pelé (footballer, born 1991)": Q1991022
+"Penamacorense": Q106542620
+"Penelense": Q106543357
 "Penrith F.C.": Q7164602
 "Pep Guardiola": Q164038
 "Pepe (footballer, born 1935)": Q509491
@@ -19669,6 +20168,8 @@
 "Petrus Haraseb": Q7179207
 "Petrus Shitembi": Q16850030
 "Petter Hansson": Q299435
+"Pevidém S.C.": Q108581200
+"Pevidém Sport Clube": Q108581200
 "Pewou Bestman": Q7179556
 "Pezoporikos Larnaca FC": Q2277220
 "Peña Sport FC": Q537097
@@ -19723,6 +20224,7 @@
 "Piacenza Calcio 1919": Q459794
 "Piacenza F.C.": Q459794
 "Pico Lopes": Q85797565
+"Piense SC": Q10349654
 "Pierino Prati": Q515815
 "Pierluigi Casiraghi": Q378583
 "Pierluigi Cera": Q1612730
@@ -19843,6 +20345,8 @@
 "Port Vale F.C.": Q48948
 "Portadown F.C.": Q168660
 "Portimonense S.C.": Q621120
+"Portimonense S.C. (football team)": Q621120
+"Portimonense SC": Q621120
 "Portsmouth F.C.": Q19604
 "Portugal national football team": Q267245
 "Post Neubrandenburg": Q162342
@@ -19850,6 +20354,8 @@
 "Potenza Calcio": Q2457991
 "Potenza S.C.": Q28228818
 "Poul Petersen (footballer)": Q2704136
+"Prainha F.C.": null
+"Prainha FC": null
 "Prawitz Öberg": Q2006134
 "Preben Elkjær": Q167393
 "Predrag Mijatović": Q237964
@@ -19925,6 +20431,7 @@
 "Qi Hong": Q2735314
 "Qin Sheng": Q6196237
 "Qu Bo (footballer)": Q483636
+"Quarteirense": null
 "Queen's Park F.C.": Q852753
 "Queens Park Rangers": Q18723
 "Queens Park Rangers F.C.": Q18723
@@ -20449,10 +20956,13 @@
 "Real Oviedo": Q271574
 "Real Oviedo CF": Q271574
 "Real Racing Club": Q12236
+"Real S.C.": Q3106966
+"Real SC": Q3106966
 "Real Santander SD": Q12236
 "Real Sociedad": Q10315
 "Real Sociedad Gimnástica Española": Q2479165
 "Real Sociedad de Fútbol": Q10315
+"Real Sport Clube": Q3106966
 "Real Sporting de Gijón": Q12278
 "Real Titánico": Q213364
 "Real Unión": Q726810
@@ -20469,6 +20979,8 @@
 "Real Zaragoza CD": Q10308
 "Real Ávila CF": Q7301187
 "Rebin Sulaka": Q18246217
+"Rebordosa A.C.": Q7302168
+"Rebordosa AC": Q7302168
 "Recep Çetin": Q919232
 "Recreativo Huelva": Q12249
 "Recreativo de Huelva": Q12249
@@ -20489,6 +21001,7 @@
 "Redditch United F.C.": Q639349
 "Redha Tukar": Q482920
 "Redhill F.C.": Q6414763
+"Redondense F.C.": null
 "Redouane Berkane": Q125521844
 "Redouane Drici": Q3931544
 "Redouane Guezzar": null
@@ -20616,6 +21129,7 @@
 "Riaan Hanamub": Q54861209
 "Riadh Bouazizi": Q725781
 "Riadh Jelassi": Q2623503
+"Ribeirão 1968 F.C.": null
 "Ricardinho (footballer, born May 1976)": Q72886
 "Ricardo (footballer, born 1971)": Q442911
 "Ricardo (footballer, born 1976)": Q492484
@@ -20763,7 +21277,9 @@
 "Rinus Israël": Q977136
 "Rinus Michels": Q2154479
 "Rio Ave F.C.": Q622432
+"Rio Ave FC": Q622432
 "Rio Ferdinand": Q483417
+"Rio Maior S.C.": null
 "Rio Mavuba": Q314541
 "Rio Nitta": Q107353263
 "Riquelme Felipe": Q130536535
@@ -21512,27 +22028,79 @@
 "Răzvan Raț": Q313149
 "Rıdvan Bolatlı": Q2696796
 "Rıdvan Yılmaz": Q63073360
+"S. João de Ver": null
 "S.B.V. Excelsior": Q370712
 "S.C Braga": Q75684
+"S.C Mirandela": null
+"S.C. Agrense": null
+"S.C. Alba": Q9183750
+"S.C. Angrense": Q7387156
 "S.C. Beira-Mar": Q688300
 "S.C. Braga": Q75684
+"S.C. Bustelo": Q7389374
 "S.C. Campomaiorense": Q630227
 "S.C. Caronnese A.S.D.": Q1990243
+"S.C. Coimbrões": Q10373925
+"S.C. Courense": null
 "S.C. Covilhã": Q1891367
+"S.C. Dragões Sandinenses": Q10373875
 "S.C. Eendracht Aalst": Q1293144
+"S.C. Esmoriz": Q1438003
 "S.C. Espinho": Q1936034
+"S.C. Estrela": null
 "S.C. Farense": Q744353
+"S.C. Freamunde": Q1031307
+"S.C. Guadalupe": null
+"S.C. Ideal": Q10373914
+"S.C. Lamego": Q598134
+"S.C. Leiria e Marrazes": null
+"S.C. Lourel": null
+"S.C. Lourinhanense": Q7579557
+"S.C. Lusitânia": Q953331
+"S.C. Maria da Fonte": Q3493842
+"S.C. Marítimo": Q10373869
+"S.C. Melgacense": Q7389384
+"S.C. Melgaçense": Q7389384
+"S.C. Mineiro Aljustrelense": Q7387164
+"S.C. Mirandela": Q3493849
+"S.C. Mêda": Q7389385
+"S.C. Odemirense": null
 "S.C. Olhanense": Q621259
+"S.C. Paivense": null
+"S.C. Penalva do Castelo": Q108541735
+"S.C. Pombal": Q3494103
+"S.C. Praiense": Q7387167
+"S.C. Rio Tinto": null
+"S.C. Régua": null
+"S.C. Sabugal": null
 "S.C. Salgueiros": Q1754163
+"S.C. Salgueiros 08": Q7389390
+"S.C. Sanjoanense": null
+"S.C. Santacruzense": null
+"S.C. São João de Ver": Q10373917
+"S.C. Valenciano": Q10373884
+"S.C. Viana do Alentejo": null
+"S.C. Vianense": Q3030038
+"S.C. Vila Pouca de Aguiar": null
+"S.C. Vila Real": Q3493847
+"S.C. Vilanovense": null
+"S.C.E. Bombarralense": null
+"S.C.M Aljustrelense": Q7387164
 "S.C.U. Torreense": Q1853273
 "S.D. Aucas": Q2476133
 "S.E.F. Torres 1903": Q963110
+"S.F. Damainense": null
 "S.G. Gallaratese A.S.D.": Q3094781
+"S.G. Sacavenense": Q10373894
+"S.G. Scalabitano": null
+"S.G.S. Os Leões": null
 "S.L. Benfica": Q131499
 "S.L. Elvas": Q3347784
+"S.L. Nelas": Q7387225
 "S.P. Tamai": Q3626900
 "S.P.A.L.": Q13385
 "S.P.A.L. 2013": Q13385
+"S.R. Almancilense": Q10372793
 "S.S. Arezzo": Q297430
 "S.S. Barletta Calcio": Q2095185
 "S.S. Cavese 1919": Q1520422
@@ -21569,26 +22137,37 @@
 "S.S.D. Puteolana 1902 Internapoli": Q15140971
 "S.S.D. Teramo Calcio": Q2524107
 "S.S.D. Unione Sanremo": Q1899815
+"S.U. 1º Dezembro": Q1323096
+"S.U. 1º de Dezembro": Q1323096
+"S.U. Sintrense": Q3493858
 "SA Sézanne": null
 "SA Thiers": Q3494171
 "SAS Épinal": Q1573797
 "SBV Excelsior": Q370712
 "SBV Vitesse": Q219233
 "SC 08 Bamberg": Q1744509
+"SC Alba": Q9183750
 "SC Amersfoort": Q1819930
+"SC Angrense": Q7387156
 "SC Baie-Mahault": null
+"SC Barreiro": null
 "SC Bastia": Q208399
 "SC Bastidienne": null
 "SC Bocognano Gravona": null
+"SC Bustelo": Q7389374
 "SC Cambuur": Q875120
 "SC Cambuur-Leeuwarden": Q875120
 "SC Charlottenburg": Q322879
 "SC Clémenceau Besançon": null
+"SC Coimbrões": Q10373925
 "SC Concordia Hamburg": Q819510
+"SC Covilhã": Q1891367
 "SC Dinsheim": null
 "SC Douai": Q3494079
 "SC Draguignan": Q3494078
 "SC Ebersheim": null
+"SC Espinho": Q1936034
+"SC Farense": Q744353
 "SC Feignies": Q2948398
 "SC Feyenoord": Q2916246
 "SC Fives": Q1514915
@@ -21606,37 +22185,59 @@
 "SC Herford": Q320541
 "SC Hérouville": Q109507677
 "SC Idar-Oberstein": Q566172
+"SC Ideal": Q10373914
 "SC Jülich": Q377069
 "SC Jülich 1910": Q377069
 "SC La Plana": Q96475276
+"SC Lamego": Q598134
 "SC Le Havre Frileuse": null
 "SC Le Rheu": null
+"SC Lourinhanense": Q7579557
+"SC Lusitânia": Q953331
 "SC Malesherbes": Q7389382
+"SC Maria da Fonte": Q3493842
 "SC Marly": null
 "SC Marnaval": Q3494068
+"SC Marítimo Graciosa": Q10373869
+"SC Melgacense": Q7389384
+"SC Mineiro Aljustrelense": null
+"SC Mirandela": Q3493849
 "SC Neukirchen": Q1778584
+"SC Olhanense": Q621259
 "SC Paderborn 07": Q160532
+"SC Penalva Castelo": Q108541735
+"SC Penalva do Castelo": Q108541735
 "SC Pfullendorf": Q666024
+"SC Pombal": Q3494103
+"SC Praiense": Q7387167
 "SC Preußen Münster": Q316865
+"SC Rio Tinto": null
 "SC Saint-Cyr": null
+"SC Salgueiros": Q1754163
+"SC Salgueiros 08": Q1754163
 "SC Schiltigheim": Q1554303
 "SC Selongey": Q2364284
 "SC Silvolde": Q3230210
 "SC Susteren": null
+"SC São João de Ver": Q10373917
 "SC Sète": Q940001
 "SC Tasmania 1900 Berlin": Q819332
 "SC Tavriya Simferopol": Q326156
 "SC Telstar": Q1071713
 "SC Toulon": Q1056987
+"SC União Torreense": Q1853273
 "SC Veendam": Q648382
 "SC Verl": Q666010
+"SC Vianense": Q3030038
 "SC Victoria Hamburg": Q477694
+"SC Vila Real": Q3493847
 "SC Wiedenbrück": Q479269
 "SC Wiedenbrück 2000": Q479269
 "SCD Durango": Q1065084
 "SCF Celanova": null
 "SCO Angers": Q845137
 "SCR Peña Deportiva": Q2155702
+"SCU Torreense": Q1853273
 "SD Almazán": Q7389500
 "SD Amorebieta": Q515516
 "SD Balmaseda": Q3963253
@@ -21680,6 +22281,7 @@
 "SG Forbach Marienau": null
 "SG Hoechst": Q974389
 "SG Lucense": Q20549752
+"SG Sacavenense": Q10373894
 "SG Sonnenhof Großaspach": Q692755
 "SG Union Solingen": Q2206110
 "SG Wattenscheid": Q524378
@@ -21692,6 +22294,9 @@
 "SK Sigma Olomouc": Q385518
 "SK Slavia Prague": Q194393
 "SK Sturm Graz": Q124007617
+"SL Benfica": Q131499
+"SL Cartaxo": null
+"SL Olivais": Q3459711
 "SM Caen": Q193377
 "SO Cassis Carnoux": Q1811436
 "SO Chambéry Foot": Q762264
@@ -21722,10 +22327,12 @@
 "SSV Ulm 1846": Q14551982
 "SSV Vorsfelde": null
 "SSVg Velbert": Q566141
+"SU 1º Dezembro": Q1323096
 "SU Agen Football": Q3494142
 "SU Agen Lot-et-Garonne": Q1422627
 "SU Dives": Q3493961
 "SU Dives-Cabourg": Q3493961
+"SU Sintrense": Q3493858
 "SV 1910 Kahla": null
 "SV 1920 Mettlach": Q831591
 "SV ARC": Q2509595
@@ -21822,6 +22429,7 @@
 "Sabri Lamouchi": Q1883
 "Sabri Raheel": Q15379295
 "Sabri Sarıoğlu": Q347172
+"Sacavenense": Q10373894
 "Sacha Bansé": Q113510255
 "Sacha Boey": Q63699748
 "Sacha Kljestan": Q457754
@@ -22095,6 +22703,10 @@
 "Sanni Issa": Q11619561
 "Sanny Åslund": Q1350942
 "Sanremese": Q1899815
+"Santa Maria F.C": null
+"Santa Maria F.C.": Q4846207
+"Santa Maria FC": Q4846207
+"Santacombadense": null
 "Santander FC": null
 "Santarcangelo Calcio": Q969912
 "Santegidiese Calcio 1948 S.S.D.": Q3963566
@@ -22109,6 +22721,8 @@
 "Santiago Cortés (footballer)": Q597611
 "Santiago Eneme": Q57242896
 "Santiago Ezquerro": Q311972
+"Santiago F.C.": Q121033711
+"Santiago FC": null
 "Santiago Giménez": Q33296979
 "Santiago Homenchenko": Q116369921
 "Santiago Lencina": Q128460374
@@ -22415,6 +23029,9 @@
 "Serhiy Rybalka": Q2485012
 "Serhiy Sydorchuk": Q1442391
 "Serhou Guirassy": Q18637429
+"Sertanense F.C": null
+"Sertanense F.C.": Q635326
+"Sertanense FC": Q635326
 "Servet Çetin": Q347327
 "Servette FC": Q219235
 "Servílio (footballer, born 1929)": Q11728588
@@ -22602,6 +23219,7 @@
 "Silkeborg IF": Q723489
 "Silva Batuta": Q2709912
 "Silvan Widmer": Q114386
+"Silves F.C.": Q10371543
 "Silvester Goraseb": Q7516906
 "Silvestre Conti": Q952601
 "Silvestre Igoa": Q771416
@@ -22666,6 +23284,7 @@
 "Sinha (footballer)": Q204548
 "Siniša Mihajlović": Q294351
 "Siniša Zlatković": Q2464721
+"Sintrense": Q3493858
 "Siphiwe Tshabalala": Q207647
 "Sipho Chaine": Q58796434
 "Sipho Mbule": Q58790826
@@ -22717,6 +23336,7 @@
 "Smahi Triki": Q2710399
 "Smail Diss": Q4119210
 "Sob Evariste Dibo": Q9256509
+"Social Lamas": null
 "Sociedad Deportiva Cultural Michelín": null
 "Sociedad Deportivo Quito": Q248789
 "Sociedad Gimnástica Española": Q2479165
@@ -22801,6 +23421,8 @@
 "Soumaïla Coulibaly (footballer, born 2003)": Q108446819
 "Soumaïla Ouattara": Q104622975
 "Soumbeïla Diakité": Q1636066
+"Sourense": null
+"Souropires": null
 "South Africa national soccer team": Q170327
 "South Bank F.C.": Q7566234
 "South Bank St Peters F.C.": Q16850446
@@ -22856,11 +23478,23 @@
 "Sphephelo Sithole": Q104530871
 "Spilsby Town F.C.": Q21061600
 "Spiros Livathinos": Q1297909
+"Sport Abrantes e Benfica": null
+"Sport Arronches e Benfica": Q115476702
+"Sport Benfica e Castelo Branco": Q7579302
 "Sport Club Corinthians Paulista": Q35933
 "Sport Club Internacional": Q80845
 "Sport Club do Recife": Q219098
 "Sport Clube Beira-Mar": Q688300
+"Sport Clube Desportos Glória do Ribatejo": null
+"Sport Clube Lusitânia": Q953331
+"Sport Clube Maria da Fonte": Q3493842
+"Sport Clube União Torreense": Q1853273
+"Sport Clube Vianense": Q3030038
+"Sport Clube Vila Real": Q3493847
+"Sport Clube de Mirandela": Q3493849
 "Sport Comércio e Salgueiros": Q1754163
+"Sport Grupo Sacavenense": Q10373894
+"Sport União Sintrense": Q3493858
 "Sport Vereniging Langbroek": Q2222680
 "Sportclub Enschede": Q1426276
 "Sportclub N.E.C.": null
@@ -22871,17 +23505,26 @@
 "Sportfreunde Oesede": Q1988422
 "Sportfreunde Ricklingen": Q1414819
 "Sportfreunde Siegen": Q609926
+"Sporting Braga": Q75684
 "Sporting CP": Q75729
 "Sporting Club Lyon": Q919762
 "Sporting Club Toulon": Q1056987
 "Sporting Club de Neuilly": null
 "Sporting Club de Toulon": Q1056987
+"Sporting Clube Ideal": Q10373914
+"Sporting Clube Lourinhanense": Q7579557
 "Sporting Clube Olhanense": Q621259
+"Sporting Clube São João de Ver": Q10373917
 "Sporting Clube da Covilhã": Q1891367
 "Sporting Clube de Braga": Q75684
+"Sporting Clube de Coimbrões": Q10373925
+"Sporting Clube de Espinho": Q1936034
+"Sporting Clube de Lamego": Q598134
+"Sporting Clube de Pombal": Q3494103
 "Sporting Clube de Portugal": Q75729
 "Sporting Cristal": Q604581
 "Sporting Gijón": Q12278
+"Sporting Ideal": Q10373914
 "Sporting Nouvelle": null
 "Sporting Toulon": Q1056987
 "Sporting Toulon Var": Q1056987
@@ -22891,6 +23534,7 @@
 "Sportivo Ameliano": Q15294976
 "Sportivo Luqueño": Q602515
 "Sportlust '46": Q2619206
+"Sports Angola": null
 "Spyros Marangos": Q2734190
 "Srboljub Krivokuća": Q1623107
 "Srečko Katanec": Q177511
@@ -23989,6 +24633,7 @@
 "Tow Law Town F.C.": Q7829512
 "Trabzonspor": Q192641
 "Traianos Dellas": Q313722
+"Tramagal S.U.": null
 "Tranmere Rovers": Q19637
 "Tranmere Rovers F.C.": Q19637
 "Tranquilino Garcete": Q3123736
@@ -24097,9 +24742,21 @@
 "Tümer Metin": Q362534
 "Türkiyemspor Berlin": Q588319
 "U.C. AlbinoLeffe": Q752483
+"U.C. Eirense": null
 "U.C. Sampdoria": Q1457
+"U.D. Alta Lisboa": null
+"U.D. Gândara": Q10388000
 "U.D. Leiria": Q211401
 "U.D. Oliveirense": Q2061414
+"U.D. Sampedrense": null
+"U.D. Santana": Q10388006
+"U.D. Serra": Q3551880
+"U.D. Sousense": Q7864298
+"U.D. Tocha": Q10388003
+"U.D. Vilafranquense": Q3551877
+"U.D.R. Algés": Q7862953
+"U.D.R.C. Matamourisquense": null
+"U.F.C. Moitense": null
 "U.F.C.I. Tomar": Q4475719
 "U.S. Adriese": Q4004936
 "U.S. Alessandria Calcio 1912": Q16348
@@ -24141,6 +24798,7 @@
 "U.S. Siracusa": Q28195113
 "U.S. Triestina Calcio": Q13381
 "U.S. Triestina Calcio 1918": Q13381
+"U.S.C. Paredes": Q3551889
 "U.S.D. 1913 Seregno Calcio": Q1637277
 "U.S.D. Akragas Città dei Templi": Q3607383
 "U.S.D. Arezzo": Q297430
@@ -24175,6 +24833,7 @@
 "UD Lanzarote": Q1784474
 "UD Las Palmas": Q11979
 "UD Las Palmas Atlético": Q7864280
+"UD Leiria": Q211401
 "UD Levante": Q8823
 "UD Levante Gimnástico": Q8823
 "UD Llagostera": Q2504228
@@ -24186,6 +24845,7 @@
 "UD Montijo": Q109851866
 "UD Mutilvera": Q7864287
 "UD Oliva": Q110723038
+"UD Oliveirense": Q2061414
 "UD Orensana": Q12401590
 "UD Orotava": Q6156990
 "UD Pajara Playas de Jandia": Q2300929
@@ -24194,17 +24854,23 @@
 "UD Puertollano": Q856148
 "UD Pájara Playas de Jandía": Q2300929
 "UD Realejos": Q7864290
+"UD Rio Maior": Q10388005
 "UD Salamanca": Q697353
 "UD Salamanca B": Q30115818
+"UD Sampedrense": null
 "UD San Fernando": Q44103645
 "UD San Martín": null
 "UD San Sebastián de los Reyes": Q2054565
 "UD Socuéllamos": Q7864294
 "UD Somozas": Q2448121
+"UD Sousense": Q7864298
 "UD Tamaraceite": Q21789902
 "UD Telde": Q9091731
+"UD Tocha": Q10388003
 "UD Vall de Uxó": Q3823679
+"UD Valonguense": null
 "UD Vecindario": Q655749
+"UD Vilafranquense": Q3551877
 "UD Villa de Santa Brígida": Q1957273
 "UDA Gramenet": Q2220788
 "UDC Chantrea": Q3752096
@@ -24231,6 +24897,7 @@
 "UMS Montélimar": Q3550327
 "UP Langreo": Q1190065
 "UP Plasencia": Q3330941
+"URD Tires": Q10388081
 "US Ailly-sur-Somme": null
 "US Albi": Q3550529
 "US Alençon": Q3550522
@@ -24364,6 +25031,7 @@
 "USBCO": Q309400
 "USC Corte": Q2644719
 "USC Paloma": Q836832
+"USC Paredes": Q3551889
 "USF Fécamp": Q3550571
 "USJA Carquefou": Q1622419
 "USL Dunkerque": Q1815297
@@ -24424,6 +25092,25 @@
 "Universitario de Deportes": Q19066
 "Universitario de Sucre": Q128045
 "University College Dublin A.F.C.": Q1341104
+"União Almeirim": Q10388035
+"União Desportiva Internacional": Q3551879
+"União Desportiva Sampedrense": null
+"União Desportiva de Leiria": Q211401
+"União F.C. (Gavinhos)": null
+"União Futebol Clube de Almeirim": Q10388035
+"União Futebol Comércio e Indústria": Q10388036
+"União Leiria": Q211401
+"União Micaelense": Q5014743
+"União Montemor": Q10291950
+"União Nogueirense": Q10388060
+"União S.C.": Q10388086
+"União Santiago": Q10388086
+"União Sport Clube Paredes": Q3551889
+"União Torcatense": null
+"União de Lamas": Q844323
+"União de Montemor": Q10291950
+"União de Santarém": Q3551888
+"União de Tires": null
 "União de Tomar": Q4475719
 "Unión Atlético Maracaibo": Q1584996
 "Unión Española": Q1129059
@@ -24517,6 +25204,9 @@
 "Vahidin Musemić": Q2696291
 "Vaios Karagiannis": Q959396
 "Vakoun Issouf Bayo": Q51339710
+"Valadares Gaia F.C.": Q18469955
+"Valadares Gaia FC": null
+"Valadares Gaia Futebol Clube": null
 "Valdepeñas CF": null
 "Valdir Benedito": Q181096
 "Valdir Pereira": Q312486
@@ -24524,6 +25214,7 @@
 "Valdo Filho": Q937157
 "Valdomiro Vaz Franco": Q2427622
 "Vale of Llangollen F.C.": Q132746190
+"Valecambrense": null
 "Valencia": Q8818
 "Valencia CF": Q10333
 "Valencia CF Mestalla": Q918044
@@ -24586,8 +25277,12 @@
 "Varese Calcio S.S.D.": Q8633
 "Varmah Kpoto": Q7915992
 "Varzim S.C.": Q1429473
+"Varzim SC": Q1429473
 "Vasas SC": Q255296
 "Vasco Sousa (footballer)": Q108033782
+"Vasco da Gama A.C.": null
+"Vasco da Gama AC": null
+"Vasco da Gama Sines": null
 "Vasil Dragolov": Q1986386
 "Vasil Metodiev": Q3623102
 "Vasil Mitkov": Q4008893
@@ -24725,12 +25420,14 @@
 "Victorio Ocaño": Q16658081
 "Victorio Spinetto": Q5390458
 "Vid Belec": Q923884
+"Vidago F.C.": null
 "Vidal Sanabria": Q4011322
 "Vidar Riseth": Q527539
 "Videoton FC Fehérvár": Q326811
 "Vidi FC": Q326811
 "Vidin Apostolov": Q661290
 "Vie au Grand Air du Médoc": Q936848
+"Vieira S.C.": Q7928260
 "Vieirinha": Q355193
 "Viera Ellong": Q2061975
 "Vierzon FC": Q3558032
@@ -24762,7 +25459,12 @@
 "Viktor Tsyhankov": Q26267167
 "Viktoria Aschaffenburg": Q692571
 "Viktoria Köln": Q695008
+"Vila Flor S.C.": null
+"Vilanovense F.C.": Q3558374
 "Vilasco Fallet": Q28540397
+"Vilaverdense F.C.": Q7930110
+"Vilaverdense FC": Q7930110
+"Vilaverdense Futebol Clube": Q7930110
 "Viliam Hýravý": Q386842
 "Viliam Schrojf": Q448080
 "Villajoyosa CF": Q2193267
@@ -24828,8 +25530,15 @@
 "Vittore Gottardi": Q4015189
 "Vittorio Pozzo": Q318041
 "Vitória F.C.": Q208585
+"Vitória F.C. Pico": null
+"Vitória F.C. do Pico": null
+"Vitória Futebol Clube do Pico": null
+"Vitória Pico da Pedra": Q7937399
 "Vitória S.C.": Q223450
+"Vitória Setúbal": Q208585
 "Vitória Sport Clube": Q223450
+"Vitória de Guimarães": Q223450
+"Vitória de Sernache": Q10291756
 "Vitālijs Astafjevs": Q362955
 "Viv Anderson": Q357281
 "Vlad Chiricheș": Q1849128
@@ -25997,6 +26706,8 @@
 "Ádám Nagy": Q21034826
 "Ádám Pintér": Q27744
 "Ádám Szalai": Q249572
+"Águia F.C. de Vimioso": null
+"Águia Vimioso": null
 "Águilas CF": Q290881
 "Ákos Elek": Q250483
 "Ákos Kecskés": Q20027924
@@ -26068,6 +26779,7 @@
 "Ángelo Preciado": Q56599873
 "Ángelo Sagal": Q16651873
 "Áttila de Carvalho": Q529018
+"Âncora Praia F.C.": null
 "Ânderson Polga": Q252711
 "Ângelo Paulino de Souza": Q1747435
 "Åbo IFK": Q270802
