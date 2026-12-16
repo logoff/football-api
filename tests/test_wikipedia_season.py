@@ -495,6 +495,56 @@ async def test_grid_club_without_an_article_takes_its_qid_from_the_seed(tmp_path
         await read_grid_season(SeasonSource.model_validate(data), store_of(tmp_path, grid_fake(html)), {})
 
 
+def named_club(title: str, name: str) -> str:
+    """A row header showing `name` and linking `title`, as Sittardia's links `Fortuna Sittard`."""
+    return f'<a href="./{title.replace(" ", "_")}" title="{title}">{name}</a>'
+
+
+def fortuna_grid() -> str:
+    """Eredivisie 1959-60 to 1967-68: Fortuna '54 and Sittardia both link `Fortuna Sittard` (eredivisie-and-primeira-liga D3)."""
+    head = "<tr><th>Home \\ Away</th>" + "".join(
+        f"<th>{c}</th>" for c in (club("Alpha CF"), named_club("Fortuna Sittard", "F54"), named_club("Fortuna Sittard", "SIT"))
+    ) + "</tr>"
+    names = [club("Alpha CF"), named_club("Fortuna Sittard", "Fortuna '54"), named_club("Fortuna Sittard", "Sittardia")]
+    body = "".join(
+        f"<tr><th>{n}</th>" + "".join(f"<td>{'—' if i == j else c}</td>" for j, c in enumerate(row)) + "</tr>"
+        for i, (n, row) in enumerate(zip(names, [["", "2–1", "1–1"], ["0–0", "", "3–2"], ["1–0", "4–0", ""]], strict=True))
+    )
+    return grid_page(section("Results", f'<table class="wikitable">{head}{body}</table>'))
+
+
+def test_grids_carry_the_names_their_rows_show() -> None:
+    [g] = parse_season_grids(fortuna_grid())
+    assert g.rows == ["Alpha CF", "Fortuna Sittard", "Fortuna Sittard"]
+    assert g.row_names == ["Alpha CF", "Fortuna '54", "Sittardia"]
+
+
+async def test_two_rows_resolving_to_one_club_fail(tmp_path: Path) -> None:
+    """Two rows linking one article, or a redirect to a club with its own row, as 1958-59's
+    `Scheveningen Holland Sport` to `ADO Den Haag` (D2)."""
+    with pytest.raises(WikipediaSourceError, match=r"revision 100\): rows 2 \(\"Fortuna '54\", 'Fortuna Sittard'\) and 3 \('Sittardia', 'Fortuna Sittard'\) are both Q5"):
+        await read_grid_season(grid_season(), store_of(tmp_path / "a", FakeWikipedia({(LIGA, 100): fortuna_grid()}, GRID_QIDS | {"Fortuna Sittard": "Q5"})), {})
+    # Two QIDs of one seeded team are one club too.
+    html = grid_page(section("Results", grid(["Alpha CF", "Beta CF", "Delta CF"], SCORES)))
+    with pytest.raises(WikipediaSourceError, match=r"rows 2 \('Beta CF', 'Beta CF'\) and 3 \('Delta CF', 'Delta CF'\) are both Q2"):
+        await read_grid_season(grid_season(), store_of(tmp_path / "b", grid_fake(html)), {"Q4": "Q2"})
+    # A seeded title QID tells a redirect apart.
+    data = grid_season().model_dump(by_alias=True, exclude_unset=True) | {"wikipedia_qids": {"Delta CF": "Q9"}}
+    got = await read_grid_season(SeasonSource.model_validate(data), store_of(tmp_path / "b", grid_fake(html)), {"Q4": "Q2"})
+    assert {m.home for m in got.matches} == {"Q1", "Q2", "Q9"}
+
+
+async def test_row_qids_by_the_name_the_row_shows(tmp_path: Path) -> None:
+    wiki = FakeWikipedia({(LIGA, 100): fortuna_grid()}, GRID_QIDS | {"Fortuna Sittard": "Q5"})
+    data = grid_season().model_dump(by_alias=True, exclude_unset=True) | {"wikipedia_row_qids": {"Fortuna '54": "Q6", "Sittardia": "Q7"}}
+    got = await read_grid_season(SeasonSource.model_validate(data), store_of(tmp_path, wiki), {})
+    assert [(m.home, m.away) for m in got.matches] == [("Q1", "Q6"), ("Q1", "Q7"), ("Q6", "Q1"), ("Q6", "Q7"), ("Q7", "Q1"), ("Q7", "Q6")]
+    assert got.clubs == {"Q1": "Alpha CF", "Q6": "Fortuna '54", "Q7": "Sittardia"}
+    data["wikipedia_row_qids"] = {"Fortuna 54": "Q6", "Sittardia": "Q7"}
+    with pytest.raises(WikipediaSourceError, match="`wikipedia_row_qids` names 'Fortuna 54', which no grid row shows"):
+        await read_grid_season(SeasonSource.model_validate(data), store_of(tmp_path, wiki), {})
+
+
 async def test_group_grids_and_a_final_box(tmp_path: Path) -> None:
     """Division 1 1932-33: two group grids, then a final read from its match box (historic-top-flights D3)."""
     html = grid_page(
@@ -586,6 +636,9 @@ def test_grids_need_a_wikipedia_league_season() -> None:
     cup = {"name": "Cup", "team_kind": "CLUB", "scope": "DOMESTIC", "format": "CUP", "wikidata": "Q9"}
     with pytest.raises(ValueError, match="only for leagues"):
         CompetitionSeed.model_validate({**cup, "seasons": [grid_season(grids=["Results"]).model_dump(by_alias=True, exclude_unset=True)]})
+    rows = grid_season().model_dump(by_alias=True, exclude_unset=True) | {"wikipedia_row_qids": {"Sittardia": "Q7"}}
+    with pytest.raises(ValueError, match="only for leagues"):
+        CompetitionSeed.model_validate({**cup, "seasons": [rows]})
 
 
 async def test_pins_tool_lists_cell_changes(tmp_path: Path) -> None:

@@ -405,24 +405,37 @@ async def read_grid_season(src: SeasonSource, store: RevisionStore, seeded: dict
     clubs: dict[str, str] = {}
     # Clubs a grid links to an article that doesn't exist take their QID from the seed, as in box seasons.
     given = src.wikipedia_qids or {}
+    by_name = src.wikipedia_row_qids or {}
     selected = _selected(found, src.wikipedia_grids)
     if stale := sorted(set(given) - {t for g, _ in selected for t in g.rows + g.columns}):
         raise WikipediaSourceError(f"{pins[0].title}: `wikipedia_qids` names {', '.join(map(repr, stale))}, which no grid links")
+    if stale := sorted(set(by_name) - {n for g, _ in selected for n in g.row_names}):
+        raise WikipediaSourceError(f"{pins[0].title}: `wikipedia_row_qids` names {', '.join(map(repr, stale))}, which no grid row shows")
     for grid, pin in selected:
         where = f"{pin.title} (revision {pin.revision})"
         label = grid_label(grid.heading, src.wikipedia_grids)
         if label is None:
             raise WikipediaSourceError(f"{where}: heading {' / '.join(grid.heading)!r} names no league or group")
-        qid_of = dict(given) | await store.qids(pin, (set(grid.rows) | set(grid.columns)) - given.keys())
-        sides: list[str] = []
-        for title in grid.rows + grid.columns:
+        # A row named in `wikipedia_row_qids` takes that QID, and so does its column (D3), so neither title is looked up.
+        named = {i: by_name[n] for i, n in enumerate(grid.row_names) if n in by_name}
+        linked = {t for i, t in enumerate(grid.rows) if i not in named} | {t for i, t in enumerate(grid.columns) if i not in named}
+        qid_of = dict(given) | await store.qids(pin, linked - given.keys())
+        for title in sorted(linked):
             if title not in qid_of:
                 raise WikipediaSourceError(f"{where}: club article {title!r} has no Wikidata QID")
+        sides: list[str] = []
         for i, (row, column) in enumerate(zip(grid.rows, grid.columns, strict=True)):
-            home, away = seeded.get(qid_of[row], qid_of[row]), seeded.get(qid_of[column], qid_of[column])
+            home_qid, away_qid = (named[i], named[i]) if i in named else (qid_of[row], qid_of[column])
+            home, away = seeded.get(home_qid, home_qid), seeded.get(away_qid, away_qid)
             if home != away:
                 raise WikipediaSourceError(f"{where}: row {i + 1} is {row!r} ({home}) but column {i + 1} is {column!r} ({away})")
-            clubs.setdefault(home, row)
+            if home in sides:  # two rows, one club: a redirect, or two clubs linking one article (D2)
+                first = sides.index(home)
+                raise WikipediaSourceError(
+                    f"{where}: rows {first + 1} ({grid.row_names[first]!r}, {grid.rows[first]!r}) and {i + 1} "
+                    f"({grid.row_names[i]!r}, {row!r}) are both {home}"
+                )
+            clubs.setdefault(home, grid.row_names[i] if i in named else row)
             sides.append(home)
         for cell in grid.cells:
             home, away = sides[cell.row], sides[cell.column]

@@ -2,10 +2,10 @@
 
 ## 1. Code
 
-- [ ] 1.1 `SeasonGrid.row_names`: the text each row header shows. Verify with a parser test on a grid whose rows show `Fortuna '54` and `Sittardia` and link one article.
-- [ ] 1.2 `read_grid_season` fails when two rows resolve to the same club (D2), naming page, revision and both rows. Verify with tests: a redirect to a club of the same season, and two QIDs of one seeded team.
-- [ ] 1.3 `SeasonSource.wikipedia_row_qids` (D3), applied to the row and its column, ahead of `wikipedia_qids`. A name no row shows fails. Verify with tests: two rows linking one article become two clubs, and a stale name fails. `just test` and `just typecheck` pass, and the ingestion spec's scenarios are covered.
-- [ ] 1.4 Re-read every seeded grid season with the new check and verify none fails (`just sync` or a script over `read_grid_season`).
+- [x] 1.1 `SeasonGrid.row_names`: the text each row header shows. Verify with a parser test on a grid whose rows show `Fortuna '54` and `Sittardia` and link one article.
+- [x] 1.2 `read_grid_season` fails when two rows resolve to the same club (D2), naming page, revision and both rows. Verify with tests: a redirect to a club of the same season, and two QIDs of one seeded team.
+- [x] 1.3 `SeasonSource.wikipedia_row_qids` (D3), applied to the row and its column, ahead of `wikipedia_qids`. A name no row shows fails. Verify with tests: two rows linking one article become two clubs, and a stale name fails. `just test` and `just typecheck` pass, and the ingestion spec's scenarios are covered.
+- [x] 1.4 Re-read every seeded grid season with the new check and verify none fails (`just sync` or a script over `read_grid_season`).
 
 ## 2. Eredivisie
 
