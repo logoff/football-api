@@ -2,7 +2,7 @@
 
 ### Requirement: Wikipedia season source
 
-A season seeded with `wikipedia_source` SHALL be read from the match boxes, or for a league season the results grids, of the English Wikipedia pages it lists, each pinned to a revision ID, and SHALL NOT be read from the live pages. The pages are the season article and the sub-articles it needs. Each box is used once, and a match boxed on two of the season's pages with the same date and the same two clubs, after their titles resolve to teams, is one match: the first page's box is kept, whichever titles or home side the other gives. A box's date is read from its {{Start date}}, or from its text as `14 November 2023`, `November 14, 2023` or `2023-11-14`. A season seeded with both a Wikipedia source and an openfootball file SHALL fail the seed load.
+A season seeded with `wikipedia_source` SHALL be read from the match boxes, or for a league season the results grids, of the English Wikipedia pages it lists, each pinned to a revision ID, and SHALL NOT be read from the live pages. The pages are the season article and the sub-articles it needs. Each box is used once, and a match boxed on two of the season's pages with the same date, the same two clubs after their titles resolve to teams, and the same goals for each club, is one match: the first page's box is kept, whichever titles or home side the other gives. A box's date is read from its {{Start date}}, or from its text as `14 November 2023`, `November 14, 2023` or `2023-11-14`. A season seeded with both a Wikipedia source and an openfootball file SHALL fail the seed load.
 
 #### Scenario: Season read from pinned revisions
 
@@ -34,6 +34,12 @@ A season seeded with `wikipedia_source` SHALL be read from the match boxes, or f
 - **GIVEN** the 1966 Copa Libertadores pinned with its article, which boxes the final's three matches linking `C.A. Peñarol`, and its `Finals` sub-article, which links `Peñarol` and gives the play-off with the sides swapped
 - **WHEN** it is synced
 - **THEN** the season has three `FINAL` matches, not six
+
+#### Scenario: Misdated replay
+
+- **GIVEN** the FA Cup 2013-14, whose article dates the Oldham Athletic v Wolverhampton Wanderers first-round match (1–1) and its replay (Wolverhampton Wanderers v Oldham Athletic, 1–2) the same day
+- **WHEN** it is synced
+- **THEN** both matches are stored
 
 #### Scenario: Box dated with a bare ISO date
 

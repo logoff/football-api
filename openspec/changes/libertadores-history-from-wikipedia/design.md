@@ -20,7 +20,7 @@ An edition is kept when its boxes, read once each, match the infobox's `Matches 
 
 ### D2. ISO dates in boxes
 
-`_box_day` already reads `{{Start date}}`'s hidden ISO stamp, then `14 November 2023` and `November 14, 2023`. A bare `2007-01-30`, written without the template, is the last fallback. Only boxes the reader now leaves undated can change. A Wikipedia season fails on such a box today, so none of those is stored, but a results table season can hold one, since there a box without a date takes the table's. D6 checks that none does.
+`_box_day` already reads `{{Start date}}`'s hidden ISO stamp, then `14 November 2023` and `November 14, 2023`. A bare `2007-01-30`, written without the template, is the last fallback. Only boxes and table rows the reader now leaves undated can change. A box season fails on one, so none is stored, but a results table season keeps a match without a date. D6 found 85 of them, in the FA Cup 1937-38 and five League Cup seasons, which now get their dates. They were checked against the finals' known dates.
 
 ### D3. Tie headings name no stage
 
@@ -28,9 +28,9 @@ CONMEBOL numbers its ties, and the 2009–2011 articles give each one a heading:
 
 *Alternative:* list every tie heading in `rounds`. It would take a dozen entries per season, and the label would still carry the tie.
 
-### D4. One match per date and pair of clubs
+### D4. One match per date, pair of clubs and goals
 
-After the titles resolve, a box with the same date and the same two teams as an earlier box of the season is dropped, whatever the order of the sides. Two different matches between the same clubs on the same day don't happen. The merge by linked titles stays as it is, since it runs before the QIDs are known.
+After the titles resolve, a box with the same date, the same two teams and the same goals for each team as an earlier box of the season is dropped, whatever the order of the sides. The goals matter: the FA Cup 2013-14 and the Copa del Rey 1924 each give a replay the first match's date with the sides swapped, and those stay two matches, as they are stored today. The merge by linked titles stays as it is, since it runs before the QIDs are known.
 
 *Alternative:* pin only the pages each edition needs, leaving out the `… Finals` sub-articles. Every other tournament pins what `just wikipedia-pins` lists, and a later pin move would bring the duplicates back.
 
@@ -40,7 +40,7 @@ The early editions' rounds are read as headed: 1960's first round is `Preliminar
 
 ### D6. Checked against every stored Wikipedia season
 
-Before the data PR, every season seeded with `wikipedia_source` is read from its cached revisions with the old and the new reader, and the rows compared. Any difference blocks the change.
+Before the data PR, every season seeded with `wikipedia_source` (1,430) is read from its cached revisions with the old and the new reader, and the rows compared. The only differences allowed are matches gaining a date (D2).
 
 ### D7. Points
 
@@ -50,4 +50,4 @@ Two points for a win from 1960 and three from 1995, with goal difference then go
 
 - [A later revision splits an edition differently] → It's read only at its pinned revision, and `just wikipedia-pins` shows the diff before a pin moves.
 - [A Wikipedia link to a wrong article, like the university for Universidad San Martín] → `reference_wikidata` maps it to the club; a QID no team has fails the season, so it can't be missed.
-- [Dropping a box by date and clubs hides a real error, such as two different scores] → The first page's box wins, as `merge_boxes` already does for identical titles; D6 confirms no stored season changes.
+- [Dropping a box hides a real error] → Only a box with the same goals is dropped, so two pages that disagree on a score both stay, and D6 confirms no stored match is lost.

@@ -18,7 +18,7 @@ The Copa Sudamericana before 2012 stays out: its edition articles give only brac
 - **Reader:**
   - A box dated as a bare ISO date (`2007-01-30`) is read with that date.
   - A heading that names a single tie (`Match A`, `Match G1`, `Match S4`) names no stage, so the round above it decides.
-  - A match boxed on two of a season's pages, with the same date and the same two clubs, is read once, even when the pages link a club by different titles or swap the sides.
+  - A match boxed on two of a season's pages, with the same date, the same two clubs and the same goals for each, is read once, even when the pages link a club by different titles or swap the sides.
 - **Data:** the Copa Libertadores gains the 15 editions above, pinned by revision. Its seasons become 1960–1966, 1968, 1995, 1996 and 2007–2026: 30 seasons. Two points for a win until 1994, three from 1995.
 - **Seeds:** 18 new clubs in `seeds/teams.yaml`, and the university's QID listed under Universidad San Martín's `reference_wikidata`.
 
@@ -35,7 +35,7 @@ None.
 
 ## Impact
 
-- **Code:** `src/football_api/ingestion/wikipedia.py` (box dates) and `src/football_api/ingestion/wikipedia_season.py` (tie headings, duplicate boxes), with tests. No change to any stored season: every pinned season today has every box dated, and none has tie headings or the same match boxed twice.
+- **Code:** `src/football_api/ingestion/wikipedia.py` (box dates) and `src/football_api/ingestion/wikipedia_season.py` (tie headings, duplicate boxes), with tests. Stored seasons change in one way only: 85 matches of six cup seasons read from results tables, the FA Cup 1937-38 final and the League Cup's 1997-98, 1998-99, 2002-03, 2003-04 and 2006-07, gain the ISO date their table gives and the reader missed. Every other season pinned to Wikipedia reads the same rows.
 - **Seeds:** `seeds/competitions.yaml`, `seeds/teams.yaml`, `seeds/wikipedia_qids.yaml`.
 - **Docs:** README (competition table, coverage paragraph, known gaps, sources and licences) and the `openspec/config.yaml` context.
 - **Clients:** 15 more Libertadores seasons, CC BY-SA like the other Wikipedia seasons.

@@ -4,8 +4,8 @@
 
 - [ ] 1.1 Bare ISO dates in match boxes (D2), with a test of a box dated `2007-01-30`.
 - [ ] 1.2 Tie headings name no stage (D3), with a test that `Round of 16 / Match A` and `Matches / Match G1` under a renamed `First Stage` give `R16` and `ROUND` 1.
-- [ ] 1.3 One match per date and pair of clubs (D4), with a test of a final boxed on two pages with different titles and swapped sides.
-- [ ] 1.4 Every season seeded with `wikipedia_source` reads the same rows with the new reader as with the old (D6). `just test` passes.
+- [ ] 1.3 One match per date, pair of clubs and goals (D4), with a test of a final boxed on two pages with different titles and swapped sides, and one of a misdated replay that stays.
+- [ ] 1.4 Every season seeded with `wikipedia_source` reads the same rows with the new reader as with the old, except matches gaining a date (D6). `just test` passes.
 
 ## 2. Data
 
