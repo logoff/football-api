@@ -160,12 +160,12 @@ The system SHALL store each match with:
 The system SHALL record goal scorers for a match where the source data includes them. Each goal has a UUID and is linked to:
 
 - the match, with an `ordinal` (1-based position within the match in source order)
-- the scoring player when the scorer string resolves to one member of the scoring side's squad (the other side's for an own goal), by the steps of match-events: Event player resolution; otherwise `scorer_name` holds the raw source text and the player reference is null
+- the scoring player: for a goal from a Wikipedia match box, the entry of the scoring side's squad (the other side's for an own goal) with the QID of the scorer's linked article, when exactly one has it; otherwise when the scorer string resolves to one member of that squad, by the steps of match-events: Event player resolution; otherwise `scorer_name` holds the raw source text, null when the source names no scorer, and the player reference is null
 - the side (`HOME` or `AWAY`)
 - an optional `minute` and an optional `added_minute` for time added at the end of a half or of extra time (`90+5'` → 90 and 5, distinct from `95'`)
 - flags: `is_own_goal`, `is_penalty`
 
-Scorer coverage in v0.1 is `full` for WC 2022, Euro 2024, Copa América 2024 and Club World Cup 2025, and `none` for every other competition. This MUST be stated in OpenAPI descriptions and the README.
+Scorer coverage is the season's: `full` when its source lists the scorers of its matches (ingestion: Scorer coverage of a Wikipedia season), and `none` otherwise. The README MUST state which competitions and seasons have it.
 
 #### Scenario: Partial coverage is exposed honestly
 
@@ -197,6 +197,12 @@ Scorer coverage in v0.1 is `full` for WC 2022, Euro 2024, Copa América 2024 and
 - **GIVEN** Euro 2021, England v Denmark, an own goal credited to England by `Kjær`
 - **WHEN** the match is ingested
 - **THEN** the goal references Denmark's Simon Kjær
+
+#### Scenario: Scorer linked by the article's QID
+
+- **GIVEN** a Wikipedia box of the Africa Cup of Nations 2021 crediting Guinea with a goal by `Keïta`, linked to the article of one of the squad's two Keïtas
+- **WHEN** the match is ingested
+- **THEN** the goal references the squad entry whose QID is that article's
 
 ### Requirement: Date and timezone semantics
 
