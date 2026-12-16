@@ -90,6 +90,7 @@ from football_api.ingestion.wikipedia_season import (
     RevisionClient,
     RevisionStore,
     WikipediaSeasons,
+    keep_scorers_if_complete,
     seeded_qids,
     source_of,
 )
@@ -297,6 +298,8 @@ class SeasonContext:
     # players.yaml `names`: team_id → folded source spelling → person id (resolve-player-names D4)
     names: dict[uuid.UUID, dict[str, uuid.UUID]] = field(default_factory=lambda: dict[uuid.UUID, dict[str, uuid.UUID]]())
     revisions: RevisionStore | None = None  # pinned Wikipedia revisions: a squads article (wikipedia-squads-and-coaches)
+    # team_id → QID → the person of the team's one squad entry with that QID (scorers-from-match-boxes D3)
+    qids: dict[uuid.UUID, dict[str, uuid.UUID]] = field(default_factory=lambda: dict[uuid.UUID, dict[str, uuid.UUID]]())
 
 
 async def resolve_team(session: AsyncSession, path: str, line_no: int, name: str, year: int) -> uuid.UUID:
@@ -581,10 +584,18 @@ async def store_annotations(
     coaches: Coaches,
 ) -> None:
     """Wikipedia's name, date of birth and QID on each squad entry, and the coaching entries."""
+    shared: set[tuple[uuid.UUID, str]] = set()
     for key, entry in entries.items():
         name, dob, qid = annotated.get(key, (None, None, None))
         if (entry.wikipedia_name, entry.wikipedia_dob, entry.wikidata_id) != (name, dob, qid):
             entry.wikipedia_name, entry.wikipedia_dob, entry.wikidata_id = name, dob, qid
+        if qid is not None:
+            team = ctx.qids.setdefault(entry.team_id, {})
+            if qid in team:
+                shared.add((entry.team_id, qid))
+            team[qid] = entry.player_id
+    for team_id, qid in shared:  # two entries of one squad: it names neither
+        del ctx.qids[team_id][qid]
 
     stored = {
         (c.team_id, c.ordinal): c
@@ -673,8 +684,10 @@ async def sync_goals(session: AsyncSession, ctx: SeasonContext, match: Match, pa
             session.add(goal)
         # The scoring side's squad; an own goal is scored by a player of the other side.
         team_id = match.home_team_id if (pg.side is Side.HOME) != pg.is_own_goal else match.away_team_id
-        scorer = resolve_player(pg.name, ctx.squads.get(team_id, []), ctx.names.get(team_id))
-        source_name = split_capitalised(pg.name).display if ctx.scorer_names_capitalised else pg.name
+        scorer = ctx.qids.get(team_id, {}).get(pg.qid) if pg.qid else None
+        if scorer is None and pg.name:
+            scorer = resolve_player(pg.name, ctx.squads.get(team_id, []), ctx.names.get(team_id))
+        source_name = split_capitalised(pg.name).display if ctx.scorer_names_capitalised and pg.name else pg.name
         goal.side = pg.side
         goal.scorer_player_id = scorer
         goal.scorer_name = None if scorer else source_name
@@ -994,6 +1007,8 @@ async def sync_season(
         )
         matches, path, clubs = read.matches, read.path, read.clubs
         matches = flag_awarded(seed, src, matches, awarded or AwardedSeeds(), path)
+        if missing := keep_scorers_if_complete(matches):
+            log.debug("%s %s: %d played match(es) without their scorers, so none kept", seed.name, src.label, missing)
     else:
         matches, path = read_matches(seed, src, sources)
     if not matches:

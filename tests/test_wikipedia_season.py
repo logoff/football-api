@@ -10,9 +10,9 @@ from pathlib import Path
 import pytest
 from sqlalchemy import func, select
 
-from football_api.domain.enums import CompetitionFormat, DecidedBy, EntityType, MatchStatus, Played, Stage, TeamKind
+from football_api.domain.enums import CompetitionFormat, Coverage, DecidedBy, EntityType, MatchStatus, Played, Side, Stage, TeamKind
 from football_api.infra.db import get_sessionmaker
-from football_api.infra.models import ExternalRef, Match, Season, Team, TeamSeason
+from football_api.infra.models import ExternalRef, Goal, Match, Season, Team, TeamSeason
 from football_api.ingestion.openfootball.text_parser import normalize_stage
 from football_api.ingestion.seeds import AwardedSeeds, CompetitionSeed, SeasonSource, TeamSeed, WikipediaPin
 from football_api.ingestion.title_qids import MissingTitlesError, TitleQids
@@ -1012,3 +1012,54 @@ async def test_misdated_replay_with_another_score_stays(tmp_path: Path) -> None:
     wiki = FakeWikipedia({(MAIN, 100): html}, QIDS)
     read = await read_season(season((MAIN, 100)), store_of(tmp_path, wiki), {})
     assert [(m.home, m.away) for m in read.matches] == [("Q4", "Q1"), ("Q1", "Q4")]
+
+
+def scored_box(day: str, home: str, away: str, score: str, scorers: tuple[str, str] | None) -> str:
+    """A box with its scorer row: each side's `name minute'` lines, or no row at all."""
+    if scorers is None:
+        return box(day, home, away, score)
+    goal = '<span class="fb-goal"><span><span title="Goal"></span></span><span> </span><span>{}</span></span>'
+    cells = [
+        "<br/>".join(f"{name} {goal.format(minute)}" for name, minute in (line.rsplit(" ", 1) for line in side.split("; ") if line))
+        for side in scorers
+    ]
+    row = f'<tr class="fgoals"><td class="fhgoal">{cells[0]}</td><td></td><td class="fagoal">{cells[1]}</td></tr>'
+    return box(day, home, away, score).replace("</tbody>", row + "</tbody>")
+
+
+SCORED = "1970–71 European Cup"
+
+
+def scored_fake(second: tuple[str, str] | None) -> FakeWikipedia:
+    html = section(
+        "First round",
+        scored_box("1970-09-16", "Alpha F.C.", "Beta F.C.", "2–1", ("Ann Smith 10'; Bo Jones 90+2'", "Cy Brown 55'")),
+        scored_box("1970-09-30", "Beta F.C.", "Alpha F.C.", "0–0", None),
+        scored_box("1970-10-01", "Gamma F.C.", "Delta F.C.", "1–0", second),
+        box("1970-10-14", "Delta F.C.", "Gamma F.C.", "0–3 (awd.)"),
+    )
+    return FakeWikipedia({(SCORED, 300): html}, QIDS)
+
+
+@pytest.mark.db
+async def test_box_scorers_are_stored_when_every_match_lists_them(fresh_db: Path, fixture_teams: list[TeamSeed]) -> None:
+    """A goalless draw and an awarded match list none (scorers-from-match-boxes D2)."""
+    report = await wiki_sync(cup(season_of("1970-71", (SCORED, 300))), fixture_teams + CLUBS, scored_fake(("Di Gray 70'", "")))
+    assert not report.failed, report.failed
+    async with get_sessionmaker()() as session:
+        assert await session.scalar(select(Season.scorers_coverage)) is Coverage.FULL
+        goals = (await session.execute(select(Goal.side, Goal.scorer_name, Goal.minute, Goal.added_minute).join(Match).order_by(Match.kickoff_utc, Goal.ordinal))).all()
+        assert [tuple(g) for g in goals] == [
+            (Side.HOME, "Ann Smith", 10, None), (Side.HOME, "Bo Jones", 90, 2), (Side.AWAY, "Cy Brown", 55, None), (Side.HOME, "Di Gray", 70, None),
+        ]
+
+
+@pytest.mark.db
+async def test_one_match_without_scorers_leaves_the_season_without(fresh_db: Path, fixture_teams: list[TeamSeed]) -> None:
+    """Scorer coverage is the season's: a match without its scorers takes every match's away."""
+    report = await wiki_sync(cup(season_of("1970-71", (SCORED, 300))), fixture_teams + CLUBS, scored_fake(None))
+    assert not report.failed, report.failed
+    async with get_sessionmaker()() as session:
+        assert await session.scalar(select(Season.scorers_coverage)) is Coverage.NONE
+        assert await session.scalar(select(func.count()).select_from(Goal)) == 0
+
