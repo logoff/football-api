@@ -9188,196 +9188,307 @@
           reason: "Abandoned at 0-0 after five minutes, when supporters rioted; replayed the next day at Racing Club"
       wikipedia_source:
         - {title: "1916 South American Championship", revision: 1365588011}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1916 South American Championship squads", revision: 1360639091}
     - label: "1917"
       start_year: 1917
       rounds: {"Results": "Group stage"}
       wikipedia_source:
         - {title: "1917 South American Championship", revision: 1365124375}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1917 South American Championship squads", revision: 1347098186}
     - label: "1919"
       start_year: 1919
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1919 South American Championship", revision: 1349375197}
         - {title: "1919 South American Championship Final", revision: 1342343239}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1919 South American Championship squads", revision: 1298772101}
     - label: "1920"
       start_year: 1920
       rounds: {"Results": "Group stage"}
       wikipedia_source:
         - {title: "1920 South American Championship", revision: 1365124323}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1920 South American Championship squads", revision: 1324878937}
     - label: "1921"
       start_year: 1921
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1921 South American Championship", revision: 1365124294}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1921 South American Championship squads", revision: 1390985266}
     - label: "1922"
       start_year: 1922
       rounds: {"Results": "Group stage"}
       wikipedia_source:
         - {title: "1922 South American Championship", revision: 1363459324}
         - {title: "1922 South American Championship play-off", revision: 1350686580}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1922 South American Championship squads", revision: 1390985294}
     - label: "1923"
       start_year: 1923
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1923 South American Championship", revision: 1365124262}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1923 South American Championship squads", revision: 1390985304}
     - label: "1924"
       start_year: 1924
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1924 South American Championship", revision: 1365124178}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1924 South American Championship squads", revision: 1381200342}
     - label: "1925"
       start_year: 1925
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1925 South American Championship", revision: 1365124036}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1925 South American Championship squads", revision: 1390985243}
     - label: "1926"
       start_year: 1926
       rounds: {"Results": "Group stage"}
       wikipedia_source:
         - {title: "1926 South American Championship", revision: 1363459628}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1926 South American Championship squads", revision: 1365848674}
     - label: "1927"
       start_year: 1927
       rounds: {"Results": "Group stage"}
       wikipedia_source:
         - {title: "1927 South American Championship", revision: 1363480510}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1927 South American Championship squads", revision: 1360641187}
     - label: "1929"
       start_year: 1929
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1929 South American Championship", revision: 1363583601}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1929 South American Championship squads", revision: 1365848693}
     - label: "1935"
       start_year: 1935
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1935 South American Championship", revision: 1385736917}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1935 South American Championship squads", revision: 1373736339}
     - label: "1937"
       start_year: 1937
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1937 South American Championship", revision: 1368297646}
         - {title: "1937 South American Championship Final", revision: 1365043911}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1937 South American Championship squads", revision: 1360633364}
     - label: "1939"
       start_year: 1939
       rounds: {"Results": "Group stage"}
       wikipedia_source:
         - {title: "1939 South American Championship", revision: 1363584155}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1939 South American Championship squads", revision: 1360639731}
     - label: "1941"
       start_year: 1941
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1941 South American Championship", revision: 1364268241}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1941 South American Championship squads", revision: 1380915426}
     - label: "1942"
       start_year: 1942
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1942 South American Championship", revision: 1327257365}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1942 South American Championship squads", revision: 1376874218}
     - label: "1945"
       start_year: 1945
       rounds: {"Results": "Group stage"}
       wikipedia_source:
         - {title: "1945 South American Championship", revision: 1382438887}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1945 South American Championship squads", revision: 1380919784}
     - label: "1946"
       start_year: 1946
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1946 South American Championship", revision: 1374632639}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1946 South American Championship squads", revision: 1359517590}
     - label: "1947"
       start_year: 1947
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1947 South American Championship", revision: 1368514445}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1947 South American Championship squads", revision: 1380921042}
     - label: "1949"
       start_year: 1949
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1949 South American Championship", revision: 1349374498}
         - {title: "1949 South American Championship Final", revision: 1372137521}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1949 South American Championship squads", revision: 1360638019}
     - label: "1953"
       start_year: 1953
       rounds: {"Results": "Group stage"}
       wikipedia_source:
         - {title: "1953 South American Championship", revision: 1352323581}
         - {title: "1953 South American Championship play-off", revision: 1364335073}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1953 South American Championship squads", revision: 1379410661}
     - label: "1955"
       start_year: 1955
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1955 South American Championship", revision: 1328449827}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1955 South American Championship squads", revision: 1379410678}
     - label: "1956"
       start_year: 1956
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1956 South American Championship", revision: 1325989262}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1956 South American Championship squads", revision: 1367071978}
     - label: "1957"
       start_year: 1957
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1957 South American Championship", revision: 1377463773}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1957 South American Championship squads", revision: 1378073252}
     - label: "1959 Argentina"
       start_year: 1959
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1959 South American Championship (Argentina)", revision: 1376381983}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1959 South American Championship (Argentina) squads", revision: 1365848404}
     - label: "1959 Ecuador"
       start_year: 1959
       rounds: {"Matches": "Group stage"}
       wikipedia_source:
         - {title: "1959 South American Championship (Ecuador)", revision: 1377463655}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1959 South American Championship (Ecuador) squads", revision: 1378073420}
     - label: "1963"
       start_year: 1963
       rounds: {"Final round": "Group stage"}
       wikipedia_source:
         - {title: "1963 South American Championship", revision: 1364170334}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1963 South American Championship squads", revision: 1329085608}
     - label: "1967"
       start_year: 1967
       wikipedia_skip: ["Qualifying round"]
       rounds: {"Results": "Group stage"}
       wikipedia_source:
         - {title: "1967 South American Championship", revision: 1363683979}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1967 South American Championship squads", revision: 1363949694}
     - label: "1975"
       start_year: 1975
       wikipedia_source:
         - {title: "1975 Copa América", revision: 1385668864}
         - {title: "1975 Copa América Finals", revision: 1383281178}
         - {title: "1975 Copa América final", revision: 1383281178}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1975 Copa América squads", revision: 1377295916}
     - label: "1979"
       start_year: 1979
       wikipedia_source:
         - {title: "1979 Copa América", revision: 1380582681}
         - {title: "1979 Copa América Finals", revision: 1369752698}
         - {title: "1979 Copa América final", revision: 1369752698}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1979 Copa América squads", revision: 1377060368}
     - label: "1983"
       start_year: 1983
       wikipedia_source:
         - {title: "1983 Copa América", revision: 1378676970}
         - {title: "1983 Copa América final", revision: 1377305187}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1983 Copa América squads", revision: 1379392349}
     - label: "1987"
       start_year: 1987
       wikipedia_source:
         - {title: "1987 Copa América", revision: 1373049088}
         - {title: "1987 Copa América final", revision: 1342340522}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1987 Copa América squads", revision: 1385350966}
     - label: "1989"
       start_year: 1989
       rounds: {"Final round": "Second group stage"}
       wikipedia_source:
         - {title: "1989 Copa América", revision: 1385349073}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1989 Copa América squads", revision: 1385350836}
     - label: "1991"
       start_year: 1991
       rounds: {"Final round": "Second group stage"}
       wikipedia_source:
         - {title: "1991 Copa América", revision: 1373049082}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1991 Copa América squads", revision: 1377270849}
     - label: "1993"
       start_year: 1993
       wikipedia_source:
         - {title: "1993 Copa América", revision: 1385348541}
         - {title: "1993 Copa América Final", revision: 1367408900}
         - {title: "1993 Copa América final", revision: 1367408900}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1993 Copa América squads", revision: 1385349711}
     - label: "1995"
       start_year: 1995
       wikipedia_source:
         - {title: "1995 Copa América", revision: 1378241630}
         - {title: "1995 Copa América Final", revision: 1349684504}
         - {title: "1995 Copa América final", revision: 1349684504}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1995 Copa América squads", revision: 1388253343}
     - label: "1997"
       start_year: 1997
       wikipedia_source:
@@ -9385,6 +9496,9 @@
         - {title: "1997 Copa América Group A", revision: 1362570919}
         - {title: "1997 Copa América final", revision: 1386050666}
         - {title: "1997 Copa América Final", revision: 1386050666}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1997 Copa América squads", revision: 1374475535}
     - label: "1999"
       start_year: 1999
       wikipedia_source:
@@ -9394,6 +9508,9 @@
         - {title: "1999 Copa América Group C", revision: 1283554780}
         - {title: "1999 Copa América knockout stage", revision: 1357177876}
         - {title: "1999 Copa América final", revision: 1342341012}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "1999 Copa América squads", revision: 1363949701}
     - label: "2001"
       start_year: 2001
       wikipedia_source:
@@ -9403,6 +9520,10 @@
         - {title: "2001 Copa América Group C", revision: 1258039596}
         - {title: "2001 Copa América knockout stage", revision: 1381250424}
         - {title: "2001 Copa América final", revision: 1381250480}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2001 Copa América squads", revision: 1384208540}
+        sections: {"Argentina": null, "Canada": null}
     - label: "2004"
       start_year: 2004
       wikipedia_source:
@@ -9412,6 +9533,9 @@
         - {title: "2004 Copa América Group C", revision: 1356966339}
         - {title: "2004 Copa América knockout stage", revision: 1383106611}
         - {title: "2004 Copa América final", revision: 1367555651}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2004 Copa América squads", revision: 1383106376}
     - label: "2007"
       start_year: 2007
       wikipedia_source:
@@ -9422,6 +9546,9 @@
         - {title: "2007 Copa América knockout stage", revision: 1383689850}
         - {title: "2007 Copa América Final", revision: 1342340844}
         - {title: "2007 Copa América final", revision: 1342340844}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2007 Copa América squads", revision: 1361202494}
     - label: "2015"
       start_year: 2015
       wikipedia_source:
@@ -9432,6 +9559,9 @@
         - {title: "2015 Copa América knockout stage", revision: 1369828994}
         - {title: "2015 Copa América Group B", revision: 1279153463}
         - {title: "2015 Copa América final", revision: 1372544145}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2015 Copa América squads", revision: 1378720228}
     - label: "2016"
       start_year: 2016
       wikipedia_source:
@@ -9443,6 +9573,9 @@
         - {title: "Copa América Centenario Group B", revision: 1381410955}
         - {title: "Copa América Centenario Group D", revision: 1365939429}
         - {title: "Copa América Centenario final", revision: 1379145506}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "Copa América Centenario squads", revision: 1389005975}
     - label: "2019"
       start_year: 2019
       wikipedia_source:
@@ -9453,11 +9586,17 @@
         - {title: "2019 Copa América Group C", revision: 1376279426}
         - {title: "2019 Copa América knockout stage", revision: 1376279433}
         - {title: "2019 Copa América final", revision: 1367692944}
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2019 Copa América squads", revision: 1378519885}
     - label: "2011"
       start_year: 2011
       file: copa-america/2011--argentina/copa.txt
       tz: America/Argentina/Buenos_Aires
       wikipedia: "2011 Copa América"
+      squads:
+        style: wikipedia
+        wikipedia: {title: "2011 Copa América squads", revision: 1376275461}
     - label: "2021"
       start_year: 2021
       file: copa-america/2021--brazil/copa.txt

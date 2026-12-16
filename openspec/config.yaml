@@ -72,7 +72,9 @@ context: |
   penalty shootouts); awarded matches flagged, with how much was played
   (FULL/PARTIAL/NONE) curated in seeds/awarded.yaml
   (record-how-awarded-matches-ended). Goal scorers and squads: full for WC, Euro,
-  Copa América, Club World Cup; none elsewhere. Lineups, substitutions,
+  Copa América, Club World Cup; none elsewhere. Euro 1960-2016 and Copa América
+  1916-2019 squads come from the Wikipedia squads articles alone (change
+  euro-and-copa-america-squads). Lineups, substitutions,
   cards, referee and attendance (change add-match-events): every World
   Cup and Club World Cup, and the 2025-26 seasons of the five leagues,
   from openfootball `-full` files named per season as `events:`.
