@@ -16,10 +16,10 @@
 
 ## 3. Primeira Liga
 
-- [ ] 3.1 The competition: 1934-35 to 2017-18 pinned (`wikipedia_grids: [Season summary]` for 2015-16 to 2017-18), then 2018-19 to 2026-27 from `europe/portugal`. Verify that `just sync-competition Q182994` stores 93 seasons.
-- [ ] 3.2 New clubs and spellings, as in 2.2.
-- [ ] 3.3 Eras and the table check, as in 2.3.
-- [ ] 3.4 README coverage and known gaps. Verify with `just test`, mdformat, then open the PR.
+- [x] 3.1 The competition: 1934-35 to 2017-18 pinned (`wikipedia_grids: [Season summary]` for 2015-16 to 2017-18), then 2018-19 to 2026-27 from `europe/portugal`. Verify that `just sync-competition Q182994` stores 93 seasons.
+- [x] 3.2 New clubs and spellings, as in 2.2.
+- [x] 3.3 Eras and the table check, as in 2.3.
+- [x] 3.4 README coverage and known gaps. Verify with `just test`, mdformat, then open the PR.
 
 ## 4. Close
 

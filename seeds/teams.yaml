@@ -208,6 +208,16 @@
   openfootball:
     - "9 de Octubre (ECU)"
 
+- name: "A.D. Fafe"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q290860
+
+- name: "A.D. Sanjoanense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q2868240
+
 - name: "A.F.C. Hornchurch"
   kind: CLUB
   country: "GB-ENG"
@@ -357,6 +367,18 @@
   kind: CLUB
   country: "PT"
   wikidata: Q243235
+
+- name: "Académico de Viseu F.C."
+  kind: CLUB
+  country: "PT"
+  wikidata: Q2410944
+  openfootball:
+    - "Académico de Viseu FC"
+
+- name: "Académico F.C."
+  kind: CLUB
+  country: "PT"
+  wikidata: Q337429
 
 - name: "Accrington"
   kind: CLUB
@@ -846,6 +868,11 @@
   wikidata: Q866884
   openfootball:
     - "Amiens SC"
+
+- name: "Amora F.C."
+  kind: CLUB
+  country: "PT"
+  wikidata: Q2843873
 
 - name: "América de Cali"
   kind: CLUB
@@ -1346,6 +1373,11 @@
   openfootball:
     - "Chapecoense (BRA)"
 
+- name: "Associação Naval 1º de Maio"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q846008
+
 - name: "Asteras Tripoli"
   kind: CLUB
   country: "GR"
@@ -1465,6 +1497,11 @@
   wikidata: Q2082633
   openfootball:
     - "Atlético Astorga"
+
+- name: "Atlético Clube de Portugal"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q757422
 
 - name: "Atlético de Lugones SD"
   kind: CLUB
@@ -1658,6 +1695,13 @@
   wikidata: Q791128
   openfootball:
     - "Aviron Bayonnais"
+
+- name: "AVS"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q120775987
+  openfootball:
+    - "AVS"
 
 - name: "Ayacucho"
   kind: CLUB
@@ -1863,6 +1907,13 @@
   kind: CLUB
   country: "IL"
   wikidata: Q223727
+
+- name: "Belenenses SAD"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q59212899
+  openfootball:
+    - "Belenenses SAD"
 
 - name: "Belgium"
   kind: NATIONAL
@@ -2101,6 +2152,9 @@
   kind: CLUB
   country: "PT"
   wikidata: Q219703
+  openfootball:
+    - "Boavista"
+    - "Boavista FC"
 
 - name: "Boca Juniors"
   kind: CLUB
@@ -2612,6 +2666,64 @@
   openfootball:
     - "C'Chartres Football"
 
+- name: "C.D. Aves"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1023163
+  openfootball:
+    - "CD Aves"
+
+- name: "C.D. Feirense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q671042
+  openfootball:
+    - "CD Feirense"
+
+- name: "C.D. Montijo"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q2980349
+
+- name: "C.D. Santa Clara"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q740637
+  openfootball:
+    - "CD Santa Clara"
+
+- name: "C.D. Tondela"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1023227
+  openfootball:
+    - "CD Tondela"
+
+- name: "C.D. Trofense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1023233
+
+- name: "C.F. Estrela da Amadora"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q108457563
+
+- name: "C.F. Os Unidos"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1023552
+
+- name: "C.F. União"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1762119
+
+- name: "C.F. União de Coimbra"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1601698
+
 - name: "CA Antoniano"
   kind: CLUB
   country: "ES"
@@ -2811,6 +2923,11 @@
   country: "IT"
   wikidata: Q913041
 
+- name: "Caldas S.C."
+  kind: CLUB
+  country: "PT"
+  wikidata: Q2933726
+
 - name: "Camberley Town"
   kind: CLUB
   country: "GB-ENG"
@@ -2892,6 +3009,11 @@
   openfootball:
     - "Caracas FC (VEN)"
 
+- name: "Carcavelinhos F.C."
+  kind: CLUB
+  country: "PT"
+  wikidata: Q141831044
+
 - name: "Cardiff City"
   kind: CLUB
   country: "GB-WLS"
@@ -2941,6 +3063,13 @@
   kind: CLUB
   country: "ES"
   wikidata: Q845831
+
+- name: "Casa Pia A.C."
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1046440
+  openfootball:
+    - "Casa Pia AC"
 
 - name: "Casale"
   kind: CLUB
@@ -3540,6 +3669,8 @@
   kind: CLUB
   country: "PT"
   wikidata: Q216459
+  openfootball:
+    - "CD Nacional"
 
 - name: "CD Nacional de Madrid"
   kind: CLUB
@@ -3915,6 +4046,8 @@
   kind: CLUB
   country: "PT"
   wikidata: Q838134
+  openfootball:
+    - "CF Estrela da Amadora"
 
 - name: "CF Extremadura"
   kind: CLUB
@@ -4673,6 +4806,11 @@
     - "Atlético Mineiro (BRA)"
     - "CA Mineiro (BRA)"
 
+- name: "Clube Oriental de Lisboa"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q2749186
+
 - name: "Cluses-Scionzier"
   kind: CLUB
   country: "FR"
@@ -5075,6 +5213,8 @@
   kind: CLUB
   country: "PT"
   wikidata: Q216503
+  openfootball:
+    - "CS Marítimo"
 
 - name: "CS Moulien"
   kind: CLUB
@@ -6236,6 +6376,49 @@
   openfootball:
     - "Extremadura UD"
 
+- name: "F.C. Alverca"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1386850
+  openfootball:
+    - "FC Alverca"
+
+- name: "F.C. Arouca"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1386869
+  openfootball:
+    - "FC Arouca"
+
+- name: "F.C. Famalicão"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1387105
+  openfootball:
+    - "FC Famalicão"
+
+- name: "F.C. Felgueiras"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1387110
+
+- name: "F.C. Penafiel"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1387471
+
+- name: "F.C. Tirsense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q2955908
+
+- name: "F.C. Vizela"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1387855
+  openfootball:
+    - "FC Vizela"
+
 - name: "F91 Dudelange"
   kind: CLUB
   country: "LU"
@@ -6408,6 +6591,11 @@
   wikidata: Q10467
   openfootball:
     - "FC Barcelona B"
+
+- name: "FC Barreirense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1386912
 
 - name: "FC Basel"
   kind: CLUB
@@ -7009,6 +7197,8 @@
   kind: CLUB
   country: "PT"
   wikidata: Q371136
+  openfootball:
+    - "Paços de Ferreira"
 
 - name: "FC Pirin Blagoevgrad"
   kind: CLUB
@@ -7033,6 +7223,7 @@
   wikidata: Q128446
   openfootball:
     - "FC Porto (POR)"
+    - "FC Porto"
 
 - name: "FC Porto Portugais d'Amiens"
   kind: CLUB
@@ -8023,6 +8214,16 @@
   openfootball:
     - "Fénix (URU)"
 
+- name: "G.C. Alcobaça"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1164584
+
+- name: "G.D. Riopele"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1485052
+
 - name: "Gabala"
   kind: CLUB
   country: "AZ"
@@ -8104,11 +8305,16 @@
   kind: CLUB
   country: "PT"
   wikidata: Q543467
+  openfootball:
+    - "GD Chaves"
 
 - name: "GD Estoril Praia"
   kind: CLUB
   country: "PT"
   wikidata: Q634829
+  openfootball:
+    - "GD Estoril"
+    - "GD Estoril Praia"
 
 - name: "GD Fabril"
   kind: CLUB
@@ -8204,6 +8410,14 @@
   kind: CLUB
   country: "IT"
   wikidata: Q3763940
+
+- name: "Gil Vicente F.C."
+  kind: CLUB
+  country: "PT"
+  wikidata: Q926438
+  openfootball:
+    - "Gil Vicente"
+    - "Gil Vicente FC"
 
 - name: "Gillingham"
   kind: CLUB
@@ -10089,6 +10303,11 @@
   country: "GB-ENG"
   wikidata: Q6538163
 
+- name: "Leça F.C."
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1822470
+
 - name: "León de Huánuco"
   kind: CLUB
   country: "PE"
@@ -10333,6 +10552,16 @@
   country: "FR"
   openfootball:
     - "Luneville"
+
+- name: "Lusitano F.C."
+  kind: CLUB
+  country: "PT"
+  wikidata: Q3267804
+
+- name: "Lusitano G.C."
+  kind: CLUB
+  country: "PT"
+  wikidata: Q3267802
 
 - name: "Luton Town"
   kind: CLUB
@@ -10841,6 +11070,13 @@
   wikidata: Q48944
   openfootball:
     - "Morecambe FC"
+
+- name: "Moreirense F.C."
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1346314
+  openfootball:
+    - "Moreirense FC"
 
 - name: "Morocco"
   kind: NATIONAL
@@ -12026,6 +12262,8 @@
   kind: CLUB
   country: "PT"
   wikidata: Q621120
+  openfootball:
+    - "Portimonense SC"
 
 - name: "Portsmouth"
   kind: CLUB
@@ -12167,6 +12405,11 @@
   country: "ES"
   openfootball:
     - "Quintanar del Rey"
+
+- name: "R.D. Águeda"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q3422531
 
 - name: "RAA Louviéroise"
   kind: CLUB
@@ -12740,6 +12983,8 @@
   kind: CLUB
   country: "PT"
   wikidata: Q622432
+  openfootball:
+    - "Rio Ave FC"
 
 - name: "River Plate Asunción"
   kind: CLUB
@@ -12977,6 +13222,36 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q7385071
+
+- name: "S.C. Campomaiorense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q630227
+
+- name: "S.C. Covilhã"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1891367
+
+- name: "S.C. Espinho"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1936034
+
+- name: "S.C. Olhanense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q621259
+
+- name: "S.C.U. Torreense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1853273
+
+- name: "S.L. Elvas"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q3347784
 
 - name: "SA Mérignac"
   kind: CLUB
@@ -13238,6 +13513,8 @@
   openfootball:
     - "Sporting Braga (POR)"
     - "Sporting Clube de Braga (POR)"
+    - "Sporting Braga"
+    - "Sporting Clube de Braga"
 
 - name: "SC Cambuur"
   kind: CLUB
@@ -13282,6 +13559,8 @@
   kind: CLUB
   country: "PT"
   wikidata: Q744353
+  openfootball:
+    - "SC Farense"
 
 - name: "SC Fives"
   kind: CLUB
@@ -13548,6 +13827,11 @@
   wikidata: Q963110
   openfootball:
     - "SEF Torres 1903"
+
+- name: "Seixal F.C."
+  kind: CLUB
+  country: "PT"
+  wikidata: Q3477949
 
 - name: "Selaya"
   kind: CLUB
@@ -13873,6 +14157,8 @@
   openfootball:
     - "SL Benfica (POR)"
     - "Sport Lisboa e Benfica (POR)"
+    - "SL Benfica"
+    - "Sport Lisboa e Benfica"
 
 - name: "Slavia Praha"
   kind: CLUB
@@ -14229,6 +14515,8 @@
   openfootball:
     - "Sporting Clube de Portugal (POR)"
     - "Sporting CP (POR)"
+    - "Sporting CP"
+    - "Sporting Clube de Portugal"
 
 - name: "Sporting Gijón"
   kind: CLUB
@@ -15577,6 +15865,16 @@
   country: "RO"
   wikidata: Q584629
 
+- name: "U.D. Oliveirense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q2061414
+
+- name: "U.F.C.I. Tomar"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q4475719
+
 - name: "UB Conquense"
   kind: CLUB
   country: "ES"
@@ -15883,6 +16181,11 @@
   country: "ES"
   openfootball:
     - "Unami CP"
+
+- name: "União Foot-Ball Lisboa"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q3551881
 
 - name: "Unión Atlético Maracaibo"
   kind: CLUB
@@ -16465,6 +16768,11 @@
   country: "IT"
   wikidata: Q8633
 
+- name: "Varzim S.C."
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1429473
+
 - name: "Vasas"
   kind: CLUB
   country: "HU"
@@ -16773,6 +17081,7 @@
   wikidata: Q223450
   openfootball:
     - "Vitória Guimarães (POR)"
+    - "Vitória Guimarães"
 
 - name: "Vitória"
   kind: CLUB
@@ -16785,6 +17094,8 @@
   kind: CLUB
   country: "PT"
   wikidata: Q208585
+  openfootball:
+    - "Vitória Setúbal"
 
 - name: "Vllaznia Shkodër"
   kind: CLUB
