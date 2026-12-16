@@ -6,7 +6,7 @@
 
 ## 2. KNVB Cup
 
-- [ ] 2.1 KNVB Cup 1898-99 to 2023-24 from Wikipedia, pinned, each with `wikipedia_from` (D3), and 2024-25 from openfootball with its qualifying rounds mapped. New clubs. Sync. README. PR.
+- [x] 2.1 KNVB Cup 1898-99 to 2023-24 from Wikipedia, pinned, each with `wikipedia_from` (D3), and 2024-25 from openfootball with its qualifying rounds mapped. New clubs. Sync. README. PR.
 
 ## 3. Taça de Portugal
 
