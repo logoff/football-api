@@ -9,10 +9,10 @@
 
 ## 2. Data
 
-- [ ] 2.1 18 new clubs in `seeds/teams.yaml`, and Q3438435 under Universidad San Martín's `reference_wikidata`.
-- [ ] 2.2 The 15 editions in `seeds/competitions.yaml`, pinned at their current revisions, with `rounds` where D5 says, the 1960 and 1995 points eras (D7), and `just wikipedia-qids` run for the titles they link.
-- [ ] 2.3 Sync the Copa Libertadores locally: 30 seasons, each 1960–2011 edition with the infobox's match count, every match dated, 1963's and 1965's unplayed matches `CANCELLED`.
-- [ ] 2.4 README: the competition row, the coverage paragraph, the known gap, sources and licences. `openspec/config.yaml` context. `just test` passes.
+- [x] 2.1 18 new clubs in `seeds/teams.yaml`, and Q3438435 under Universidad San Martín's `reference_wikidata`.
+- [x] 2.2 The 15 editions in `seeds/competitions.yaml`, pinned at their current revisions, with `rounds` where D5 says, the 1960 and 1995 points eras (D7), and `just wikipedia-qids` run for the titles they link.
+- [x] 2.3 Sync the Copa Libertadores locally: 30 seasons, each 1960–2011 edition with the infobox's match count, every match dated, 1963's, 1964's and 1965's unplayed matches `CANCELLED`.
+- [x] 2.4 README: the competition row, the coverage paragraph, the known gap, sources and licences. `openspec/config.yaml` context. `just test` passes.
 
 ## Workflow follow-up
 

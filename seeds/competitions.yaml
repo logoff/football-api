@@ -7987,6 +7987,14 @@
   format: TOURNAMENT
   wikidata: Q184795
   standings:
+    # Two points for a win until 1994, three from 1995; the early editions broke ties on points with
+    # play-offs, which are matches here, so only a table's order rests on these (libertadores-history-from-wikipedia D7).
+    - from: 1960
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+    - from: 1995
+      points: {win: 3, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
     # CONMEBOL Libertadores regulations: goal difference, goals scored, away goals, then lots
     - from: 2012
       points: {win: 3, draw: 1, loss: 0}
@@ -7995,8 +8003,130 @@
     - from: 2026
       points: {win: 3, draw: 1, loss: 0}
       tiebreakers: [h2h_points, h2h_goal_difference, h2h_goals_for, goal_difference, goals_for]
-  # Every edition openfootball/south-america has (2012 onwards); times are Brasília time.
+  # Up to 2011 from the match boxes of English Wikipedia's edition articles, pinned by revision: only the
+  # editions whose every match has a dated box (libertadores-history-from-wikipedia D1). The others give
+  # their group stages as standings only. From 2012, every edition openfootball/south-america has; times
+  # are Brasília time.
   seasons:
+    - label: "1960"
+      start_year: 1960
+      wikipedia_source:
+        - {title: "1960 Copa Libertadores", revision: 1388585079}
+        - {title: "1960 Copa Libertadores Finals", revision: 1383419197}
+        - {title: "1960 Copa Libertadores finals", revision: 1383419197}
+    - label: "1961"
+      start_year: 1961
+      wikipedia_source:
+        - {title: "1961 Copa Libertadores", revision: 1388585849}
+        - {title: "1961 Copa Libertadores Finals", revision: 1381513357}
+        - {title: "1961 Copa Libertadores finals", revision: 1381513357}
+    - label: "1962"
+      start_year: 1962
+      wikipedia_source:
+        - {title: "1962 Copa Libertadores", revision: 1388585868}
+        - {title: "1962 Copa Libertadores Finals", revision: 1376790646}
+        - {title: "1962 Copa Libertadores finals", revision: 1376790646}
+    - label: "1963"
+      start_year: 1963
+      rounds: {"Knockout stage": "Semifinals"}
+      wikipedia_source:
+        - {title: "1963 Copa Libertadores", revision: 1388585876}
+        - {title: "1963 Copa Libertadores Finals", revision: 1367692939}
+        - {title: "1963 Copa Libertadores finals", revision: 1367692939}
+    - label: "1964"
+      start_year: 1964
+      wikipedia_source:
+        - {title: "1964 Copa Libertadores", revision: 1388585912}
+        - {title: "1964 Copa Libertadores Finals", revision: 1373074120}
+        - {title: "1964 Copa Libertadores finals", revision: 1373074120}
+    - label: "1965"
+      start_year: 1965
+      wikipedia_source:
+        - {title: "1965 Copa Libertadores", revision: 1388585978}
+        - {title: "1965 Copa Libertadores Finals", revision: 1377900982}
+        - {title: "1965 Copa Libertadores finals", revision: 1377900982}
+    - label: "1966"
+      start_year: 1966
+      rounds: {"Semifinals": "Second group stage"}
+      wikipedia_source:
+        - {title: "1966 Copa Libertadores", revision: 1388596529}
+        - {title: "1966 Copa Libertadores Finals", revision: 1391159272}
+        - {title: "1966 Copa Libertadores finals", revision: 1391159272}
+    - label: "1968"
+      start_year: 1968
+      rounds: {"Second round": "Second group stage"}
+      wikipedia_source:
+        - {title: "1968 Copa Libertadores", revision: 1388596944}
+        - {title: "1968 Copa Libertadores Finals", revision: 1388770021}
+        - {title: "1968 Copa Libertadores finals", revision: 1388770021}
+    - label: "1995"
+      start_year: 1995
+      wikipedia_source:
+        - {title: "1995 Copa Libertadores", revision: 1388586843}
+        - {title: "1995 Copa Libertadores group stage", revision: 1358236114}
+        - {title: "1995 Copa Libertadores final stages", revision: 1355176522}
+        - {title: "1995 Copa Libertadores Finals", revision: 1379633977}
+        - {title: "1995 Copa Libertadores finals", revision: 1379633977}
+    - label: "1996"
+      start_year: 1996
+      wikipedia_source:
+        - {title: "1996 Copa Libertadores", revision: 1388590653}
+        - {title: "1996 Copa Libertadores group stage", revision: 1361377660}
+        - {title: "1996 Copa Libertadores final stages", revision: 1355176746}
+        - {title: "1996 Copa Libertadores Finals", revision: 1387733210}
+        - {title: "1996 Copa Libertadores finals", revision: 1387733210}
+    - label: "2007"
+      start_year: 2007
+      rounds: {"First Stage": "Round 1"}
+      wikipedia_source:
+        - {title: "2007 Copa Libertadores", revision: 1388588256}
+        - {title: "2007 Copa Libertadores First Stage", revision: 1193687163}
+        - {title: "2007 Copa Libertadores Second Stage", revision: 1391659858}
+        - {title: "2007 Copa Libertadores knockout stages", revision: 1391659978}
+        - {title: "2007 Copa Libertadores Finals", revision: 1384683657}
+        - {title: "2007 Copa Libertadores finals", revision: 1384683657}
+    - label: "2008"
+      start_year: 2008
+      rounds: {"First Stage": "Round 1"}
+      wikipedia_source:
+        - {title: "2008 Copa Libertadores", revision: 1390998187}
+        - {title: "2008 Copa Libertadores First Stage", revision: 1389065440}
+        - {title: "2008 Copa Libertadores Second Stage", revision: 1360846020}
+        - {title: "2008 Copa Libertadores knockout stages", revision: 1364454405}
+        - {title: "2008 Copa Libertadores Finals", revision: 1383593699}
+        - {title: "2008 Copa Libertadores finals", revision: 1383593699}
+    - label: "2009"
+      start_year: 2009
+      rounds: {"First Stage": "Round 1"}
+      wikipedia_source:
+        - {title: "2009 Copa Libertadores", revision: 1388593321}
+        - {title: "2009 Copa Libertadores First Stage", revision: 1154487485}
+        - {title: "2009 Copa Libertadores Second Stage", revision: 1375500966}
+        - {title: "2009 Copa Libertadores knockout stages", revision: 1364454807}
+        - {title: "2009 Copa Libertadores Finals", revision: 1381754018}
+        - {title: "2009 Copa Libertadores finals", revision: 1381754018}
+    - label: "2010"
+      start_year: 2010
+      rounds: {"First Stage": "Round 1"}
+      wikipedia_source:
+        - {title: "2010 Copa Libertadores", revision: 1388598149}
+        - {title: "2010 Copa Libertadores First Stage", revision: 1140646127}
+        - {title: "2010 Copa Libertadores Second Stage", revision: 1385535574}
+        - {title: "2010 Copa Libertadores second stage", revision: 1385535574}
+        - {title: "2010 Copa Libertadores knockout stages", revision: 1385153299}
+        - {title: "2010 Copa Libertadores Finals", revision: 1389087310}
+        - {title: "2010 Copa Libertadores finals", revision: 1389087310}
+    - label: "2011"
+      start_year: 2011
+      rounds: {"First Stage": "Round 1"}
+      wikipedia_source:
+        - {title: "2011 Copa Libertadores", revision: 1389000665}
+        - {title: "2011 Copa Libertadores Finals", revision: 1382857223}
+        - {title: "2011 Copa Libertadores First Stage", revision: 1371421789}
+        - {title: "2011 Copa Libertadores Second Stage", revision: 1373953985}
+        - {title: "2011 Copa Libertadores knockout stages", revision: 1371421831}
+        - {title: "2011 Copa Libertadores finals", revision: 1382857223}
+        - {title: "2011 Copa Libertadores knockout stage", revision: 1371421831}
     - label: "2012"
       start_year: 2012
       file: south-america/copa-libertadores/2012_copal.txt
