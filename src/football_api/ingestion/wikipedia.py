@@ -141,11 +141,12 @@ _MONTHS = {m: i for i, m in enumerate(
 )}
 _TEXT_DATE = re.compile(r"\b(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})\b")
 _US_TEXT_DATE = re.compile(r"\b([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})\b")  # `July 29, 2015`
+_ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")  # `2007-01-30`, written without {{Start date}}
 
 
 def _box_day(node: Tag | None) -> date | None:
     """The box's date: the hidden ISO `dtstart` when the article uses {{Start date}}, else
-    `14 November 2023` or `November 14, 2023`."""
+    `14 November 2023`, `November 14, 2023` or `2023-11-14`."""
     if node is None:
         return None
     stamp = node.select_one(".dtstart")
@@ -159,6 +160,8 @@ def _box_day(node: Tag | None) -> date | None:
         m = _US_TEXT_DATE.search(text)
         if m and m[1].lower() in _MONTHS:
             return date(int(m[3]), _MONTHS[m[1].lower()], int(m[2]))
+        if m := _ISO_DATE.search(text):
+            return date(int(m[1]), int(m[2]), int(m[3]))
     except ValueError:
         pass
     return None

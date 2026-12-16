@@ -133,6 +133,11 @@ def test_boxes_carry_their_section_headings() -> None:
         ("", ("Tournament phase", "Semi-finals"), "Semi-finals", Stage.SF, None),
         ("", ("Qualifying phase", "Preliminary round"), "Preliminary round", Stage.PRELIMINARY, None),
         ("", ("Final stages", "Knockout round play-offs"), "Knockout round play-offs", Stage.PLAYOFF, None),
+        # A heading naming one tie names no stage (libertadores-history-from-wikipedia D3).
+        ("", ("Round of 16", "Match A"), "Round of 16", Stage.R16, None),
+        ("", ("Quarterfinals", "Match S1"), "Quarterfinals", Stage.QF, None),
+        ("", ("Semifinals", "Match F2"), "Semifinals", Stage.SF, None),
+        ("round 1", ("Matches", "Match G1"), "Round 1", Stage.ROUND, 1),
     ],
 )
 def test_round_label_from_page_and_headings(suffix: str, heading: tuple[str, ...], label: str, stage: Stage, number: int | None) -> None:
@@ -960,3 +965,50 @@ async def test_clubs_of_dropped_rounds_need_no_qid(tmp_path: Path) -> None:
     assert {m.round_label for m in kept.matches} == {"Semi-finals", "Final"}
     with pytest.raises(WikipediaSourceError, match="'Nowhere F.C.' has no Wikidata QID"):
         await read_season(cup_season(wikipedia_tables=True, wikipedia_from="First round"), store, {})
+
+
+def test_box_dated_with_a_bare_iso_date() -> None:
+    """The 2007 Copa Libertadores first stage writes `2007-01-30` without {{Start date}} (libertadores-history-from-wikipedia D2)."""
+    html = box("2007-01-30", "Alpha F.C.", "Beta F.C.", "1–2").replace('<span class="dtstart">2007-01-30</span>', "2007-01-30")
+    assert parse_match_boxes(html)[0].day == date(2007, 1, 30)
+
+
+FINALS = f"{MAIN} Finals"
+
+
+async def test_match_boxed_on_two_pages_is_read_once(tmp_path: Path) -> None:
+    """The edition and its finals article box the same final, linking a club by another title and
+    swapping the play-off's sides (libertadores-history-from-wikipedia D4)."""
+    main = section(
+        "Finals",
+        box("1961-05-24", "Alpha F.C.", "Gamma F.C.", "2–0"),
+        box("1961-05-31", "Gamma F.C.", "Alpha F.C.", "3–2"),
+        box("1961-06-03", "Gamma F.C.", "Alpha F.C.", "2–4"),
+    )
+    finals = section(
+        "Match details",
+        section("First leg", box("1961-05-24", "Alpha", "Gamma F.C.", "2–0"), level=3),
+        section("Second leg", box("1961-05-31", "Gamma F.C.", "Alpha", "3–2"), level=3),
+        section("Playoff", box("1961-06-03", "Alpha", "Gamma F.C.", "4–2"), level=3),
+    )
+    wiki = FakeWikipedia({(MAIN, 100): main, (FINALS, 500): finals}, QIDS | {"Alpha": "Q1"})
+    read = await read_season(season((MAIN, 100), (FINALS, 500)), store_of(tmp_path, wiki), {})
+    got = [(m.round_label, m.day, m.home, m.away) for m in read.matches]
+    assert got == [
+        ("Finals", date(1961, 5, 24), "Q1", "Q3"),
+        ("Finals", date(1961, 5, 31), "Q3", "Q1"),
+        ("Finals", date(1961, 6, 3), "Q3", "Q1"),
+    ]
+
+
+async def test_misdated_replay_with_another_score_stays(tmp_path: Path) -> None:
+    """FA Cup 2013-14 gives a first-round replay the first match's date, sides swapped: two matches, since
+    the goals differ (libertadores-history-from-wikipedia D4)."""
+    html = section(
+        "First round",
+        box("2013-11-02", "Delta F.C.", "Alpha F.C.", "1–1"),
+        section("Replay", box("2013-11-02", "Alpha F.C.", "Delta F.C.", "1–2"), level=3),
+    )
+    wiki = FakeWikipedia({(MAIN, 100): html}, QIDS)
+    read = await read_season(season((MAIN, 100)), store_of(tmp_path, wiki), {})
+    assert [(m.home, m.away) for m in read.matches] == [("Q4", "Q1"), ("Q1", "Q4")]
