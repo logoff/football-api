@@ -519,6 +519,22 @@ def list_round(caption: str, rounds: dict[str, str] | None) -> str | None:
     return next((label for part, label in (rounds or {}).items() if part.lower() == caption.lower()), None)
 
 
+def opening_month(first_matchday: list[str]) -> int | None:
+    """The month a season opens in, from its first matchday's days: the first day's month, or the month
+    before when another day of that matchday falls in it, as the Bundesliga's 1987-88 opened on 31 July
+    with the rest of the round on 1 August (bundesliga-and-eredivisie-from-italian-wikipedia D3)."""
+    months: list[int] = []
+    for text in first_matchday:
+        try:
+            months.append(list_day(text, 2000, False, None).month)
+        except ValueError:
+            continue
+    if not months:
+        return None
+    before = 12 if months[0] == 1 else months[0] - 1
+    return before if before in months else months[0]
+
+
 def list_day(text: str, start_year: int, two_years: bool, first_month: int | None) -> date:
     """`31 de mayo` → that day in the season's start year, or in the next when the season spans two
     years and the month comes before its first match's (local-wikipedia-sources D3)."""
@@ -665,6 +681,8 @@ async def read_paired_season(src: SeasonSource, store: RevisionStore, seeded: di
             legs.append((r.first_matchday, r.first_date, h, a, r.first_result, False))
             legs.append((r.return_matchday, r.return_date, a, h, r.return_result, True))
         legs.sort(key=lambda leg: leg[0])  # matchday order, so the first match's month comes first
+        if first_month is None and legs:
+            first_month = opening_month([leg[1] for leg in legs if leg[0] == legs[0][0] and leg[1] and not _AWARDED.match(leg[1])])
         for matchday, day_text, h, a, result, turned in legs:
             label = f"Matchday {matchday}"
             score = score_of(result)

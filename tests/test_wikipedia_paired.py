@@ -11,7 +11,7 @@ import pytest
 from football_api.ingestion.seeds import SeasonSource
 from football_api.ingestion.title_qids import TitleQids
 from football_api.ingestion.wikipedia import PairedRow, parse_paired_lists
-from football_api.ingestion.wikipedia_season import RevisionStore, WikipediaSourceError, list_day, read_grid_season, split_fixture
+from football_api.ingestion.wikipedia_season import RevisionStore, WikipediaSourceError, list_day, opening_month, read_grid_season, split_fixture
 
 TITLE = "Serie A 1929-1930"
 
@@ -130,6 +130,22 @@ async def test_paired_season_reads_both_legs_with_the_return_turned_round(tmp_pa
         ("Matchday 18", date(1930, 2, 23), "Q4", "Q3", (1, 0)),  # `0-1` from Ambrosiana's side
     ]
     assert read.clubs == {"Q1": "Alessandria", "Q2": "Roma", "Q3": "Ambrosiana-Inter", "Q4": "Juventus"}
+
+
+@pytest.mark.parametrize(
+    ("days", "month"),
+    [(["1 ago.", "31 lug.", "1 ago."], 7), (["6 ott.", "7 ott."], 10), (["9 ago.", "20 gen."], 8), (["4 gen.", "31 dic."], 12), ([], None)],
+)
+def test_opening_month_takes_a_first_round_day_the_month_before(days: list[str], month: int | None) -> None:
+    assert opening_month(days) == month
+
+
+async def test_season_opening_the_evening_before_stays_in_its_first_year(tmp_path: Path) -> None:
+    html = CLUBS + giornata(
+        1, 18, fixture("1-0", "Alessandria-Roma", "0-0", "1 ago.", "23 gen."), fixture("2-1", "Ambrosiana-Inter-Juventus", "1-1", "31 lug.", "24 gen.")
+    )
+    read = await read_grid_season(season(), store_of(tmp_path, html), {})
+    assert sorted(m.day for m in read.matches if m.day) == [date(1929, 7, 31), date(1929, 8, 1), date(1930, 1, 23), date(1930, 1, 24)]
 
 
 async def test_awarded_leg_has_no_day(tmp_path: Path) -> None:

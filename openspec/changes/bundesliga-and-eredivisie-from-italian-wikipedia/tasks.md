@@ -2,7 +2,7 @@
 
 ## 1. Reader
 
-- [ ] 1.1 Opening month from the whole first matchday (D3). Verify with tests on a round opened the evening before.
+- [x] 1.1 Opening month from the whole first matchday (D3). Verify with tests on a round opened the evening before.
 
 ## 2. Bundesliga
 
