@@ -205,11 +205,12 @@ class SeasonSource(_Seed):
         description="Matches of a Wikipedia season that were abandoned and replayed (euro-and-copa-america-from-wikipedia D4)",
     )
 
-    wikipedia_layout: Literal["lists", "unlinked_grids"] | None = Field(
+    wikipedia_layout: Literal["lists", "unlinked_grids", "paired_lists"] | None = Field(
         default=None,
         description="How a league season's pages give its matches when not as linked results grids: `lists`, one "
         "table per round with home, result and away columns; `unlinked_grids`, results grids whose rows show plain "
-        "names and whose columns abbreviations (local-wikipedia-sources D3, D4)",
+        "names and whose columns abbreviations (local-wikipedia-sources D3, D4); `paired_lists`, one table per pair "
+        "of matchdays with both legs of each fixture in a row (serie-a-from-italian-wikipedia D1)",
     )
 
     wikipedia_tables: bool | None = Field(

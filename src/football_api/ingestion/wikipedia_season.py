@@ -8,7 +8,7 @@ the QIDs of the titles it links come from a seed, so a season whose pins haven't
 """
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Container, Iterable, Mapping
 from dataclasses import dataclass, replace
 from datetime import date, time
 from pathlib import Path
@@ -25,6 +25,8 @@ from football_api.ingestion.wikipedia import (
     SeasonGrid,
     merge_boxes,
     page_links,
+    parse_paired_lists,
+    score_of,
     parse_match_boxes,
     parse_match_lists,
     parse_result_tables,
@@ -422,6 +424,8 @@ async def read_grid_season(src: SeasonSource, store: RevisionStore, seeded: dict
     row's club at home. Rows and columns pair by position, and must resolve to the same club."""
     if src.wikipedia_layout == "lists":
         return await read_list_season(src, store, seeded)
+    if src.wikipedia_layout == "paired_lists":
+        return await read_paired_season(src, store, seeded)
     pins = src.wikipedia_source
     assert pins, f"{src.label} has no Wikipedia pins"
     if src.rounds:
@@ -495,6 +499,14 @@ _MONTHS = {
     for i, m in enumerate(names)
 } | {"setiembre": 9}
 _LIST_DATE = re.compile(r"^(?:[^\W\d]+,?\s+)?(\d{1,2})(?:º|°)?\s+de\s+([^\W\d]+)(?:\s+de\s+(\d{4}))?$", re.I)
+_IT_MONTHS = {
+    m: i + 1
+    for i, m in enumerate(
+        ("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre")
+    )
+} | {m: i + 1 for i, m in enumerate(("gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"))}
+_IT_DATE = re.compile(r"^(\d{1,2})(?:º|°)?\s+([^\W\d]+)\.?(?:\s+(\d{4}))?$", re.I)  # `6 ott.`, `1º giu. 1930`
+_AWARDED = re.compile(r"^a tav(?:\.|olino)", re.I)  # `a tavolino`: awarded by the league's judge
 _LIST_TIME = re.compile(r"^(\d{1,2})\s*[:.h]\s*(\d{2})$")
 _LIST_MATCHDAY = re.compile(r"^(?:fecha|rodada|jornada)\s+(\d+)$", re.I)
 _TWO_YEARS = re.compile(r"^\d{4}-\d{2}$")
@@ -511,9 +523,12 @@ def list_day(text: str, start_year: int, two_years: bool, first_month: int | Non
     """`31 de mayo` → that day in the season's start year, or in the next when the season spans two
     years and the month comes before its first match's (local-wikipedia-sources D3)."""
     m = _LIST_DATE.match(text)
-    if not m or m[2].lower() not in _MONTHS:
+    if m and m[2].lower() in _MONTHS:
+        month = _MONTHS[m[2].lower()]
+    elif (m := _IT_DATE.match(text)) and m[2].lower() in _IT_MONTHS:  # serie-a-from-italian-wikipedia D3
+        month = _IT_MONTHS[m[2].lower()]
+    else:
         raise ValueError(f"date {text!r} doesn't read")
-    month = _MONTHS[m[2].lower()]
     year = int(m[3]) if m[3] else start_year + (1 if two_years and first_month is not None and month < first_month else 0)
     return date(year, month, int(m[1]))
 
@@ -609,6 +624,70 @@ async def read_list_season(src: SeasonSource, store: RevisionStore, seeded: dict
         raise WikipediaSourceError(f"{pins[0].title}: `wikipedia_row_qids` names {', '.join(map(repr, stale))}, which no list shows")
     if not matches:
         raise WikipediaSourceError(f"{pins[0].title}: no match lists")
+    return WikipediaSeason(matches, pins[0].title, clubs)
+
+
+def split_fixture(fixture: str, names: Container[str]) -> tuple[str, str]:
+    """`Ambrosiana-Inter-Juventus` → (`Ambrosiana-Inter`, `Juventus`): the one hyphen whose sides are
+    both known names (serie-a-from-italian-wikipedia D2)."""
+    cuts = [(fixture[: m.start()].strip(), fixture[m.end() :].strip()) for m in re.finditer(r"\s*[-–]\s*", fixture)]
+    found = [c for c in cuts if c[0] in names and c[1] in names]
+    if len(found) != 1:
+        raise ValueError(f"fixture {fixture!r} splits into {'no' if not found else 'more than one'} pair of named clubs")
+    return found[0]
+
+
+async def read_paired_season(src: SeasonSource, store: RevisionStore, seeded: dict[str, str]) -> WikipediaSeason:
+    """A league season from paired matchday tables (serie-a-from-italian-wikipedia D1): each row's
+    fixture on its first-leg matchday, and the return leg, its score turned round, on the other."""
+    pins = src.wikipedia_source
+    assert pins, f"{src.label} has no Wikipedia pins"
+    given = src.wikipedia_row_qids or {}
+    two_years = bool(_TWO_YEARS.match(src.label))
+    matches: list[ParsedMatch] = []
+    clubs: dict[str, str] = {}
+    seen: set[str] = set()
+    first_month: int | None = None
+    for pin in pins:
+        where = f"{pin.title} ({'' if pin.wiki == 'en' else pin.wiki + ' '}revision {pin.revision})"
+        html = await store.html(pin)
+        try:
+            rows = parse_paired_lists(html)
+            names = set(page_links(html)) | set(given)
+            pairs = [(r, split_fixture(r.fixture, names)) for r in rows]
+        except ValueError as exc:
+            raise WikipediaSourceError(f"{where}: {exc}") from exc
+        shown = {n for _, pair in pairs for n in pair}
+        seen |= shown
+        qid_of = await resolve_names(pin, store, html, [(n, None) for n in sorted(shown)], given, seeded)
+        legs: list[tuple[int, str, str, str, str, bool]] = []  # matchday, date, home name, away name, result, turned
+        for r, (h, a) in pairs:
+            legs.append((r.first_matchday, r.first_date, h, a, r.first_result, False))
+            legs.append((r.return_matchday, r.return_date, a, h, r.return_result, True))
+        legs.sort(key=lambda leg: leg[0])  # matchday order, so the first match's month comes first
+        for matchday, day_text, h, a, result, turned in legs:
+            label = f"Matchday {matchday}"
+            score = score_of(result)
+            if score is None:
+                raise WikipediaSourceError(f"{where}: {label}: {h} v {a} reads {result!r}, not a score")
+            awarded = bool(_AWARDED.match(day_text))  # `a tav.`: settled by the league, not on the pitch
+            try:
+                day = list_day(day_text, src.start_year, two_years, first_month) if day_text and not awarded else None
+            except ValueError as exc:
+                raise WikipediaSourceError(f"{where}: {label}: {h} v {a}: {exc}") from exc
+            if day and first_month is None:
+                first_month = day.month
+            home, away = (seeded.get(q, q) for q in (qid_of[h], qid_of[a]))
+            clubs.setdefault(home, h)
+            clubs.setdefault(away, a)
+            goals = (score[1], score[0]) if turned else score  # the return leg is written from the away club's side
+            matches.append(
+                ParsedMatch(len(matches) + 1, label, day, None, None, home, away, ParsedScore(*goals, DecidedBy.REGULAR), awarded=awarded)
+            )
+    if stale := sorted(set(given) - seen):
+        raise WikipediaSourceError(f"{pins[0].title}: `wikipedia_row_qids` names {', '.join(map(repr, stale))}, which no fixture shows")
+    if not matches:
+        raise WikipediaSourceError(f"{pins[0].title}: no paired matchday tables")
     return WikipediaSeason(matches, pins[0].title, clubs)
 
 

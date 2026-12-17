@@ -2,7 +2,7 @@
 
 ## 1. Reader
 
-- [ ] 1.1 Paired lists (D1), the fixture split (D2) and Italian dates (D3), with empty rows skipped in table expansion. Verify with tests on the 1929-30 and 2012-13 layouts.
+- [x] 1.1 Paired lists (D1), the fixture split (D2) and Italian dates (D3), with empty rows skipped in table expansion. Verify with tests on the 1929-30 and 2012-13 layouts.
 
 ## 2. Serie A
 
