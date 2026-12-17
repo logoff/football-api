@@ -6,9 +6,9 @@
 
 ## 2. Serie A
 
-- [ ] 2.1 Pin the 82 seasons on Italian Wikipedia, with the names their pages don't link. Verify with `just sync-competition Q15804`.
-- [ ] 2.2 Compare every season with its English grid and both Wikipedias' tables (D4); list the differences. README.
+- [x] 2.1 Pin the 81 seasons on Italian Wikipedia, with the names their pages don't link. Verify with `just sync-competition Q15804`.
+- [x] 2.2 Compare every season with its English grid and both Wikipedias' tables (D4); list the differences. README.
 
 ## 3. Close
 
-- [ ] 3.1 `openspec/config.yaml` context. Verify with `openspec validate serie-a-from-italian-wikipedia`.
+- [x] 3.1 `openspec/config.yaml` context. Verify with `openspec validate serie-a-from-italian-wikipedia`.
