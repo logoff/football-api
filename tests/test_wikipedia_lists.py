@@ -54,7 +54,7 @@ STANDINGS = (
     f"<tr><td>1</td><td>{link('Club Alpha', 'Alpha')}</td></tr><tr><td>2</td><td>{link('Club Beta', 'Beta')}</td></tr>"
     f"<tr><td>3</td><td>{link('Club Gamma', 'Gamma')}</td></tr></table>"
 )
-QIDS = {"es:Club Alpha": "Q1", "es:Club Beta": "Q2", "es:Club Gamma": "Q3", "es:Gamma": "Q30", "es:Estadio Beta": "Q20"}
+QIDS = {"[es] Club Alpha": "Q1", "[es] Club Beta": "Q2", "[es] Club Gamma": "Q3", "[es] Gamma": "Q30", "[es] Estadio Beta": "Q20"}
 
 
 class FakeWikis:
