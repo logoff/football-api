@@ -13,10 +13,10 @@
 
 ## 3. Primera División
 
-- [ ] 3.1 The competition: 2014, 2015, 2016-17 and 2017-18 pinned with `wikipedia_partial_grid`, then 2018-19, 2019-20 and 2021 to 2024 from `south-america/argentina`. Verify that `just sync-competition Q223170` stores 10 seasons.
-- [ ] 3.2 New clubs and spellings, as in 2.2.
-- [ ] 3.3 Standings and the table check, as in 2.3.
-- [ ] 3.4 README coverage and known gaps. Verify with `just test`, mdformat, then open the PR.
+- [x] 3.1 The competition: 2014, 2015, 2016-17 and 2017-18 pinned with `wikipedia_partial_grid`, then 2018-19, 2019-20 and 2021 to 2024 from `south-america/argentina`. Verify that `just sync-competition Q223170` stores 10 seasons.
+- [x] 3.2 New clubs and spellings, as in 2.2.
+- [x] 3.3 Standings and the table check, as in 2.3.
+- [x] 3.4 README coverage and known gaps. Verify with `just test`, mdformat, then open the PR.
 
 ## 4. Close
 

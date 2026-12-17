@@ -459,6 +459,14 @@ adjustments:
     reason: "Paid a player's salary late"
     source: https://en.wikipedia.org/wiki/2018_Campeonato_Brasileiro_S%C3%A9rie_A
 
+  # --- Argentine Primera División (Q223170) --------------------------------------------
+  - competition: Q223170
+    season: "2017-18"
+    team: Q221882 # Newell's Old Boys
+    points: -1
+    reason: "Debts owed to former players: three points, cut to one by the CAS in 2019"
+    source: https://en.wikipedia.org/wiki/2017%E2%80%9318_Argentine_Primera_Divisi%C3%B3n
+
   # --- UEFA Champions League (Q18756) -------------------------------------------------------
   # No official decision found online; RSSSF's season page.
   - competition: Q18756

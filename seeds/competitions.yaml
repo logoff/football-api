@@ -3282,6 +3282,73 @@
       tz: America/Sao_Paulo
       wikipedia: "2026 Campeonato Brasileiro Série A"
 
+- name: Argentine Primera División
+  country: "AR"
+  team_kind: CLUB
+  scope: DOMESTIC
+  format: LEAGUE
+  wikidata: Q223170
+  standings:
+    # Three points for a win; goal difference, then goals scored (argentina-and-brazil-top-flights D4)
+    - from: 2014
+      points: {win: 3, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+  # The seasons whose English Wikipedia article has a results grid of one championship (no dates): 2014 to
+  # 2017-18, without 2016, played in two zones. Most are single round-robins, so their grids are partial
+  # (argentina-and-brazil-top-flights D2). Then the league seasons openfootball/south-america has, without
+  # 2020 (the Copa Diego Maradona) and 2025 (first half-year's zones only) (D1).
+  seasons:
+    - label: "2014"
+      start_year: 2014
+      wikipedia_partial_grid: true
+      wikipedia_source:
+        - {title: "2014 Argentine Primera División", revision: 1391273820}
+    - label: "2015"
+      start_year: 2015
+      wikipedia_partial_grid: true
+      wikipedia_source:
+        - {title: "2015 Argentine Primera División", revision: 1391275524}
+    - label: "2016-17"
+      start_year: 2016
+      wikipedia_partial_grid: true
+      wikipedia_source:
+        - {title: "2016–17 Argentine Primera División", revision: 1391281111}
+    - label: "2017-18"
+      start_year: 2017
+      wikipedia_partial_grid: true
+      wikipedia_source:
+        - {title: "2017–18 Argentine Primera División", revision: 1391283254}
+    - label: "2018-19"
+      start_year: 2018
+      file: south-america/argentina/2018-19_ar1.txt
+      tz: America/Argentina/Buenos_Aires
+      wikipedia: "2018–19 Argentine Primera División"
+    - label: "2019-20"
+      start_year: 2019
+      file: south-america/argentina/2019-20_ar1.txt
+      tz: America/Argentina/Buenos_Aires
+      wikipedia: "2019–20 Argentine Primera División"
+    - label: "2021"
+      start_year: 2021
+      file: south-america/argentina/2021_ar1.txt
+      tz: America/Argentina/Buenos_Aires
+      wikipedia: "2021 Argentine Primera División"
+    - label: "2022"
+      start_year: 2022
+      file: south-america/argentina/2022_ar1.txt
+      tz: America/Argentina/Buenos_Aires
+      wikipedia: "2022 Argentine Primera División"
+    - label: "2023"
+      start_year: 2023
+      file: south-america/argentina/2023_ar1.txt
+      tz: America/Argentina/Buenos_Aires
+      wikipedia: "2023 Argentine Primera División"
+    - label: "2024"
+      start_year: 2024
+      file: south-america/argentina/2024_ar1.txt
+      tz: America/Argentina/Buenos_Aires
+      wikipedia: "2024 Argentine Primera División"
+
 - name: FA Cup
   country: "GB-ENG"
   team_kind: CLUB
