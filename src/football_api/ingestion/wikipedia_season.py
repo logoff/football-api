@@ -374,7 +374,10 @@ async def read_season(
 
 
 # Headings that only wrap a league's grid; any other heading must name a group.
-_LEAGUE_HEADINGS = {"results", "results table", "result table", "fixtures and results", "regular season", "league", "season", "first phase", "first stage"}
+_LEAGUE_HEADINGS = {
+    "results", "results table", "result table", "fixtures and results", "regular season", "league", "season", "first phase", "first stage",
+    "confrontos",  # Portuguese Wikipedia (local-wikipedia-sources)
+}
 _NAMED_GROUP = re.compile(r"^[A-Z][\w-]* group$|^Group [A-Z0-9]+$")
 _NO_RESULT = {"", "—", "–", "-"}
 _CANCELLED = {"C"}  # a cancelled match, marked as such (Série A 2016: Chapecoense v Atlético Mineiro)
@@ -436,7 +439,7 @@ async def read_grid_season(src: SeasonSource, store: RevisionStore, seeded: dict
     if stale := sorted(set(by_name) - {n for g, _ in selected for n in g.row_names}):
         raise WikipediaSourceError(f"{pins[0].title}: `wikipedia_row_qids` names {', '.join(map(repr, stale))}, which no grid row shows")
     for grid, pin in selected:
-        where = f"{pin.title} (revision {pin.revision})"
+        where = f"{pin.title} ({'' if pin.wiki == 'en' else pin.wiki + ' '}revision {pin.revision})"
         label = grid_label(grid.heading, src.wikipedia_grids)
         if label is None:
             raise WikipediaSourceError(f"{where}: heading {' / '.join(grid.heading)!r} names no league or group")

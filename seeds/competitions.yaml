@@ -3184,13 +3184,24 @@
       points: {win: 3, draw: 1, loss: 0}
       tiebreakers: [wins, goal_difference, goals_for]
   # The seasons from 2003, the first played as a double round-robin, whose English Wikipedia article has a
-  # results grid (no dates; 2004, 2005 and 2008 have none), then every season openfootball/south-america
-  # has (2018 onwards), in Brasília time (argentina-and-brazil-top-flights D1).
+  # results grid (no dates), with 2005 and 2008 from Portuguese Wikipedia's grids, whose rows show plain names
+  # and columns abbreviations (local-wikipedia-sources D4); no Wikipedia has 2004's results. Then every
+  # season openfootball/south-america has (2018 onwards), in Brasília time (argentina-and-brazil-top-flights D1).
   seasons:
     - label: "2003"
       start_year: 2003
       wikipedia_source:
         - {title: "2003 Campeonato Brasileiro Série A", revision: 1391236851}
+    - label: "2005"
+      start_year: 2005
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids:
+        "Atlético-MG": Q270995 # Clube Atlético Mineiro
+        "Atlético-PR": Q506832 # Club Athletico Paranaense
+        "Paysandú": Q1508285 # Paysandu
+        "Vasco": Q5014111 # CR Vasco da Gama
+      wikipedia_source:
+        - {title: "Campeonato Brasileiro de Futebol de 2005 - Série A", revision: 73566030, wiki: pt}
     - label: "2006"
       start_year: 2006
       wikipedia_source:
@@ -3199,6 +3210,15 @@
       start_year: 2007
       wikipedia_source:
         - {title: "2007 Campeonato Brasileiro Série A", revision: 1391233377}
+    - label: "2008"
+      start_year: 2008
+      wikipedia_layout: unlinked_grids
+      wikipedia_grids: [Equipes participantes]
+      wikipedia_row_qids:
+        "Atlético-MG": Q270995 # Clube Atlético Mineiro
+        "Atlético-PR": Q506832 # Club Athletico Paranaense
+      wikipedia_source:
+        - {title: "Campeonato Brasileiro de Futebol de 2008 - Série A", revision: 73566128, wiki: pt}
     - label: "2009"
       start_year: 2009
       wikipedia_source:
