@@ -17,11 +17,13 @@ context: |
   aliases). External IDs live only in external_ref; no source is
   privileged.
 
-  Scope: 35 competitions. Domestic club leagues (9): every season
+  Scope: 37 competitions. Domestic club leagues (11): every season
   openfootball has, up to 2026-27 (in progress), each score verified
   against the English Wikipedia season grid: Premier League from
   1992-93, Bundesliga 2010-11, La Liga 2012-13, Serie A 2013-14, Ligue 1
-  2014-15, Eredivisie and Primeira Liga 2018-19 (changes
+  2014-15, Eredivisie and Primeira Liga 2018-19, Campeonato Brasileiro
+  Série A 2018 to 2026, Argentine Primera División 2018-19, 2019-20 and
+  2021 to 2024 (changes
   verify-and-schedule-la-liga, extend-and-verify-top-leagues). Older
   seasons from Wikipedia results grids, matches without dates (null
   kickoff_utc), unverified, final tables checked once against
@@ -34,7 +36,10 @@ context: |
   (historic-top-flights-from-wikipedia); Eredivisie 1956-57 to 2017-18
   and Primeira Liga 1934-35 to 2017-18 (eredivisie-and-primeira-liga;
   rows a merger's successor article links take their own club through
-  `wikipedia_row_qids`); Segunda
+  `wikipedia_row_qids`); Série A 2003, 2006, 2007, 2009 to 2017 and
+  Primera División 2014 to 2017-18 without 2016, single round-robins read
+  with `wikipedia_partial_grid` (argentina-and-brazil-top-flights);
+  Segunda
   División 2012-13 to 2024-25, complete seasons only (change
   add-segunda-division).
   Domestic cups (8): FA Cup, EFL Cup (league cup) and DFB-Pokal
