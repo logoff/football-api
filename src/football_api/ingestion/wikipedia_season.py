@@ -358,7 +358,7 @@ async def read_season(
 
 
 # Headings that only wrap a league's grid; any other heading must name a group.
-_LEAGUE_HEADINGS = {"results", "results table", "regular season", "league", "season", "first phase", "first stage"}
+_LEAGUE_HEADINGS = {"results", "results table", "result table", "fixtures and results", "regular season", "league", "season", "first phase", "first stage"}
 _NAMED_GROUP = re.compile(r"^[A-Z][\w-]* group$|^Group [A-Z0-9]+$")
 _NO_RESULT = {"", "—", "–", "-"}
 

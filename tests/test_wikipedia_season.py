@@ -468,6 +468,8 @@ def test_grids_carry_headings_and_positions() -> None:
         (("Trivia",), None),
         (("Results", "Group A"), "Group A"),
         (("First Division", "Results"), None),  # not selected: not a league heading
+        (("Results", "Result table"), "League"),  # Série A 2015 (argentina-and-brazil-top-flights)
+        (("Fixtures and results",), "League"),  # Série A 2006
     ],
 )
 def test_grid_label(heading: tuple[str, ...], label: str | None) -> None:
