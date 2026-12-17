@@ -43,6 +43,7 @@ Each season moves to Italian Wikipedia after its matches are compared with the E
 
 - **Identity differences:** the Italian identity is kept where it is the historical club: Sampierdarenese, and Vicenza Calcio rather than the club refounded in 2018. The Italian pages sometimes link a season article or a city instead of the club; the seed names the club for those.
 - **Score differences:** settled by the final tables of both Wikipedias. A season moves when its Italian list reproduces them at least as well as the English grid does, and every difference is listed in the PR and the README.
+- **Venue differences:** a fixture whose two legs swap home and away leaves the tables unchanged, so RSSSF settles which source is right, as a check only. The season still moves, since its dates outweigh one reversed fixture, and the reversal is listed.
 
 ## Risks / Trade-offs
 

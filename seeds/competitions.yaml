@@ -1563,335 +1563,498 @@
     - from: 2005
       points: {win: 3, draw: 1, loss: 0}
       tiebreakers: [h2h_points, h2h_goal_difference, goal_difference, goals_for]
-  # 1929-30 to 2012-13 from English Wikipedia's results grids (no dates; no 1943-46), then every
-  # season openfootball/italy has (2013-14 onwards).
+  # 1929-30 to 2012-13 from Italian Wikipedia's matchday tables (dates, no kickoffs; no 1943-46),
+  # then every season openfootball/italy has (2013-14 onwards) (serie-a-from-italian-wikipedia).
   seasons:
     - label: 1929-30
       start_year: 1929
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1929–30 Serie A", revision: 1367210465}
+        - {title: "Serie A 1929-1930", revision: 153100866, wiki: it}
     - label: 1930-31
       start_year: 1930
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1930–31 Serie A", revision: 1367210490}
+        - {title: "Serie A 1930-1931", revision: 152261876, wiki: it}
     - label: 1931-32
       start_year: 1931
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Ambrosiana": Q631}
       wikipedia_source:
-        - {title: "1931–32 Serie A", revision: 1367210497}
+        - {title: "Serie A 1931-1932", revision: 152261914, wiki: it}
     - label: 1932-33
       start_year: 1932
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Ambrosiana": Q631}
       wikipedia_source:
-        - {title: "1932–33 Serie A", revision: 1367210514}
+        - {title: "Serie A 1932-1933", revision: 153848353, wiki: it}
     - label: 1933-34
       start_year: 1933
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Ambrosiana Inter": Q631, "Genova": Q2074}
       wikipedia_source:
-        - {title: "1933–34 Serie A", revision: 1367210529}
+        - {title: "Serie A 1933-1934", revision: 153848367, wiki: it}
     - label: 1934-35
       start_year: 1934
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Ambrosiana": Q631}
       wikipedia_source:
-        - {title: "1934–35 Serie A", revision: 1367210541}
+        - {title: "Serie A 1934-1935", revision: 152262538, wiki: it}
     - label: 1935-36
       start_year: 1935
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Ambrosiana": Q631}
       wikipedia_source:
-        - {title: "1935–36 Serie A", revision: 1367210566}
+        - {title: "Serie A 1935-1936", revision: 153580144, wiki: it}
     - label: 1936-37
       start_year: 1936
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1936–37 Serie A", revision: 1367210572}
+        - {title: "Serie A 1936-1937", revision: 153589740, wiki: it}
     - label: 1937-38
       start_year: 1937
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1937–38 Serie A", revision: 1367210582}
+        - {title: "Serie A 1937-1938", revision: 153580186, wiki: it}
     - label: 1938-39
       start_year: 1938
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Ambrosiana": Q631, "Milan": Q1543}
       wikipedia_source:
-        - {title: "1938–39 Serie A", revision: 1388253242}
+        - {title: "Serie A 1938-1939", revision: 153589805, wiki: it}
     - label: 1939-40
       start_year: 1939
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1939–40 Serie A", revision: 1289538627}
+        - {title: "Serie A 1939-1940", revision: 153586241, wiki: it}
     - label: 1940-41
       start_year: 1940
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Ambrosiana": Q631}
       wikipedia_source:
-        - {title: "1940–41 Serie A", revision: 1388253246}
+        - {title: "Serie A 1940-1941", revision: 153584604, wiki: it}
     - label: 1941-42
       start_year: 1941
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Ambrosiana": Q631}
       wikipedia_source:
-        - {title: "1941–42 Serie A", revision: 1310530909}
+        - {title: "Serie A 1941-1942", revision: 153848587, wiki: it}
     - label: 1942-43
       start_year: 1942
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1942–43 Serie A", revision: 1351115406}
+        - {title: "Serie A 1942-1943", revision: 152263008, wiki: it}
     - label: 1946-47
       start_year: 1946
-      # The grid links Venezia to an article that doesn't exist.
-      wikipedia_qids: {"F.BC Unione Venezia": Q501245}
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1946–47 Serie A", revision: 1371281739}
+        - {title: "Serie A 1946-1947", revision: 153581365, wiki: it}
     - label: 1947-48
       start_year: 1947
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1947–48 Serie A", revision: 1367210600}
+        - {title: "Serie A 1947-1948", revision: 153581166, wiki: it}
     - label: 1948-49
       start_year: 1948
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1948–49 Serie A", revision: 1375997789}
+        - {title: "Serie A 1948-1949", revision: 153749696, wiki: it}
     - label: 1949-50
       start_year: 1949
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1949–50 Serie A", revision: 1367210632}
+        - {title: "Serie A 1949-1950", revision: 153749654, wiki: it}
     - label: 1950-51
       start_year: 1950
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1950–51 Serie A", revision: 1367210641}
+        - {title: "Serie A 1950-1951", revision: 153777690, wiki: it}
     - label: 1951-52
       start_year: 1951
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1951–52 Serie A", revision: 1367210647}
+        - {title: "Serie A 1951-1952", revision: 152882174, wiki: it}
     - label: 1952-53
       start_year: 1952
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1952–53 Serie A", revision: 1388253255}
+        - {title: "Serie A 1952-1953", revision: 153587882, wiki: it}
     - label: 1953-54
       start_year: 1953
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1953–54 Serie A", revision: 1388253259}
+        - {title: "Serie A 1953-1954", revision: 153579888, wiki: it}
     - label: 1954-55
       start_year: 1954
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1954–55 Serie A", revision: 1367210669}
+        - {title: "Serie A 1954-1955", revision: 153581729, wiki: it}
     - label: 1955-56
       start_year: 1955
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1955–56 Serie A", revision: 1289554153}
+        - {title: "Serie A 1955-1956", revision: 153587592, wiki: it}
     - label: 1956-57
       start_year: 1956
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"L.R. Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1956–57 Serie A", revision: 1367210676}
+        - {title: "Serie A 1956-1957", revision: 153582209, wiki: it}
     - label: 1957-58
       start_year: 1957
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"L.R. Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1957–58 Serie A", revision: 1367210685}
+        - {title: "Serie A 1957-1958", revision: 153587610, wiki: it}
     - label: 1958-59
       start_year: 1958
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"L.R. Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1958–59 Serie A", revision: 1367210694}
+        - {title: "Serie A 1958-1959", revision: 153587809, wiki: it}
     - label: 1959-60
       start_year: 1959
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1959–60 Serie A", revision: 1367210711}
+        - {title: "Serie A 1959-1960", revision: 153587738, wiki: it}
     - label: 1960-61
       start_year: 1960
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1960–61 Serie A", revision: 1367210721}
+        - {title: "Serie A 1960-1961", revision: 153587964, wiki: it}
     - label: 1961-62
       start_year: 1961
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1961–62 Serie A", revision: 1367210728}
+        - {title: "Serie A 1961-1962", revision: 153583557, wiki: it}
     - label: 1962-63
       start_year: 1962
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1962–63 Serie A", revision: 1367210738}
+        - {title: "Serie A 1962-1963", revision: 153579711, wiki: it}
     - label: 1963-64
       start_year: 1963
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1963–64 Serie A", revision: 1374234397}
+        - {title: "Serie A 1963-1964", revision: 153588363, wiki: it}
     - label: 1964-65
       start_year: 1964
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1964–65 Serie A", revision: 1367210748}
+        - {title: "Serie A 1964-1965", revision: 153588442, wiki: it}
     - label: 1965-66
       start_year: 1965
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1965–66 Serie A", revision: 1375198296}
+        - {title: "Serie A 1965-1966", revision: 153582308, wiki: it}
     - label: 1966-67
       start_year: 1966
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1966–67 Serie A", revision: 1367210756}
+        - {title: "Serie A 1966-1967", revision: 152627673, wiki: it}
     - label: 1967-68
       start_year: 1967
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1967–68 Serie A", revision: 1368520341}
+        - {title: "Serie A 1967-1968", revision: 153585696, wiki: it}
     - label: 1968-69
       start_year: 1968
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1968–69 Serie A", revision: 1376043225}
+        - {title: "Serie A 1968-1969", revision: 153543818, wiki: it}
     - label: 1969-70
       start_year: 1969
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1969–70 Serie A", revision: 1368520444}
+        - {title: "Serie A 1969-1970", revision: 153587608, wiki: it}
     - label: 1970-71
       start_year: 1970
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1970–71 Serie A", revision: 1367211432}
+        - {title: "Serie A 1970-1971", revision: 149407249, wiki: it}
     - label: 1971-72
       start_year: 1971
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1971–72 Serie A", revision: 1367211439}
+        - {title: "Serie A 1971-1972", revision: 148141414, wiki: it}
     - label: 1972-73
       start_year: 1972
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1972–73 Serie A", revision: 1367211445}
+        - {title: "Serie A 1972-1973", revision: 153444010, wiki: it}
     - label: 1973-74
       start_year: 1973
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643, "Cesena": Q6664}
       wikipedia_source:
-        - {title: "1973–74 Serie A", revision: 1367211462}
+        - {title: "Serie A 1973-1974", revision: 153849880, wiki: it}
     - label: 1974-75
       start_year: 1974
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643, "Cesena": Q6664}
       wikipedia_source:
-        - {title: "1974–75 Serie A", revision: 1388253278}
+        - {title: "Serie A 1974-1975", revision: 152785521, wiki: it}
     - label: 1975-76
       start_year: 1975
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Cesena": Q6664}
       wikipedia_source:
-        - {title: "1975–76 Serie A", revision: 1370881560}
+        - {title: "Serie A 1975-1976", revision: 152552982, wiki: it}
     - label: 1976-77
       start_year: 1976
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Cesena": Q6664}
       wikipedia_source:
-        - {title: "1976–77 Serie A", revision: 1369352422}
+        - {title: "Serie A 1976-1977", revision: 153849898, wiki: it}
     - label: 1977-78
       start_year: 1977
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1977–78 Serie A", revision: 1388253296}
+        - {title: "Serie A 1977-1978", revision: 153849932, wiki: it}
     - label: 1978-79
       start_year: 1978
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
-        - {title: "1978–79 Serie A", revision: 1367210816}
+        - {title: "Serie A 1978-1979", revision: 153599090, wiki: it}
     - label: 1979-80
       start_year: 1979
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1979–80 Serie A", revision: 1367210819}
+        - {title: "Serie A 1979-1980", revision: 153849995, wiki: it}
     - label: 1980-81
       start_year: 1980
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1980–81 Serie A", revision: 1368918412}
+        - {title: "Serie A 1980-1981", revision: 153850011, wiki: it}
     - label: 1981-82
       start_year: 1981
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Cesena": Q6664}
       wikipedia_source:
-        - {title: "1981–82 Serie A", revision: 1367210836}
+        - {title: "Serie A 1981-1982", revision: 153140572, wiki: it}
     - label: 1982-83
       start_year: 1982
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Cesena": Q6664}
       wikipedia_source:
-        - {title: "1982–83 Serie A", revision: 1367210842}
+        - {title: "Serie A 1982-1983", revision: 152260173, wiki: it}
     - label: 1983-84
       start_year: 1983
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1983–84 Serie A", revision: 1367210850}
+        - {title: "Serie A 1983-1984", revision: 153581878, wiki: it}
     - label: 1984-85
       start_year: 1984
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1984–85 Serie A", revision: 1388253300}
+        - {title: "Serie A 1984-1985", revision: 152260146, wiki: it}
     - label: 1985-86
       start_year: 1985
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1985–86 Serie A", revision: 1382757645}
+        - {title: "Serie A 1985-1986", revision: 153850068, wiki: it}
     - label: 1986-87
       start_year: 1986
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1986–87 Serie A", revision: 1367210881}
+        - {title: "Serie A 1986-1987", revision: 153351597, wiki: it}
     - label: 1987-88
       start_year: 1987
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Cesena": Q6664}
       wikipedia_source:
-        - {title: "1987–88 Serie A", revision: 1388253314}
+        - {title: "Serie A 1987-1988", revision: 153481827, wiki: it}
     - label: 1988-89
       start_year: 1988
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Cesena": Q6664}
       wikipedia_source:
-        - {title: "1988–89 Serie A", revision: 1388896957}
+        - {title: "Serie A 1988-1989", revision: 152646923, wiki: it}
     - label: 1989-90
       start_year: 1989
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Cesena": Q6664}
       wikipedia_source:
-        - {title: "1989–90 Serie A", revision: 1388253320}
+        - {title: "Serie A 1989-1990", revision: 153811618, wiki: it}
     - label: 1990-91
       start_year: 1990
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Cesena": Q6664}
       wikipedia_source:
-        - {title: "1990–91 Serie A", revision: 1368517828}
+        - {title: "Serie A 1990-1991", revision: 153268327, wiki: it}
     - label: 1991-92
       start_year: 1991
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1991–92 Serie A", revision: 1379060095}
+        - {title: "Serie A 1991-1992", revision: 150152932, wiki: it}
     - label: 1992-93
       start_year: 1992
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Ancona": Q20706646}
       wikipedia_source:
-        - {title: "1992–93 Serie A", revision: 1380575351}
+        - {title: "Serie A 1992-1993", revision: 152262107, wiki: it}
     - label: 1993-94
       start_year: 1993
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1993–94 Serie A", revision: 1386002138}
+        - {title: "Serie A 1993-1994", revision: 152262305, wiki: it}
     - label: 1994-95
       start_year: 1994
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1994–95 Serie A", revision: 1386002130}
+        - {title: "Serie A 1994-1995", revision: 153583022, wiki: it}
     - label: 1995-96
       start_year: 1995
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1995–96 Serie A", revision: 1389031292}
+        - {title: "Serie A 1995-1996", revision: 151974481, wiki: it}
     - label: 1996-97
       start_year: 1996
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1996–97 Serie A", revision: 1388253361}
+        - {title: "Serie A 1996-1997", revision: 153774848, wiki: it}
     - label: 1997-98
       start_year: 1997
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1997–98 Serie A", revision: 1388253373}
+        - {title: "Serie A 1997-1998", revision: 153774886, wiki: it}
     - label: 1998-99
       start_year: 1998
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1998–99 Serie A", revision: 1388253379}
+        - {title: "Serie A 1998-1999", revision: 152229299, wiki: it}
     - label: 1999-00
       start_year: 1999
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "1999–2000 Serie A", revision: 1388253383}
+        - {title: "Serie A 1999-2000", revision: 153352238, wiki: it}
     - label: 2000-01
       start_year: 2000
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "2000–01 Serie A", revision: 1388253387}
+        - {title: "Serie A 2000-2001", revision: 152671744, wiki: it}
     - label: 2001-02
       start_year: 2001
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "2001–02 Serie A", revision: 1388253394}
+        - {title: "Serie A 2001-2002", revision: 153850390, wiki: it}
     - label: 2002-03
       start_year: 2002
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "2002–03 Serie A", revision: 1388253398}
+        - {title: "Serie A 2002-2003", revision: 153850416, wiki: it}
     - label: 2003-04
       start_year: 2003
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Ancona": Q20706646}
       wikipedia_source:
-        - {title: "2003–04 Serie A", revision: 1388253401}
+        - {title: "Serie A 2003-2004", revision: 153850445, wiki: it}
     - label: 2004-05
       start_year: 2004
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "2004–05 Serie A", revision: 1388253408}
+        - {title: "Serie A 2004-2005", revision: 153850449, wiki: it}
     - label: 2005-06
       start_year: 2005
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "2005–06 Serie A", revision: 1388253459}
+        - {title: "Serie A 2005-2006", revision: 153850469, wiki: it}
     - label: 2006-07
       start_year: 2006
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "2006–07 Serie A", revision: 1375549403}
+        - {title: "Serie A 2006-2007", revision: 152654594, wiki: it}
     - label: 2007-08
       start_year: 2007
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "2007–08 Serie A", revision: 1388253491}
+        - {title: "Serie A 2007-2008", revision: 153850515, wiki: it}
     - label: 2008-09
       start_year: 2008
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "2008–09 Serie A", revision: 1388262185}
+        - {title: "Serie A 2008-2009", revision: 153850555, wiki: it}
     - label: 2009-10
       start_year: 2009
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "2009–10 Serie A", revision: 1388253521}
+        - {title: "Serie A 2009-2010", revision: 152886345, wiki: it}
     - label: 2010-11
       start_year: 2010
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Cesena": Q6664}
       wikipedia_source:
-        - {title: "2010–11 Serie A", revision: 1388253530}
+        - {title: "Serie A 2010-2011", revision: 153850620, wiki: it}
     - label: 2011-12
       start_year: 2011
+      wikipedia_layout: paired_lists
+      # Names the page shows without a link
+      wikipedia_row_qids: {"Cesena": Q6664}
       wikipedia_source:
-        - {title: "2011–12 Serie A", revision: 1383807655}
+        - {title: "Serie A 2011-2012", revision: 153850690, wiki: it}
     - label: 2012-13
       start_year: 2012
+      wikipedia_layout: paired_lists
       wikipedia_source:
-        - {title: "2012–13 Serie A", revision: 1388253534}
+        - {title: "Serie A 2012-2013", revision: 152263273, wiki: it}
     - label: 2013-14
       start_year: 2013
       file: italy/2013-14/1-seriea.txt

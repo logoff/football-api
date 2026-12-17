@@ -31,8 +31,7 @@ context: |
   kickoff_utc), unverified, final tables checked once against
   Wikipedia's with grid errors listed: La Liga 1929 to 2011-12
   (la-liga-history-from-wikipedia); Bundesliga 1963-64 to 2009-10,
-  Serie A 1929-30 to 2012-13 (no 1943-46), Ligue 1 1932-33 to 2013-14
-  (no 1939-45), and the Football League First Division 1888-89 to
+  Ligue 1 1932-33 to 2013-14 (no 1939-45), and the Football League First Division 1888-89 to
   1991-92, its own competition (Q754839), the first five seasons from
   openfootball's england/archive with dates
   (historic-top-flights-from-wikipedia); Eredivisie 1956-57 to 2017-18
@@ -45,7 +44,10 @@ context: |
   (`wikipedia_layout: unlinked_grids`), Primera División 1961, the
   Metropolitanos of 1973, 1975, 1977, 1978 and 1981 to 1984, 2014,
   2016-17 and 2017-18 from Spanish Wikipedia match lists with dates
-  (`wikipedia_layout: lists`; local-wikipedia-sources);
+  (`wikipedia_layout: lists`; local-wikipedia-sources); Serie A
+  1929-30 to 2012-13 (no 1943-46) from Italian Wikipedia's paired
+  matchday tables with dates (`wikipedia_layout: paired_lists`;
+  serie-a-from-italian-wikipedia);
   Segunda
   División 2012-13 to 2024-25, complete seasons only (change
   add-segunda-division).
