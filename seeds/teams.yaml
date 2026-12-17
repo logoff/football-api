@@ -925,6 +925,11 @@
   country: "CY"
   wikidata: Q658131
 
+- name: "All Boys"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q646088
+
 - name: "Alliance Dudelange"
   kind: CLUB
   country: "LU"
@@ -1647,6 +1652,11 @@
   kind: CLUB
   country: "FR"
   wikidata: Q3117572
+
+- name: "Atlanta"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q1022904
 
 - name: "Atlante"
   kind: CLUB
@@ -6844,6 +6854,11 @@
   openfootball:
     - "Estrela FC V. Novas"
 
+- name: "Estudiantes de Buenos Aires"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q2333719
+
 - name: "Estudiantes de Caracas"
   kind: CLUB
   country: "VE"
@@ -8378,6 +8393,11 @@
   kind: CLUB
   country: "IT"
   wikidata: Q2095117
+
+- name: "Ferro Carril Oeste"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q910444
 
 - name: "Ferryhill Athletic"
   kind: CLUB
@@ -11419,6 +11439,11 @@
   openfootball:
     - "Lorca Deportiva"
 
+- name: "Los Andes"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q2317584
+
 - name: "Loughborough"
   kind: CLUB
   country: "GB-ENG"
@@ -13512,6 +13537,11 @@
   kind: CLUB
   country: "FR"
   wikidata: Q982889
+
+- name: "Racing de Córdoba"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q632805
 
 - name: "Racing de Madrid"
   kind: CLUB
@@ -16771,6 +16801,11 @@
   kind: CLUB
   country: "ES"
   wikidata: Q2290788
+
+- name: "Talleres de Remedios de Escalada"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q1022941
 
 - name: "Tampere United"
   kind: CLUB

@@ -50,11 +50,13 @@ A club's name resolves in this order: the season seed's `wikipedia_row_qids: {na
 
 ### D5. Metropolitano seasons
 
-From 1967 to 1985 Argentina crowned two champions a year. A Metropolitano played as one round-robin is a season labelled `<year> Metropolitano`. The Nacionals, with groups and knockouts, are left for later.
+From 1967 to 1985 Argentina crowned two champions a year. A Metropolitano played as one round-robin is a season labelled `<year> Metropolitano`, so season labels grow from 16 to 32 characters. The Nacionals, with groups and knockouts, are left for later.
 
 ### D6. Moving 2014 to 2017-18 to Spanish Wikipedia
 
-The Spanish lists replace the English grids for these four seasons, because they add dates and kickoff times. Before the switch, the two sources' scores are compared match by match. A season where they differ moves only if the difference is explained (the English 2017-18 grid misplaces two cells), and every difference is listed in the PR.
+The Spanish lists replace the English grids for these four seasons, because they add dates and kickoff times. Before the switch, the two sources' scores are compared match by match. A season where they differ moves only if the difference is explained (the English 2017-18 grid misplaces two cells), and every difference is listed in the PR. The comparison found three: Gimnasia v River 2016-17, where the Spanish score agrees with both Wikipedias' tables; the four San Martín (SJ) cells the English 2017-18 grid misplaces; and Arsenal v Newell's 2015, which the Spanish list gives as played and the English grid as the AFA awarded it. 2015 stays on the English grid, since the seed can mark a match awarded but not change its score.
+
+A list season is taken only when its results reproduce the article's own table, give or take a goal: the lists of 1931, 1932 and 1980 differ from both Wikipedias' tables in eight to seventeen rows and are left out. Before goal difference, clubs level on points shared their place, so the 1961 to 1984 seasons rank on points alone.
 
 ## Risks / Trade-offs
 
