@@ -90,7 +90,7 @@ class Season(Base):
 
     id: Mapped[uuid.UUID] = _uuid_pk()
     competition_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("competition.id"))
-    label: Mapped[str] = mapped_column(String(16))
+    label: Mapped[str] = mapped_column(String(32))  # `1973 Metropolitano` (local-wikipedia-sources D5)
     starts_on: Mapped[date | None] = mapped_column(Date)
     ends_on: Mapped[date | None] = mapped_column(Date)
     status: Mapped[SeasonStatus] = mapped_column(_enum(SeasonStatus, "season_status"))

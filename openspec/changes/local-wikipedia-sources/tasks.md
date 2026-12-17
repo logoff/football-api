@@ -12,9 +12,9 @@
 
 ## 3. Argentina
 
-- [ ] 3.1 1931, 1932, 1961 and the Metropolitano championships from es, each checked as a round-robin, with the clubs they add. Verify with `just sync-competition Q223170`.
-- [ ] 3.2 Compare 2014 to 2017-18 between en and es (D6), then move them. List the differences in the PR.
-- [ ] 3.3 Table check, standings seeds, README.
+- [x] 3.1 1961 and the Metropolitano championships from es, each checked as a round-robin, with the clubs they add, and season labels up to 32 characters. Verify with `just sync-competition Q223170`.
+- [x] 3.2 Compare 2014 to 2017-18 between en and es (D6), then move them. List the differences in the PR.
+- [x] 3.3 Table check, standings seeds, README.
 
 ## 4. Brazil
 

@@ -3289,20 +3289,81 @@
   format: LEAGUE
   wikidata: Q223170
   standings:
+    # Two points for a win until 1995. Clubs level on points from 1961 to 1984 share their place, as in
+    # both Wikipedias' tables: only a tie for the title was played off (local-wikipedia-sources)
+    - from: 1961
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: []
     # Three points for a win; goal difference, then goals scored (argentina-and-brazil-top-flights D4)
     - from: 2014
       points: {win: 3, draw: 1, loss: 0}
       tiebreakers: [goal_difference, goals_for]
-  # The seasons whose English Wikipedia article has a results grid of one championship (no dates): 2014 to
-  # 2017-18, without 2016, played in two zones. Most are single round-robins, so their grids are partial
-  # (argentina-and-brazil-top-flights D2). Then the league seasons openfootball/south-america has, without
-  # 2020 (the Copa Diego Maradona) and 2025 (first half-year's zones only) (D1).
+  # Spanish Wikipedia's match lists, with dates (local-wikipedia-sources D3, D5): the round-robin
+  # championship of 1961, then each Metropolitano played as one round-robin, labelled `<year> Metropolitano`:
+  # 1973, 1975, 1977, 1978 and 1981 to 1984. The others had zones, or Spanish Wikipedia lists no matches.
+  # The lists of 1931, 1932 and 1980 are left out: their results disagree with the tables of both
+  # Wikipedias in eight to seventeen rows. Kickoff times from 2014.
+  #
+  # 2014, 2016-17 and 2017-18 from the same lists, which agree with English Wikipedia's grids but for
+  # Gimnasia v River 2016-17 and the four San Martín (SJ) cells the English 2017-18 grid misplaces (D6).
+  # 2015 stays on the English grid: its Arsenal v Newell's is the result the AFA awarded, where the
+  # Spanish list gives the score on the pitch. Then the league seasons openfootball/south-america has,
+  # without 2020 (the Copa Diego Maradona) and 2025 (first half-year's zones only)
+  # (argentina-and-brazil-top-flights D1).
   seasons:
+    - label: "1961"
+      start_year: 1961
+      wikipedia_layout: lists
+      wikipedia_source:
+        - {title: "Campeonato de Primera División 1961 (Argentina)", revision: 175512627, wiki: es}
+    - label: "1973 Metropolitano"
+      start_year: 1973
+      wikipedia_layout: lists
+      wikipedia_row_qids:
+        "Gimnasia (LP)": Q18640 # Gimnasia de La Plata
+      wikipedia_source:
+        - {title: "Campeonato Metropolitano 1973 (Argentina)", revision: 176784030, wiki: es}
+    - label: "1975 Metropolitano"
+      start_year: 1975
+      wikipedia_layout: lists
+      wikipedia_source:
+        - {title: "Campeonato Metropolitano 1975 (Argentina)", revision: 176781106, wiki: es}
+    - label: "1977 Metropolitano"
+      start_year: 1977
+      wikipedia_layout: lists
+      wikipedia_source:
+        - {title: "Campeonato Metropolitano 1977 (Argentina)", revision: 176738167, wiki: es}
+    - label: "1978 Metropolitano"
+      start_year: 1978
+      wikipedia_layout: lists
+      wikipedia_source:
+        - {title: "Campeonato Metropolitano 1978 (Argentina)", revision: 176723424, wiki: es}
+    - label: "1981 Metropolitano"
+      start_year: 1981
+      wikipedia_layout: lists
+      wikipedia_source:
+        - {title: "Campeonato de Primera División 1981 (Argentina)", revision: 176626827, wiki: es}
+    - label: "1982 Metropolitano"
+      start_year: 1982
+      wikipedia_layout: lists
+      wikipedia_source:
+        - {title: "Campeonato de Primera División 1982 (Argentina)", revision: 176626837, wiki: es}
+    - label: "1983 Metropolitano"
+      start_year: 1983
+      wikipedia_layout: lists
+      wikipedia_source:
+        - {title: "Campeonato de Primera División 1983 (Argentina)", revision: 176766624, wiki: es}
+    - label: "1984 Metropolitano"
+      start_year: 1984
+      wikipedia_layout: lists
+      wikipedia_source:
+        - {title: "Campeonato de Primera División 1984 (Argentina)", revision: 175340338, wiki: es}
     - label: "2014"
       start_year: 2014
-      wikipedia_partial_grid: true
+      wikipedia_layout: lists
+      tz: America/Argentina/Buenos_Aires
       wikipedia_source:
-        - {title: "2014 Argentine Primera División", revision: 1391273820}
+        - {title: "Campeonato de Primera División 2014 (Argentina)", revision: 175381715, wiki: es}
     - label: "2015"
       start_year: 2015
       wikipedia_partial_grid: true
@@ -3310,14 +3371,20 @@
         - {title: "2015 Argentine Primera División", revision: 1391275524}
     - label: "2016-17"
       start_year: 2016
-      wikipedia_partial_grid: true
+      wikipedia_layout: lists
+      tz: America/Argentina/Buenos_Aires
+      wikipedia_row_qids:
+        "Gimnasia (LP)": Q18640 # Gimnasia de La Plata
       wikipedia_source:
-        - {title: "2016–17 Argentine Primera División", revision: 1391281111}
+        - {title: "Campeonato de Primera División 2016-17 (Argentina)", revision: 175342060, wiki: es}
     - label: "2017-18"
       start_year: 2017
-      wikipedia_partial_grid: true
+      wikipedia_layout: lists
+      tz: America/Argentina/Buenos_Aires
+      wikipedia_row_qids:
+        "Argentinos": Q220621 # Argentinos Juniors
       wikipedia_source:
-        - {title: "2017–18 Argentine Primera División", revision: 1391283254}
+        - {title: "Campeonato de Primera División 2017-18 (Argentina)", revision: 176214463, wiki: es}
     - label: "2018-19"
       start_year: 2018
       file: south-america/argentina/2018-19_ar1.txt
