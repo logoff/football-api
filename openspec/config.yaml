@@ -47,7 +47,10 @@ context: |
   (`wikipedia_layout: lists`; local-wikipedia-sources); Serie A
   1929-30 to 2012-13 (no 1943-46) from Italian Wikipedia's paired
   matchday tables with dates (`wikipedia_layout: paired_lists`;
-  serie-a-from-italian-wikipedia);
+  serie-a-from-italian-wikipedia); Bundesliga 1963-64 to 2009-10 and
+  the 41 Eredivisie seasons whose scores agree with the English grids
+  from the same Italian tables, every name pinned in
+  `wikipedia_row_qids` (bundesliga-and-eredivisie-from-italian-wikipedia);
   Segunda
   División 2012-13 to 2024-25, complete seasons only (change
   add-segunda-division).
