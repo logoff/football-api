@@ -1248,197 +1248,292 @@
     - from: 1995
       points: {win: 3, draw: 1, loss: 0}
       tiebreakers: [goal_difference, goals_for, h2h_points, h2h_away_goals_for, away_goals_for]
-  # 1963-64 to 2009-10 from English Wikipedia's results grids (no dates), then every season
-  # openfootball/deutschland has (2010-11 onwards).
+  # 1963-64 to 2009-10 from Italian Wikipedia's paired matchday tables (dates), then every season
+  # openfootball/deutschland has (2010-11 onwards). Each season pins its Italian names to the
+  # clubs (bundesliga-and-eredivisie-from-italian-wikipedia D1).
   seasons:
     - label: 1963-64
       start_year: 1963
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Borussia Dortmund": Q41420, "Colonia": Q104770, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Meiderich": Q154293, "Monaco 1860": Q131603, "Norimberga": Q15786, "Preussen Münster": Q316865, "Saarbrücken": Q157463, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1963–64 Bundesliga", revision: 1339292252}
+        - {title: "Fußball-Bundesliga 1963-1964", revision: 152549831, wiki: it}
     - label: 1964-65
       start_year: 1964
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Borussia Dortmund": Q41420, "Borussia Neunkirchen": Q819382, "Colonia": Q104770, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Hannover": Q33748, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Meiderich": Q154293, "Monaco 1860": Q131603, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1964–65 Bundesliga", revision: 1139751429}
+        - {title: "Fußball-Bundesliga 1964-1965", revision: 152549836, wiki: it}
     - label: 1965-66
       start_year: 1965
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayern Monaco": Q15789, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Borussia Neunkirchen": Q819382, "Colonia": Q104770, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Hannover": Q33748, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Meiderich": Q154293, "Monaco 1860": Q131603, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "Tasmania Berlino": Q819332, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1965–66 Bundesliga", revision: 1376664281}
+        - {title: "Fußball-Bundesliga 1965-1966", revision: 152549838, wiki: it}
     - label: 1966-67
       start_year: 1966
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayern Monaco": Q15789, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Hannover": Q33748, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Meiderich": Q154293, "Monaco 1860": Q131603, "Norimberga": Q15786, "Rot Weiss Essen": Q155218, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1966–67 Bundesliga", revision: 1376664610}
+        - {title: "Fußball-Bundesliga 1966-1967", revision: 152261854, wiki: it}
     - label: 1967-68
       start_year: 1967
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Alemannia": Q153535, "Amburgo": Q51974, "Bayern Monaco": Q15789, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Borussia Neunkirchen": Q819382, "Colonia": Q104770, "Duisburg": Q154293, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Hannover": Q33748, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Monaco 1860": Q131603, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1967–68 Bundesliga", revision: 1376664978}
+        - {title: "Fußball-Bundesliga 1967-1968", revision: 153050695, wiki: it}
     - label: 1968-69
       start_year: 1968
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Alemannia": Q153535, "Amburgo": Q51974, "Bayern Monaco": Q15789, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Hannover": Q33748, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Kickers Offenbach": Q159936, "Monaco 1860": Q131603, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1968–69 Bundesliga", revision: 1370861021}
+        - {title: "Fußball-Bundesliga 1968-1969", revision: 152261471, wiki: it}
     - label: 1969-70
       start_year: 1969
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Alemannia": Q153535, "Amburgo": Q51974, "Bayern Monaco": Q15789, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Hannover": Q33748, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Monaco 1860": Q131603, "Rot Weiss Essen": Q155218, "Rot Weiss Oberhausen": Q157020, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1969–70 Bundesliga", revision: 1376665514}
+        - {title: "Fußball-Bundesliga 1969-1970", revision: 152262611, wiki: it}
     - label: 1970-71
       start_year: 1970
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayern Monaco": Q15789, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Hannover": Q33748, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Kickers Offenbach": Q159936, "Rot Weiss Essen": Q155218, "Rot Weiss Oberhausen": Q157020, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1970–71 Bundesliga", revision: 1386099507}
+        - {title: "Fußball-Bundesliga 1970-1971", revision: 152261936, wiki: it}
     - label: 1971-72
       start_year: 1971
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Hannover": Q33748, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Rot Weiss Oberhausen": Q157020, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1971–72 Bundesliga", revision: 1348626987}
+        - {title: "Fußball-Bundesliga 1971-1972", revision: 152261694, wiki: it}
     - label: 1972-73
       start_year: 1972
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Hannover": Q33748, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Kickers Offenbach": Q159936, "Rot Weiss Oberhausen": Q157020, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976, "Wuppertal": Q170157}
       wikipedia_source:
-        - {title: "1972–73 Bundesliga", revision: 1362349709}
+        - {title: "Fußball-Bundesliga 1972-1973", revision: 152262040, wiki: it}
     - label: 1973-74
       start_year: 1973
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Eintracht Francoforte": Q38245, "Fortuna Colonia": Q310608, "Fortuna Düsseldorf": Q151747, "Hannover": Q33748, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Kickers Offenbach": Q159936, "Rot Weiss Essen": Q155218, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976, "Wuppertal": Q170157}
       wikipedia_source:
-        - {title: "1973–74 Bundesliga", revision: 1376657247}
+        - {title: "Fußball-Bundesliga 1973-1974", revision: 152261365, wiki: it}
     - label: 1974-75
       start_year: 1974
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Kickers Offenbach": Q159936, "Rot Weiss Essen": Q155218, "Schalke": Q32494, "Stoccarda": Q4512, "Tennis Borussia Berlino": Q639560, "Werder Brema": Q51976, "Wuppertal": Q170157}
       wikipedia_source:
-        - {title: "1974–75 Bundesliga", revision: 1368521503}
+        - {title: "Fußball-Bundesliga 1974-1975", revision: 152261625, wiki: it}
     - label: 1975-76
       start_year: 1975
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Uerdingen": Q157464, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Hannover": Q33748, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Kickers Offenbach": Q159936, "Rot Weiss Essen": Q155218, "Schalke": Q32494, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1975–76 Bundesliga", revision: 1376657385}
+        - {title: "Fußball-Bundesliga 1975-1976", revision: 152261629, wiki: it}
     - label: 1976-77
       start_year: 1976
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Rot Weiss Essen": Q155218, "Saarbrücken": Q157463, "Schalke": Q32494, "Tennis Borussia Berlino": Q639560, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1976–77 Bundesliga", revision: 1377064590}
+        - {title: "Fußball-Bundesliga 1976-1977", revision: 152261344, wiki: it}
     - label: 1977-78
       start_year: 1977
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Monaco 1860": Q131603, "Saarbrücken": Q157463, "Schalke": Q32494, "St. Pauli": Q6463, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1977–78 Bundesliga", revision: 1378573490}
+        - {title: "Fußball-Bundesliga 1977-1978", revision: 152261356, wiki: it}
     - label: 1978-79
       start_year: 1978
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Darmstadt": Q479351, "Duisburg": Q154293, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1978–79 Bundesliga", revision: 1376150062}
+        - {title: "Fußball-Bundesliga 1978-1979", revision: 152261584, wiki: it}
     - label: 1979-80
       start_year: 1979
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayer Uerdingen": Q157464, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Monaco 1860": Q131603, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1979–80 Bundesliga", revision: 1348627231}
+        - {title: "Fußball-Bundesliga 1979-1980", revision: 152261669, wiki: it}
     - label: 1980-81
       start_year: 1980
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayer Leverkusen": Q104761, "Bayer Uerdingen": Q157464, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Monaco 1860": Q131603, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512}
       wikipedia_source:
-        - {title: "1980–81 Bundesliga", revision: 1348627261}
+        - {title: "Fußball-Bundesliga 1980-1981", revision: 152261592, wiki: it}
     - label: 1981-82
       start_year: 1981
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Darmstadt": Q479351, "Duisburg": Q154293, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Norimberga": Q15786, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1981–82 Bundesliga", revision: 1376657748}
+        - {title: "Fußball-Bundesliga 1981-1982", revision: 152261377, wiki: it}
     - label: 1982-83
       start_year: 1982
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1982–83 Bundesliga", revision: 1348627315}
+        - {title: "Fußball-Bundesliga 1982-1983", revision: 152261569, wiki: it}
     - label: 1983-84
       start_year: 1983
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayer Leverkusen": Q104761, "Bayer Uerdingen": Q157464, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Kaiserslautern": Q8466, "Kickers Offenbach": Q159936, "Mannheim": Q170134, "Norimberga": Q15786, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1983–84 Bundesliga", revision: 1348727120}
+        - {title: "Fußball-Bundesliga 1983-1984", revision: 152261779, wiki: it}
     - label: 1984-85
       start_year: 1984
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayer Leverkusen": Q104761, "Bayer Uerdingen": Q157464, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Eintracht Braunschweig": Q154053, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Mannheim": Q170134, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1984–85 Bundesliga", revision: 1348727522}
+        - {title: "Fußball-Bundesliga 1984-1985", revision: 152261547, wiki: it}
     - label: 1985-86
       start_year: 1985
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayer Uerdingen": Q157464, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Hannover": Q33748, "Kaiserslautern": Q8466, "Mannheim": Q170134, "Norimberga": Q15786, "Saarbrücken": Q157463, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1985–86 Bundesliga", revision: 1348602246}
+        - {title: "Fußball-Bundesliga 1985-1986", revision: 152261690, wiki: it}
     - label: 1986-87
       start_year: 1986
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayer Uerdingen": Q157464, "Bayern Monaco": Q15789, "Blau-Weiss Berlin": Q3163786, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Homburg": Q137499, "Kaiserslautern": Q8466, "Mannheim": Q170134, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1986–87 Bundesliga", revision: 1348627351}
+        - {title: "Fußball-Bundesliga 1986-1987", revision: 152261673, wiki: it}
     - label: 1987-88
       start_year: 1987
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayer Uerdingen": Q157464, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Eintracht Francoforte": Q38245, "Hannover": Q33748, "Homburg": Q137499, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Mannheim": Q170134, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1987–88 Bundesliga", revision: 1376690514}
+        - {title: "Fußball-Bundesliga 1987-1988", revision: 152261560, wiki: it}
     - label: 1988-89
       start_year: 1988
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayer Uerdingen": Q157464, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Eintracht Francoforte": Q38245, "Hannover": Q33748, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Mannheim": Q170134, "Norimberga": Q15786, "St. Pauli": Q6463, "Stoccarda": Q4512, "Stuttgarter Kickers": Q170105, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1988–89 Bundesliga", revision: 1366126902}
+        - {title: "Fußball-Bundesliga 1988-1989", revision: 152261539, wiki: it}
     - label: 1989-90
       start_year: 1989
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayer Uerdingen": Q157464, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Homburg": Q137499, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Mannheim": Q170134, "Norimberga": Q15786, "St. Pauli": Q6463, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1989–90 Bundesliga", revision: 1363459514}
+        - {title: "Fußball-Bundesliga 1989-1990", revision: 152261708, wiki: it}
     - label: 1990-91
       start_year: 1990
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayer Uerdingen": Q157464, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Norimberga": Q15786, "St. Pauli": Q6463, "Stoccarda": Q4512, "Wattenscheid": Q524378, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1990–91 Bundesliga", revision: 1383766240}
+        - {title: "Fußball-Bundesliga 1990-1991", revision: 152261532, wiki: it}
     - label: 1991-92
       start_year: 1991
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Dinamo Dresda": Q141931, "Duisburg": Q154293, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Hansa Rostock": Q142005, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "Stuttgarter Kickers": Q170105, "Wattenscheid": Q524378, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1991–92 Bundesliga", revision: 1377238416}
+        - {title: "Fußball-Bundesliga 1991-1992", revision: 152678361, wiki: it}
     - label: 1992-93
       start_year: 1992
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayer Uerdingen": Q157464, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Dinamo Dresda": Q141931, "Eintracht Francoforte": Q38245, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Norimberga": Q15786, "Saarbrücken": Q157463, "Schalke": Q32494, "Stoccarda": Q4512, "Wattenscheid": Q524378, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1992–93 Bundesliga", revision: 1367017444}
+        - {title: "Fußball-Bundesliga 1992-1993", revision: 152261701, wiki: it}
     - label: 1993-94
       start_year: 1993
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Dinamo Dresda": Q141931, "Duisburg": Q154293, "Eintracht Francoforte": Q38245, "Friburgo": Q106394, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "VfB Lipsia": Q162317, "Wattenscheid": Q524378, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1993–94 Bundesliga", revision: 1366127004}
+        - {title: "Fußball-Bundesliga 1993-1994", revision: 152262074, wiki: it}
     - label: 1994-95
       start_year: 1994
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayer Uerdingen": Q157464, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Dinamo Dresda": Q141931, "Duisburg": Q154293, "Eintracht Francoforte": Q38245, "Friburgo": Q106394, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Monaco 1860": Q131603, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1994–95 Bundesliga", revision: 1370861131}
+        - {title: "Fußball-Bundesliga 1994-1995", revision: 152261757, wiki: it}
     - label: 1995-96
       start_year: 1995
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Eintracht Francoforte": Q38245, "Fortuna Düsseldorf": Q151747, "Friburgo": Q106394, "Hansa Rostock": Q142005, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Monaco 1860": Q131603, "Schalke": Q32494, "St. Pauli": Q6463, "Stoccarda": Q4512, "Uerdingen": Q157464, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1995–96 Bundesliga", revision: 1366127089}
+        - {title: "Fußball-Bundesliga 1995-1996", revision: 152261947, wiki: it}
     - label: 1996-97
       start_year: 1996
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Fortuna Dusseldorf": Q151747, "Friburgo": Q106394, "Hansa Rostock": Q142005, "Karlsruhe": Q105853, "Monaco 1860": Q131603, "Schalke": Q32494, "St. Pauli": Q6463, "Stoccarda": Q4512, "Werder Brema": Q51976}
       wikipedia_source:
-        - {title: "1996–97 Bundesliga", revision: 1381749371}
+        - {title: "Fußball-Bundesliga 1996-1997", revision: 152261739, wiki: it}
     - label: 1997-98
       start_year: 1997
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Hansa Rostock": Q142005, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Karlsruhe": Q105853, "Monaco 1860": Q131603, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976, "Wolfsburg": Q101859}
       wikipedia_source:
-        - {title: "1997–98 Bundesliga", revision: 1373042108}
+        - {title: "Fußball-Bundesliga 1997-1998", revision: 152261290, wiki: it}
     - label: 1998-99
       start_year: 1998
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Monchengladbach": Q101959, "Duisburg": Q154293, "Eintracht Francoforte": Q38245, "Friburgo": Q106394, "Hansa Rostock": Q142005, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Monaco 1860": Q131603, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976, "Wolfsburg": Q101859}
       wikipedia_source:
-        - {title: "1998–99 Bundesliga", revision: 1366127382}
+        - {title: "Fußball-Bundesliga 1998-1999", revision: 153211022, wiki: it}
     - label: 1999-00
       start_year: 1999
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Borussia Dortmund": Q41420, "Duisburg": Q154293, "Eintracht Francoforte": Q38245, "Friburgo": Q106394, "Hansa Rostock": Q142005, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Monaco 1860": Q131603, "Schalke": Q32494, "Stoccarda": Q4512, "Ulm": Q14551982, "Unterhaching": Q158121, "Werder Brema": Q51976, "Wolfsburg": Q101859}
       wikipedia_source:
-        - {title: "1999–2000 Bundesliga", revision: 1361545389}
+        - {title: "Fußball-Bundesliga 1999-2000", revision: 153211010, wiki: it}
     - label: 2000-01
       start_year: 2000
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Colonia": Q104770, "Eintracht Francoforte": Q38245, "Energie Cottbus": Q107818, "Friburgo": Q106394, "Hansa Rostock": Q142005, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Monaco 1860": Q131603, "Schalke": Q32494, "Stoccarda": Q4512, "Unterhaching": Q158121, "Werder Brema": Q51976, "Wolfsburg": Q101859}
       wikipedia_source:
-        - {title: "2000–01 Bundesliga", revision: 1375700276}
+        - {title: "Fußball-Bundesliga 2000-2001", revision: 152261457, wiki: it}
     - label: 2001-02
       start_year: 2001
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Borussia Dortmund": Q41420, "Borussia Monchengladbach": Q101959, "Colonia": Q104770, "Energie Cottbus": Q107818, "Friburgo": Q106394, "Hansa Rostock": Q142005, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Monaco 1860": Q131603, "Norimberga": Q15786, "Schalke": Q32494, "St. Pauli": Q6463, "Stoccarda": Q4512, "Werder Brema": Q51976, "Wolfsburg": Q101859}
       wikipedia_source:
-        - {title: "2001–02 Bundesliga", revision: 1359881187}
+        - {title: "Fußball-Bundesliga 2001-2002", revision: 152261587, wiki: it}
     - label: 2002-03
       start_year: 2002
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Monchengladbach": Q101959, "Energie Cottbus": Q107818, "Hannover": Q33748, "Hansa Rostock": Q142005, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Monaco 1860": Q131603, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976, "Wolfsburg": Q101859}
       wikipedia_source:
-        - {title: "2002–03 Bundesliga", revision: 1381749450}
+        - {title: "Fußball-Bundesliga 2002-2003", revision: 152261121, wiki: it}
     - label: 2003-04
       start_year: 2003
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Monchengladbach": Q101959, "Colonia": Q104770, "Eintracht Francoforte": Q38245, "Friburgo": Q106394, "Hannover": Q33748, "Hansa Rostock": Q142005, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Monaco 1860": Q131603, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976, "Wolfsburg": Q101859}
       wikipedia_source:
-        - {title: "2003–04 Bundesliga", revision: 1381749479}
+        - {title: "Fußball-Bundesliga 2003-2004", revision: 152261445, wiki: it}
     - label: 2004-05
       start_year: 2004
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Monchengladbach": Q101959, "Friburgo": Q106394, "Hannover": Q33748, "Hansa Rostock": Q142005, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Magonza": Q105254, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976, "Wolfsburg": Q101859}
       wikipedia_source:
-        - {title: "2004–05 Bundesliga", revision: 1381749492}
+        - {title: "Fußball-Bundesliga 2004-2005", revision: 152261163, wiki: it}
     - label: 2005-06
       start_year: 2005
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Colonia": Q104770, "Duisburg": Q154293, "Eintracht Francoforte": Q38245, "Hannover": Q33748, "Hertha Berlino": Q102720, "Kaiserslautern": Q8466, "Magonza": Q105254, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976, "Wolfsburg": Q101859}
       wikipedia_source:
-        - {title: "2005–06 Bundesliga", revision: 1382371007}
+        - {title: "Fußball-Bundesliga 2005-2006", revision: 152262351, wiki: it}
     - label: 2006-07
       start_year: 2006
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Alemannia": Q153535, "Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia Mönchengladbach": Q101959, "Eintracht Francoforte": Q38245, "Energie Cottbus": Q107818, "Hannover": Q33748, "Hertha Berlino": Q102720, "Magonza": Q105254, "Norimberga": Q15786, "Schalke": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976, "Wolfsburg": Q101859}
       wikipedia_source:
-        - {title: "2006–07 Bundesliga", revision: 1381749520}
+        - {title: "Fußball-Bundesliga 2006-2007", revision: 152262590, wiki: it}
     - label: 2007-08
       start_year: 2007
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Duisburg": Q154293, "E. Francoforte": Q38245, "Energie Cottbus": Q107818, "Hannover 96": Q33748, "Hansa Rostock": Q142005, "Hertha Berlino": Q102720, "Karlsruhe": Q105853, "Norimberga": Q15786, "Schalke 04": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976, "Wolfsburg": Q101859}
       wikipedia_source:
-        - {title: "2007–08 Bundesliga", revision: 1381749532}
+        - {title: "Fußball-Bundesliga 2007-2008", revision: 151903324, wiki: it}
     - label: 2008-09
       start_year: 2008
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Arminia Bielefeld": Q105844, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia M'gladbach": Q101959, "Colonia": Q104770, "E. Francoforte": Q38245, "Energie Cottbus": Q107818, "Hannover 96": Q33748, "Hertha Berlino": Q102720, "Hoffenheim": Q22707, "Karlsruhe": Q105853, "Schalke 04": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976, "Wolfsburg": Q101859}
       wikipedia_source:
-        - {title: "2008–09 Bundesliga", revision: 1375007041}
+        - {title: "Fußball-Bundesliga 2008-2009", revision: 151903308, wiki: it}
     - label: 2009-10
       start_year: 2009
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia M'gladbach": Q101959, "Colonia": Q104770, "E. Francoforte": Q38245, "Friburgo": Q106394, "Hannover 96": Q33748, "Hertha Berlino": Q102720, "Hoffenheim": Q22707, "Magonza": Q105254, "Norimberga": Q15786, "Schalke 04": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976, "Wolfsburg": Q101859}
       wikipedia_source:
-        - {title: "2009–10 Bundesliga", revision: 1386945741}
+        - {title: "Fußball-Bundesliga 2009-2010", revision: 146967895, wiki: it}
     - label: 2010-11
       start_year: 2010
       file: deutschland/2010-11/1-bundesliga.txt

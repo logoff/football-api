@@ -6,7 +6,7 @@
 
 ## 2. Bundesliga
 
-- [ ] 2.1 Pin the 47 seasons on Italian Wikipedia with their names (D1). Verify with `just sync-competition Q82595`, every match dated within its season.
+- [x] 2.1 Pin the 47 seasons on Italian Wikipedia with their names (D1). Verify with `just sync-competition Q82595`, every match dated within its season.
 
 ## 3. Eredivisie
 
