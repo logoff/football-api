@@ -20,7 +20,7 @@
 
 ## 4. Close
 
-- [ ] 4.1 `openspec/config.yaml` context: the two new leagues and their ranges. Verify with `openspec validate argentina-and-brazil-top-flights`.
+- [x] 4.1 `openspec/config.yaml` context: the two new leagues and their ranges. Verify with `openspec validate argentina-and-brazil-top-flights`.
 
 ## Workflow follow-up
 
