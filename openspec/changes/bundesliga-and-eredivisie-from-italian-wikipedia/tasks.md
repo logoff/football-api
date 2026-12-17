@@ -10,8 +10,8 @@
 
 ## 3. Eredivisie
 
-- [ ] 3.1 Pin the 41 agreeing seasons (D2). Verify with `just sync-competition Q167541`.
-- [ ] 3.2 README: coverage, sources and the seasons left on English grids.
+- [x] 3.1 Pin the 41 agreeing seasons (D2). Verify with `just sync-competition Q167541`.
+- [x] 3.2 README: coverage, sources and the seasons left on English grids.
 
 ## 4. Close
 
