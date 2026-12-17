@@ -604,6 +604,47 @@ async def test_cell_that_is_not_a_score_fails(tmp_path: Path) -> None:
         await read_grid(tmp_path, html)
 
 
+# --- partial grids (argentina-and-brazil-top-flights D2) ---------------------------------------
+SINGLE = [["", "2–1", "—"], ["", "", "3–2"], ["1–0", "–", ""]]  # each pair once, the other way round blank or a dash
+
+
+async def read_partial_grid(tmp_path: Path, cells: list[list[str]]) -> list[tuple[str, str, str, str]]:
+    src = grid_season().model_copy(update={"wikipedia_partial_grid": True})
+    got = await read_grid_season(src, store_of(tmp_path, grid_fake(grid_page(section("Results", grid(THREE, cells))))), {})
+    return [(m.round_label, m.home, m.away, f"{m.score.home}–{m.score.away}" if m.score else m.status.value) for m in got.matches]
+
+
+async def test_partial_grid_stores_only_its_scored_cells(tmp_path: Path) -> None:
+    assert await read_partial_grid(tmp_path, SINGLE) == [
+        ("League", "Q1", "Q2", "2–1"),
+        ("League", "Q2", "Q3", "3–2"),
+        ("League", "Q3", "Q1", "1–0"),
+    ]
+
+
+async def test_partial_grid_still_fails_on_text_that_is_not_a_score(tmp_path: Path) -> None:
+    with pytest.raises(WikipediaSourceError, match="Gamma CF v Beta CF reads 'P'"):
+        await read_partial_grid(tmp_path, [["", "2–1", ""], ["", "", "3–2"], ["1–0", "P", ""]])
+
+
+async def test_grid_without_the_flag_still_cancels_blank_cells(tmp_path: Path) -> None:
+    matches = await read_grid(tmp_path, grid_page(section("Results", grid(THREE, SINGLE))))
+    assert [m for m in matches if m[3] == "CANCELLED"] == [
+        ("League", "Q1", "Q3", "CANCELLED"),
+        ("League", "Q2", "Q1", "CANCELLED"),
+        ("League", "Q3", "Q2", "CANCELLED"),
+    ]
+
+
+def test_partial_grid_needs_a_wikipedia_league_season() -> None:
+    with pytest.raises(ValueError, match="`wikipedia_partial_grid` needs `wikipedia_source`"):
+        SeasonSource.model_validate({"label": "2014", "start_year": 2014, "file": "x.txt", "tz": "UTC", "wikipedia_partial_grid": True})
+    cup = {"name": "Cup", "team_kind": "CLUB", "scope": "DOMESTIC", "format": "CUP", "wikidata": "Q9"}
+    partial = grid_season().model_dump(by_alias=True, exclude_unset=True) | {"wikipedia_partial_grid": True}
+    with pytest.raises(ValueError, match="only for leagues"):
+        CompetitionSeed.model_validate({**cup, "seasons": [partial]})
+
+
 async def test_second_phase_in_groups(tmp_path: Path) -> None:
     two = [["", "1–0"], ["2–2", ""]]
     html = grid_page(

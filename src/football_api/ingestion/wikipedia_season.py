@@ -447,6 +447,8 @@ async def read_grid_season(src: SeasonSource, store: RevisionStore, seeded: dict
             if cell.score is not None:
                 score = ParsedScore(*cell.score, DecidedBy.REGULAR)
                 matches.append(ParsedMatch(line_no, label, None, None, None, home, away, score))
+            elif cell.text in _NO_RESULT and src.wikipedia_partial_grid:  # a pair that didn't meet this way round (D2)
+                continue
             elif cell.text in _NO_RESULT:  # a match without a result, such as one annulled
                 matches.append(ParsedMatch(line_no, label, None, None, None, home, away, None, status=MatchStatus.CANCELLED))
             else:

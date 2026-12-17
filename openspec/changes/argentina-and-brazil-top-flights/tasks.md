@@ -2,7 +2,7 @@
 
 ## 1. Code
 
-- [ ] 1.1 `SeasonSource.wikipedia_partial_grid` (D2): a blank or dash cell is no match. Verify with tests: a partial grid stores only its scored cells, other text still fails, and a grid without the flag still stores blanks `CANCELLED`. `just test` and `just typecheck` pass, and the ingestion spec's scenarios are covered.
+- [x] 1.1 `SeasonSource.wikipedia_partial_grid` (D2): a blank or dash cell is no match. Verify with tests: a partial grid stores only its scored cells, other text still fails, and a grid without the flag still stores blanks `CANCELLED`. `just test` and `just typecheck` pass, and the ingestion spec's scenarios are covered.
 
 ## 2. Série A
 
