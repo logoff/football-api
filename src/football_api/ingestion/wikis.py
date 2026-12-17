@@ -2,7 +2,8 @@
 
 A pinned page names its wiki by language code, English by default. Everything keyed by a revision
 is keyed by the wiki too, since revision IDs are per wiki, and a title another wiki links is kept in
-the frozen title map as `<wiki>:<title>`. English titles keep their bare keys.
+the frozen title map as `[<wiki>] <title>`. English titles keep their bare keys: some are interwiki
+links such as `es:Úbeda Club de Fútbol`, so the prefix is one no title can start with.
 """
 
 import re
@@ -14,7 +15,7 @@ from football_api.ingestion.wikipedia import WikipediaClient
 
 DEFAULT = "en"
 WIKI = re.compile(r"^[a-z]{2,3}$")
-_KEY = re.compile(r"^(?P<wiki>[a-z]{2,3}):(?P<title>.+)$")  # article titles start with a capital
+_KEY = re.compile(r"^\[(?P<wiki>[a-z]{2,3})\] (?P<title>.+)$")  # `[` is not allowed in a title
 
 
 def wiki_url(base: str, wiki: str) -> str:
@@ -29,7 +30,7 @@ def revision_url(wiki: str, revision: int) -> str:
 
 def title_key(wiki: str, title: str) -> str:
     """The key of `title` on `wiki` in the frozen title map."""
-    return title if wiki == DEFAULT else f"{wiki}:{title}"
+    return title if wiki == DEFAULT else f"[{wiki}] {title}"
 
 
 def split_key(key: str) -> tuple[str, str]:

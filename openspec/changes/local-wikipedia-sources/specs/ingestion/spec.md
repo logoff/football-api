@@ -12,7 +12,7 @@ A pinned page MAY name its wiki (`wiki: es`), English by default. Its revision S
 
 #### Scenario: Title frozen per wiki
 
-- **GIVEN** an `es` pin linking `River Plate`, and the map's entry `es:River Plate`
+- **GIVEN** an `es` pin linking `River Plate`, and the map's entry `[es] River Plate`
 - **WHEN** the season is synced
 - **THEN** the link resolves to that entry's QID, whatever the English entry `River Plate` says
 

@@ -20,7 +20,7 @@ def test_revision_url_names_the_wiki() -> None:
 
 @pytest.mark.parametrize(
     ("wiki", "title", "key"),
-    [("en", "River Plate", "River Plate"), ("es", "River Plate", "es:River Plate"), ("pt", "São Paulo FC", "pt:São Paulo FC")],
+    [("en", "River Plate", "River Plate"), ("es", "River Plate", "[es] River Plate"), ("pt", "São Paulo FC", "[pt] São Paulo FC")],
 )
 def test_title_keys_round_trip(wiki: str, title: str, key: str) -> None:
     assert title_key(wiki, title) == key
@@ -28,6 +28,7 @@ def test_title_keys_round_trip(wiki: str, title: str, key: str) -> None:
 
 
 def test_english_titles_with_a_colon_stay_english() -> None:
+    assert split_key("es:Úbeda Club de Fútbol") == ("en", "es:Úbeda Club de Fútbol")  # an interwiki link on an English page
     assert split_key("Wikipedia:About") == ("en", "Wikipedia:About")
     assert split_key("1. FC Köln") == ("en", "1. FC Köln")
 
@@ -61,7 +62,7 @@ async def test_one_client_per_wiki_and_lookups_on_each(monkeypatch: pytest.Monke
     monkeypatch.setattr(wikis, "WikipediaClient", FakeClient)
     async with AsyncExitStack() as stack:
         w = Wikis(stack, "https://en.wikipedia.org/api/rest_v1", "https://en.wikipedia.org/w/api.php")
-        found = await w.qids(["A", "es:B", "es:C"])
-        await w.qids(["es:D"])
-    assert found == {"A": "en.wikipedia.org/A", "es:B": "es.wikipedia.org/B", "es:C": "es.wikipedia.org/C"}
+        found = await w.qids(["A", "[es] B", "[es] C", "es:E"])
+        await w.qids(["[es] D"])
+    assert found == {"A": "en.wikipedia.org/A", "[es] B": "es.wikipedia.org/B", "[es] C": "es.wikipedia.org/C", "es:E": "en.wikipedia.org/es:E"}
     assert [c.api for c in FakeClient.instances] == ["https://en.wikipedia.org/w/api.php", "https://es.wikipedia.org/w/api.php"]

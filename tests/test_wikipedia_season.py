@@ -324,16 +324,16 @@ async def test_same_revision_on_two_wikis_reads_each_page(tmp_path: Path) -> Non
 
 
 async def test_titles_resolve_through_their_wikis_entries(tmp_path: Path) -> None:
-    store = RevisionStore(tmp_path, fake(), TitleQids({"River Plate": "Q1", "es:River Plate": "Q2"}))
+    store = RevisionStore(tmp_path, fake(), TitleQids({"River Plate": "Q1", "[es] River Plate": "Q2", "es:River Plate": None}))
     es = WikipediaPin(title="X", revision=1, wiki="es")
     assert await store.qids(es, {"River Plate"}) == {"River Plate": "Q2"}
     assert await store.qids(WikipediaPin(title="X", revision=1), {"River Plate"}) == {"River Plate": "Q1"}
-    assert store.linked_titles([es]) == ["es:River Plate"]
+    assert store.linked_titles([es]) == ["[es] River Plate"]
 
 
 async def test_title_missing_on_another_wiki_names_wiki_and_revision(tmp_path: Path) -> None:
     store = RevisionStore(tmp_path, fake(), TitleQids({"River Plate": "Q1"}))
-    with pytest.raises(MissingTitlesError, match=r"X \(es revision 1\).*'es:River Plate'"):
+    with pytest.raises(MissingTitlesError, match=r"X \(es revision 1\).*'\[es\] River Plate'"):
         await store.qids(WikipediaPin(title="X", revision=1, wiki="es"), {"River Plate"})
 
 
