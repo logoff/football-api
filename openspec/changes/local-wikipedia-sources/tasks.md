@@ -7,8 +7,8 @@
 
 ## 2. Match lists and names
 
-- [ ] 2.1 The match-list reader (D3), with merged cells, rounds, dates and kickoff times. Verify with tests on the 1931 and 2014 layouts.
-- [ ] 2.2 Name resolution (D4) for lists and grids, with `wikipedia_names`. Verify with tests: a name linked elsewhere on the page, a seeded name, and an unresolved one.
+- [x] 2.1 The match-list reader (D3), with merged cells, rounds, dates and kickoff times. Verify with tests on the 1931 and 2014 layouts.
+- [x] 2.2 Name resolution (D4) for lists and unlinked grids, with `wikipedia_row_qids`. Verify with tests: a name linked elsewhere on the page, a seeded name, a known club among several items, and an unresolved one.
 
 ## 3. Argentina
 

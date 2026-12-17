@@ -8,8 +8,9 @@ the QIDs of the titles it links come from a seed, so a season whose pins haven't
 """
 
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
+from datetime import date, time
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -18,7 +19,17 @@ from football_api.ingestion.openfootball.text_parser import ParsedGoal, ParsedMa
 from football_api.ingestion.seeds import SeasonSource, TeamSeed, WikipediaPin
 from football_api.ingestion.wikis import revision_url, title_key
 from football_api.ingestion.title_qids import TitleQids
-from football_api.ingestion.wikipedia import MatchBox, SeasonGrid, merge_boxes, parse_match_boxes, parse_result_tables, parse_season_grids
+from football_api.ingestion.wikipedia import (
+    ListMatch,
+    MatchBox,
+    SeasonGrid,
+    merge_boxes,
+    page_links,
+    parse_match_boxes,
+    parse_match_lists,
+    parse_result_tables,
+    parse_season_grids,
+)
 
 WIKIPEDIA = "wikipedia"  # external_ref source of the seasons and matches read here
 
@@ -406,11 +417,14 @@ def _selected(grids: list[tuple[SeasonGrid, WikipediaPin]], sections: list[str] 
 async def read_grid_season(src: SeasonSource, store: RevisionStore, seeded: dict[str, str]) -> WikipediaSeason:
     """A league season from the results grids of its pinned revisions (D4): one match per cell, the
     row's club at home. Rows and columns pair by position, and must resolve to the same club."""
+    if src.wikipedia_layout == "lists":
+        return await read_list_season(src, store, seeded)
     pins = src.wikipedia_source
     assert pins, f"{src.label} has no Wikipedia pins"
     if src.rounds:
         raise WikipediaSourceError(f"{pins[0].title}: `rounds` renames headings above match boxes; a league's grids have none")
-    found = [(g, pin) for pin in pins for g in parse_season_grids(await store.html(pin))]
+    unlinked = src.wikipedia_layout == "unlinked_grids"
+    found = [(g, pin) for pin in pins for g in parse_season_grids(await store.html(pin), unlinked)]
     matches: list[ParsedMatch] = []
     clubs: dict[str, str] = {}
     # Clubs a grid links to an article that doesn't exist take their QID from the seed, as in box seasons.
@@ -428,6 +442,10 @@ async def read_grid_season(src: SeasonSource, store: RevisionStore, seeded: dict
             raise WikipediaSourceError(f"{where}: heading {' / '.join(grid.heading)!r} names no league or group")
         # A row named in `wikipedia_row_qids` takes that QID, and so does its column (D3), so neither title is looked up.
         named = {i: by_name[n] for i, n in enumerate(grid.row_names) if n in by_name}
+        if unlinked:  # every row by its name, and its column with it (local-wikipedia-sources D4)
+            shown = [(n, t or None) for n, t in zip(grid.row_names, grid.rows, strict=True)]
+            by_row = await resolve_names(pin, store, await store.html(pin), shown, by_name, seeded)
+            named = {i: by_row[n] for i, n in enumerate(grid.row_names)}
         linked = {t for i, t in enumerate(grid.rows) if i not in named} | {t for i, t in enumerate(grid.columns) if i not in named}
         qid_of = dict(given) | await store.qids(pin, linked - given.keys())
         for title in sorted(linked):
@@ -462,6 +480,132 @@ async def read_grid_season(src: SeasonSource, store: RevisionStore, seeded: dict
             else:
                 raise WikipediaSourceError(f"{where}: {clubs[home]} v {clubs[away]} reads {cell.text!r}, not a score")
     matches += await _grid_season_boxes(src, store, seeded, clubs, len(matches))
+    return WikipediaSeason(matches, pins[0].title, clubs)
+
+
+_MONTHS = {
+    m: i + 1
+    for names in (
+        ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"),
+        ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"),
+    )
+    for i, m in enumerate(names)
+} | {"setiembre": 9}
+_LIST_DATE = re.compile(r"^(?:[^\W\d]+,?\s+)?(\d{1,2})(?:º|°)?\s+de\s+([^\W\d]+)(?:\s+de\s+(\d{4}))?$", re.I)
+_LIST_TIME = re.compile(r"^(\d{1,2})\s*[:.h]\s*(\d{2})$")
+_LIST_MATCHDAY = re.compile(r"^(?:fecha|rodada|jornada)\s+(\d+)$", re.I)
+_TWO_YEARS = re.compile(r"^\d{4}-\d{2}$")
+
+
+def list_round(caption: str, rounds: dict[str, str] | None) -> str | None:
+    """`Fecha 7` → `Matchday 7`; a caption the season's `rounds` names → its label; else None."""
+    if m := _LIST_MATCHDAY.match(caption):
+        return f"Matchday {int(m[1])}"
+    return next((label for part, label in (rounds or {}).items() if part.lower() == caption.lower()), None)
+
+
+def list_day(text: str, start_year: int, two_years: bool, first_month: int | None) -> date:
+    """`31 de mayo` → that day in the season's start year, or in the next when the season spans two
+    years and the month comes before its first match's (local-wikipedia-sources D3)."""
+    m = _LIST_DATE.match(text)
+    if not m or m[2].lower() not in _MONTHS:
+        raise ValueError(f"date {text!r} doesn't read")
+    month = _MONTHS[m[2].lower()]
+    year = int(m[3]) if m[3] else start_year + (1 if two_years and first_month is not None and month < first_month else 0)
+    return date(year, month, int(m[1]))
+
+
+def list_time(text: str) -> time:
+    m = _LIST_TIME.match(text)
+    if not m or int(m[1]) > 23 or int(m[2]) > 59:
+        raise ValueError(f"time {text!r} doesn't read")
+    return time(int(m[1]), int(m[2]))
+
+
+async def resolve_names(
+    pin: WikipediaPin,
+    store: RevisionStore,
+    html: str,
+    shown: Iterable[tuple[str, str | None]],
+    given: dict[str, str],
+    known: Mapping[str, str],
+) -> dict[str, str]:
+    """Name → QID for clubs shown as plain names (local-wikipedia-sources D4): the seed's
+    `wikipedia_row_qids` first, then the links in the name's own cells, then links elsewhere on the
+    page whose text is the name. Of several items, the one club `known` to the seed wins (a page
+    links `Banfield` to the town and to the club). A name that resolves to no club, or to two, fails."""
+    where = f"{pin.title} ({'' if pin.wiki == 'en' else pin.wiki + ' '}revision {pin.revision})"
+    own: dict[str, set[str]] = {}
+    for name, title in shown:
+        own.setdefault(name, set()).update([title] if title else [])
+    links = page_links(html)
+    candidates = {n: titles or links.get(n, set()) for n, titles in own.items() if n not in given}
+    if unlinked := sorted(n for n, titles in candidates.items() if not titles):
+        raise WikipediaSourceError(f"{where}: no link on the page names {', '.join(map(repr, unlinked))}; add them to `wikipedia_row_qids`")
+    qid_of = await store.qids(pin, {t for titles in candidates.values() for t in titles})
+    out = {n: q for n, q in given.items() if n in own}
+    for name, titles in sorted(candidates.items()):
+        qids = {qid_of[t] for t in titles if t in qid_of}
+        if len(qids) > 1 and len(clubs := {known[q] for q in qids if q in known}) == 1:
+            qids = clubs
+        if len(qids) != 1:
+            found = ", ".join(f"{t!r} ({qid_of.get(t, 'no QID')})" for t in sorted(titles))
+            raise WikipediaSourceError(f"{where}: {name!r} links {found}; name its club in `wikipedia_row_qids`")
+        out[name] = qids.pop()
+    return out
+
+
+async def read_list_season(src: SeasonSource, store: RevisionStore, seeded: dict[str, str]) -> WikipediaSeason:
+    """A league season from the match lists of its pinned revisions (local-wikipedia-sources D3):
+    one match per row, its round from the table's caption, its date and kickoff where given."""
+    pins = src.wikipedia_source
+    assert pins, f"{src.label} has no Wikipedia pins"
+    given = src.wikipedia_row_qids or {}
+    skip = {h.lower() for h in src.wikipedia_skip or []}
+    two_years = bool(_TWO_YEARS.match(src.label))
+    matches: list[ParsedMatch] = []
+    clubs: dict[str, str] = {}
+    seen_names: set[str] = set()
+    skipped: set[str] = set()
+    first_month: int | None = None
+    for pin in pins:
+        where = f"{pin.title} ({'' if pin.wiki == 'en' else pin.wiki + ' '}revision {pin.revision})"
+        html = await store.html(pin)
+        rows: list[ListMatch] = []
+        for r in parse_match_lists(html):
+            keys = {r.caption.lower(), re.sub(r"\s*\d+$", "", r.caption).lower(), *(h.lower() for h in r.heading)}
+            if hit := keys & skip:
+                skipped |= hit
+                continue
+            rows.append(r)
+        qid_of = await resolve_names(pin, store, html, [(c.name, c.title) for r in rows for c in (r.home, r.away)], given, seeded)
+        seen_names |= {c.name for r in rows for c in (r.home, r.away)}
+        for r in rows:
+            label = list_round(r.caption, src.rounds)
+            if label is None:
+                raise WikipediaSourceError(f"{where}: caption {r.caption!r} names no matchday; name its round in `rounds` or skip it")
+            home, away = (seeded.get(q, q) for q in (qid_of[r.home.name], qid_of[r.away.name]))
+            clubs.setdefault(home, r.home.name)
+            clubs.setdefault(away, r.away.name)
+            if home == away:
+                raise WikipediaSourceError(f"{where}: {label}: {r.home.name} v {r.away.name} is one club twice")
+            if r.score is None:
+                raise WikipediaSourceError(f"{where}: {label}: {r.home.name} v {r.away.name} reads {r.result!r}, not a score")
+            try:
+                day = list_day(r.date, src.start_year, two_years, first_month) if r.date else None
+                kickoff = list_time(r.time) if r.time and day else None
+            except ValueError as exc:
+                raise WikipediaSourceError(f"{where}: {label}: {r.home.name} v {r.away.name}: {exc}") from exc
+            if day and first_month is None:
+                first_month = day.month
+            score = ParsedScore(*r.score, DecidedBy.REGULAR)
+            matches.append(ParsedMatch(len(matches) + 1, label, day, kickoff, None, home, away, score))
+    if missing := sorted(skip - skipped):
+        raise WikipediaSourceError(f"{pins[0].title}: `wikipedia_skip` names {', '.join(map(repr, missing))}, which no list has")
+    if stale := sorted(set(given) - seen_names):
+        raise WikipediaSourceError(f"{pins[0].title}: `wikipedia_row_qids` names {', '.join(map(repr, stale))}, which no list shows")
+    if not matches:
+        raise WikipediaSourceError(f"{pins[0].title}: no match lists")
     return WikipediaSeason(matches, pins[0].title, clubs)
 
 
