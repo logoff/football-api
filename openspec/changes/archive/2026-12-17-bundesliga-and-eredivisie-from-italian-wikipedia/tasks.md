@@ -15,4 +15,4 @@
 
 ## 4. Close
 
-- [ ] 4.1 Verify with `openspec validate bundesliga-and-eredivisie-from-italian-wikipedia`.
+- [x] 4.1 Verify with `openspec validate bundesliga-and-eredivisie-from-italian-wikipedia`.
