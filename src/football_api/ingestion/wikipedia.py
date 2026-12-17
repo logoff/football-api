@@ -879,8 +879,10 @@ def _expand(table: Tag) -> list[list[Tag]]:
     for tr in table.find_all("tr"):
         if tr.find_parent("table") is not table:
             continue
-        row: list[Tag] = []
         cells = _cells(tr)
+        if not cells:  # an empty row Parsoid leaves (`mw-empty-elt`) takes no merged cell
+            continue
+        row: list[Tag] = []
         i = col = 0
         while i < len(cells) or col in pending:
             if col in pending:
@@ -954,6 +956,59 @@ def parse_match_lists(html: str) -> list[ListMatch]:
                 )
             )
     return out
+
+
+@dataclass(frozen=True)
+class PairedRow:
+    """A row of a paired matchday table (serie-a-from-italian-wikipedia D1): a fixture with both legs."""
+
+    heading: tuple[str, ...]
+    first_matchday: int
+    return_matchday: int
+    first_date: str
+    first_result: str  # as written, notes dropped
+    fixture: str  # `Home-Away`, unlinked
+    return_result: str  # written from the fixture's first club's side
+    return_date: str
+
+
+_ANDATA = re.compile(r"^andata \((\d+)ª\)$", re.I)
+_RITORNO = re.compile(r"^ritorno \((\d+)ª\)$", re.I)
+_RIPOSA = re.compile(r"^riposa\b", re.I)  # a club without a match that matchday
+
+
+def parse_paired_lists(html: str) -> list[PairedRow]:
+    """Every row of every paired matchday table in the page, in page order."""
+    soup = BeautifulSoup(html, "html.parser")
+    out: list[PairedRow] = []
+    for table in soup.find_all("table"):
+        if table.find("table"):
+            continue
+        rows = _expand(table)
+        if not rows or len(rows[0]) != 5:
+            continue
+        first, ret = _ANDATA.match(_text(rows[0][0])), _RITORNO.match(_text(rows[0][3]))
+        if not (first and ret):
+            continue
+        for link in table.select('a[title^="Template:"]'):  # a template the wiki lacks, shown as its name
+            link.decompose()
+        for row in rows[1:]:
+            texts = [_text(c) for c in row]
+            if all(c is row[0] for c in row) or not any(texts) or any(_RIPOSA.match(t) for t in texts):
+                continue
+            if len(texts) > 5 and not any(texts[5:]):  # a merged cell's empty tail
+                texts = texts[:5]
+            if len(texts) == 4 and _SCORE.match(texts[1]) and _SCORE.match(texts[3]):  # no return date
+                texts.append("")
+            if len(texts) != 5:
+                raise ValueError(f"matchday {first[1]}: row {' | '.join(texts)!r} isn't date, score, fixture, score, date")
+            out.append(PairedRow(_heading(table), int(first[1]), int(ret[1]), *texts))
+    return out
+
+
+def score_of(text: str) -> tuple[int, int] | None:
+    m = _SCORE.match(text)
+    return (int(m[1]), int(m[2])) if m else None
 
 
 def page_links(html: str) -> dict[str, set[str]]:
