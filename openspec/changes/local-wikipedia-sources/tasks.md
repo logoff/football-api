@@ -18,9 +18,9 @@
 
 ## 4. Brazil
 
-- [ ] 4.1 Série A 2005 and 2008 from pt grids, with the clubs they add. Verify with `just sync-competition Q206813`.
-- [ ] 4.2 Table check, standings seeds, README.
+- [x] 4.1 Série A 2005 and 2008 from pt grids, with the clubs they add. Verify with `just sync-competition Q206813`.
+- [x] 4.2 Table check, standings seeds, README.
 
 ## 5. Close
 
-- [ ] 5.1 `openspec/config.yaml` context. Verify with `openspec validate local-wikipedia-sources`.
+- [x] 5.1 `openspec/config.yaml` context. Verify with `openspec validate local-wikipedia-sources`.

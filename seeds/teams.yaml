@@ -2649,6 +2649,11 @@
   country: "GB-ENG"
   wikidata: Q4957105
 
+- name: "Brasiliense"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q522566
+
 - name: "Brasília"
   kind: CLUB
   country: "BR"
@@ -10366,6 +10371,11 @@
   kind: CLUB
   country: "GR"
   wikidata: Q987939
+
+- name: "Ipatinga"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q98921
 
 - name: "Ipswich Town"
   kind: CLUB
