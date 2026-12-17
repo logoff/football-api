@@ -862,6 +862,13 @@
   openfootball:
     - "Aldershot Town"
 
+- name: "Aldosivi"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q971490
+  openfootball:
+    - "Aldosivi"
+
 - name: "Alemannia Aachen"
   kind: CLUB
   country: "DE"
@@ -1166,6 +1173,7 @@
   openfootball:
     - "AA Argentinos Juniors (ARG)"
     - "Argentinos Juniors (ARG)"
+    - "Argentinos Juniors"
 
 - name: "Argeș"
   kind: CLUB
@@ -1240,6 +1248,7 @@
   wikidata: Q476836
   openfootball:
     - "Arsenal de Sarandí (ARG)"
+    - "Arsenal de Sarandí"
 
 - name: "AS Aix"
   kind: CLUB
@@ -1686,6 +1695,11 @@
   openfootball:
     - "Atlético de Lugones"
 
+- name: "Atlético de Rafaela"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q59839
+
 - name: "Atlético dos Arcos"
   kind: CLUB
   country: "PT"
@@ -1795,6 +1809,7 @@
   wikidata: Q757470
   openfootball:
     - "Atlético Tucumán (ARG)"
+    - "Atlético Tucumán"
 
 - name: "Atlético Venezuela"
   kind: CLUB
@@ -2027,6 +2042,13 @@
   country: "GB-ENG"
   wikidata: Q4861968
 
+- name: "Barracas Central"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q2469894
+  openfootball:
+    - "Barracas Central"
+
 - name: "Barrow"
   kind: CLUB
   country: "GB-ENG"
@@ -2139,6 +2161,7 @@
   wikidata: Q59962
   openfootball:
     - "Belgrano de Córdoba (ARG)"
+    - "Belgrano de Córdoba"
 
 - name: "Benevento Calcio"
   kind: CLUB
@@ -2387,6 +2410,7 @@
   openfootball:
     - "CA Boca Juniors (ARG)"
     - "Boca Juniors (ARG)"
+    - "Boca Juniors"
 
 - name: "Bognor Regis Town"
   kind: CLUB
@@ -3087,6 +3111,7 @@
   wikidata: Q692646
   openfootball:
     - "Banfield (ARG)"
+    - "Banfield"
 
 - name: "CA Bastia"
   kind: CLUB
@@ -3140,6 +3165,7 @@
   openfootball:
     - "CA Patronato (ARG)"
     - "Patronato de Paraná (ARG)"
+    - "Patronato de Paraná"
 
 - name: "CA Peñarol"
   kind: CLUB
@@ -3155,6 +3181,7 @@
   wikidata: Q151907
   openfootball:
     - "CA Platense (ARG)"
+    - "Platense"
 
 - name: "CA Progreso"
   kind: CLUB
@@ -3184,6 +3211,7 @@
   openfootball:
     - "CA River Plate (ARG)"
     - "River Plate (ARG)"
+    - "River Plate"
 
 - name: "CA River Plate (Uruguay)"
   kind: CLUB
@@ -3199,6 +3227,7 @@
   openfootball:
     - "CA Talleres (ARG)"
     - "Talleres de Córdoba (ARG)"
+    - "Talleres de Córdoba"
 
 - name: "CA Tigre"
   kind: CLUB
@@ -3206,6 +3235,7 @@
   wikidata: Q80886
   openfootball:
     - "Tigre (ARG)"
+    - "Tigre"
 
 - name: "CA Vélez Sarsfield"
   kind: CLUB
@@ -3214,6 +3244,7 @@
   openfootball:
     - "CA Vélez Sarsfield (ARG)"
     - "Vélez Sarsfield (ARG)"
+    - "Vélez Sarsfield"
 
 - name: "Caernarfon Town"
   kind: CLUB
@@ -4347,6 +4378,7 @@
   wikidata: Q5060684
   openfootball:
     - "CA Central Córdoba (ARG)"
+    - "Central Córdoba SdE"
 
 - name: "Centre d'Esports Sabadell Futbol Club"
   kind: CLUB
@@ -4597,6 +4629,11 @@
   country: "FR"
   openfootball:
     - "CG Haubourdin"
+
+- name: "Chacarita Juniors"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q853053
 
 - name: "Chamois Niortais"
   kind: CLUB
@@ -4891,6 +4928,7 @@
   wikidata: Q80897
   openfootball:
     - "Colón de Santa Fe (ARG)"
+    - "Colón de Santa Fe"
 
 - name: "Club Atlético Huracán"
   kind: CLUB
@@ -4899,6 +4937,7 @@
   openfootball:
     - "CA Huracán (ARG)"
     - "Huracán (ARG)"
+    - "Huracán"
 
 - name: "Club Atlético Independiente"
   kind: CLUB
@@ -4906,6 +4945,7 @@
   wikidata: Q214978
   openfootball:
     - "Independiente (ARG)"
+    - "Independiente"
 
 - name: "Club Atlético Lanús"
   kind: CLUB
@@ -4914,6 +4954,7 @@
   openfootball:
     - "CA Lanús (ARG)"
     - "Lanús (ARG)"
+    - "Lanús"
 
 - name: "Club Atlético Morelia"
   kind: CLUB
@@ -4929,6 +4970,7 @@
   openfootball:
     - "CA Rosario Central (ARG)"
     - "Rosario Central (ARG)"
+    - "Rosario Central"
 
 - name: "Club Aurora"
   kind: CLUB
@@ -5542,6 +5584,11 @@
   country: "GB-ENG"
   wikidata: Q5189655
 
+- name: "Crucero del Norte"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q2057329
+
 - name: "Crusaders"
   kind: CLUB
   country: "GB-NIR"
@@ -5900,6 +5947,7 @@
   wikidata: Q1024338
   openfootball:
     - "Defensa y Justicia (ARG)"
+    - "Defensa y Justicia"
 
 - name: "Defensor"
   kind: CLUB
@@ -6066,6 +6114,13 @@
   kind: CLUB
   country: "VE"
   wikidata: Q261035
+
+- name: "Deportivo Riestra"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q4382304
+  openfootball:
+    - "Deportivo Riestra"
 
 - name: "Deportivo Santaní"
   kind: CLUB
@@ -6803,6 +6858,7 @@
   openfootball:
     - "Estudiantes de La Plata (ARG)"
     - "Estudiantes (ARG)"
+    - "Estudiantes"
 
 - name: "Estudiantes de Mérida"
   kind: CLUB
@@ -9126,6 +9182,7 @@
   wikidata: Q18640
   openfootball:
     - "Gimnasia de La Plata (ARG)"
+    - "Gimnasia de La Plata"
 
 - name: "Gimnàstic de Tarragona"
   kind: CLUB
@@ -9230,6 +9287,7 @@
   openfootball:
     - "CD Godoy Cruz Antonio Tomba (ARG)"
     - "Godoy Cruz (ARG)"
+    - "Godoy Cruz"
 
 - name: "Goiás"
   kind: CLUB
@@ -10237,6 +10295,7 @@
   wikidata: Q2454482
   openfootball:
     - "CS Independiente Rivadavia (ARG)"
+    - "Independiente Rivadavia"
 
 - name: "Independiente Santa Fe"
   kind: CLUB
@@ -10245,6 +10304,13 @@
   openfootball:
     - "Independiente Santa Fe (COL)"
     - "Santa Fe (COL)"
+
+- name: "Instituto"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q1421829
+  openfootball:
+    - "Instituto de Córdoba"
 
 - name: "Inter Bratislava"
   kind: CLUB
@@ -12234,6 +12300,7 @@
   wikidata: Q221882
   openfootball:
     - "Newell's Old Boys (ARG)"
+    - "Newell's Old Boys"
 
 - name: "Newport (IW)"
   kind: CLUB
@@ -12444,6 +12511,11 @@
   country: "IT"
   wikidata: Q16339
 
+- name: "Nueva Chicago"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q744555
+
 - name: "Nuneaton Borough"
   kind: CLUB
   country: "GB-ENG"
@@ -12625,6 +12697,11 @@
   kind: CLUB
   country: "SI"
   wikidata: Q13363064
+
+- name: "Olimpo"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q1074980
 
 - name: "Olympiacos"
   kind: CLUB
@@ -13390,6 +13467,11 @@
   openfootball:
     - "Quick Den Haag"
 
+- name: "Quilmes"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q775966
+
 - name: "Quintanar del Rey"
   kind: CLUB
   country: "ES"
@@ -13417,6 +13499,7 @@
   wikidata: Q276533
   openfootball:
     - "Racing Club (ARG)"
+    - "Racing Club"
 
 - name: "Racing Club de Ferrol"
   kind: CLUB
@@ -14507,6 +14590,7 @@
   openfootball:
     - "CA San Lorenzo de Almagro (ARG)"
     - "San Lorenzo (ARG)"
+    - "San Lorenzo"
 
 - name: "San Luis"
   kind: CLUB
@@ -14517,6 +14601,20 @@
   kind: CLUB
   country: "SM"
   wikidata: Q742685
+
+- name: "San Martín de San Juan"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q80921
+  openfootball:
+    - "San Martín de San Juan"
+
+- name: "San Martín de Tucumán"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q1022938
+  openfootball:
+    - "San Martín de Tucumán"
 
 - name: "San Tirso SD"
   kind: CLUB
@@ -14596,6 +14694,13 @@
   kind: CLUB
   country: "BA"
   wikidata: Q239663
+
+- name: "Sarmiento"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q519966
+  openfootball:
+    - "Sarmiento de Junín"
 
 - name: "Sarnese 1926"
   kind: CLUB
@@ -16736,6 +16841,11 @@
     - "Telstar 1963"
     - "Telstar"
 
+- name: "Temperley"
+  kind: CLUB
+  country: "AR"
+  wikidata: Q2778591
+
 - name: "Tennis Borussia Berlin"
   kind: CLUB
   country: "DE"
@@ -17749,6 +17859,7 @@
   wikidata: Q80899
   openfootball:
     - "Unión de Santa Fe (ARG)"
+    - "Unión de Santa Fe"
 
 - name: "Unión Española"
   kind: CLUB

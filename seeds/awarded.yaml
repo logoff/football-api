@@ -64,6 +64,16 @@ matches:
     reason: "Abandoned in the 57th minute at 0-2 after Montpellier supporters threw flares; the LFP gave the match lost to Montpellier"
     source: https://ligue1.com/fr/articles/l1_article_2269-
 
+  # --- Argentine Primera División (Q223170) --------------------------------------------
+  # Read from Wikipedia grids up to 2017-18: each entry here also flags its match.
+  - competition: Q223170
+    season: "2015"
+    home: Q476836 # Arsenal de Sarandí
+    away: Q221882 # Newell's Old Boys
+    played: FULL
+    reason: "Arsenal fielded the ineligible Godoy; the AFA gave the match to Newell's"
+    source: https://web.archive.org/web/20151118235047/http://canchallena.lanacion.com.ar/1794838-sancion-a-arsenal-la-afa-le-dio-los-tres-puntos-a-newells-por-la-mala-inclusion-de-godoy
+
   # --- EFL Cup (Q11152) ---------------------------------------------------------------
   # The EFL's statement, as published by Tottenham.
   - competition: Q11152
