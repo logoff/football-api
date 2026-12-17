@@ -2688,8 +2688,11 @@
     - from: 1995
       points: {win: 3, draw: 1, loss: 0}
       tiebreakers: [goal_difference, goals_for]
-  # 1956-57 to 2017-18 from English Wikipedia's results grids (no dates), then every season
-  # openfootball/europe/netherlands has (2018-19 onwards) (eredivisie-and-primeira-liga D1).
+  # 1956-57 to 2017-18 from Wikipedia, then every season openfootball/europe/netherlands has
+  # (2018-19 onwards) (eredivisie-and-primeira-liga D1). The seasons whose Italian paired matchday
+  # tables agree with the English grid in every score are read from them, with dates and the names
+  # pinned to the clubs; the rest from English Wikipedia's results grids, without dates
+  # (bundesliga-and-eredivisie-from-italian-wikipedia D1, D2).
   seasons:
     - label: 1956-57
       start_year: 1956
@@ -2703,10 +2706,10 @@
         - {title: "1957–58 Eredivisie", revision: 1391247282}
     - label: 1958-59
       start_year: 1958
-      wikipedia_qids: {"Scheveningen Holland Sport": Q2549217}
-      wikipedia_row_qids: {"Fortuna '54": Q14919844}
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "Blauw Wit": Q629344, "DOS Utrecht": Q2127983, "DWS Amsterdam": Q478766, "Feijenoord": Q134241, "Fortuna Sittard": Q14919844, "MVV": Q876568, "NAC Breda": Q332642, "NOAD Tilburg": Q1649277, "PSV Eindhoven": Q11938, "Rapid JC Heerlen": Q24719, "SHS": Q2549217, "Sparta Rotterdam": Q209895, "Sportclub Enschede": Q1426276, "USV Elinkwijk": Q3213032, "VVV-Venlo": Q24689, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "1958–59 Eredivisie", revision: 1391247288}
+        - {title: "Eredivisie 1958-1959", revision: 147971232, wiki: it}
     - label: 1959-60
       start_year: 1959
       wikipedia_row_qids: {"Fortuna '54": Q14919844, "Sittardia": Q2257778}
@@ -2724,40 +2727,46 @@
         - {title: "1961–62 Eredivisie", revision: 1391247302}
     - label: 1962-63
       start_year: 1962
-      wikipedia_row_qids: {"Fortuna '54": Q14919844}
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "Blauw Wit": Q629344, "DOS Utrecht": Q2127983, "De Volewijckers": Q15874169, "FC Volendam": Q738060, "Feijenoord": Q134241, "Fortuna Sittard": Q14919844, "Groninger VAV": Q24711, "Heracles Almelo": Q11961, "MVV": Q876568, "NAC Breda": Q332642, "PSV Eindhoven": Q11938, "Sparta Rotterdam": Q209895, "Sportclub Enschede": Q1426276, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "1962–63 Eredivisie", revision: 1391247304}
+        - {title: "Eredivisie 1962-1963", revision: 148010924, wiki: it}
     - label: 1963-64
       start_year: 1963
-      wikipedia_row_qids: {"Fortuna '54": Q14919844}
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "Blauw Wit": Q629344, "DOS Utrecht": Q2127983, "DWS Amsterdam": Q478766, "FC Volendam": Q738060, "Feijenoord": Q134241, "Fortuna Sittard": Q14919844, "Go Ahead Eagles": Q749589, "Groninger VAV": Q24711, "Heracles Almelo": Q11961, "MVV": Q876568, "NAC Breda": Q332642, "PSV Eindhoven": Q11938, "Sparta Rotterdam": Q209895, "Sportclub Enschede": Q1426276}
       wikipedia_source:
-        - {title: "1963–64 Eredivisie", revision: 1391247308}
+        - {title: "Eredivisie 1963-1964", revision: 148037269, wiki: it}
     - label: 1964-65
       start_year: 1964
-      wikipedia_row_qids: {"Fortuna '54": Q14919844, "Sittardia": Q2257778}
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "DOS Utrecht": Q2127983, "DWS Amsterdam": Q478766, "Feijenoord": Q134241, "Fortuna Sittard": Q14919844, "Go Ahead Eagles": Q749589, "Groninger VAV": Q24711, "Heracles Almelo": Q11961, "MVV": Q876568, "NAC Breda": Q332642, "PSV Eindhoven": Q11938, "Sittardia": Q2257778, "Sparta Rotterdam": Q209895, "Sportclub Enschede": Q1426276, "Telstar": Q1071713}
       wikipedia_source:
-        - {title: "1964–65 Eredivisie", revision: 1391239737}
+        - {title: "Eredivisie 1964-1965", revision: 146965873, wiki: it}
     - label: 1965-66
       start_year: 1965
-      wikipedia_row_qids: {"Fortuna '54": Q14919844, "Elinkwijk": Q3213032}
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "DOS Utrecht": Q2127983, "DWS Amsterdam": Q478766, "FC Twente": Q19603, "Feijenoord": Q134241, "Fortuna Sittard": Q14919844, "GVAV Groningen": Q24711, "Go Ahead Eagles": Q749589, "Heracles Almelo": Q11961, "MVV": Q876568, "PSV Eindhoven": Q11938, "Sparta Rotterdam": Q209895, "Telstar": Q1071713, "USV Elinkwijk": Q3213032, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "1965–66 Eredivisie", revision: 1391239745}
+        - {title: "Eredivisie 1965-1966", revision: 146965874, wiki: it}
     - label: 1966-67
       start_year: 1966
-      wikipedia_row_qids: {"Fortuna '54": Q14919844, "Sittardia": Q2257778, "Elinkwijk": Q3213032}
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "DOS Utrecht": Q2127983, "DWS Amsterdam": Q478766, "FC Twente": Q19603, "FC Xerxes": Q2219963, "Feijenoord": Q134241, "Fortuna Sittard": Q14919844, "GVAV Groningen": Q24711, "Go Ahead Eagles": Q749589, "MVV": Q876568, "NAC Breda": Q332642, "PSV Eindhoven": Q11938, "Sittardia": Q2257778, "Sparta Rotterdam": Q209895, "Telstar": Q1071713, "USV Elinkwijk": Q3213032, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "1966–67 Eredivisie", revision: 1391239752}
+        - {title: "Eredivisie 1966-1967", revision: 146965875, wiki: it}
     - label: 1967-68
       start_year: 1967
-      wikipedia_qids: {"NEC": Q318348}
-      wikipedia_row_qids: {"Fortuna '54": Q14919844, "Sittardia": Q2257778}
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "DOS Utrecht": Q2127983, "DWS Amsterdam": Q478766, "FC Twente": Q19603, "FC Volendam": Q738060, "Feijenoord": Q134241, "Fortuna Sittard": Q14919844, "GVAV Groningen": Q24711, "Go Ahead Eagles": Q749589, "MVV": Q876568, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "Sittardia": Q2257778, "Sparta Rotterdam": Q209895, "Telstar": Q1071713, "Xerxes/D.H.C.": Q2219963}
       wikipedia_source:
-        - {title: "1967–68 Eredivisie", revision: 1391239760}
+        - {title: "Eredivisie 1967-1968", revision: 146965876, wiki: it}
     - label: 1968-69
       start_year: 1968
-      wikipedia_qids: {"Holland Sport": Q2549217}
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "AZ '67 Alkmaar": Q191264, "DOS Utrecht": Q2127983, "DWS Amsterdam": Q478766, "FC Twente": Q19603, "FC Volendam": Q738060, "FSC Geleen": Q854167, "Feijenoord": Q134241, "GVAV Groningen": Q24711, "Go Ahead Eagles": Q749589, "Holland Sport": Q2549217, "MVV": Q876568, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "Sparta Rotterdam": Q209895, "Telstar": Q1071713}
       wikipedia_source:
-        - {title: "1968–69 Eredivisie", revision: 1391239767}
+        - {title: "Eredivisie 1968-1969", revision: 146965877, wiki: it}
     - label: 1969-70
       start_year: 1969
       wikipedia_qids: {"Holland Sport": Q2549217}
@@ -2770,16 +2779,22 @@
         - {title: "1970–71 Eredivisie", revision: 1391239782}
     - label: 1971-72
       start_year: 1971
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "DWS Amsterdam": Q478766, "FC Den Bosch '67": Q875169, "FC Den Haag-ADO": Q24904, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Volendam": Q738060, "Feijenoord": Q134241, "Go Ahead Eagles": Q749589, "MVV": Q876568, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "SBV Excelsior": Q370712, "Sparta Rotterdam": Q209895, "Telstar": Q1071713, "Vitesse": Q219233}
       wikipedia_source:
-        - {title: "1971–72 Eredivisie", revision: 1391239788}
+        - {title: "Eredivisie 1971-1972", revision: 146965880, wiki: it}
     - label: 1972-73
       start_year: 1972
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ '67 Alkmaar": Q191264, "FC Amsterdam": Q386241, "FC Den Bosch '67": Q875169, "FC Den Haag-ADO": Q24904, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feijenoord": Q134241, "Go Ahead Eagles": Q749589, "HFC Haarlem": Q854141, "MVV": Q876568, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "SBV Excelsior": Q370712, "Sparta Rotterdam": Q209895, "Telstar": Q1071713}
       wikipedia_source:
-        - {title: "1972–73 Eredivisie", revision: 1391239796}
+        - {title: "Eredivisie 1972-1973", revision: 146965881, wiki: it}
     - label: 1973-74
       start_year: 1973
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ '67 Alkmaar": Q191264, "De Graafschap": Q221927, "FC Amsterdam": Q386241, "FC Den Haag-ADO": Q24904, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "Go Ahead Eagles": Q749589, "HFC Haarlem": Q854141, "MVV": Q876568, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "Sparta Rotterdam": Q209895, "Telstar": Q1071713}
       wikipedia_source:
-        - {title: "1973–74 Eredivisie", revision: 1391239802}
+        - {title: "Eredivisie 1973-1974", revision: 146965882, wiki: it}
     - label: 1974-75
       start_year: 1974
       wikipedia_source:
@@ -2790,76 +2805,112 @@
         - {title: "1975–76 Eredivisie", revision: 1391247316}
     - label: 1976-77
       start_year: 1976
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ '67 Alkmaar": Q191264, "De Graafschap": Q221927, "FC Amsterdam": Q386241, "FC Den Haag": Q24904, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "Go Ahead Eagles": Q749589, "HFC Haarlem": Q854141, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "SC Eindhoven": Q876699, "Sparta Rotterdam": Q209895, "Telstar": Q1071713, "VVV-Venlo": Q24689}
       wikipedia_source:
-        - {title: "1976–77 Eredivisie", revision: 1391247320}
+        - {title: "Eredivisie 1976-1977", revision: 146965886, wiki: it}
     - label: 1977-78
       start_year: 1977
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ '67 Alkmaar": Q191264, "FC Amsterdam": Q386241, "FC Den Haag": Q24904, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Volendam": Q738060, "Feyenoord": Q134241, "Go Ahead Eagles": Q749589, "HFC Haarlem": Q854141, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "Sparta Rotterdam": Q209895, "Telstar": Q1071713, "VVV-Venlo": Q24689, "Vitesse": Q219233}
       wikipedia_source:
-        - {title: "1977–78 Eredivisie", revision: 1391247323}
+        - {title: "Eredivisie 1977-1978", revision: 146965887, wiki: it}
     - label: 1978-79
       start_year: 1978
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ '67 Alkmaar": Q191264, "FC Den Haag": Q24904, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Volendam": Q738060, "Feyenoord": Q134241, "Go Ahead Eagles": Q749589, "HFC Haarlem": Q854141, "MVV": Q876568, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PEC Zwolle": Q269151, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "Sparta Rotterdam": Q209895, "VVV-Venlo": Q24689, "Vitesse": Q219233}
       wikipedia_source:
-        - {title: "1978–79 Eredivisie", revision: 1391247325}
+        - {title: "Eredivisie 1978-1979", revision: 146965889, wiki: it}
     - label: 1979-80
       start_year: 1979
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ '67 Alkmaar": Q191264, "FC Den Haag": Q24904, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "Go Ahead Eagles": Q749589, "HFC Haarlem": Q854141, "MVV": Q876568, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PEC Zwolle": Q269151, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "SBV Excelsior": Q370712, "Sparta Rotterdam": Q209895, "Vitesse": Q219233, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "1979–80 Eredivisie", revision: 1391240710}
+        - {title: "Eredivisie 1979-1980", revision: 148995647, wiki: it}
     - label: 1980-81
       start_year: 1980
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ '67 Alkmaar": Q191264, "FC Den Haag": Q24904, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Wageningen": Q516795, "Feyenoord": Q134241, "Go Ahead Eagles": Q749589, "MVV": Q876568, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PEC Zwolle": Q269151, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "SBV Excelsior": Q370712, "Sparta Rotterdam": Q209895, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "1980–81 Eredivisie", revision: 1391240721}
+        - {title: "Eredivisie 1980-1981", revision: 146965891, wiki: it}
     - label: 1981-82
       start_year: 1981
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ '67 Alkmaar": Q191264, "De Graafschap": Q221927, "FC Den Haag": Q24904, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "Go Ahead Eagles": Q749589, "MVV": Q876568, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PEC Zwolle": Q269151, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "SBV Haarlem": Q854141, "Sparta Rotterdam": Q209895, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "1981–82 Eredivisie", revision: 1391239834}
+        - {title: "Eredivisie 1981-1982", revision: 146965892, wiki: it}
     - label: 1982-83
       start_year: 1982
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ '67 Alkmaar": Q191264, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "Fortuna Sittard": Q854167, "Go Ahead Eagles": Q749589, "Helmond Sport": Q636315, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PEC Zwolle '82": Q269151, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "SBV Excelsior": Q370712, "SBV Haarlem": Q854141, "Sparta Rotterdam": Q209895, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "1982–83 Eredivisie", revision: 1391239842}
+        - {title: "Eredivisie 1982-1983", revision: 146965893, wiki: it}
     - label: 1983-84
       start_year: 1983
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ '67 Alkmaar": Q191264, "Drechtsteden '79": Q1045811, "FC Den Bosch '67": Q875169, "FC Groningen": Q24711, "FC Utrecht": Q24680, "FC Volendam": Q738060, "Feyenoord": Q134241, "Fortuna Sittard": Q854167, "Go Ahead Eagles": Q749589, "Helmond Sport": Q636315, "PEC Zwolle '82": Q269151, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "SBV Excelsior": Q370712, "SBV Haarlem": Q854141, "Sparta Rotterdam": Q209895, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "1983–84 Eredivisie", revision: 1391239848}
+        - {title: "Eredivisie 1983-1984", revision: 146965894, wiki: it}
     - label: 1984-85
       start_year: 1984
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ '67 Alkmaar": Q191264, "FC Den Bosch '67": Q875169, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Volendam": Q738060, "Feyenoord": Q134241, "Fortuna Sittard": Q854167, "Go Ahead Eagles": Q749589, "MVV": Q876568, "NAC Breda": Q332642, "PEC Zwolle '82": Q269151, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "SBV Excelsior": Q370712, "SBV Haarlem": Q854141, "Sparta Rotterdam": Q209895}
       wikipedia_source:
-        - {title: "1984–85 Eredivisie", revision: 1391240293}
+        - {title: "Eredivisie 1984-1985", revision: 146965895, wiki: it}
     - label: 1985-86
       start_year: 1985
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ '67 Alkmaar": Q191264, "FC Den Bosch '67": Q875169, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "Fortuna Sittard": Q854167, "Go Ahead Eagles": Q749589, "Heracles Almelo": Q11961, "MVV": Q876568, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "SBV Excelsior": Q370712, "SBV Haarlem": Q854141, "Sparta Rotterdam": Q209895, "VVV-Venlo": Q24689}
       wikipedia_source:
-        - {title: "1985–86 Eredivisie", revision: 1391240300}
+        - {title: "Eredivisie 1985-1986", revision: 146965896, wiki: it}
     - label: 1986-87
       start_year: 1986
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ Alkmaar": Q191264, "BV Veendam": Q648382, "FC Den Bosch '67": Q875169, "FC Den Haag": Q24904, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "Fortuna Sittard": Q854167, "Go Ahead Eagles": Q749589, "PEC Zwolle '82": Q269151, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "SBV Excelsior": Q370712, "SBV Haarlem": Q854141, "Sparta Rotterdam": Q209895, "VVV-Venlo": Q24689}
       wikipedia_source:
-        - {title: "1986–87 Eredivisie", revision: 1391240119}
+        - {title: "Eredivisie 1986-1987", revision: 146965897, wiki: it}
     - label: 1987-88
       start_year: 1987
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ Alkmaar": Q191264, "Drechtsteden '79": Q1045811, "FC Den Bosch '67": Q875169, "FC Den Haag": Q24904, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Volendam": Q738060, "Feyenoord": Q134241, "Fortuna Sittard": Q854167, "PEC Zwolle '82": Q269151, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "SBV Haarlem": Q854141, "Sparta Rotterdam": Q209895, "VVV-Venlo": Q24689, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "1987–88 Eredivisie", revision: 1391240126}
+        - {title: "Eredivisie 1987-1988", revision: 146965899, wiki: it}
     - label: 1988-89
       start_year: 1988
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "BV Veendam": Q648382, "BVV Den Bosch": Q875169, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Volendam": Q738060, "Feyenoord": Q134241, "Fortuna Sittard": Q854167, "MVV": Q876568, "PEC Zwolle '82": Q269151, "PSV Eindhoven": Q11938, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "SBV Haarlem": Q854141, "Sparta Rotterdam": Q209895, "VVV-Venlo": Q24689, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "1988–89 Eredivisie", revision: 1391240135}
+        - {title: "Eredivisie 1988-1989", revision: 146965900, wiki: it}
     - label: 1989-90
       start_year: 1989
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "BVV Den Bosch": Q875169, "FC Den Haag": Q24904, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Volendam": Q738060, "Feyenoord": Q134241, "Fortuna Sittard": Q854167, "MVV": Q876568, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "SBV Haarlem": Q854141, "Sparta Rotterdam": Q209895, "Vitesse": Q219233, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "1989–90 Eredivisie", revision: 1391240140}
+        - {title: "Eredivisie 1989-1990", revision: 146965901, wiki: it}
     - label: 1990-91
       start_year: 1990
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "FC Den Haag": Q24904, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Volendam": Q738060, "Feyenoord": Q134241, "Fortuna Sittard": Q854167, "MVV": Q876568, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "SVV Schiedam": Q2658098, "Sparta Rotterdam": Q209895, "Vitesse": Q219233, "Willem II": Q332664, "sc Heerenveen": Q200321}
       wikipedia_source:
-        - {title: "1990–91 Eredivisie", revision: 1391240148}
+        - {title: "Eredivisie 1990-1991", revision: 146965902, wiki: it}
     - label: 1991-92
       start_year: 1991
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "De Graafschap": Q221927, "FC Den Haag": Q24904, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Volendam": Q738060, "Feyenoord": Q134241, "Fortuna Sittard": Q854167, "MVV": Q876568, "PSV Eindhoven": Q11938, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "S.V.V./Dordrecht '90": Q1045811, "Sparta Rotterdam": Q209895, "VVV-Venlo": Q24689, "Vitesse": Q219233, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "1991–92 Eredivisie", revision: 1391240153}
+        - {title: "Eredivisie 1991-1992", revision: 146965904, wiki: it}
     - label: 1992-93
       start_year: 1992
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "Dordrecht '90": Q1045811, "FC Den Bosch": Q875169, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Volendam": Q738060, "Feyenoord": Q134241, "Fortuna Sittard": Q854167, "Go Ahead Eagles": Q749589, "MVV": Q876568, "PSV Eindhoven": Q11938, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "SC Cambuur": Q875120, "Sparta Rotterdam": Q209895, "Vitesse": Q219233, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "1992–93 Eredivisie", revision: 1391240163}
+        - {title: "Eredivisie 1992-1993", revision: 146965905, wiki: it}
     - label: 1993-94
       start_year: 1993
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Volendam": Q738060, "Feyenoord": Q134241, "Go Ahead Eagles": Q749589, "MVV": Q876568, "NAC Breda": Q332642, "PSV Eindhoven": Q11938, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "SC Cambuur": Q875120, "Sparta Rotterdam": Q209895, "VVV-Venlo": Q24689, "Vitesse": Q219233, "Willem II": Q332664, "sc Heerenveen": Q200321}
       wikipedia_source:
-        - {title: "1993–94 Eredivisie", revision: 1391247329}
+        - {title: "Eredivisie 1993-1994", revision: 146965906, wiki: it}
     - label: 1994-95
       start_year: 1994
       wikipedia_source:
@@ -2894,17 +2945,22 @@
         - {title: "2001–02 Eredivisie", revision: 1391702175}
     - label: 2002-03
       start_year: 2002
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ Alkmaar": Q191264, "De Graafschap": Q221927, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Zwolle": Q269151, "Feyenoord": Q134241, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "RBC Roosendaal": Q1053450, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "SBV Excelsior": Q370712, "Vitesse": Q219233, "Willem II": Q332664, "sc Heerenveen": Q200321}
       wikipedia_source:
-        - {title: "2002–03 Eredivisie", revision: 1391247369}
+        - {title: "Eredivisie 2002-2003", revision: 153049995, wiki: it}
     - label: 2003-04
       start_year: 2003
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "AZ Alkmaar": Q191264, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Volendam": Q738060, "FC Zwolle": Q269151, "Feyenoord": Q134241, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "RBC Roosendaal": Q1053450, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "Vitesse": Q219233, "Willem II": Q332664, "sc Heerenveen": Q200321}
       wikipedia_source:
-        - {title: "2003–04 Eredivisie", revision: 1391238406}
+        - {title: "Eredivisie 2003-2004", revision: 146965919, wiki: it}
     - label: 2004-05
       start_year: 2004
-      wikipedia_qids: {"Den Bosch": Q875169}
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "AZ Alkmaar": Q191264, "De Graafschap": Q221927, "FC Den Bosch": Q875169, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "RBC Roosendaal": Q1053450, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "Vitesse": Q219233, "Willem II": Q332664, "sc Heerenveen": Q200321}
       wikipedia_source:
-        - {title: "2004–05 Eredivisie", revision: 1391237667}
+        - {title: "Eredivisie 2004-2005", revision: 147031546, wiki: it}
     - label: 2005-06
       start_year: 2005
       wikipedia_source:
@@ -2915,41 +2971,59 @@
         - {title: "2006–07 Eredivisie", revision: 1391232915}
     - label: 2007-08
       start_year: 2007
-      wikipedia_grids: [Match table]
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"AFC Ajax": Q81888, "AZ Alkmaar": Q191264, "De Graafschap": Q221927, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "Heracles Almelo": Q11961, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "SBV Excelsior": Q370712, "Sparta Rotterdam": Q209895, "VVV-Venlo": Q24689, "Vitesse": Q219233, "Willem II": Q332664, "sc Heerenveen": Q200321}
       wikipedia_source:
-        - {title: "2007–08 Eredivisie", revision: 1391234706}
+        - {title: "Eredivisie 2007-2008", revision: 146965923, wiki: it}
+      wikipedia_grids: [Match table]
     - label: 2008-09
       start_year: 2008
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "AZ Alkmaar": Q191264, "De Graafschap": Q221927, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "FC Volendam": Q738060, "Feyenoord": Q134241, "Heracles Almelo": Q11961, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "Sparta Rotterdam": Q209895, "Vitesse": Q219233, "Willem II": Q332664, "sc Heerenveen": Q200321}
       wikipedia_source:
-        - {title: "2008–09 Eredivisie", revision: 1391239407}
+        - {title: "Eredivisie 2008-2009", revision: 147975527, wiki: it}
     - label: 2009-10
       start_year: 2009
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "AZ Alkmaar": Q191264, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "Heracles Almelo": Q11961, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "Sparta Rotterdam": Q209895, "VVV-Venlo": Q24689, "Vitesse": Q219233, "Willem II": Q332664, "sc Heerenveen": Q200321}
       wikipedia_source:
-        - {title: "2009–10 Eredivisie", revision: 1391255067}
+        - {title: "Eredivisie 2009-2010", revision: 153049459, wiki: it}
     - label: 2010-11
       start_year: 2010
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "AZ Alkmaar": Q191264, "De Graafschap": Q221927, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "Heracles Almelo": Q11961, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "SBV Excelsior": Q370712, "VVV-Venlo": Q24689, "Vitesse": Q219233, "Willem II": Q332664, "sc Heerenveen": Q200321}
       wikipedia_source:
-        - {title: "2010–11 Eredivisie", revision: 1391259322}
+        - {title: "Eredivisie 2010-2011", revision: 148166154, wiki: it}
     - label: 2011-12
       start_year: 2011
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "AZ Alkmaar": Q191264, "De Graafschap": Q221927, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "Heracles Almelo": Q11961, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "SBV Excelsior": Q370712, "VVV-Venlo": Q24689, "Vitesse": Q219233, "sc Heerenveen": Q200321}
       wikipedia_source:
-        - {title: "2011–12 Eredivisie", revision: 1391262619}
+        - {title: "Eredivisie 2011-2012", revision: 147506852, wiki: it}
     - label: 2012-13
       start_year: 2012
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "AZ Alkmaar": Q191264, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "Heracles Almelo": Q11961, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PEC Zwolle": Q269151, "PSV Eindhoven": Q11938, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "VVV-Venlo": Q24689, "Vitesse": Q219233, "Willem II": Q332664, "sc Heerenveen": Q200321}
       wikipedia_source:
-        - {title: "2012–13 Eredivisie", revision: 1391267585}
+        - {title: "Eredivisie 2012-2013", revision: 146965934, wiki: it}
     - label: 2013-14
       start_year: 2013
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AZ Alkmaar": Q191264, "Ajax": Q81888, "Cambuur": Q875120, "Feyenoord": Q134241, "Go Ahead Eagles": Q749589, "Groningen": Q24711, "Heerenveen": Q200321, "Heracles Almelo": Q11961, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PEC Zwolle": Q269151, "PSV Eindhoven": Q11938, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "Twente": Q19603, "Utrecht": Q24680, "Vitesse": Q219233}
       wikipedia_source:
-        - {title: "2013–14 Eredivisie", revision: 1391270626}
+        - {title: "Eredivisie 2013-2014", revision: 152372547, wiki: it}
     - label: 2014-15
       start_year: 2014
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AZ Alkmaar": Q191264, "Ajax": Q81888, "Cambuur": Q875120, "Excelsior": Q370712, "FC Dordrecht": Q1045811, "Feyenoord": Q134241, "Go Ahead Eagles": Q749589, "Groningen": Q24711, "Heerenveen": Q200321, "Heracles Almelo": Q11961, "NAC Breda": Q332642, "PEC Zwolle": Q269151, "PSV Eindhoven": Q11938, "Twente": Q19603, "Utrecht": Q24680, "Vitesse": Q219233, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "2014–15 Eredivisie", revision: 1391273592}
+        - {title: "Eredivisie 2014-2015", revision: 146965940, wiki: it}
     - label: 2015-16
       start_year: 2015
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"ADO Den Haag": Q24904, "AZ Alkmaar": Q191264, "Ajax": Q81888, "Cambuur": Q875120, "De Graafschap": Q221927, "Excelsior": Q370712, "Feyenoord": Q134241, "Groningen": Q24711, "Heerenveen": Q200321, "Heracles Almelo": Q11961, "NEC Nijmegen": Q318348, "PEC Zwolle": Q269151, "PSV Eindhoven": Q11938, "Roda JC Kerkrade": Q24719, "Twente": Q19603, "Utrecht": Q24680, "Vitesse": Q219233, "Willem II": Q332664}
       wikipedia_source:
-        - {title: "2015–16 Eredivisie", revision: 1391276465}
+        - {title: "Eredivisie 2015-2016", revision: 152372549, wiki: it}
     - label: 2016-17
       start_year: 2016
       wikipedia_source:
