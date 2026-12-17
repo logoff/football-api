@@ -3172,6 +3172,116 @@
       tz: Europe/Lisbon
       json: football.json/2026-27/pt.1.json
       wikipedia: "2026–27 Primeira Liga"
+- name: Campeonato Brasileiro Série A
+  country: "BR"
+  team_kind: CLUB
+  scope: DOMESTIC
+  format: LEAGUE
+  wikidata: Q206813
+  standings:
+    # Three points for a win; most wins, then goal difference and goals scored (argentina-and-brazil-top-flights D4)
+    - from: 2003
+      points: {win: 3, draw: 1, loss: 0}
+      tiebreakers: [wins, goal_difference, goals_for]
+  # The seasons from 2003, the first played as a double round-robin, whose English Wikipedia article has a
+  # results grid (no dates; 2004, 2005 and 2008 have none), then every season openfootball/south-america
+  # has (2018 onwards), in Brasília time (argentina-and-brazil-top-flights D1).
+  seasons:
+    - label: "2003"
+      start_year: 2003
+      wikipedia_source:
+        - {title: "2003 Campeonato Brasileiro Série A", revision: 1391236851}
+    - label: "2006"
+      start_year: 2006
+      wikipedia_source:
+        - {title: "2006 Campeonato Brasileiro Série A", revision: 1391232720}
+    - label: "2007"
+      start_year: 2007
+      wikipedia_source:
+        - {title: "2007 Campeonato Brasileiro Série A", revision: 1391233377}
+    - label: "2009"
+      start_year: 2009
+      wikipedia_source:
+        - {title: "2009 Campeonato Brasileiro Série A", revision: 1391253706}
+    - label: "2010"
+      start_year: 2010
+      wikipedia_source:
+        - {title: "2010 Campeonato Brasileiro Série A", revision: 1391258024}
+    - label: "2011"
+      start_year: 2011
+      wikipedia_source:
+        - {title: "2011 Campeonato Brasileiro Série A", revision: 1391260775}
+    - label: "2012"
+      start_year: 2012
+      wikipedia_source:
+        - {title: "2012 Campeonato Brasileiro Série A", revision: 1391266411}
+    - label: "2013"
+      start_year: 2013
+      wikipedia_source:
+        - {title: "2013 Campeonato Brasileiro Série A", revision: 1391269834}
+    - label: "2014"
+      start_year: 2014
+      wikipedia_source:
+        - {title: "2014 Campeonato Brasileiro Série A", revision: 1391272568}
+    - label: "2015"
+      start_year: 2015
+      wikipedia_source:
+        - {title: "2015 Campeonato Brasileiro Série A", revision: 1391275492}
+    - label: "2016"
+      start_year: 2016
+      wikipedia_grids: [Standings]
+      wikipedia_source:
+        - {title: "2016 Campeonato Brasileiro Série A", revision: 1391278359}
+    - label: "2017"
+      start_year: 2017
+      wikipedia_source:
+        - {title: "2017 Campeonato Brasileiro Série A", revision: 1391281713}
+    - label: "2018"
+      start_year: 2018
+      file: south-america/brazil/2018_br1.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2018 Campeonato Brasileiro Série A"
+    - label: "2019"
+      start_year: 2019
+      file: south-america/brazil/2019_br1.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2019 Campeonato Brasileiro Série A"
+    - label: "2020"
+      start_year: 2020
+      file: south-america/brazil/2020_br1.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2020 Campeonato Brasileiro Série A"
+    - label: "2021"
+      start_year: 2021
+      file: south-america/brazil/2021_br1.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2021 Campeonato Brasileiro Série A"
+    - label: "2022"
+      start_year: 2022
+      file: south-america/brazil/2022_br1.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2022 Campeonato Brasileiro Série A"
+    - label: "2023"
+      start_year: 2023
+      file: south-america/brazil/2023_br1.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2023 Campeonato Brasileiro Série A"
+    - label: "2024"
+      start_year: 2024
+      file: south-america/brazil/2024_br1.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2024 Campeonato Brasileiro Série A"
+    - label: "2025"
+      start_year: 2025
+      file: south-america/brazil/2025_br1.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2025 Campeonato Brasileiro Série A"
+    - label: "2026"
+      start_year: 2026
+      file: south-america/brazil/2026_br1.txt
+      tz: America/Sao_Paulo
+      wikipedia: "2026 Campeonato Brasileiro Série A"
+
 - name: FA Cup
   country: "GB-ENG"
   team_kind: CLUB

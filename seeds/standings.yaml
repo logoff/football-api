@@ -383,6 +383,82 @@ adjustments:
     reason: "Fielding an ineligible player"
     source: https://en.wikipedia.org/wiki/2007%E2%80%9308_Primeira_Liga
 
+  # --- Campeonato Brasileiro Série A (Q206813) ---------------------------------------------
+  # 2003: the STJD took points from matches with ineligible players and gave them to the opponents;
+  # each entry is one club's net change, as the article's notes give it.
+  - competition: Q206813
+    season: "2003"
+    team: Q1508285 # Paysandu
+    points: -8
+    reason: "Fielded the ineligible Júnior Amorim and Aldrovani; points of those matches taken"
+    source: https://en.wikipedia.org/wiki/2003_Campeonato_Brasileiro_S%C3%A9rie_A
+  - competition: Q206813
+    season: "2003"
+    team: Q219120 # Ponte Preta
+    points: -4
+    reason: "Fielded the ineligible Roberto against Internacional and Juventude; points of those matches taken"
+    source: https://en.wikipedia.org/wiki/2003_Campeonato_Brasileiro_S%C3%A9rie_A
+  - competition: Q206813
+    season: "2003"
+    team: Q219120 # Ponte Preta
+    points: 3
+    reason: "Given the points of a match against Paysandu, who fielded ineligible players"
+    source: https://en.wikipedia.org/wiki/2003_Campeonato_Brasileiro_S%C3%A9rie_A
+  - competition: Q206813
+    season: "2003"
+    team: Q290940 # São Caetano
+    points: 3
+    reason: "Given the points of a match against Paysandu, who fielded ineligible players"
+    source: https://en.wikipedia.org/wiki/2003_Campeonato_Brasileiro_S%C3%A9rie_A
+  - competition: Q206813
+    season: "2003"
+    team: Q35933 # Corinthians
+    points: 2
+    reason: "Given the points of a match against Paysandu, who fielded ineligible players"
+    source: https://en.wikipedia.org/wiki/2003_Campeonato_Brasileiro_S%C3%A9rie_A
+  - competition: Q206813
+    season: "2003"
+    team: Q80987 # Fluminense
+    points: 2
+    reason: "Given the points of a match against Paysandu, who fielded ineligible players"
+    source: https://en.wikipedia.org/wiki/2003_Campeonato_Brasileiro_S%C3%A9rie_A
+  - competition: Q206813
+    season: "2003"
+    team: Q80845 # Internacional
+    points: 2
+    reason: "Given the points of a match against Ponte Preta, who fielded an ineligible player"
+    source: https://en.wikipedia.org/wiki/2003_Campeonato_Brasileiro_S%C3%A9rie_A
+  - competition: Q206813
+    season: "2003"
+    team: Q910453 # Juventude
+    points: 3
+    reason: "Given the points of a match against Ponte Preta, who fielded an ineligible player"
+    source: https://en.wikipedia.org/wiki/2003_Campeonato_Brasileiro_S%C3%A9rie_A
+  - competition: Q206813
+    season: "2010"
+    team: Q133520 # Grêmio Prudente (Barueri)
+    points: -3
+    reason: "Fielded a suspended player"
+    source: https://en.wikipedia.org/wiki/2010_Campeonato_Brasileiro_S%C3%A9rie_A
+  - competition: Q206813
+    season: "2013"
+    team: Q17479 # Flamengo
+    points: -4
+    reason: "Fielded a suspended player in round 38"
+    source: https://en.wikipedia.org/wiki/2013_Campeonato_Brasileiro_S%C3%A9rie_A
+  - competition: Q206813
+    season: "2013"
+    team: Q204675 # Portuguesa
+    points: -4
+    reason: "Fielded a suspended player (Héverton) in round 38"
+    source: https://en.wikipedia.org/wiki/2013_Campeonato_Brasileiro_S%C3%A9rie_A
+  - competition: Q206813
+    season: "2018"
+    team: Q219098 # Sport Recife
+    points: -3
+    reason: "Paid a player's salary late"
+    source: https://en.wikipedia.org/wiki/2018_Campeonato_Brasileiro_S%C3%A9rie_A
+
   # --- UEFA Champions League (Q18756) -------------------------------------------------------
   # No official decision found online; RSSSF's season page.
   - competition: Q18756

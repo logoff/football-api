@@ -1020,6 +1020,13 @@
   wikidata: Q338285
   openfootball:
     - "América MG (BRA)"
+    - "América MG"
+    - "América Mineiro"
+
+- name: "América-RN"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q482262
 
 - name: "Anadia F.C."
   kind: CLUB
@@ -1525,6 +1532,8 @@
   wikidata: Q2536715
   openfootball:
     - "Chapecoense (BRA)"
+    - "Chapecoense"
+    - "Chapecoense AF"
 
 - name: "Associação Naval 1º de Maio"
   kind: CLUB
@@ -1695,6 +1704,8 @@
   wikidata: Q198034
   openfootball:
     - "Atlético Goianiense (BRA)"
+    - "Atlético Goianiense"
+    - "AC Goianiense"
 
 - name: "Atlético Grau"
   kind: CLUB
@@ -1850,6 +1861,13 @@
   wikidata: Q163534
   openfootball:
     - "Austria"
+
+- name: "Avaí"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q374069
+  openfootball:
+    - "Avaí SC"
 
 - name: "Aveley"
   kind: CLUB
@@ -2533,6 +2551,8 @@
     - "Botafogo (BRA)"
     - "Botafogo FR (BRA)"
     - "Botafogo RJ (BRA)"
+    - "Botafogo RJ"
+    - "Botafogo FR"
 
 - name: "Botev Plovdiv"
   kind: CLUB
@@ -4306,6 +4326,8 @@
   wikidata: Q1052219
   openfootball:
     - "Ceará CE (BRA)"
+    - "Ceará CE"
+    - "Ceará SC"
 
 - name: "Celano F.C. Olimpia"
   kind: CLUB
@@ -4860,6 +4882,8 @@
   openfootball:
     - "Athletico Paranaense (BRA)"
     - "CA Paranaense (BRA)"
+    - "Athletico Paranaense"
+    - "CA Paranaense"
 
 - name: "Club Atlético Colón"
   kind: CLUB
@@ -5158,11 +5182,20 @@
   openfootball:
     - "Atlético Mineiro (BRA)"
     - "CA Mineiro (BRA)"
+    - "Atlético Mineiro"
+    - "CA Mineiro"
 
 - name: "Clube de Futebol Esperança de Lagos"
   kind: CLUB
   country: "PT"
   wikidata: Q5136511
+
+- name: "Clube do Remo"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q2552872
+  openfootball:
+    - "Clube do Remo"
 
 - name: "Clube Ferroviário de Maputo"
   kind: CLUB
@@ -5333,6 +5366,8 @@
   wikidata: Q478317
   openfootball:
     - "Coritiba PR (BRA)"
+    - "Coritiba PR"
+    - "Coritiba FBC"
 
 - name: "Cork Celtic"
   kind: CLUB
@@ -5443,6 +5478,8 @@
     - "CR Flamengo (BRA)"
     - "Flamengo RJ (BRA)"
     - "Flamengo (BRA)"
+    - "Flamengo RJ"
+    - "CR Flamengo"
 
 - name: "CR Vasco da Gama"
   kind: CLUB
@@ -5451,6 +5488,8 @@
   openfootball:
     - "Vasco da Gama (BRA)"
     - "Vasco da Gama RJ (BRA)"
+    - "Vasco da Gama RJ"
+    - "CR Vasco da Gama"
 
 - name: "Crawley Town"
   kind: CLUB
@@ -5484,6 +5523,7 @@
   wikidata: Q598834
   openfootball:
     - "Criciúma SC (BRA)"
+    - "Criciúma EC"
 
 - name: "Croatia"
   kind: NATIONAL
@@ -5521,6 +5561,8 @@
   openfootball:
     - "Cruzeiro (BRA)"
     - "Cruzeiro EC (BRA)"
+    - "Cruzeiro"
+    - "Cruzeiro EC"
 
 - name: "Crystal Palace"
   kind: CLUB
@@ -5633,6 +5675,13 @@
   country: "RO"
   wikidata: Q16838020
 
+- name: "CSA"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q928885
+  openfootball:
+    - "CSA AL"
+
 - name: "CSCyD El Nacional"
   kind: CLUB
   country: "EC"
@@ -5699,6 +5748,8 @@
   wikidata: Q2945011
   openfootball:
     - "Cuiabá MT (BRA)"
+    - "Cuiabá MT"
+    - "Cuiabá EC"
 
 - name: "Cultural Leonesa"
   kind: CLUB
@@ -6385,6 +6436,16 @@
   openfootball:
     - "EC Bahia (BRA)"
     - "Bahia BA (BRA)"
+    - "Bahia BA"
+    - "EC Bahia"
+
+- name: "EC Juventude"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q910453
+  openfootball:
+    - "Juventude RS"
+    - "EC Juventude"
 
 - name: "Eccles United"
   kind: CLUB
@@ -8554,6 +8615,8 @@
   openfootball:
     - "Fluminense FC (BRA)"
     - "Fluminense RJ (BRA)"
+    - "Fluminense RJ"
+    - "Fluminense FC"
 
 - name: "Foligno Calcio"
   kind: CLUB
@@ -8623,6 +8686,8 @@
   openfootball:
     - "Fortaleza EC (BRA)"
     - "Fortaleza CE (BRA)"
+    - "Fortaleza CE"
+    - "Fortaleza EC"
 
 - name: "Fortuna '54"
   kind: CLUB
@@ -9172,6 +9237,8 @@
   wikidata: Q816779
   openfootball:
     - "Goiás GO (BRA)"
+    - "Goiás GO"
+    - "Goiás EC"
 
 - name: "Gondomar S.C."
   kind: CLUB
@@ -9303,6 +9370,11 @@
   country: "IT"
   wikidata: Q6721
 
+- name: "Grêmio Barueri"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q133520
+
 - name: "Grêmio FBPA"
   kind: CLUB
   country: "BR"
@@ -9311,6 +9383,8 @@
     - "Grêmio (BRA)"
     - "Grêmio FBPA (BRA)"
     - "Grêmio Porto Alegre (BRA)"
+    - "Grêmio Porto Alegre"
+    - "Grêmio FBPA"
 
 - name: "GSD Ambrosiana"
   kind: CLUB
@@ -9353,6 +9427,11 @@
   wikidata: Q130521
   openfootball:
     - "Guangzhou FC (CHN)"
+
+- name: "Guarani"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q1133475
 
 - name: "Guarda FC"
   kind: CLUB
@@ -11778,6 +11857,7 @@
   wikidata: Q2622870
   openfootball:
     - "Mirassol FC (BRA)"
+    - "Mirassol FC"
 
 - name: "Mjøndalen IF Fotball"
   kind: CLUB
@@ -12761,6 +12841,8 @@
   openfootball:
     - "Palmeiras (BRA)"
     - "SE Palmeiras (BRA)"
+    - "Palmeiras"
+    - "SE Palmeiras"
 
 - name: "Panachaiki"
   kind: CLUB
@@ -12804,6 +12886,8 @@
   kind: CLUB
   country: "BR"
   wikidata: Q838534
+  openfootball:
+    - "Paraná Clube"
 
 - name: "Paris FC"
   kind: CLUB
@@ -12869,6 +12953,11 @@
   country: "FR"
   openfootball:
     - "Pays de Cassel"
+
+- name: "Paysandu"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q1508285
 
 - name: "PD Santa Eulalia"
   kind: CLUB
@@ -13800,6 +13889,8 @@
   openfootball:
     - "RB Bragantino (BRA)"
     - "Red Bull Bragantino (BRA)"
+    - "Red Bull Bragantino"
+    - "RB Bragantino"
 
 - name: "Red Star"
   kind: CLUB
@@ -14480,6 +14571,11 @@
   openfootball:
     - "Santiago Wanderers (CHI)"
 
+- name: "Santo André"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q1274296
+
 - name: "Santos"
   kind: CLUB
   country: "BR"
@@ -14487,6 +14583,7 @@
   openfootball:
     - "Santos (BRA)"
     - "Santos FC (BRA)"
+    - "Santos FC"
 
 - name: "Santos Laguna"
   kind: CLUB
@@ -14616,6 +14713,8 @@
     - "SC Corinthians Paulista (BRA)"
     - "Corinthians (BRA)"
     - "Corinthians SP (BRA)"
+    - "Corinthians SP"
+    - "SC Corinthians Paulista"
 
 - name: "SC Dnipro-1"
   kind: CLUB
@@ -14689,6 +14788,8 @@
   openfootball:
     - "SC Internacional (BRA)"
     - "Internacional (BRA)"
+    - "Internacional"
+    - "SC Internacional"
 
 - name: "SC Lamego"
   kind: CLUB
@@ -15611,6 +15712,8 @@
   wikidata: Q219098
   openfootball:
     - "Sport Recife PE (BRA)"
+    - "Sport Recife PE"
+    - "SC Recife"
 
 - name: "Sport Rosario"
   kind: CLUB
@@ -16538,6 +16641,11 @@
   country: "PL"
   wikidata: Q586516
 
+- name: "São Caetano"
+  kind: CLUB
+  country: "BR"
+  wikidata: Q290940
+
 - name: "São Paulo"
   kind: CLUB
   country: "BR"
@@ -16545,6 +16653,7 @@
   openfootball:
     - "São Paulo FC (BRA)"
     - "São Paulo (BRA)"
+    - "São Paulo FC"
 
 - name: "Tacuary"
   kind: CLUB
@@ -18443,6 +18552,8 @@
   wikidata: Q274465
   openfootball:
     - "Vitória BA (BRA)"
+    - "Vitória BA"
+    - "EC Vitória"
 
 - name: "Vitória de Setúbal"
   kind: CLUB
