@@ -2,8 +2,8 @@
 
 ## 1. Pins on any wiki
 
-- [ ] 1.1 `WikipediaPin.wiki` (D1): cache path, source URL, one client per wiki. Verify with tests: an `es` pin caches apart from an `en` pin with the same revision, and its source links es.wikipedia.org.
-- [ ] 1.2 Title QIDs keyed by wiki (D2), and `just wikipedia-qids` looking each title up on its wiki. Verify with tests, and that the English entries load unchanged.
+- [x] 1.1 `WikipediaPin.wiki` (D1): cache path, source URL, one client per wiki. Verify with tests: an `es` pin caches apart from an `en` pin with the same revision, and its source links es.wikipedia.org.
+- [x] 1.2 Title QIDs keyed by wiki (D2), and `just wikipedia-qids` looking each title up on its wiki. Verify with tests, and that the English entries load unchanged.
 
 ## 2. Match lists and names
 

@@ -16,11 +16,11 @@ from typing import Any, Protocol
 from football_api.domain.enums import DecidedBy, License, MatchStatus, Publisher, Side, Stage
 from football_api.ingestion.openfootball.text_parser import ParsedGoal, ParsedMatch, ParsedScore, normalize_stage
 from football_api.ingestion.seeds import SeasonSource, TeamSeed, WikipediaPin
+from football_api.ingestion.wikis import revision_url, title_key
 from football_api.ingestion.title_qids import TitleQids
 from football_api.ingestion.wikipedia import MatchBox, SeasonGrid, merge_boxes, parse_match_boxes, parse_result_tables, parse_season_grids
 
 WIKIPEDIA = "wikipedia"  # external_ref source of the seasons and matches read here
-REVISION_URL = "https://en.wikipedia.org/w/index.php?oldid={}"
 
 # Headings that hold matches without naming their stage: legs, replays and section wrappers. The
 # stage comes from the heading above them (`Quarter-finals / Play-off` is a quarter-final).
@@ -42,7 +42,7 @@ class WikipediaSourceError(Exception):
 
 
 class RevisionClient(Protocol):
-    async def revision_html(self, title: str, revision: int) -> str: ...
+    async def revision_html(self, title: str, revision: int, wiki: str = "en") -> str: ...
 
 
 class RevisionStore:
@@ -52,27 +52,32 @@ class RevisionStore:
 
     def __init__(self, cache: Path, client: RevisionClient, titles: TitleQids) -> None:
         self._cache, self._client, self.titles = cache, client, titles
-        self.linked: dict[int, set[str]] = {}
+        self.linked: dict[tuple[str, int], set[str]] = {}
 
     async def html(self, pin: WikipediaPin) -> str:
-        path = self._cache / f"{pin.revision}.html"
+        # Revision IDs are per wiki: English keeps the cache's top level, other wikis a folder each.
+        path = (self._cache if pin.wiki == "en" else self._cache / pin.wiki) / f"{pin.revision}.html"
         if path.is_file():
             return path.read_text(encoding="utf-8")
-        html = await self._client.revision_html(pin.title, pin.revision)
+        html = await self._client.revision_html(pin.title, pin.revision, pin.wiki)
         self._write(path, html)
         return html
 
     async def qids(self, pin: WikipediaPin, titles: set[str]) -> dict[str, str]:
-        """Title → QID for the titles a revision links that have an item. A title missing from the
-        seed fails the read, naming the revision."""
-        self.linked.setdefault(pin.revision, set()).update(titles)
-        return await self.titles.resolve(f"{pin.title} (revision {pin.revision})", titles)
+        """Title → QID for the titles a revision links that have an item, from the map's entries for
+        the pin's wiki (local-wikipedia-sources D2). A title missing from the seed fails the read,
+        naming the revision."""
+        keys = {title_key(pin.wiki, t): t for t in titles}
+        self.linked.setdefault((pin.wiki, pin.revision), set()).update(keys)
+        where = f"{pin.title} ({'' if pin.wiki == 'en' else pin.wiki + ' '}revision {pin.revision})"
+        found = await self.titles.resolve(where, keys)
+        return {keys[k]: qid for k, qid in found.items()}
 
     def linked_titles(self, pins: Iterable[WikipediaPin]) -> list[str]:
-        """Every title these revisions were asked for in this run, sorted."""
+        """Every title-map key these revisions were asked for in this run, sorted."""
         titles: set[str] = set()
         for pin in pins:
-            titles |= self.linked.get(pin.revision, set())
+            titles |= self.linked.get((pin.wiki, pin.revision), set())
         return sorted(titles)
 
     def _write(self, path: Path, text: str) -> None:
@@ -92,7 +97,7 @@ class WikipediaSeason:
 def source_of(src: SeasonSource) -> dict[str, Any]:
     """The season's `source` (season-sources): Wikipedia, CC BY-SA, and each pinned revision."""
     pins = src.wikipedia_source or []
-    pages = [{"title": p.title, "url": REVISION_URL.format(p.revision)} for p in pins]
+    pages = [{"title": p.title, "url": revision_url(p.wiki, p.revision)} for p in pins]
     return {"publisher": Publisher.WIKIPEDIA.value, "license": License.CC_BY_SA.value, "pages": pages}
 
 

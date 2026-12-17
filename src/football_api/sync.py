@@ -85,6 +85,7 @@ from football_api.ingestion.wikidata import WikidataUnavailable, verify_qids
 from football_api.ingestion.title_qids import TitleQids, load_title_qids
 from football_api.ingestion.wikipedia import WikipediaClient
 from football_api.ingestion.wikipedia_squads import EntryFacts, match_rows, parse_squad_sections, section_team, shared_qids, squad_titles
+from football_api.ingestion.wikis import Wikis
 from football_api.ingestion.wikipedia_season import (
     WIKIPEDIA,
     RevisionClient,
@@ -1164,7 +1165,7 @@ async def run_sync(
     report = SyncReport()
     async with run_lock(), AsyncExitStack() as stack:
         if wikipedia is None:
-            wikipedia = _LazyWikipedia(stack, settings.wikipedia_rest, settings.wikipedia_api)
+            wikipedia = Wikis(stack, settings.wikipedia_rest, settings.wikipedia_api)
         wiki_seasons = WikipediaSeasons(RevisionStore(sources / "wikipedia", wikipedia, title_qids), seeded_qids(teams))
         if refresh_sources:
             ensure_sources(sources, competitions)
@@ -1238,24 +1239,6 @@ async def run_sync(
                 async with WikipediaClient(rest=settings.wikipedia_rest, api=settings.wikipedia_api) as wiki:
                     await verify_seasons(targets, wiki, changed=changed)
     return report
-
-
-class _LazyWikipedia:
-    """English Wikipedia, connected on the first revision that isn't cached: a run whose pins are
-    all cached opens no connection."""
-
-    def __init__(self, stack: AsyncExitStack, rest: str, api: str) -> None:
-        self._stack, self._rest, self._api = stack, rest, api
-        self._client: WikipediaClient | None = None
-
-    async def _get(self) -> WikipediaClient:
-        if self._client is None:
-            self._client = await self._stack.enter_async_context(WikipediaClient(rest=self._rest, api=self._api))
-        return self._client
-
-    async def revision_html(self, title: str, revision: int) -> str:
-        return await (await self._get()).revision_html(title, revision)
-
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:

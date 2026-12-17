@@ -85,7 +85,7 @@ class FakeWikipedia:
         self.pages, self.qid_map = pages, qids
         self.requests: list[str] = []
 
-    async def revision_html(self, title: str, revision: int) -> str:
+    async def revision_html(self, title: str, revision: int, wiki: str = "en") -> str:
         self.requests.append(f"html {title} {revision}")
         if (title, revision) not in self.pages:
             raise WikipediaUnavailable(f"{title} revision {revision}: HTTP 404")
@@ -292,6 +292,49 @@ def test_source_links_each_pinned_revision() -> None:
             {"title": GROUPS, "url": "https://en.wikipedia.org/w/index.php?oldid=200"},
         ],
     }
+
+
+def test_source_links_the_revision_on_its_wiki() -> None:
+    src = SeasonSource.model_validate(
+        {"label": "1931", "start_year": 1931, "wikipedia_source": [{"title": "Campeonato 1931", "revision": 100, "wiki": "es"}]}
+    )
+    assert source_of(src)["pages"] == [{"title": "Campeonato 1931", "url": "https://es.wikipedia.org/w/index.php?oldid=100"}]
+
+
+class TwoWikis(FakeWikipedia):
+    """Pages keyed by wiki too, as revision IDs are per wiki."""
+
+    def __init__(self, pages: dict[tuple[str, str, int], str], qids: Mapping[str, str | None]) -> None:
+        super().__init__({}, qids)
+        self.wiki_pages = pages
+
+    async def revision_html(self, title: str, revision: int, wiki: str = "en") -> str:
+        self.requests.append(f"html {wiki} {title} {revision}")
+        return self.wiki_pages[(wiki, title, revision)]
+
+
+async def test_same_revision_on_two_wikis_reads_each_page(tmp_path: Path) -> None:
+    wiki = TwoWikis({("en", "A", 7): "<p>english</p>", ("es", "B", 7): "<p>spanish</p>"}, {})
+    for _ in range(2):  # the second pass reads the cache
+        store = store_of(tmp_path, wiki)
+        assert await store.html(WikipediaPin(title="A", revision=7)) == "<p>english</p>"
+        assert await store.html(WikipediaPin(title="B", revision=7, wiki="es")) == "<p>spanish</p>"
+    assert wiki.requests == ["html en A 7", "html es B 7"]
+    assert (tmp_path / "7.html").is_file() and (tmp_path / "es" / "7.html").is_file()
+
+
+async def test_titles_resolve_through_their_wikis_entries(tmp_path: Path) -> None:
+    store = RevisionStore(tmp_path, fake(), TitleQids({"River Plate": "Q1", "[es] River Plate": "Q2", "es:River Plate": None}))
+    es = WikipediaPin(title="X", revision=1, wiki="es")
+    assert await store.qids(es, {"River Plate"}) == {"River Plate": "Q2"}
+    assert await store.qids(WikipediaPin(title="X", revision=1), {"River Plate"}) == {"River Plate": "Q1"}
+    assert store.linked_titles([es]) == ["[es] River Plate"]
+
+
+async def test_title_missing_on_another_wiki_names_wiki_and_revision(tmp_path: Path) -> None:
+    store = RevisionStore(tmp_path, fake(), TitleQids({"River Plate": "Q1"}))
+    with pytest.raises(MissingTitlesError, match=r"X \(es revision 1\).*'\[es\] River Plate'"):
+        await store.qids(WikipediaPin(title="X", revision=1, wiki="es"), {"River Plate"})
 
 
 @pytest.mark.parametrize(

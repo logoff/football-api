@@ -29,9 +29,10 @@ League seasons are read from results grids, whose rows and columns link club art
 
 ### D2. Title QIDs per wiki
 
-`wikipedia_qids.yaml` keeps English titles as they are and keys other wikis' titles `es:Title`. `just wikipedia-qids` looks each one up on its own wiki. A title is an article name, never a language prefix, on every wiki in scope.
+`wikipedia_qids.yaml` keeps English titles as they are and keys other wikis' titles `[es] Title`. `just wikipedia-qids` looks each one up on its own wiki. The prefix is one no title can start with, as MediaWiki forbids `[` in titles: English pages link interwiki titles such as `es:Úbeda Club de Fútbol`, which the map already holds as English entries.
 
 - *Alternative:* one file per wiki. Rejected: the line-by-line loader and its tool work as they are with a prefix.
+- *Alternative:* `es:Title`. Rejected: it collides with those interwiki titles.
 
 ### D3. Match lists
 

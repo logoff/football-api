@@ -14,13 +14,14 @@ into seeds/competitions.yaml; it never edits the seed.
 import argparse
 import asyncio
 import sys
+from contextlib import AsyncExitStack
 from collections.abc import Sequence
 
 from football_api.infra.settings import get_settings
 from football_api.ingestion.openfootball.text_parser import ParsedMatch
 from football_api.domain.enums import CompetitionFormat
 from football_api.ingestion.seeds import SeasonSource, WikipediaPin, load_competitions
-from football_api.ingestion.wikipedia import WikipediaClient
+from football_api.ingestion.wikis import Wikis
 from football_api.ingestion.title_qids import TitleQids, load_title_qids
 from football_api.ingestion.wikipedia_squads import parse_squad_sections, squad_titles
 from football_api.ingestion.wikipedia_season import RevisionStore, WikipediaSeason, read_grid_season, read_season
@@ -30,7 +31,7 @@ Row = tuple[str, str, str, str, str]  # stage label, date, home, away, result
 
 def pins_yaml(pins: Sequence[WikipediaPin]) -> str:
     lines = ["wikipedia_source:"]
-    lines += [f'  - {{title: "{p.title}", revision: {p.revision}}}' for p in pins]
+    lines += [f'  - {{title: "{p.title}", revision: {p.revision}{"" if p.wiki == "en" else f", wiki: {p.wiki}"}}}' for p in pins]
     return "\n".join(lines)
 
 
@@ -68,12 +69,14 @@ async def read(
     return await read_season(src, store, seeded or {}, super_cup=fmt is CompetitionFormat.SUPER_CUP)
 
 
-async def run(title: str, qid: str | None, label: str | None) -> int:
+async def run(title: str, qid: str | None, label: str | None, wiki_code: str = "en") -> int:
     settings = get_settings()
-    async with WikipediaClient(rest=settings.wikipedia_rest, api=settings.wikipedia_api) as wiki:
+    async with AsyncExitStack() as stack:
+        wikis = Wikis(stack, settings.wikipedia_rest, settings.wikipedia_api)
+        wiki = await wikis.client(wiki_code)
         titles = await wiki.season_titles(title)
         revisions = await wiki.revisions(titles)
-        pins = [WikipediaPin(title=t, revision=revisions[t]) for t in titles if t in revisions]
+        pins = [WikipediaPin(title=t, revision=revisions[t], wiki=wiki_code) for t in titles if t in revisions]
         print(pins_yaml(pins))
         if qid is None or label is None:
             return 0
@@ -82,7 +85,7 @@ async def run(title: str, qid: str | None, label: str | None) -> int:
             print(f"\n# {qid} {label} has no seeded pins to compare with", file=sys.stderr)
             return 0
         old, fmt = seeded
-        store = RevisionStore(settings.sources_dir / "wikipedia", wiki, load_title_qids(lookup=wiki))
+        store = RevisionStore(settings.sources_dir / "wikipedia", wikis, load_title_qids(lookup=wikis))
         new = old.model_copy(update={"wikipedia_source": pins})
         diff = box_diff(rows(await read(old, store, fmt)), rows(await read(new, store, fmt)))
         grids = fmt is CompetitionFormat.LEAGUE
@@ -115,18 +118,20 @@ def squads_diff(old: set[Row], new: set[Row]) -> list[str]:
     return [f"{sign} {' | '.join(r)}" for sign, r in sorted(changed, key=lambda c: (c[1][0], c[1][1], c[0] == "+"))]
 
 
-async def run_squads(title: str, qid: str | None, label: str | None) -> int:
+async def run_squads(title: str, qid: str | None, label: str | None, wiki_code: str = "en") -> int:
     """The `squads.wikipedia` pin for a squads article, and what moving the seeded pin changes."""
     settings = get_settings()
-    async with WikipediaClient(rest=settings.wikipedia_rest, api=settings.wikipedia_api) as wiki:
+    async with AsyncExitStack() as stack:
+        wikis = Wikis(stack, settings.wikipedia_rest, settings.wikipedia_api)
+        wiki = await wikis.client(wiki_code)
         revision = (await wiki.revisions([title])).get(title)
         if revision is None:
             print(f"# no article {title!r}", file=sys.stderr)
             return 1
-        pin = WikipediaPin(title=title, revision=revision)
+        pin = WikipediaPin(title=title, revision=revision, wiki=wiki_code)
         print(f'wikipedia: {{title: "{pin.title}", revision: {pin.revision}}}')
         titles = load_title_qids()
-        store = RevisionStore(settings.sources_dir / "wikipedia", wiki, titles)
+        store = RevisionStore(settings.sources_dir / "wikipedia", wikis, titles)
         new_html = await store.html(pin)
         sections = parse_squad_sections(new_html)
         if missing := [t for t in squad_titles(sections) if t not in titles]:
@@ -156,9 +161,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("competition", nargs="?", help="competition QID, to diff against the seeded pins")
     parser.add_argument("season", nargs="?", help="season label, to diff against the seeded pins")
     parser.add_argument("--squads", action="store_true", help="the title is a squads article: print its `squads.wikipedia` pin")
+    parser.add_argument("--wiki", default="en", help="the wiki's language code, e.g. `es` (local-wikipedia-sources D1)")
     args = parser.parse_args(argv)
     runner = run_squads if args.squads else run
-    sys.exit(asyncio.run(runner(args.title, args.competition, args.season)))
+    sys.exit(asyncio.run(runner(args.title, args.competition, args.season, args.wiki)))
 
 
 if __name__ == "__main__":
