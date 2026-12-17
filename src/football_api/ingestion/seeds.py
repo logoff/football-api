@@ -79,10 +79,12 @@ class StandingsEra(_Seed):
 
 
 class WikipediaPin(_Seed):
-    """An English Wikipedia page at one revision: what a season sourced from Wikipedia reads (design D1)."""
+    """A Wikipedia page at one revision: what a season sourced from Wikipedia reads (design D1), on
+    English Wikipedia unless `wiki` names another (local-wikipedia-sources D1)."""
 
     title: str
     revision: int
+    wiki: str = Field(default="en", pattern=r"^[a-z]{2,3}$", description="The wiki's language code")
 
 
 class SquadSource(_Seed):

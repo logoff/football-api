@@ -547,7 +547,7 @@ class FakeSquadsWiki:
     def __init__(self, html: str = SQUADS_HTML) -> None:
         self.html, self.requests = html, list[str]()
 
-    async def revision_html(self, title: str, revision: int) -> str:
+    async def revision_html(self, title: str, revision: int, wiki: str = "en") -> str:
         self.requests.append(f"html {title} {revision}")
         return self.html
 

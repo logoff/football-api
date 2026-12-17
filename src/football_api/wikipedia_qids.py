@@ -8,11 +8,12 @@ A season that fails to read for another reason is reported: its titles are added
 import argparse
 import asyncio
 import sys
+from contextlib import AsyncExitStack
 
 from football_api.infra.settings import get_settings
 from football_api.ingestion.seeds import load_competitions, load_teams
 from football_api.ingestion.title_qids import load_title_qids, write_title_qids
-from football_api.ingestion.wikipedia import WikipediaClient
+from football_api.ingestion.wikis import Wikis
 from football_api.ingestion.wikipedia_season import RevisionStore, seeded_qids
 from football_api.ingestion.wikipedia_squads import parse_squad_sections, squad_titles
 from football_api.wikipedia_pins import read
@@ -21,7 +22,8 @@ from football_api.wikipedia_pins import read
 async def run() -> int:
     settings = get_settings()
     competitions, seeded = load_competitions(), seeded_qids(load_teams())
-    async with WikipediaClient(rest=settings.wikipedia_rest, api=settings.wikipedia_api) as wiki:
+    async with AsyncExitStack() as stack:
+        wiki = Wikis(stack, settings.wikipedia_rest, settings.wikipedia_api)
         titles = load_title_qids(lookup=wiki)
         store = RevisionStore(settings.sources_dir / "wikipedia", wiki, titles)
         failed = 0
