@@ -55,8 +55,11 @@ class ResultsGrid:
 
 def _link_title(cell: Tag) -> str | None:
     link = cell.find("a", href=True)
-    if not isinstance(link, Tag):
-        return None
+    return _title_of(link) if isinstance(link, Tag) else None
+
+
+def _title_of(link: Tag) -> str | None:
+    """The article an `<a>` links: its title, or its relative href."""
     title = link.get("title")
     if isinstance(title, str) and title:
         return title
@@ -781,14 +784,18 @@ class SeasonGrid:
     cells: list[SeasonGridCell]  # every cell off the diagonal, row by row
 
 
-def _season_grid(table: Tag) -> SeasonGrid | None:
+def _season_grid(table: Tag, unlinked: bool = False) -> SeasonGrid | None:
     rows = list(table.find_all("tr"))
     if len(rows) < 3:
         return None
-    columns = [_link_title(c) for c in _cells(rows[0])[1:]]
+    if unlinked:  # headers may be abbreviations and rows plain names (local-wikipedia-sources D4)
+        columns: list[str | None] = [_named_link(c) or "" for c in _cells(rows[0])[1:]]
+        body = [cells for cells in (_cells(row) for row in rows[1:]) if cells and _text(cells[0])]
+    else:
+        columns = [_link_title(c) for c in _cells(rows[0])[1:]]
+        body = [cells for cells in (_cells(row) for row in rows[1:]) if cells and _link_title(cells[0])]
     if len(columns) < 2 or any(t is None for t in columns):
         return None
-    body = [cells for cells in (_cells(row) for row in rows[1:]) if cells and _link_title(cells[0])]
     if len(body) != len(columns) or any(len(cells) != len(columns) + 1 for cells in body):
         return None
     cells: list[SeasonGridCell] = []
@@ -799,6 +806,8 @@ def _season_grid(table: Tag) -> SeasonGrid | None:
                 cells.append(SeasonGridCell(i, j, cell.get_text(" ", strip=True), score))
     if not any(c.score for c in cells):
         return None
+    if unlinked:
+        return SeasonGrid(_heading(table), [_named_link(r[0]) or "" for r in body], cast(list[str], columns), [_text(r[0]) for r in body], cells)
     titles = [cast(str, _link_title(r[0])) for r in body]
     return SeasonGrid(_heading(table), titles, cast(list[str], columns), [_row_name(r[0]) for r in body], cells)
 
@@ -809,10 +818,154 @@ def _row_name(cell: Tag) -> str:
     return (link if isinstance(link, Tag) else cell).get_text(" ", strip=True)
 
 
-def parse_season_grids(html: str) -> list[SeasonGrid]:
-    """Every square team-by-team results table in the page, in page order, with its headings."""
+def parse_season_grids(html: str, unlinked: bool = False) -> list[SeasonGrid]:
+    """Every square team-by-team results table in the page, in page order, with its headings.
+    `unlinked` also reads grids whose rows show plain names and whose columns show abbreviations:
+    a row's title is then a link in it whose text is the row's name, or empty (local-wikipedia-sources D4)."""
     soup = BeautifulSoup(html, "html.parser")
-    return [g for g in (_season_grid(table) for table in soup.find_all("table")) if g]
+    return [g for g in (_season_grid(table, unlinked) for table in soup.find_all("table")) if g]
+
+
+def _text(cell: Tag) -> str:
+    """A cell's text without footnote markers, whitespace collapsed."""
+    copy = BeautifulSoup(str(cell), "html.parser")
+    for note in copy.find_all("sup"):
+        note.decompose()
+    return " ".join(copy.get_text(" ", strip=True).split())
+
+
+def _named_link(cell: Tag) -> str | None:
+    """The title of a link in `cell` whose text is the cell's text: the club the cell names, not a
+    flag or a note beside it."""
+    name = _text(cell)
+    for link in cell.find_all("a", href=True):
+        if " ".join(link.get_text(" ", strip=True).split()) == name:
+            return _title_of(link)
+    return None
+
+
+@dataclass(frozen=True)
+class ListClub:
+    name: str  # as the cell shows it
+    title: str | None  # a link in the cell whose text is the name
+
+
+@dataclass(frozen=True)
+class ListMatch:
+    """A row of a match list (local-wikipedia-sources D3): one table per round, with home, result
+    and away columns, and often a date and a time."""
+
+    heading: tuple[str, ...]
+    caption: str  # the full-width row above it, such as `Fecha 7`; empty if none
+    home: ListClub
+    away: ListClub
+    result: str  # as written, notes dropped
+    score: tuple[int, int] | None
+    date: str | None  # None: the table has no date column
+    time: str | None
+
+
+LIST_HOME = {"local", "equipo local", "mandante", "time da casa"}
+LIST_AWAY = {"visitante", "equipo visitante", "visitantes"}
+LIST_DATE = {"fecha", "día", "dia", "data"}
+LIST_TIME = {"hora", "horario", "horário"}
+_BYE = re.compile(r"^(?:libre|folga)\b", re.I)  # a club without a match that round
+
+
+def _expand(table: Tag) -> list[list[Tag]]:
+    """The table's rows with merged cells repeated in every position they cover."""
+    out: list[list[Tag]] = []
+    pending: dict[int, tuple[Tag, int]] = {}  # column → (cell, rows it still covers)
+    for tr in table.find_all("tr"):
+        if tr.find_parent("table") is not table:
+            continue
+        row: list[Tag] = []
+        cells = _cells(tr)
+        i = col = 0
+        while i < len(cells) or col in pending:
+            if col in pending:
+                cell, left = pending.pop(col)
+                row.append(cell)
+                if left > 1:
+                    pending[col] = (cell, left - 1)
+                col += 1
+                continue
+            cell = cells[i]
+            i += 1
+            span, down = _span(cell, "colspan"), _span(cell, "rowspan")
+            for _ in range(span):
+                row.append(cell)
+                if down > 1:
+                    pending[col] = (cell, down - 1)
+                col += 1
+        out.append(row)
+    return out
+
+
+def _span(cell: Tag, attr: str) -> int:
+    value = cell.get(attr)
+    digits = re.sub(r"\D", "", value) if isinstance(value, str) else ""
+    return max(int(digits), 1) if digits else 1
+
+
+def parse_match_lists(html: str) -> list[ListMatch]:
+    """Every row of every match list in the page, in page order."""
+    soup = BeautifulSoup(html, "html.parser")
+    out: list[ListMatch] = []
+    for table in soup.find_all("table"):
+        if table.find("table"):
+            continue
+        caption_tag = table.find("caption")
+        caption = _text(caption_tag) if isinstance(caption_tag, Tag) else ""
+        columns: dict[str, int] | None = None
+        width = 0
+        for row in _expand(table):
+            if not row:
+                continue
+            if all(c is row[0] for c in row):  # a full-width row: the round, or a bye
+                text = _text(row[0])
+                if text and not _BYE.match(text):
+                    caption = text
+                continue
+            heads = [_text(c).lower() for c in row]
+            home = next((i for i, h in enumerate(heads) if h in LIST_HOME), None)
+            away = next((i for i, h in enumerate(heads) if h in LIST_AWAY), None)
+            if home is not None and away is not None and home < away:
+                columns = {"home": home, "away": away}
+                columns |= {k: i for k, names in (("date", LIST_DATE), ("time", LIST_TIME)) for i, h in enumerate(heads) if h in names}
+                width = len(row)
+                continue
+            if columns is None or len(row) != width:
+                continue
+            h, a = row[columns["home"]], row[columns["away"]]
+            between = row[columns["home"] + 1 : columns["away"]]
+            if h is a or not between:
+                continue
+            result = _text(between[0])
+            score = _SCORE.match(result)
+            date_col, time_col = columns.get("date"), columns.get("time")
+            out.append(
+                ListMatch(
+                    _heading(table), caption,
+                    ListClub(_text(h), _named_link(h)), ListClub(_text(a), _named_link(a)),
+                    result, (int(score[1]), int(score[2])) if score else None,
+                    _text(row[date_col]) if date_col is not None else None,
+                    _text(row[time_col]) if time_col is not None else None,
+                )
+            )
+    return out
+
+
+def page_links(html: str) -> dict[str, set[str]]:
+    """Link text → the article titles links with that text point to, across the page: how a plain
+    club name resolves (local-wikipedia-sources D4)."""
+    soup = BeautifulSoup(html, "html.parser")
+    out: dict[str, set[str]] = {}
+    for link in soup.find_all("a", href=True):
+        if text := " ".join(link.get_text(" ", strip=True).split()):
+            if title := _title_of(link):
+                out.setdefault(text, set()).add(title)
+    return out
 
 
 def parse_results_grid(html: str) -> ResultsGrid | None:

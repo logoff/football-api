@@ -18,7 +18,7 @@ A pinned page MAY name its wiki (`wiki: es`), English by default. Its revision S
 
 ### Requirement: Match lists
 
-A league season seeded with `wikipedia_layout: lists` SHALL read its matches from every table whose header row names a home and an away column, with merged cells expanded. A row SHALL be a match when its home and away cells differ and a cell between them is a score. The caption row above a table's header SHALL give the round: `Fecha N` or `Rodada N` is matchday N of the league stage, and another caption SHALL fail the season unless the seed's `rounds` names it.
+A league season seeded with `wikipedia_layout: lists` SHALL read a match from each row of every table whose header row names a home and an away column, when the two differ and the cell between them is a score. The full-width row above the header SHALL give the round: `Fecha N` or `Rodada N` is matchday N of the league stage. Another caption SHALL fail the season unless the seed's `rounds` names it or `wikipedia_skip` leaves it out.
 
 #### Scenario: One table per matchday
 
@@ -50,7 +50,7 @@ In a match list, a date column SHALL give each match's day and a time column its
 
 ### Requirement: Club names without links
 
-A club cell without a link, in a list or a grid row, SHALL resolve through the season seed's `wikipedia_names` first, then through a link on the same revision whose text is exactly the cell's text. A name that resolves neither way SHALL fail the season, naming it.
+A club shown by name in a list, or in a grid row of a season seeded with `wikipedia_layout: unlinked_grids`, SHALL resolve through the season seed's `wikipedia_row_qids` first, then through a link in its own cells whose text is the name, then through links on the same revision whose text is exactly the name. When those give several items and exactly one is a seeded club, that one SHALL be taken. A name that resolves to no item, or to several, SHALL fail the season, naming it.
 
 #### Scenario: Name linked elsewhere on the page
 
@@ -63,3 +63,9 @@ A club cell without a link, in a list or a grid row, SHALL resolve through the s
 - **GIVEN** a list with `Gimnasia (LP)`, which no link on the page shows, and no seed entry
 - **WHEN** the season is synced
 - **THEN** the season fails, naming `Gimnasia (LP)`
+
+#### Scenario: Name linked to a town and a club
+
+- **GIVEN** a list with `Banfield`, which the page links both to the town's article and to Club Atlético Banfield, a seeded club
+- **WHEN** the season is synced
+- **THEN** Banfield's matches belong to the club

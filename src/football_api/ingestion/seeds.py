@@ -120,7 +120,7 @@ _OPENFOOTBALL_FIELDS = ("file", "tz", "json_file", "events", "squads")
 # Options of a Wikipedia season.
 WIKIPEDIA_OPTIONS = (
     "wikipedia_grids", "wikipedia_boxes", "wikipedia_skip", "wikipedia_qids", "wikipedia_abandoned", "wikipedia_tables", "wikipedia_from",
-    "wikipedia_row_qids", "wikipedia_partial_grid",
+    "wikipedia_row_qids", "wikipedia_partial_grid", "wikipedia_layout",
 )
 # Season options left out of the season fingerprint while unset, so adding one doesn't change every season's.
 OPTIONAL_FIELDS = (*WIKIPEDIA_OPTIONS, "rounds")
@@ -205,6 +205,13 @@ class SeasonSource(_Seed):
         description="Matches of a Wikipedia season that were abandoned and replayed (euro-and-copa-america-from-wikipedia D4)",
     )
 
+    wikipedia_layout: Literal["lists", "unlinked_grids"] | None = Field(
+        default=None,
+        description="How a league season's pages give its matches when not as linked results grids: `lists`, one "
+        "table per round with home, result and away columns; `unlinked_grids`, results grids whose rows show plain "
+        "names and whose columns abbreviations (local-wikipedia-sources D3, D4)",
+    )
+
     wikipedia_tables: bool | None = Field(
         default=None,
         description="Also read the results tables of a cup season's pages, besides its match boxes "
@@ -220,6 +227,8 @@ class SeasonSource(_Seed):
     def _one_source(self) -> "SeasonSource":
         if self.wikipedia_source is not None:
             given = [f for f in (*_OPENFOOTBALL_FIELDS, "wikipedia") if f in self.model_fields_set]
+            if self.wikipedia_layout == "lists" and "tz" in given:  # list times are local (local-wikipedia-sources D3)
+                given.remove("tz")
             if self.squads is not None and self.squads.style == "wikipedia":  # euro-and-copa-america-squads D1
                 given.remove("squads")
             if given:
@@ -250,11 +259,12 @@ class CompetitionSeed(_Seed):
         if len(labels) != len(set(labels)):
             raise ValueError(f"{self.name}: duplicate season label")
         if self.format is not CompetitionFormat.LEAGUE and any(
-            s.wikipedia_grids or s.wikipedia_boxes or s.wikipedia_row_qids or s.wikipedia_partial_grid for s in self.seasons
+            s.wikipedia_grids or s.wikipedia_boxes or s.wikipedia_row_qids or s.wikipedia_partial_grid or s.wikipedia_layout
+            for s in self.seasons
         ):
             raise ValueError(
-                f"{self.name}: `wikipedia_grids`, `wikipedia_boxes`, `wikipedia_row_qids` and `wikipedia_partial_grid` "
-                "are only for leagues, which are read from results grids"
+                f"{self.name}: `wikipedia_grids`, `wikipedia_boxes`, `wikipedia_row_qids`, `wikipedia_partial_grid` and "
+                "`wikipedia_layout` are only for leagues, which are read from results grids or match lists"
             )
         starts = [e.start for e in self.standings]
         if starts != sorted(set(starts)):
