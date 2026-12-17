@@ -21,3 +21,13 @@ A grid season seed MAY set `wikipedia_partial_grid: true`, for a season that did
 - **GIVEN** a partial grid with a cell that reads `P`
 - **WHEN** the season is synced
 - **THEN** the season fails with an error naming the cell's clubs and text
+
+### Requirement: Cells marked cancelled
+
+A grid cell that reads `C` SHALL be stored as a `CANCELLED` match without a score, in a partial grid as in any other.
+
+#### Scenario: Match cancelled after an air disaster
+
+- **GIVEN** the 2016 Série A grid, whose Chapecoense v Atlético Mineiro cell reads `C`
+- **WHEN** it is synced
+- **THEN** that match is `CANCELLED` without a score, and the other 379 are `COMPLETED`

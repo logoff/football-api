@@ -118,7 +118,7 @@ _OPENFOOTBALL_FIELDS = ("file", "tz", "json_file", "events", "squads")
 # Options of a Wikipedia season.
 WIKIPEDIA_OPTIONS = (
     "wikipedia_grids", "wikipedia_boxes", "wikipedia_skip", "wikipedia_qids", "wikipedia_abandoned", "wikipedia_tables", "wikipedia_from",
-    "wikipedia_row_qids",
+    "wikipedia_row_qids", "wikipedia_partial_grid",
 )
 # Season options left out of the season fingerprint while unset, so adding one doesn't change every season's.
 OPTIONAL_FIELDS = (*WIKIPEDIA_OPTIONS, "rounds")
@@ -185,6 +185,11 @@ class SeasonSource(_Seed):
         description="Wikidata QIDs for results grid rows by the name the row shows, for rows that link the same "
         "article; the column at the same position takes it too (eredivisie-and-primeira-liga D3)",
     )
+    wikipedia_partial_grid: bool | None = Field(
+        default=None,
+        description="The season didn't play every pair both ways: a blank or dash grid cell is no match, not a "
+        "cancelled one (argentina-and-brazil-top-flights D2)",
+    )
     rounds: dict[str, str] | None = Field(
         default=None,
         min_length=1,
@@ -242,8 +247,13 @@ class CompetitionSeed(_Seed):
         labels = [s.label for s in self.seasons]
         if len(labels) != len(set(labels)):
             raise ValueError(f"{self.name}: duplicate season label")
-        if self.format is not CompetitionFormat.LEAGUE and any(s.wikipedia_grids or s.wikipedia_boxes or s.wikipedia_row_qids for s in self.seasons):
-            raise ValueError(f"{self.name}: `wikipedia_grids`, `wikipedia_boxes` and `wikipedia_row_qids` are only for leagues, which are read from results grids")
+        if self.format is not CompetitionFormat.LEAGUE and any(
+            s.wikipedia_grids or s.wikipedia_boxes or s.wikipedia_row_qids or s.wikipedia_partial_grid for s in self.seasons
+        ):
+            raise ValueError(
+                f"{self.name}: `wikipedia_grids`, `wikipedia_boxes`, `wikipedia_row_qids` and `wikipedia_partial_grid` "
+                "are only for leagues, which are read from results grids"
+            )
         starts = [e.start for e in self.standings]
         if starts != sorted(set(starts)):
             raise ValueError(f"{self.name}: standings eras must have increasing `from` years")
