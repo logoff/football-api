@@ -361,6 +361,7 @@ async def read_season(
 _LEAGUE_HEADINGS = {"results", "results table", "result table", "fixtures and results", "regular season", "league", "season", "first phase", "first stage"}
 _NAMED_GROUP = re.compile(r"^[A-Z][\w-]* group$|^Group [A-Z0-9]+$")
 _NO_RESULT = {"", "—", "–", "-"}
+_CANCELLED = {"C"}  # a cancelled match, marked as such (Série A 2016: Chapecoense v Atlético Mineiro)
 
 
 def grid_label(heading: tuple[str, ...], sections: list[str] | None = None) -> str | None:
@@ -447,6 +448,8 @@ async def read_grid_season(src: SeasonSource, store: RevisionStore, seeded: dict
             if cell.score is not None:
                 score = ParsedScore(*cell.score, DecidedBy.REGULAR)
                 matches.append(ParsedMatch(line_no, label, None, None, None, home, away, score))
+            elif cell.text in _CANCELLED:
+                matches.append(ParsedMatch(line_no, label, None, None, None, home, away, None, status=MatchStatus.CANCELLED))
             elif cell.text in _NO_RESULT and src.wikipedia_partial_grid:  # a pair that didn't meet this way round (D2)
                 continue
             elif cell.text in _NO_RESULT:  # a match without a result, such as one annulled

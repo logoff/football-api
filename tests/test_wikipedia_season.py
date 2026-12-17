@@ -638,6 +638,12 @@ async def test_grid_without_the_flag_still_cancels_blank_cells(tmp_path: Path) -
     ]
 
 
+async def test_cell_marked_c_is_a_cancelled_match_in_any_grid(tmp_path: Path) -> None:
+    cells = [["", "2–1", ""], ["", "", "C"], ["1–0", "", ""]]
+    assert ("League", "Q2", "Q3", "CANCELLED") in await read_partial_grid(tmp_path, cells)
+    assert ("League", "Q2", "Q3", "CANCELLED") in await read_grid(tmp_path, grid_page(section("Results", grid(THREE, cells))))
+
+
 def test_partial_grid_needs_a_wikipedia_league_season() -> None:
     with pytest.raises(ValueError, match="`wikipedia_partial_grid` needs `wikipedia_source`"):
         SeasonSource.model_validate({"label": "2014", "start_year": 2014, "file": "x.txt", "tz": "UTC", "wikipedia_partial_grid": True})

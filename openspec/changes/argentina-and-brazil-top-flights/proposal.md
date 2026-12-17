@@ -19,6 +19,7 @@ A spike on 2026-12-17 read every candidate season article at its current revisio
 
 - **A season can read a partial grid.** A new `wikipedia_partial_grid: true` on a grid season means that a blank or dash cell is no match at all, not a cancelled one. Without it, nothing changes.
 - **Two more league grid headings.** `Result table` and `Fixtures and results`, which Série A's 2006 and 2015 to 2017 articles use, read as the league, as `Results` does.
+- **A cell that reads `C` is a cancelled match**, in any grid: Série A 2016's Chapecoense v Atlético Mineiro, called off after the club's air disaster.
 - **New competition: Campeonato Brasileiro Série A** (Q206813), `CLUB`, `DOMESTIC`, `LEAGUE`, `BR`, with 21 seasons:
   - 2003, 2006, 2007 and 2009 to 2017 from the Wikipedia grids, without dates
   - 2018 to 2026 from openfootball. The 2026 file stops at 277 results with 102 matches still scheduled and one postponed, though the season ended on 2 December: it's stored as the source gives it, `IN_PROGRESS`, until openfootball catches up.
@@ -38,7 +39,7 @@ None.
 ### Modified Capabilities
 
 - `catalog`: two new competitions and their seasons.
-- `ingestion`: partial grids, and two more league grid headings.
+- `ingestion`: partial grids, cells marked cancelled, and two more league grid headings.
 
 ## Impact
 
