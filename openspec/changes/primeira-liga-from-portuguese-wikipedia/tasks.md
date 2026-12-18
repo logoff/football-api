@@ -2,7 +2,7 @@
 
 ## 1. Reader
 
-- [ ] 1.1 `Resultados`, `Calendário` and `Tabela de resultados` wrap a league's grid (D3). Verify with tests.
+- [x] 1.1 `Resultados`, `Calendário` and `Tabela de resultados` wrap a league's grid (D3). Verify with tests.
 
 ## 2. Primeira Liga
 

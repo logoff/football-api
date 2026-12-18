@@ -379,6 +379,7 @@ async def read_season(
 _LEAGUE_HEADINGS = {
     "results", "results table", "result table", "fixtures and results", "regular season", "league", "season", "first phase", "first stage",
     "confrontos",  # Portuguese Wikipedia (local-wikipedia-sources)
+    "resultados", "calendário", "tabela de resultados",  # Portuguese Wikipedia (primeira-liga-from-portuguese-wikipedia)
 }
 _NAMED_GROUP = re.compile(r"^[A-Z][\w-]* group$|^Group [A-Z0-9]+$")
 _NO_RESULT = {"", "—", "–", "-"}
