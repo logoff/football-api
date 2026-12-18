@@ -11,4 +11,4 @@
 
 ## 3. Close
 
-- [ ] 3.1 Verify with `openspec validate primeira-liga-from-portuguese-wikipedia`.
+- [x] 3.1 Verify with `openspec validate primeira-liga-from-portuguese-wikipedia`.
