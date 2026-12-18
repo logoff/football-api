@@ -3107,174 +3107,215 @@
     - from: 2001
       points: {win: 3, draw: 1, loss: 0}
       tiebreakers: [h2h_points, h2h_goal_difference, h2h_away_goals_for, goal_difference, goals_for]
-  # 1934-35 to 2017-18 from English Wikipedia's results grids (no dates; the Campeonato da Liga until
-  # 1937-38), then every season openfootball/europe/portugal has (2018-19 onwards) (eredivisie-and-primeira-liga D1).
+  # 1934-35 to 2017-18 from Wikipedia's results grids (no dates; the Campeonato da Liga until 1937-38):
+  # Portuguese Wikipedia's, each season pinning its row names to the clubs, except those whose Portuguese
+  # grid is missing or has a score wrong that English Wikipedia's has right (primeira-liga-from-portuguese-wikipedia
+  # D1, D2). Then every season openfootball/europe/portugal has (2018-19 onwards) (eredivisie-and-primeira-liga D1).
   seasons:
     - label: 1934-35
       start_year: 1934
-      wikipedia_row_qids: {"União Lisboa": Q3551881}
+      wikipedia_row_qids: {"Porto": Q128446, "Sporting": Q75729, "Benfica": Q131499, "Belenenses": Q216510, "Vitória de Setúbal": Q208585, "União Lisboa": Q3551881, "Académico do Porto": Q337429, "Académica de Coimbra": Q243235}
       wikipedia_source:
-        - {title: "1934–35 Primeira Liga", revision: 1391248141}
+        - {title: "Primeira Liga de 1934–35", revision: 72282127, wiki: pt}
     - label: 1935-36
       start_year: 1935
+      wikipedia_row_qids: {"Benfica": Q131499, "Porto": Q128446, "Sporting": Q75729, "Belenenses": Q216510, "Vitória de Setúbal": Q208585, "Boavista": Q219703, "Carcavelinhos": Q141831044, "Académica de Coimbra": Q243235}
       wikipedia_source:
-        - {title: "1935–36 Primeira Liga", revision: 1391248145}
+        - {title: "Primeira Liga de 1935–36", revision: 72282131, wiki: pt}
     - label: 1936-37
       start_year: 1936
+      wikipedia_row_qids: {"Benfica": Q131499, "Belenenses": Q216510, "Sporting": Q75729, "Porto": Q128446, "Académica de Coimbra": Q243235, "Carcavelinhos": Q141831044, "Vitória de Setúbal": Q208585, "Leixões": Q623730}
       wikipedia_source:
-        - {title: "1936–37 Primeira Liga", revision: 1391248148}
+        - {title: "Primeira Liga de 1936–37", revision: 72282143, wiki: pt}
     - label: 1937-38
       start_year: 1937
+      wikipedia_row_qids: {"Benfica": Q131499, "Porto": Q128446, "Sporting": Q75729, "Carcavelinhos": Q141831044, "Belenenses": Q216510, "Académica de Coimbra": Q243235, "Barreirense": Q1386912, "Académico do Porto": Q337429}
       wikipedia_source:
-        - {title: "1937–38 Primeira Liga", revision: 1391248151}
+        - {title: "Primeira Liga de 1937–38", revision: 72282146, wiki: pt}
     - label: 1938-39
       start_year: 1938
+      wikipedia_row_qids: {"Porto": Q128446, "Sporting": Q75729, "Benfica": Q131499, "Belenenses": Q216510, "Académica de Coimbra": Q243235, "Barreirense": Q1386912, "Académico do Porto": Q337429, "Casa Pia": Q1046440}
       wikipedia_source:
-        - {title: "1938–39 Primeira Liga", revision: 1391248156}
+        - {title: "Primeira Divisão de 1938–39", revision: 72282151, wiki: pt}
     - label: 1939-40
       start_year: 1939
+      wikipedia_row_qids: {"Porto": Q128446, "Sporting": Q75729, "Belenenses": Q216510, "Benfica": Q131499, "Barreirense": Q1386912, "Académica de Coimbra": Q243235, "Carcavelinhos": Q141831044, "Académico do Porto": Q337429, "Leixões": Q623730, "Vitória de Setúbal": Q208585}
       wikipedia_source:
-        - {title: "1939–40 Primeira Liga", revision: 1391248163}
+        - {title: "Primeira Divisão de 1939–40", revision: 72282156, wiki: pt}
     - label: 1940-41
       start_year: 1940
+      wikipedia_row_qids: {"Sporting": Q75729, "Porto": Q128446, "Belenenses": Q216510, "Benfica": Q131499, "Académica de Coimbra": Q243235, "Barreirense": Q1386912, "Unidos de Lisboa": Q1023552, "Boavista": Q219703}
       wikipedia_source:
-        - {title: "1940–41 Primeira Liga", revision: 1391248166}
+        - {title: "Primeira Divisão de 1940–41", revision: 72282159, wiki: pt}
     - label: 1941-42
       start_year: 1941
+      wikipedia_row_qids: {"Benfica": Q131499, "Sporting": Q75729, "Belenenses": Q216510, "Porto": Q128446, "Académica de Coimbra": Q243235, "Barreirense": Q1386912, "Unidos de Lisboa": Q1023552, "Carcavelinhos": Q141831044, "Olhanense": Q621259, "Académico do Porto": Q337429, "Vitória de Guimarães": Q223450, "Leça": Q1822470}
       wikipedia_source:
-        - {title: "1941–42 Primeira Liga", revision: 1391248173}
+        - {title: "Primeira Divisão de 1941–42", revision: 69903622, wiki: pt}
     - label: 1942-43
       start_year: 1942
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"Académica de Coimbra": Q243235, "Belenenses": Q216510, "Benfica": Q131499, "Leixões": Q623730, "Olhanense": Q621259, "Porto": Q128446, "SCP": Q75729, "UNB": Q808788, "Unidos de Lisboa": Q1023552, "VGU": Q223450}
       wikipedia_source:
-        - {title: "1942–43 Primeira Liga", revision: 1391248178}
+        - {title: "Primeira Divisão de 1942–43", revision: 72831537, wiki: pt}
     - label: 1943-44
       start_year: 1943
+      wikipedia_row_qids: {"Sporting": Q75729, "Benfica": Q131499, "Atlético de Portugal": Q757422, "Porto": Q128446, "Olhanense": Q621259, "Belenenses": Q216510, "Vitória de Setúbal": Q208585, "Vitória de Guimarães": Q223450, "Académica de Coimbra": Q243235, "Salgueiros": Q1754163}
       wikipedia_source:
-        - {title: "1943–44 Primeira Liga", revision: 1391248181}
+        - {title: "Primeira Divisão de 1943–44", revision: 72831778, wiki: pt}
     - label: 1944-45
       start_year: 1944
+      wikipedia_row_qids: {"Benfica": Q131499, "Sporting": Q75729, "Belenenses": Q216510, "FC Porto": Q128446, "Vitória Setúbal": Q208585, "Olhanense": Q621259, "Estoril": Q634829, "Vitória Guimarães": Q223450, "Académica": Q243235, "Salgueiros": Q1754163}
       wikipedia_source:
-        - {title: "1944–45 Primeira Liga", revision: 1391248189}
+        - {title: "Primeira Divisão de 1944–45", revision: 72282167, wiki: pt}
     - label: 1945-46
       start_year: 1945
+      wikipedia_row_qids: {"Belenenses": Q216510, "Benfica": Q131499, "Sporting": Q75729, "Olhanense": Q621259, "Atlético": Q757422, "FC Porto": Q128446, "Vitória Setúbal": Q208585, "Vitória Guimarães": Q223450, "SL Elvas": Q3347784, "Académica": Q243235, "Boavista": Q219703, "Oliveirense": Q2061414}
       wikipedia_source:
-        - {title: "1945–46 Primeira Liga", revision: 1391248195}
+        - {title: "Primeira Divisão de 1945–46", revision: 72282173, wiki: pt}
     - label: 1946-47
       start_year: 1946
+      wikipedia_row_qids: {"Sporting": Q75729, "Benfica": Q131499, "FC Porto": Q128446, "Belenenses": Q216510, "Estoril": Q634829, "Olhanense": Q621259, "Atlético": Q757422, "Vitória Guimarães": Q223450, "Boavista": Q219703, "SL Elvas": Q3347784, "Académica": Q243235, "Vitória Setúbal": Q208585, "Famalicão": Q1387105, "Sanjoanense": Q2868240}
       wikipedia_source:
-        - {title: "1946–47 Primeira Liga", revision: 1391248200}
+        - {title: "Primeira Divisão de 1946–47", revision: 72282175, wiki: pt}
     - label: 1947-48
       start_year: 1947
+      wikipedia_row_qids: {"Sporting": Q75729, "Benfica": Q131499, "Belenenses": Q216510, "Estoril": Q634829, "FC Porto": Q128446, "Atlético": Q757422, "Vitória Guimarães": Q223450, "O Elvas": Q3347784, "Boavista": Q219703, "Vitória Setúbal": Q208585, "Olhanense": Q621259, "Lusitano VRSA": Q3267804, "Sporting Braga": Q75684, "Académica": Q243235}
       wikipedia_source:
-        - {title: "1947–48 Primeira Liga", revision: 1391248204}
+        - {title: "Primeira Divisão de 1947–48", revision: 72282205, wiki: pt}
     - label: 1948-49
       start_year: 1948
+      wikipedia_row_qids: {"Sporting": Q75729, "Benfica": Q131499, "Belenenses": Q216510, "FC Porto": Q128446, "Estoril": Q634829, "Vitória Guimarães": Q223450, "Olhanense": Q621259, "Sporting Braga": Q75684, "O Elvas": Q3347784, "Atlético": Q757422, "Sporting Covilhã": Q1891367, "Vitória Setúbal": Q208585, "Lusitano VRSA": Q3267804, "Boavista": Q219703}
       wikipedia_source:
-        - {title: "1948–49 Primeira Liga", revision: 1391248208}
+        - {title: "Primeira Divisão de 1948–49", revision: 71205509, wiki: pt}
     - label: 1949-50
       start_year: 1949
+      wikipedia_row_qids: {"Benfica": Q131499, "Sporting": Q75729, "Atlético": Q757422, "Belenenses": Q216510, "FC Porto": Q128446, "Sporting Covilhã": Q1891367, "Académica": Q243235, "Sporting Braga": Q75684, "Olhanense": Q621259, "Vitória Setúbal": Q208585, "Vitória Guimarães": Q223450, "Estoril": Q634829, "O Elvas": Q3347784, "Lusitano VRSA": Q3267804}
       wikipedia_source:
-        - {title: "1949–50 Primeira Liga", revision: 1391248213}
+        - {title: "Primeira Divisão de 1949–50", revision: 72830301, wiki: pt}
     - label: 1950-51
       start_year: 1950
+      wikipedia_row_qids: {"Sporting": Q75729, "FC Porto": Q128446, "Benfica": Q131499, "Atlético": Q757422, "Oriental": Q2749186, "Sporting Covilhã": Q1891367, "Sporting Braga": Q75684, "Académica": Q243235, "Belenenses": Q216510, "Boavista": Q219703, "Estoril": Q634829, "Vitória Setúbal": Q208585, "Vitória Guimarães": Q223450, "Olhanense": Q621259}
       wikipedia_source:
-        - {title: "1950–51 Primeira Liga", revision: 1391248219}
+        - {title: "Primeira Divisão de 1950–51", revision: 72830306, wiki: pt}
     - label: 1951-52
       start_year: 1951
+      wikipedia_row_qids: {"Sporting": Q75729, "Benfica": Q131499, "FC Porto": Q128446, "Belenenses": Q216510, "Boavista": Q219703, "Sporting Covilhã": Q1891367, "Académica": Q243235, "Sporting Braga": Q75684, "Estoril": Q634829, "Vitória Guimarães": Q223450, "Barreirense": Q1386912, "Atlético": Q757422, "Oriental": Q2749186, "Salgueiros": Q1754163}
       wikipedia_source:
-        - {title: "1951–52 Primeira Liga", revision: 1391248225}
+        - {title: "Primeira Divisão de 1951–52", revision: 72632077, wiki: pt}
     - label: 1952-53
       start_year: 1952
+      wikipedia_row_qids: {"Sporting": Q75729, "Benfica": Q131499, "Belenenses": Q216510, "FC Porto": Q128446, "Barreirense": Q1386912, "Vitória Setúbal": Q208585, "Lusitano Évora": Q3267802, "Vitória Guimarães": Q223450, "Boavista": Q219703, "Sporting Covilhã": Q1891367, "Académica": Q243235, "Atlético": Q757422, "Sporting Braga": Q75684, "Estoril": Q634829}
       wikipedia_source:
-        - {title: "1952–53 Primeira Liga", revision: 1391248228}
+        - {title: "Primeira Divisão de 1952–53", revision: 71205518, wiki: pt}
     - label: 1953-54
       start_year: 1953
+      wikipedia_row_qids: {"Sporting": Q75729, "FC Porto": Q128446, "Benfica": Q131499, "Belenenses": Q216510, "Sporting Braga": Q75684, "Atlético": Q757422, "Sporting Covilhã": Q1891367, "Vitória Guimarães": Q223450, "Barreirense": Q1386912, "Lusitano Évora": Q3267802, "Boavista": Q219703, "Vitória Setúbal": Q208585, "Académica": Q243235, "Oriental": Q2749186}
       wikipedia_source:
-        - {title: "1953–54 Primeira Liga", revision: 1391248229}
+        - {title: "Primeira Divisão de 1953–54", revision: 72831699, wiki: pt}
     - label: 1954-55
       start_year: 1954
       wikipedia_source:
         - {title: "1954–55 Primeira Liga", revision: 1391248234}
     - label: 1955-56
       start_year: 1955
+      wikipedia_row_qids: {"FC Porto": Q128446, "Benfica": Q131499, "Belenenses": Q216510, "Sporting": Q75729, "Sporting Covilhã": Q1891367, "Barreirense": Q1386912, "Torreense": Q1853273, "Lusitano Évora": Q3267802, "Vitória Setúbal": Q208585, "CUF": Q808788, "Caldas": Q2933726, "Atlético": Q757422, "Académica": Q243235, "Sporting Braga": Q75684}
       wikipedia_source:
-        - {title: "1955–56 Primeira Liga", revision: 1391248240}
+        - {title: "Primeira Divisão de 1955–56", revision: 71205556, wiki: pt}
     - label: 1956-57
       start_year: 1956
+      wikipedia_row_qids: {"Benfica": Q131499, "FC Porto": Q128446, "Belenenses": Q216510, "Sporting": Q75729, "Lusitano Évora": Q3267802, "Académica": Q243235, "Torreense": Q1853273, "Oriental": Q2749186, "CUF": Q808788, "Vitória Setúbal": Q208585, "Barreirense": Q1386912, "Caldas": Q2933726, "Sporting Covilhã": Q1891367, "Atlético": Q757422}
       wikipedia_source:
-        - {title: "1956–57 Primeira Liga", revision: 1391248243}
+        - {title: "Primeira Divisão de 1956–57", revision: 71205534, wiki: pt}
     - label: 1957-58
       start_year: 1957
+      wikipedia_row_qids: {"Sporting": Q75729, "FC Porto": Q128446, "Benfica": Q131499, "Belenenses": Q216510, "Sporting Braga": Q75684, "Lusitano Évora": Q3267802, "Barreirense": Q1386912, "Torreense": Q1853273, "Académica": Q243235, "Caldas": Q2933726, "Vitória Setúbal": Q208585, "CUF": Q808788, "Salgueiros": Q1754163, "Oriental": Q2749186}
       wikipedia_source:
-        - {title: "1957–58 Primeira Liga", revision: 1391248247}
+        - {title: "Primeira Divisão de 1957–58", revision: 71205536, wiki: pt}
     - label: 1958-59
       start_year: 1958
+      wikipedia_row_qids: {"FC Porto": Q128446, "Benfica": Q131499, "Belenenses": Q216510, "Sporting": Q75729, "Vitória Guimarães": Q223450, "Vitória Setúbal": Q208585, "Sporting Braga": Q75684, "Sporting Covilhã": Q1891367, "Lusitano Évora": Q3267802, "Académica": Q243235, "CUF": Q808788, "Barreirense": Q1386912, "Caldas": Q2933726, "Torreense": Q1853273}
       wikipedia_source:
-        - {title: "1958–59 Primeira Liga", revision: 1391248250}
+        - {title: "Primeira Divisão de 1958–59", revision: 71205540, wiki: pt}
     - label: 1959-60
       start_year: 1959
+      wikipedia_row_qids: {"Benfica": Q131499, "Sporting": Q75729, "Belenenses": Q216510, "FC Porto": Q128446, "CUF": Q808788, "Académica": Q243235, "Vitória Guimarães": Q223450, "Leixões": Q623730, "Sporting Covilhã": Q1891367, "Lusitano Évora": Q3267802, "Atlético": Q757422, "Sporting Braga": Q75684, "Vitória Setúbal": Q208585, "Boavista": Q219703}
       wikipedia_source:
-        - {title: "1959–60 Primeira Liga", revision: 1391248254}
+        - {title: "Primeira Divisão de 1959–60", revision: 71205545, wiki: pt}
     - label: 1960-61
       start_year: 1960
       wikipedia_source:
         - {title: "1960–61 Primeira Liga", revision: 1391248262}
     - label: 1961-62
       start_year: 1961
+      wikipedia_row_qids: {"Sporting": Q75729, "FC Porto": Q128446, "Benfica": Q131499, "CUF": Q808788, "Belenenses": Q216510, "Atlético": Q757422, "Leixões": Q623730, "Olhanense": Q621259, "Vitória Guimarães": Q223450, "Académica": Q243235, "Beira Mar": Q688300, "Lusitano Évora": Q3267802, "Sporting Covilhã": Q1891367, "Salgueiros": Q1754163}
       wikipedia_source:
-        - {title: "1961–62 Primeira Liga", revision: 1391248265}
+        - {title: "Primeira Divisão de 1961–62", revision: 71205547, wiki: pt}
     - label: 1962-63
       start_year: 1962
+      wikipedia_row_qids: {"Benfica": Q131499, "FC Porto": Q128446, "Sporting": Q75729, "Belenenses": Q216510, "Leixões": Q623730, "Vitória Guimarães": Q223450, "Lusitano Évora": Q3267802, "Olhanense": Q621259, "Vitória Setúbal": Q208585, "Académica": Q243235, "Barreirense": Q1386912, "CUF": Q808788, "Atlético": Q757422, "Feirense": Q671042}
       wikipedia_source:
-        - {title: "1962–63 Primeira Liga", revision: 1391248268}
+        - {title: "Primeira Divisão de 1962–63", revision: 71205550, wiki: pt}
     - label: 1963-64
       start_year: 1963
+      wikipedia_row_qids: {"Benfica": Q131499, "FC Porto": Q128446, "Sporting": Q75729, "Vitória Guimarães": Q223450, "CUF": Q808788, "Belenenses": Q216510, "Vitória Setúbal": Q208585, "Leixões": Q623730, "Académica": Q243235, "Varzim": Q1429473, "Lusitano Évora": Q3267802, "Seixal": Q3477949, "Olhanense": Q621259, "Barreirense": Q1386912}
       wikipedia_source:
-        - {title: "1963–64 Primeira Liga", revision: 1391248271}
+        - {title: "Primeira Divisão de 1963–64", revision: 71205552, wiki: pt}
     - label: 1964-65
       start_year: 1964
+      wikipedia_row_qids: {"Benfica": Q131499, "FC Porto": Q128446, "CUF": Q808788, "Académica": Q243235, "Sporting": Q75729, "Vitória Setúbal": Q208585, "Vitória Guimarães": Q223450, "Belenenses": Q216510, "Leixões": Q623730, "Sporting Braga": Q75684, "Varzim": Q1429473, "Lusitano Évora": Q3267802, "Seixal": Q3477949, "Torreense": Q1853273}
       wikipedia_source:
-        - {title: "1964–65 Primeira Liga", revision: 1391248276}
+        - {title: "Primeira Divisão de 1964–65", revision: 71205560, wiki: pt}
     - label: 1965-66
       start_year: 1965
+      wikipedia_row_qids: {"Sporting": Q75729, "Benfica": Q131499, "FC Porto": Q128446, "Vitória Guimarães": Q223450, "Vitória Setúbal": Q208585, "Académica": Q243235, "Belenenses": Q216510, "Varzim": Q1429473, "CUF": Q808788, "Sporting Braga": Q75684, "Beira Mar": Q688300, "Leixões": Q623730, "Lusitano Évora": Q3267802, "Barreirense": Q1386912}
       wikipedia_source:
-        - {title: "1965–66 Primeira Liga", revision: 1391248279}
+        - {title: "Primeira Divisão de 1965–66", revision: 71205563, wiki: pt}
     - label: 1966-67
       start_year: 1966
+      wikipedia_row_qids: {"Benfica": Q131499, "Académica": Q243235, "FC Porto": Q128446, "Sporting": Q75729, "Vitória Setúbal": Q208585, "Vitória Guimarães": Q223450, "Leixões": Q623730, "CUF": Q808788, "Sporting Braga": Q75684, "Varzim": Q1429473, "Belenenses": Q216510, "Sanjoanense": Q2868240, "Atlético": Q757422, "Beira Mar": Q688300}
       wikipedia_source:
-        - {title: "1966–67 Primeira Liga", revision: 1391248283}
+        - {title: "Primeira Divisão de 1966–67", revision: 71205569, wiki: pt}
     - label: 1967-68
       start_year: 1967
+      wikipedia_row_qids: {"Benfica": Q131499, "Sporting": Q75729, "FC Porto": Q128446, "Académica": Q243235, "Vitória Setúbal": Q208585, "Vitória Guimarães": Q223450, "Belenenses": Q216510, "Leixões": Q623730, "Sporting Braga": Q75684, "Sanjoanense": Q2868240, "CUF": Q808788, "Varzim": Q1429473, "Tirsense": Q2955908, "Barreirense": Q1386912}
       wikipedia_source:
-        - {title: "1967–68 Primeira Liga", revision: 1391248285}
+        - {title: "Primeira Divisão de 1967–68", revision: 72831759, wiki: pt}
     - label: 1968-69
       start_year: 1968
+      wikipedia_row_qids: {"Benfica": Q131499, "FC Porto": Q128446, "Vitória Guimarães": Q223450, "Vitória Setúbal": Q208585, "Sporting": Q75729, "Académica": Q243235, "CUF": Q808788, "Belenenses": Q216510, "Varzim": Q1429473, "União de Tomar": Q4475719, "Leixões": Q623730, "Sporting Braga": Q75684, "Atlético": Q757422, "Sanjoanense": Q2868240}
       wikipedia_source:
-        - {title: "1968–69 Primeira Liga", revision: 1391248293}
+        - {title: "Primeira Divisão de 1968–69", revision: 71205573, wiki: pt}
     - label: 1969-70
       start_year: 1969
+      wikipedia_row_qids: {"Sporting": Q75729, "Benfica": Q131499, "Vitória Setúbal": Q208585, "Barreirense": Q1386912, "Vitória Guimarães": Q223450, "Varzim": Q1429473, "Belenenses": Q216510, "CUF": Q808788, "FC Porto": Q128446, "Académica": Q243235, "Leixões": Q623730, "Boavista": Q219703, "Sporting Braga": Q75684, "União de Tomar": Q4475719}
       wikipedia_source:
-        - {title: "1969–70 Primeira Liga", revision: 1391248298}
+        - {title: "Primeira Divisão de 1969–70", revision: 71205577, wiki: pt}
     - label: 1970-71
       start_year: 1970
+      wikipedia_row_qids: {"Benfica": Q131499, "Sporting": Q75729, "FC Porto": Q128446, "Vitória Setúbal": Q208585, "Académica": Q243235, "Boavista": Q219703, "Belenenses": Q216510, "CUF": Q808788, "Tirsense": Q2955908, "Barreirense": Q1386912, "Farense": Q744353, "Vitória Guimarães": Q223450, "Leixões": Q623730, "Varzim": Q1429473}
       wikipedia_source:
-        - {title: "1970–71 Primeira Liga", revision: 1391248305}
+        - {title: "Primeira Divisão de 1970–71", revision: 71205578, wiki: pt}
     - label: 1971-72
       start_year: 1971
+      wikipedia_row_qids: {"Benfica": Q131499, "Vitória Setúbal": Q208585, "Sporting": Q75729, "CUF": Q808788, "FC Porto": Q128446, "Vitória Guimarães": Q223450, "Belenenses": Q216510, "Barreirense": Q1386912, "Farense": Q744353, "Atlético": Q757422, "Boavista": Q219703, "União de Tomar": Q4475719, "Beira Mar": Q688300, "Leixões": Q623730, "Académica": Q243235, "Tirsense": Q2955908}
       wikipedia_source:
-        - {title: "1971–72 Primeira Liga", revision: 1391248308}
+        - {title: "Primeira Divisão de 1971–72", revision: 71205582, wiki: pt}
     - label: 1972-73
       start_year: 1972
+      wikipedia_row_qids: {"Benfica": Q131499, "Belenenses": Q216510, "Vitória Setúbal": Q208585, "FC Porto": Q128446, "Sporting": Q75729, "Vitória Guimarães": Q223450, "Boavista": Q219703, "CUF": Q808788, "Leixões": Q623730, "Barreirense": Q1386912, "Farense": Q744353, "Beira Mar": Q688300, "Montijo": Q2980349, "União Coimbra": Q1601698, "Atlético": Q757422, "União de Tomar": Q4475719}
       wikipedia_source:
-        - {title: "1972–73 Primeira Liga", revision: 1391248312}
+        - {title: "Primeira Divisão de 1972–73", revision: 71205583, wiki: pt}
     - label: 1973-74
       start_year: 1973
+      wikipedia_row_qids: {"Sporting": Q75729, "Benfica": Q131499, "Vitória Setúbal": Q208585, "FC Porto": Q128446, "Belenenses": Q216510, "Vitória Guimarães": Q223450, "Farense": Q744353, "CUF": Q808788, "Boavista": Q219703, "Académica": Q243235, "Olhanense": Q621259, "Oriental": Q2749186, "Beira Mar": Q688300, "Leixões": Q623730, "Barreirense": Q1386912, "Montijo": Q2980349}
       wikipedia_source:
-        - {title: "1973–74 Primeira Liga", revision: 1391248315}
+        - {title: "Primeira Divisão de 1973–74", revision: 72830461, wiki: pt}
     - label: 1974-75
       start_year: 1974
+      wikipedia_row_qids: {"Benfica": Q131499, "FC Porto": Q128446, "Sporting": Q75729, "Boavista": Q219703, "Vitória Guimarães": Q223450, "Belenenses": Q216510, "Vitória Setúbal": Q208585, "CUF": Q808788, "Leixões": Q623730, "Atlético": Q757422, "Farense": Q744353, "União de Tomar": Q4475719, "Oriental": Q2749186, "Académica": Q243235, "Olhanense": Q621259, "Sporting Espinho": Q1936034}
       wikipedia_source:
-        - {title: "1974–75 Primeira Liga", revision: 1391248324}
+        - {title: "Primeira Divisão de 1974–75", revision: 71205591, wiki: pt}
     - label: 1975-76
       start_year: 1975
       wikipedia_source:
@@ -3297,104 +3338,141 @@
         - {title: "1979–80 Primeira Liga", revision: 1391248350}
     - label: 1980-81
       start_year: 1980
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"SL Benfica": Q131499, "FC Porto": Q128446, "Sporting CP": Q75729, "Boavista": Q219703, "Vitória SC": Q223450, "SC Braga": Q75684, "Vitória FC": Q208585, "Portimonense": Q621120, "Sporting de Espinho": Q1936034, "Penafiel": Q1387471, "Belenenses": Q216510, "Amora": Q2843873, "Académico de Viseu": Q2410944, "Varzim": Q1429473, "Marítimo": Q216503, "Académico de Coimbra": Q243235}
       wikipedia_source:
-        - {title: "1980–81 Primeira Liga", revision: 1391248354}
+        - {title: "Primeira Divisão de 1980–81", revision: 71205610, wiki: pt}
     - label: 1981-82
       start_year: 1981
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"Sporting CP": Q75729, "SL Benfica": Q131499, "FC Porto": Q128446, "Vitória SC": Q223450, "Rio Ave": Q622432, "Portimonense": Q621120, "SC Braga": Q75684, "Vitória FC": Q208585, "Boavista": Q219703, "SC Espinho": Q1936034, "Amora": Q2843873, "Estoril": Q634829, "Penafiel": Q1387471, "Académico de Viseu": Q2410944, "Belenenses": Q216510, "União de Leiria": Q211401}
       wikipedia_source:
-        - {title: "1981–82 Primeira Liga", revision: 1391248359}
+        - {title: "Primeira Divisão de 1981–82", revision: 71283232, wiki: pt}
     - label: 1982-83
       start_year: 1982
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"SL Benfica": Q131499, "FC Porto": Q128446, "Sporting CP": Q75729, "Vitória SC": Q223450, "Boavista": Q219703, "SC Braga": Q75684, "Vitória FC": Q208585, "Rio Ave": Q622432, "Portimonense": Q621120, "Salgueiros": Q1754163, "Estoril": Q634829, "Varzim": Q1429473, "SC Espinho": Q1936034, "Marítimo": Q216503, "Amora": Q2843873, "GC Alcobaça": Q1164584}
       wikipedia_source:
-        - {title: "1982–83 Primeira Liga", revision: 1391248364}
+        - {title: "Primeira Divisão de 1982–83", revision: 72830559, wiki: pt}
     - label: 1983-84
       start_year: 1983
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"SL Benfica": Q131499, "FC Porto": Q128446, "Sporting CP": Q75729, "SC Braga": Q75684, "Vitória FC": Q208585, "Vitória SC": Q223450, "Boavista": Q219703, "Varzim": Q1429473, "Rio Ave": Q622432, "Portimonense": Q621120, "Salgueiros": Q1754163, "Farense": Q744353, "Penafiel": Q1387471, "Estoril": Q634829, "RD Águeda": Q3422531, "SC Espinho": Q1936034}
       wikipedia_source:
-        - {title: "1983–84 Primeira Liga", revision: 1391248367}
+        - {title: "Primeira Divisão de 1983–84", revision: 73715364, wiki: pt}
     - label: 1984-85
       start_year: 1984
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"FC Porto": Q128446, "Sporting CP": Q75729, "SL Benfica": Q131499, "Boavista": Q219703, "Portimonense": Q621120, "Belenenses": Q216510, "Académica": Q243235, "SC Braga": Q75684, "Vitória SC": Q223450, "Penafiel": Q1387471, "Vitória FC": Q208585, "Salgueiros": Q1754163, "Rio Ave": Q622432, "Farense": Q744353, "Varzim": Q1429473, "Vizela": Q1387855}
       wikipedia_source:
-        - {title: "1984–85 Primeira Liga", revision: 1391248369}
+        - {title: "Primeira Divisão de 1984–85", revision: 72830605, wiki: pt}
     - label: 1985-86
       start_year: 1985
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"FC Porto": Q128446, "SL Benfica": Q131499, "Sporting CP": Q75729, "Vitória SC": Q223450, "Boavista": Q219703, "GD Chaves": Q543467, "Portimonense": Q621120, "Belenenses": Q216510, "SC Braga": Q75684, "Académica": Q243235, "Salgueiros": Q1754163, "Marítimo": Q216503, "CD Aves": Q1023163, "Vitória FC": Q208585, "Penafiel": Q1387471, "SC Covilhã": Q1891367}
       wikipedia_source:
-        - {title: "1985–86 Primeira Liga", revision: 1391248372}
+        - {title: "Primeira Divisão de 1985–86", revision: 72830632, wiki: pt}
     - label: 1986-87
       start_year: 1986
       wikipedia_source:
         - {title: "1986–87 Primeira Liga", revision: 1391248378}
     - label: 1987-88
       start_year: 1987
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"FC Porto": Q128446, "SL Benfica": Q131499, "Belenenses": Q216510, "Sporting CP": Q75729, "Boavista": Q219703, "SC Espinho": Q1936034, "GD Chaves": Q543467, "Vitória FC": Q208585, "Marítimo": Q216503, "Penafiel": Q1387471, "SC Braga": Q75684, "Farense": Q744353, "Portimonense": Q621120, "Vitória SC": Q223450, "O Elvas": Q3347784, "Académica": Q243235, "Varzim": Q1429473, "Rio Ave": Q622432, "Salgueiros": Q1754163, "SC Covilhã": Q1891367}
       wikipedia_source:
-        - {title: "1987–88 Primeira Liga", revision: 1391248384}
+        - {title: "Primeira Divisão de 1987–88", revision: 72830644, wiki: pt}
     - label: 1988-89
       start_year: 1988
       wikipedia_source:
         - {title: "1988–89 Primeira Liga", revision: 1391248388}
     - label: 1989-90
       start_year: 1989
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"FC Porto": Q128446, "SL Benfica": Q131499, "Sporting CP": Q75729, "Vitória de Guimarães": Q223450, "Desportivo de Chaves": Q543467, "Belenenses": Q216510, "Vitória de Setúbal": Q208585, "Boavista": Q219703, "Tirsense": Q2955908, "Marítimo": Q216503, "Beira-Mar": Q688300, "Sporting de Braga": Q75684, "Estrela da Amadora": Q838134, "Nacional": Q216459, "Penafiel": Q1387471, "União da Madeira": Q1762119, "Portimonense": Q621120, "Feirense": Q671042}
       wikipedia_source:
-        - {title: "1989–90 Primeira Liga", revision: 1391248393}
+        - {title: "Primeira Divisão de 1989–90", revision: 72830666, wiki: pt}
     - label: 1990-91
       start_year: 1990
       wikipedia_source:
         - {title: "1990–91 Primeira Liga", revision: 1391248396}
     - label: 1991-92
       start_year: 1991
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"FC Porto": Q128446, "Benfica": Q131499, "Boavista": Q219703, "Sporting CP": Q75729, "Vitória de Guimarães": Q223450, "Farense": Q744353, "Marítimo": Q216503, "Beira-Mar": Q688300, "Desportivo de Chaves": Q543467, "Estoril": Q634829, "Sporting de Braga": Q75684, "Paços de Ferreira": Q371136, "Gil Vicente": Q926438, "Famalicão": Q1387105, "Salgueiros": Q1754163, "Torreense": Q1853273, "Penafiel": Q1387471, "União da Madeira": Q1762119}
       wikipedia_source:
-        - {title: "1991–92 Primeira Liga", revision: 1391248400}
+        - {title: "Primeira Divisão de 1991–92", revision: 73334228, wiki: pt}
     - label: 1992-93
       start_year: 1992
       wikipedia_source:
         - {title: "1992–93 Primeira Liga", revision: 1391248404}
     - label: 1993-94
       start_year: 1993
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"Benfica": Q131499, "FC Porto": Q128446, "Sporting": Q75729, "Boavista": Q219703, "Marítimo": Q216503, "Vitória de Setúbal": Q208585, "Vitória de Guimarães": Q223450, "Farense": Q744353, "Estrela da Amadora": Q838134, "Gil Vicente": Q926438, "Salgueiros": Q1754163, "União da Madeira": Q1762119, "Belenenses": Q216510, "Beira-Mar": Q688300, "SC Braga": Q75684, "Paços de Ferreira": Q371136, "Famalicão": Q1387105, "Estoril": Q634829}
       wikipedia_source:
-        - {title: "1993–94 Primeira Liga", revision: 1391248408}
+        - {title: "Primeira Divisão de 1993–94", revision: 72830710, wiki: pt}
     - label: 1994-95
       start_year: 1994
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"FC Porto": Q128446, "Sporting": Q75729, "Benfica": Q131499, "Vitória de Guimarães": Q223450, "Farense": Q744353, "União de Leiria": Q211401, "Marítimo": Q216503, "Tirsense": Q2955908, "Boavista": Q219703, "SC Braga": Q75684, "Salgueiros": Q1754163, "Belenenses": Q216510, "Gil Vicente": Q926438, "Desportivo de Chaves": Q543467, "Estrela da Amadora": Q838134, "União da Madeira": Q1762119, "Beira-Mar": Q688300, "Vitória de Setúbal": Q208585}
       wikipedia_source:
-        - {title: "1994–95 Primeira Liga", revision: 1391248410}
+        - {title: "Primeira Divisão de 1994–95", revision: 72830717, wiki: pt}
     - label: 1995-96
       start_year: 1995
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"FC Porto": Q128446, "Benfica": Q131499, "Sporting": Q75729, "Boavista": Q219703, "Vitória de Guimarães": Q223450, "Belenenses": Q216510, "União de Leiria": Q211401, "SC Braga": Q75684, "Marítimo": Q216503, "Farense": Q744353, "Gil Vicente": Q926438, "Salgueiros": Q1754163, "Estrela da Amadora": Q838134, "Leça": Q1822470, "Desportivo de Chaves": Q543467, "Felgueiras": Q1387110, "Campomaiorense": Q630227, "Tirsense": Q2955908}
       wikipedia_source:
-        - {title: "1995–96 Primeira Liga", revision: 1391248414}
+        - {title: "Primeira Divisão de 1995–96", revision: 72830723, wiki: pt}
     - label: 1996-97
       start_year: 1996
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"FC Porto": Q128446, "Sporting": Q75729, "Benfica": Q131499, "SC Braga": Q75684, "Vitória de Guimarães": Q223450, "Salgueiros": Q1754163, "Boavista": Q219703, "Marítimo": Q216503, "Estrela da Amadora": Q838134, "Desportivo de Chaves": Q543467, "Farense": Q744353, "Vitória de Setúbal": Q208585, "Belenenses": Q216510, "Leça": Q1822470, "Rio Ave": Q622432, "Sporting de Espinho": Q1936034, "União de Leiria": Q211401, "Gil Vicente": Q926438}
       wikipedia_source:
-        - {title: "1996–97 Primeira Liga", revision: 1391248418}
+        - {title: "Primeira Divisão de 1996–97", revision: 72830749, wiki: pt}
     - label: 1997-98
       start_year: 1997
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"FC Porto": Q128446, "Benfica": Q131499, "Vitória de Guimarães": Q223450, "Sporting": Q75729, "Marítimo": Q216503, "Boavista": Q219703, "Estrela da Amadora": Q838134, "Salgueiros": Q1754163, "Rio Ave": Q622432, "Sporting de Braga": Q75684, "Campomaiorense": Q630227, "Leça": Q1822470, "Vitória de Setúbal": Q208585, "Farense": Q744353, "Académica": Q243235, "Desportivo de Chaves": Q543467, "Varzim": Q1429473, "Belenenses": Q216510}
       wikipedia_source:
-        - {title: "1997–98 Primeira Liga", revision: 1391248421}
+        - {title: "Primeira Divisão de 1997–98", revision: 73070661, wiki: pt}
     - label: 1998-99
       start_year: 1998
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"FC Porto": Q128446, "Boavista": Q219703, "Benfica": Q131499, "Sporting": Q75729, "Vitória de Setúbal": Q208585, "União de Leiria": Q211401, "Vitória de Guimarães": Q223450, "Estrela da Amadora": Q838134, "Sporting de Braga": Q75684, "Marítimo": Q216503, "Farense": Q744353, "Salgueiros": Q1754163, "Campomaiorense": Q630227, "Rio Ave": Q622432, "Alverca": Q1386850, "Beira-Mar": Q688300, "Desportivo de Chaves": Q543467, "Académica": Q243235}
       wikipedia_source:
-        - {title: "1998–99 Primeira Liga", revision: 1391248425}
+        - {title: "Primeira Divisão de 1998–99", revision: 72830757, wiki: pt}
     - label: 1999-00
       start_year: 1999
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"Sporting": Q75729, "FC Porto": Q128446, "Benfica": Q131499, "Boavista": Q219703, "Gil Vicente": Q926438, "Marítimo": Q216503, "Vitória de Guimarães": Q223450, "Estrela da Amadora": Q838134, "Sporting de Braga": Q75684, "União de Leiria": Q211401, "FC Alverca": Q1386850, "Belenenses": Q216510, "Campomaiorense": Q630227, "Farense": Q744353, "Salgueiros": Q1754163, "Vitória de Setúbal": Q208585, "Rio Ave": Q622432, "Santa Clara": Q740637}
       wikipedia_source:
-        - {title: "1999–2000 Primeira Liga", revision: 1391248428}
+        - {title: "Primeira Liga de 1999–00", revision: 72830764, wiki: pt}
     - label: 2000-01
       start_year: 2000
+      wikipedia_row_qids: {"Alverca": Q1386850, "Beira-Mar": Q688300, "Belenenses": Q216510, "Benfica": Q131499, "Boavista": Q219703, "Braga": Q75684, "Campomaiorense": Q630227, "Desportivo das Aves": Q1023163, "Estrela da Amadora": Q838134, "Farense": Q744353, "Gil Vicente": Q926438, "Marítimo": Q216503, "Paços de Ferreira": Q371136, "Porto": Q128446, "Salgueiros": Q1754163, "Sporting": Q75729, "União de Leiria": Q211401, "Vitória de Guimarães": Q223450}
       wikipedia_source:
-        - {title: "2000–01 Primeira Liga", revision: 1391248431}
+        - {title: "Primeira Liga de 2000–01", revision: 72830776, wiki: pt}
     - label: 2001-02
       start_year: 2001
       wikipedia_source:
         - {title: "2001–02 Primeira Liga", revision: 1391248437}
     - label: 2002-03
       start_year: 2002
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"FC Porto": Q128446, "Benfica": Q131499, "Sporting": Q75729, "Vitória SC": Q223450, "UD Leiria": Q211401, "Paços de Ferreira": Q371136, "Marítimo": Q216503, "Gil Vicente": Q926438, "Belenenses": Q216510, "Boavista": Q219703, "Nacional": Q216459, "Moreirense": Q1346314, "Beira-Mar": Q688300, "SC Braga": Q75684, "Académica": Q243235, "Varzim": Q1429473, "Santa Clara": Q740637, "Vitória FC": Q208585}
       wikipedia_source:
-        - {title: "2002–03 Primeira Liga", revision: 1391248441}
+        - {title: "Primeira Liga de 2002–03", revision: 72830784, wiki: pt}
     - label: 2003-04
       start_year: 2003
       wikipedia_source:
         - {title: "2003–04 Primeira Liga", revision: 1391248445}
     - label: 2004-05
       start_year: 2004
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"Benfica": Q131499, "FC Porto": Q128446, "Sporting CP": Q75729, "Sporting de Braga": Q75684, "Vitória de Guimarães": Q223450, "Boavista": Q219703, "Marítimo": Q216503, "Rio Ave": Q622432, "Belenenses": Q216510, "Vitória de Setúbal": Q208585, "Penafiel": Q1387471, "Nacional": Q216459, "Gil Vicente": Q926438, "Académica": Q243235, "União de Leiria": Q211401, "Moreirense": Q1346314, "Estoril": Q634829, "Beira-Mar": Q688300}
       wikipedia_source:
-        - {title: "2004–05 Primeira Liga", revision: 1391248448}
+        - {title: "Primeira Liga de 2004–05", revision: 71568414, wiki: pt}
     - label: 2005-06
       start_year: 2005
       wikipedia_source:
@@ -3421,30 +3499,37 @@
         - {title: "2010–11 Primeira Liga", revision: 1391259289}
     - label: 2011-12
       start_year: 2011
+      wikipedia_row_qids: {"Académica": Q243235, "Beira-Mar": Q688300, "Benfica": Q131499, "Sp. Braga": Q75684, "Feirense": Q671042, "Gil Vicente": Q926438, "Marítimo": Q216503, "Nacional": Q216459, "Olhanense": Q621259, "Paços de Ferreira": Q371136, "FC Porto": Q128446, "Rio Ave": Q622432, "Sporting": Q75729, "União de Leiria": Q211401, "Vitória de Guimarães": Q223450, "Vitória de Setúbal": Q208585}
       wikipedia_source:
-        - {title: "2011–12 Primeira Liga", revision: 1391262900}
+        - {title: "Primeira Liga de 2011–12", revision: 69776214, wiki: pt}
     - label: 2012-13
       start_year: 2012
+      wikipedia_row_qids: {"Académica": Q243235, "Beira-Mar": Q688300, "Benfica": Q131499, "Braga": Q75684, "Estoril-Praia": Q634829, "Gil Vicente": Q926438, "Marítimo": Q216503, "Moreirense": Q1346314, "Nacional": Q216459, "Olhanense": Q621259, "Paços de Ferreira": Q371136, "Porto": Q128446, "Rio Ave": Q622432, "Sporting": Q75729, "Vitória de Guimarães": Q223450, "Vitória de Setúbal": Q208585}
       wikipedia_source:
-        - {title: "2012–13 Primeira Liga", revision: 1391267689}
+        - {title: "Primeira Liga de 2012–13", revision: 72128714, wiki: pt}
     - label: 2013-14
       start_year: 2013
+      wikipedia_row_qids: {"Académica": Q243235, "FC Arouca": Q1386869, "Belenenses": Q216510, "Benfica": Q131499, "Estoril Praia": Q634829, "Gil Vicente": Q926438, "Marítimo": Q216503, "Nacional": Q216459, "Olhanense": Q621259, "Paços de Ferreira": Q371136, "Porto": Q128446, "Rio Ave": Q622432, "Sporting": Q75729, "Braga": Q75684, "Vitória de Guimarães": Q223450, "Vitória de Setúbal": Q208585}
       wikipedia_source:
-        - {title: "2013–14 Primeira Liga", revision: 1391269857}
+        - {title: "Primeira Liga de 2013–14", revision: 73189738, wiki: pt}
     - label: 2014-15
       start_year: 2014
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"Académica": Q243235, "Arouca": Q1386869, "Belenenses": Q216510, "Benfica": Q131499, "Boavista": Q219703, "Braga": Q75684, "Estoril": Q634829, "Gil Vicente": Q926438, "Marítimo": Q216503, "Moreirense": Q1346314, "Nacional": Q216459, "Paços de Ferreira": Q371136, "Penafiel": Q1387471, "Porto": Q128446, "Rio Ave": Q622432, "Sporting CP": Q75729, "Vitória de Guimarães": Q223450, "Vitória de Setúbal": Q208585}
       wikipedia_source:
-        - {title: "2014–15 Primeira Liga", revision: 1391271533}
+        - {title: "Primeira Liga de 2014–15", revision: 73070799, wiki: pt}
     - label: 2015-16
       start_year: 2015
-      wikipedia_grids: [Season summary]
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"Benfica": Q131499, "Sporting": Q75729, "FC Porto": Q128446, "SC Braga": Q75684, "Arouca": Q1386869, "Rio Ave": Q622432, "Paços de Ferreira": Q371136, "Estoril": Q634829, "Belenenses": Q216510, "V. Guimarães": Q223450, "Nacional": Q216459, "Moreirense": Q1346314, "Marítimo": Q216503, "Boavista": Q219703, "V. Setúbal": Q208585, "Tondela": Q1023227, "União da Madeira": Q1762119, "Académica": Q243235}
       wikipedia_source:
-        - {title: "2015–16 Primeira Liga", revision: 1391276774}
+        - {title: "Primeira Liga de 2015–16", revision: 73070800, wiki: pt}
     - label: 2016-17
       start_year: 2016
-      wikipedia_grids: [Season summary]
+      wikipedia_layout: unlinked_grids
+      wikipedia_row_qids: {"Benfica": Q131499, "FC Porto": Q128446, "Sporting": Q75729, "V. Guimarães": Q223450, "SC Braga": Q75684, "Marítimo": Q216503, "Rio Ave": Q622432, "Feirense": Q671042, "Boavista": Q219703, "Estoril": Q634829, "Chaves": Q543467, "V. Setúbal": Q208585, "Paços de Ferreira": Q371136, "Belenenses": Q216510, "Moreirense": Q1346314, "Tondela": Q1023227, "Arouca": Q1386869, "Nacional": Q216459}
       wikipedia_source:
-        - {title: "2016–17 Primeira Liga", revision: 1391279685}
+        - {title: "Primeira Liga de 2016–17", revision: 73070801, wiki: pt}
     - label: 2017-18
       start_year: 2017
       wikipedia_grids: [Season summary]
