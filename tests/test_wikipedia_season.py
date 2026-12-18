@@ -514,6 +514,10 @@ def test_grids_carry_headings_and_positions() -> None:
         (("Results", "Result table"), "League"),  # Série A 2015 (argentina-and-brazil-top-flights)
         (("Fixtures and results",), "League"),  # Série A 2006
         (("Confrontos",), "League"),  # Portuguese Wikipedia, Série A 2005
+        (("Resultados",), "League"),  # Portuguese Wikipedia, Primeira Liga 1934-35 (primeira-liga-from-portuguese-wikipedia)
+        (("Calendário",), "League"),  # Primeira Divisão 1960-61
+        (("Tabela de resultados",), "League"),  # Primeira Divisão 1985-86
+        (("Tabela de Resultados",), "League"),  # Primeira Divisão 1987-88, capitalised
     ],
 )
 def test_grid_label(heading: tuple[str, ...], label: str | None) -> None:
