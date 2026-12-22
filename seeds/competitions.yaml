@@ -2703,7 +2703,9 @@
   # agree with Italian Wikipedia's where it gives them (eredivisie-from-dutch-wikipedia D4). The
   # seasons whose Italian paired matchday tables agree with the English grid in every score are read
   # from them, with dates and the names pinned to the clubs; the rest from English Wikipedia's results
-  # grids, without dates (bundesliga-and-eredivisie-from-italian-wikipedia D1, D2).
+  # grids (bundesliga-and-eredivisie-from-italian-wikipedia D1, D2). Five of those take their dates and
+  # matchdays from a Dutch or Italian page that dates every match, matched by fixture, with the fewest
+  # dates voetbalstats.nl contradicts (eredivisie-dates-from-other-wikis D1, D2).
   seasons:
     - label: 1956-57
       start_year: 1956
@@ -2717,6 +2719,11 @@
       wikipedia_row_qids: {"Fortuna '54": Q14919844, "DOS": Q2127983}
       wikipedia_source:
         - {title: "1957–58 Eredivisie", revision: 1391247282}
+      wikipedia_dates:
+        layout: paired_lists
+        row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "BVV": Q875169, "Blauw Wit": Q629344, "DOS Utrecht": Q2127983, "DWS Amsterdam": Q478766, "Feijenoord": Q134241, "Fortuna Sittard": Q14919844, "Groninger VAV": Q24711, "MVV": Q876568, "NAC Breda": Q332642, "NOAD Tilburg": Q1649277, "PSV Eindhoven": Q11938, "Rapid JC Heerlen": Q24719, "Sparta Rotterdam": Q209895, "Sportclub Enschede": Q1426276, "USV Elinkwijk": Q3213032, "VVV-Venlo": Q24689}
+        source:
+          - {title: "Eredivisie 1957-1958", revision: 148043094, wiki: it}
     - label: 1958-59
       start_year: 1958
       tz: Europe/Amsterdam
@@ -2729,6 +2736,12 @@
       wikipedia_row_qids: {"Fortuna '54": Q14919844, "Sittardia": Q2257778}
       wikipedia_source:
         - {title: "1959–60 Eredivisie", revision: 1391247293}
+      wikipedia_dates:
+        layout: boxes
+        tz: Europe/Amsterdam
+        qids: {"Rapid JC": Q24719, "VV DOS": Q2127983}
+        source:
+          - {title: "Eredivisie 1959/60/Wedstrijden", revision: 69557974, wiki: nl}
     - label: 1960-61
       start_year: 1960
       tz: Europe/Amsterdam
@@ -2741,6 +2754,12 @@
       wikipedia_row_qids: {"Fortuna '54": Q14919844}
       wikipedia_source:
         - {title: "1961–62 Eredivisie", revision: 1391247302}
+      wikipedia_dates:
+        layout: boxes
+        tz: Europe/Amsterdam
+        qids: {"De Volewijckers": Q15874169, "GVAV-Rapiditas": Q24711, "Rapid JC": Q24719, "VV DOS": Q2127983}
+        source:
+          - {title: "Eredivisie 1961/62/Wedstrijden", revision: 68965122, wiki: nl}
     - label: 1962-63
       start_year: 1962
       wikipedia_layout: paired_lists
@@ -2985,10 +3004,20 @@
       start_year: 2005
       wikipedia_source:
         - {title: "2005–06 Eredivisie", revision: 1391232262}
+      wikipedia_dates:
+        layout: paired_lists
+        row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "AZ Alkmaar": Q191264, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "Heracles Almelo": Q11961, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "RBC Roosendaal": Q1053450, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "Sparta Rotterdam": Q209895, "Vitesse": Q219233, "Willem II": Q332664, "sc Heerenveen": Q200321}
+        source:
+          - {title: "Eredivisie 2005-2006", revision: 148170886, wiki: it}
     - label: 2006-07
       start_year: 2006
       wikipedia_source:
         - {title: "2006–07 Eredivisie", revision: 1391232915}
+      wikipedia_dates:
+        layout: paired_lists
+        row_qids: {"ADO Den Haag": Q24904, "AFC Ajax": Q81888, "AZ Alkmaar": Q191264, "FC Groningen": Q24711, "FC Twente": Q19603, "FC Utrecht": Q24680, "Feyenoord": Q134241, "Heracles Almelo": Q11961, "NAC Breda": Q332642, "NEC Nijmegen": Q318348, "PSV Eindhoven": Q11938, "RKC Waalwijk": Q24699, "Roda JC Kerkrade": Q24719, "SBV Excelsior": Q370712, "Sparta Rotterdam": Q209895, "Vitesse": Q219233, "Willem II": Q332664, "sc Heerenveen": Q200321}
+        source:
+          - {title: "Eredivisie 2006-2007", revision: 146965922, wiki: it}
     - label: 2007-08
       start_year: 2007
       wikipedia_layout: paired_lists

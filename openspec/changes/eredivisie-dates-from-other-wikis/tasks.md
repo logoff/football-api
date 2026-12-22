@@ -7,8 +7,8 @@
 
 ## 2. Eredivisie
 
-- [ ] 2.1 Date 1957-58, 1959-60, 1961-62, 2005-06 and 2006-07 (D2). Verify with `just sync-competition Q167541`: their 1,530 matches gain dates and matchdays, and no score changes.
-- [ ] 2.2 README: Eredivisie paragraph and known date errors.
+- [x] 2.1 Date 1957-58, 1959-60, 1961-62, 2005-06 and 2006-07 (D2). Verify with `just sync-competition Q167541`: their 1,530 matches gain dates and matchdays, and no score changes.
+- [x] 2.2 README: Eredivisie paragraph and known date errors.
 
 ## 3. Close
 
