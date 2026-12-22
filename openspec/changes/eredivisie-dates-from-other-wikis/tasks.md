@@ -2,8 +2,8 @@
 
 ## 1. Reader
 
-- [ ] 1.1 `wikipedia_dates` in the season seed, for leagues read from grids (D1). Verify with tests.
-- [ ] 1.2 Grid matches take the date, kickoff and matchday of their fixture on that page, or the season fails; its pins join the season's (D1). Verify with tests.
+- [x] 1.1 `wikipedia_dates` in the season seed, for leagues read from grids (D1). Verify with tests.
+- [x] 1.2 Grid matches take the date, kickoff and matchday of their fixture on that page, or the season fails; its pins join the season's (D1). Verify with tests.
 
 ## 2. Eredivisie
 
