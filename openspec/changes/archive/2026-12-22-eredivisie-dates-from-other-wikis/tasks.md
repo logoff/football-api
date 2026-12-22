@@ -12,4 +12,4 @@
 
 ## 3. Close
 
-- [ ] 3.1 Verify with `openspec validate eredivisie-dates-from-other-wikis`.
+- [x] 3.1 Verify with `openspec validate eredivisie-dates-from-other-wikis`.
