@@ -9,9 +9,9 @@
 
 ## 2. Seasons
 
-- [ ] 2.1 Re-pin the twelve seasons on Dutch Wikipedia, with `tz`, `wikipedia_qids`, the abandoned 2011-12 Excelsior v AZ and 1999-00's `rounds` (D4, D5); add the Dutch titles with `just wikipedia-qids`.
-- [ ] 2.2 Verify with `just sync-competition Q167541` against the current seeds: only the expected scores, matches and details change.
-- [ ] 2.3 README: coverage, sources and known errors.
+- [x] 2.1 Re-pin the twelve seasons on Dutch Wikipedia, with `tz`, `wikipedia_qids`, the abandoned 2011-12 Excelsior v AZ and 1999-00's `rounds` (D4, D5); add the Dutch titles with `just wikipedia-qids`.
+- [x] 2.2 Verify with `just sync-competition Q167541` against the current seeds: only the expected scores, matches and details change.
+- [x] 2.3 README: coverage, sources and known errors.
 
 ## 3. Close
 
