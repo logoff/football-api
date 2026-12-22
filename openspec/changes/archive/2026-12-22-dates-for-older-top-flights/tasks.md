@@ -13,4 +13,4 @@
 
 ## 3. Close
 
-- [ ] 3.1 Verify with `openspec validate dates-for-older-top-flights`.
+- [x] 3.1 Verify with `openspec validate dates-for-older-top-flights`.
