@@ -15,4 +15,4 @@
 
 ## 3. Close
 
-- [ ] 3.1 Verify with `openspec validate eredivisie-from-dutch-wikipedia`.
+- [x] 3.1 Verify with `openspec validate eredivisie-from-dutch-wikipedia`.
