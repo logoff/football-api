@@ -713,16 +713,24 @@
       points: {win: 3, draw: 1, loss: 0}
       tiebreakers: [h2h_points, h2h_goal_difference, h2h_reapply, goal_difference, goals_for]
   seasons:
-    # 1929 to 2011-12 from the results grids of English Wikipedia's season articles, pinned by revision
-    # (la-liga-history-from-wikipedia); their matches have no dates. 1936-37 to 1938-39 weren't played.
+    # 1929 to 2011-12 from Wikipedia, pinned by revision: 1929 and 1929-30 from Spanish Wikipedia's
+    # match lists, with dates (dates-for-older-top-flights D1); the rest from the results grids of
+    # English Wikipedia's season articles (la-liga-history-from-wikipedia), whose matches have no
+    # dates. 1936-37 to 1938-39 weren't played.
     - label: "1929"
       start_year: 1929
+      tz: Europe/Madrid
+      wikipedia_layout: lists
+      wikipedia_skip: ["Tripletes o más", "Autogoles", "Récords"]
       wikipedia_source:
-        - {title: "1929 La Liga", revision: 1383090017}
+        - {title: "Primera División de España 1928-29", revision: 176527897, wiki: es}
     - label: 1929-30
       start_year: 1929
+      tz: Europe/Madrid
+      wikipedia_layout: lists
+      wikipedia_skip: ["Tripletes o más", "Autogoles", "Récords"]
       wikipedia_source:
-        - {title: "1929–30 La Liga", revision: 1350494680}
+        - {title: "Primera División de España 1929-30", revision: 173558413, wiki: es}
     - label: 1930-31
       start_year: 1930
       wikipedia_source:

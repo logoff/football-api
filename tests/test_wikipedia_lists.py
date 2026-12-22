@@ -172,6 +172,24 @@ async def test_list_season_takes_kickoffs_where_given(tmp_path: Path) -> None:
     assert (m.day, m.kickoff) == (date(1931, 5, 31), time(19, 15))
 
 
+def test_colon_score_reads_only_in_a_list_with_a_time_column() -> None:
+    """`2:3` is a score where the kickoff has a column of its own, never where it may be a kickoff
+    (dates-for-older-top-flights D2)."""
+    timed = fecha(1, row("Alpha", "2:3", "Beta", "10 de febrero", "—"), timed=True)
+    untimed = fecha(1, row("Alpha", "20:45", "Beta", "10 de febrero"))
+    assert [m.score for m in parse_match_lists(timed)] == [(2, 3)]
+    assert [m.score for m in parse_match_lists(untimed)] == [None]
+
+
+async def test_dash_in_the_time_column_is_no_kickoff(tmp_path: Path) -> None:
+    html = STANDINGS + fecha(1, row("Alpha", "2:3", "Beta", "10 de febrero", "—"), row("Beta", "1:1", "Gamma", "10 de febrero", "16:45"), timed=True)
+    read = await read_grid_season(season(tz="Europe/Madrid"), store_of(tmp_path, html), {})
+    assert [(m.day, m.kickoff, m.score and (m.score.home, m.score.away)) for m in read.matches] == [
+        (date(1931, 2, 10), None, (2, 3)),
+        (date(1931, 2, 10), time(16, 45), (1, 1)),
+    ]
+
+
 async def test_unknown_caption_fails_unless_named_or_skipped(tmp_path: Path) -> None:
     html = STANDINGS + fecha(1, row("Alpha", "2 - 1", "Beta", "1 de mayo")) + fecha(1, row("Beta", "1 - 0", "Alpha", "8 de mayo")).replace(
         "Fecha 1", "Desempate"

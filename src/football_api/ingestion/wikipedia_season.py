@@ -519,6 +519,7 @@ _NL_MONTHS = {
 _IT_DATE = re.compile(r"^(\d{1,2})(?:º|°)?\s+([^\W\d]+)\.?(?:\s+(\d{4}))?$", re.I)  # `6 ott.`, `1º giu. 1930`
 _AWARDED = re.compile(r"^a tav(?:\.|olino)", re.I)  # `a tavolino`: awarded by the league's judge
 _LIST_TIME = re.compile(r"^(\d{1,2})\s*[:.h]\s*(\d{2})$")
+_NO_TIME = re.compile(r"^[—–-]?$")  # `—`: the list gives no kickoff (dates-for-older-top-flights D2)
 _LIST_MATCHDAY = re.compile(r"^(?:fecha|rodada|jornada)\s+(\d+)$", re.I)
 _TWO_YEARS = re.compile(r"^\d{4}-\d{2}$")
 
@@ -640,7 +641,7 @@ async def read_list_season(src: SeasonSource, store: RevisionStore, seeded: dict
                 raise WikipediaSourceError(f"{where}: {label}: {r.home.name} v {r.away.name} reads {r.result!r}, not a score")
             try:
                 day = list_day(r.date, src.start_year, two_years, first_month) if r.date else None
-                kickoff = list_time(r.time) if r.time and day else None
+                kickoff = list_time(r.time) if r.time and not _NO_TIME.match(r.time) and day else None
             except ValueError as exc:
                 raise WikipediaSourceError(f"{where}: {label}: {r.home.name} v {r.away.name}: {exc}") from exc
             if day and first_month is None:

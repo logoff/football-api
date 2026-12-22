@@ -855,6 +855,9 @@ LIST_AWAY = {"visitante", "equipo visitante", "visitantes"}
 LIST_DATE = {"fecha", "día", "dia", "data"}
 LIST_TIME = {"hora", "horario", "horário"}
 _BYE = re.compile(r"^(?:libre|folga)\b", re.I)  # a club without a match that round
+# `2:3`, read as a score only in a list with a time column of its own, so a kickoff written in the
+# result cell of a match not yet played is never taken for one (dates-for-older-top-flights D2).
+_COLON_SCORE = re.compile(r"^(\d{1,2}):(\d{1,2})$")
 
 
 def _expand(table: Tag) -> list[list[Tag]]:
@@ -929,8 +932,8 @@ def parse_match_lists(html: str) -> list[ListMatch]:
             if h is a or not between:
                 continue
             result = _text(between[0])
-            score = _SCORE.match(result)
             date_col, time_col = columns.get("date"), columns.get("time")
+            score = _SCORE.match(result) or (_COLON_SCORE.match(result) if time_col is not None else None)
             out.append(
                 ListMatch(
                     _heading(table), caption,
