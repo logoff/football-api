@@ -144,3 +144,22 @@ async def test_standings_count_undated_matches_but_refuse_a_past_date(mixed_clie
     undated = next(m for m in matches if m.kickoff_utc is None)
     resp = await mixed_client.post("/graphql", json={"query": f'{{ match(id: "{undated.id}") {{ kickoffUtc }} }}'})
     assert resp.json()["data"]["match"]["kickoffUtc"] is None
+
+
+@pytest.mark.db
+async def test_referee_and_attendance_from_the_match_line_are_stored(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A source line that gives them, as a Dutch Wikipedia box does, sets the match's referee and
+    attendance when no events file does (eredivisie-from-dutch-wikipedia D2)."""
+    read = sync.read_matches
+
+    def with_details(*args: Any) -> tuple[list[ParsedMatch], str]:
+        matches, path = read(*args)
+        return [replace(m, referee="Kevin Blom", attendance=40000) if m.line_no == matches[0].line_no else m for m in matches], path
+
+    monkeypatch.setattr(sync, "read_matches", with_details)
+    await sync_premier_league(fixture_competitions, fixture_teams)
+    _, matches = await stored()
+    detailed = [(m.referee_name, m.attendance) for m in matches if m.referee_name or m.attendance]
+    assert detailed == [("Kevin Blom", 40000)]

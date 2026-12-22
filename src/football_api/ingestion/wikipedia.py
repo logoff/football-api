@@ -405,22 +405,7 @@ def _obj(value: object) -> dict[str, Any]:
 
 def _templates(row: Tag) -> list[tuple[str, dict[str, str], str | None]]:
     """The templates rendered in a row, from Parsoid's `data-mw`: (name, parameters, `about` id)."""
-    out: list[tuple[str, dict[str, str], str | None]] = []
-    for el in row.select("[data-mw]"):
-        try:
-            mw = _obj(json.loads(str(el["data-mw"])))
-        except ValueError:
-            continue
-        parts = cast(list[object], mw.get("parts")) if isinstance(mw.get("parts"), list) else []
-        for part in parts:
-            template = _obj(_obj(part).get("template"))
-            if not template:
-                continue
-            name = str(_obj(template.get("target")).get("wt", "")).strip().lower()
-            params = {key: str(_obj(value).get("wt", "")) for key, value in _obj(template.get("params")).items()}
-            about = el.get("about")
-            out.append((name, params, about if isinstance(about, str) else None))
-    return out
+    return [t for el in row.select("[data-mw]") for t in _templates_of(el)]
 
 
 def _row_cards(templates: list[tuple[str, dict[str, str], str | None]]) -> list[tuple[CardKind, Minute | None]]:
@@ -1189,3 +1174,146 @@ class WikipediaClient:
             for title, page in await self._query(titles, {"prop": "info"})
             if "lastrevid" in page
         }
+
+
+@dataclass(frozen=True)
+class TemplateBox:
+    """A `{{Footballbox2}}` of Dutch Wikipedia (eredivisie-from-dutch-wikipedia D1), read from the
+    template's parameters in Parsoid's `data-mw`; values are as written, footnotes dropped."""
+
+    heading: tuple[str, ...]
+    date: str
+    time: str
+    home: str | None  # the article `team1` links
+    away: str | None
+    score: str  # links unwrapped: `3 – 2`, `Afgelast`, `Gest. 57' (0 – 0)`
+    goals: tuple[BoxGoal, ...] | None  # as many for each side as the score, else None; () for 0–0
+    attendance: int | None
+    referee: str | None  # the referee's article, without a disambiguation, or the plain name
+
+
+_FOOTBALLBOX = {"footballbox2"}
+_REF = re.compile(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", re.S)
+_WIKILINK = re.compile(r"\[\[([^]|]*)(?:\|([^]]*))?\]\]")
+_WIKI_TEMPLATE = re.compile(r"\{\{([^{}|]*)((?:\|[^{}]*)?)\}\}")
+_DISAMBIGUATION = re.compile(r"\s*\([^)]*\)$")
+_ATTENDANCE = re.compile(r"^\d{1,3}(?:[.,]\d{3})*$")
+_GOAL_NOTE_PENALTY = {"pen.", "pen", "pe", "p"}
+_GOAL_NOTE_OWN = {"e.d.", "o.g."}
+
+
+def _unwrap(wikitext: str, italics: bool = False) -> str:
+    """Wikitext as read: footnotes, templates and bold dropped, links shown by their text; italics
+    dropped too unless kept, as a score in italics is an abandoned match's."""
+    text = _REF.sub("", wikitext)
+    text = _WIKI_TEMPLATE.sub("", text)
+    text = _WIKILINK.sub(lambda m: m[2] if m[2] is not None else m[1], text).replace("'''", "")
+    return " ".join((text if italics else text.replace("''", "")).split())
+
+
+def _link_target(target: str) -> str:
+    """`sc_Heerenveen#Historie` → `Sc Heerenveen`: a wikilink's article as Wikipedia names it."""
+    title = " ".join(target.split("#", 1)[0].replace("_", " ").split())
+    return title[:1].upper() + title[1:]
+
+
+def _first_link(wikitext: str) -> str | None:
+    m = _WIKILINK.search(_REF.sub("", wikitext))
+    return _link_target(m[1]) if m and m[1].strip() else None
+
+
+def _person(wikitext: str) -> str | None:
+    """The one person a cell names: the article it links, without a disambiguation, or its plain
+    text. None when it links several (a referee and the one they stood in for) or names nobody."""
+    text = _WIKI_TEMPLATE.sub("", _REF.sub("", wikitext))
+    links = [m[1] for m in _WIKILINK.finditer(text) if m[1].strip()]
+    if len(links) > 1:
+        return None
+    if links:
+        return _DISAMBIGUATION.sub("", _link_target(links[0])) or None
+    plain = _unwrap(text)
+    return plain if plain and not re.search(r"\d", plain) else None
+
+
+def _attendance(wikitext: str) -> int | None:
+    text = _unwrap(wikitext)
+    return int(re.sub(r"\D", "", text)) if _ATTENDANCE.match(text) else None
+
+
+def _template_goals(wikitext: str, home: bool) -> list[BoxGoal]:
+    """One side's `goals1`/`goals2`: a line per scorer (`<br>`), their name (a link or plain text)
+    and `{{goal|22|pen.|90+6}}`, minutes each optionally followed by a note: `pen.` a penalty,
+    `e.d.` an own goal. `{{goal|}}` is a goal without a minute; a line naming no scorer is left out."""
+    out: list[BoxGoal] = []
+    for line in re.split(r"<br\s*/?>|\n", _REF.sub("", wikitext)):
+        templates = [m for m in _WIKI_TEMPLATE.finditer(line) if m[1].strip().lower() == "goal"]
+        if not templates:
+            continue
+        link = next((m for m in _WIKILINK.finditer(line) if m[1].strip()), None)
+        article = _link_target(link[1]) if link else None
+        if article is not None:
+            name: str | None = _DISAMBIGUATION.sub("", article)
+        else:
+            name = _unwrap(re.sub(r"\([^)]*\)", "", line)).strip(_NAME_EDGE) or None
+        if name is None or _UNKNOWN_SCORER.match(name):
+            continue  # a goal icon without its scorer lists nobody: the side's goals fall short of its score
+        for template in templates:
+            args = [a.strip() for a in template[2].split("|")[1:]] or [""]
+            for minute, note in zip(args[::2], [*args[1::2], ""], strict=False):  # minute, note, minute, note…
+                m = _MINUTE.match(minute)
+                out.append(BoxGoal(
+                    home, name, int(m[1]) if m else None, int(m[2]) if m and m[2] else None,
+                    note.lower() in _GOAL_NOTE_PENALTY, note.lower() in _GOAL_NOTE_OWN, article,
+                ))
+    return out
+
+
+def _counted_goals(params: dict[str, str], score: str) -> tuple[BoxGoal, ...] | None:
+    """The box's goals when each side lists as many as the score gives it (scorers-from-match-boxes D1)."""
+    m = _SCORE.match(score)
+    if m is None:
+        return None
+    goals = (int(m[1]), int(m[2]))
+    if goals == (0, 0):
+        return ()
+    home, away = _template_goals(params.get("goals1", ""), True), _template_goals(params.get("goals2", ""), False)
+    return tuple(home + away) if (len(home), len(away)) == goals else None
+
+
+def parse_template_boxes(html: str) -> list[TemplateBox]:
+    """Every `{{Footballbox2}}` in the page, in page order."""
+    soup = BeautifulSoup(html, "html.parser")
+    out: list[TemplateBox] = []
+    for node in soup.select('[typeof~="mw:Transclusion"][data-mw]'):
+        for name, params, _ in _templates_of(node):
+            if name not in _FOOTBALLBOX:
+                continue
+            score = _unwrap(params.get("score", ""), italics=True)
+            out.append(
+                TemplateBox(
+                    _heading(node), _unwrap(params.get("date", "")), _unwrap(params.get("time", "")),
+                    _first_link(params.get("team1", "")), _first_link(params.get("team2", "")),
+                    score, _counted_goals(params, score),
+                    _attendance(params.get("attendance", "")), _person(params.get("referee", "")),
+                )
+            )
+    return out
+
+
+def _templates_of(el: Tag) -> list[tuple[str, dict[str, str], str | None]]:
+    """The templates one element's `data-mw` holds: (name, parameters, `about` id)."""
+    try:
+        mw = _obj(json.loads(str(el["data-mw"])))
+    except ValueError:
+        return []
+    parts = cast(list[object], mw.get("parts")) if isinstance(mw.get("parts"), list) else []
+    out: list[tuple[str, dict[str, str], str | None]] = []
+    for part in parts:
+        template = _obj(_obj(part).get("template"))
+        if not template:
+            continue
+        name = str(_obj(template.get("target")).get("wt", "")).strip().lower()
+        params = {key: str(_obj(value).get("wt", "")) for key, value in _obj(template.get("params")).items()}
+        about = el.get("about")
+        out.append((name, params, about if isinstance(about, str) else None))
+    return out
