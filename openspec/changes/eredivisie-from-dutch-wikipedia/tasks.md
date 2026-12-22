@@ -2,10 +2,10 @@
 
 ## 1. Reader
 
-- [ ] 1.1 Parse `{{Footballbox2}}` from `data-mw`: date, time, clubs, score, scorers, attendance, referee (D1, D2).
-- [ ] 1.2 `wikipedia_layout: boxes`: matchdays, called-off and abandoned matches, `rounds` for a heading without a matchday, local kickoff times (D3).
-- [ ] 1.3 Referee and attendance from the parsed match when no events file gives them; goals removed from a match that no longer lists them (D2).
-- [ ] 1.4 Verify with `just test` and `just typecheck`.
+- [x] 1.1 Parse `{{Footballbox2}}` from `data-mw`: date, time, clubs, score, scorers, attendance, referee (D1, D2).
+- [x] 1.2 `wikipedia_layout: boxes`: matchdays, called-off and abandoned matches, `rounds` for a heading without a matchday, local kickoff times (D3).
+- [x] 1.3 Referee and attendance from the parsed match when no events file gives them; goals removed from a match that no longer lists them (D2).
+- [x] 1.4 Verify with `just test` and `just typecheck`.
 
 ## 2. Seasons
 

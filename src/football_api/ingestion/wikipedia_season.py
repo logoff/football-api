@@ -23,6 +23,7 @@ from football_api.ingestion.wikipedia import (
     ListMatch,
     MatchBox,
     SeasonGrid,
+    TemplateBox,
     merge_boxes,
     page_links,
     parse_paired_lists,
@@ -31,6 +32,7 @@ from football_api.ingestion.wikipedia import (
     parse_match_lists,
     parse_result_tables,
     parse_season_grids,
+    parse_template_boxes,
 )
 
 WIKIPEDIA = "wikipedia"  # external_ref source of the seasons and matches read here
@@ -427,6 +429,8 @@ async def read_grid_season(src: SeasonSource, store: RevisionStore, seeded: dict
         return await read_list_season(src, store, seeded)
     if src.wikipedia_layout == "paired_lists":
         return await read_paired_season(src, store, seeded)
+    if src.wikipedia_layout == "boxes":
+        return await read_box_league_season(src, store, seeded)
     pins = src.wikipedia_source
     assert pins, f"{src.label} has no Wikipedia pins"
     if src.rounds:
@@ -506,6 +510,12 @@ _IT_MONTHS = {
         ("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre")
     )
 } | {m: i + 1 for i, m in enumerate(("gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"))}
+_NL_MONTHS = {
+    m: i + 1
+    for i, m in enumerate(
+        ("januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december")
+    )
+}
 _IT_DATE = re.compile(r"^(\d{1,2})(?:º|°)?\s+([^\W\d]+)\.?(?:\s+(\d{4}))?$", re.I)  # `6 ott.`, `1º giu. 1930`
 _AWARDED = re.compile(r"^a tav(?:\.|olino)", re.I)  # `a tavolino`: awarded by the league's judge
 _LIST_TIME = re.compile(r"^(\d{1,2})\s*[:.h]\s*(\d{2})$")
@@ -544,6 +554,8 @@ def list_day(text: str, start_year: int, two_years: bool, first_month: int | Non
         month = _MONTHS[m[2].lower()]
     elif (m := _IT_DATE.match(text)) and m[2].lower() in _IT_MONTHS:  # serie-a-from-italian-wikipedia D3
         month = _IT_MONTHS[m[2].lower()]
+    elif (m := _IT_DATE.match(text)) and m[2].lower() in _NL_MONTHS:  # `1 december 2012` (eredivisie-from-dutch-wikipedia)
+        month = _NL_MONTHS[m[2].lower()]
     else:
         raise ValueError(f"date {text!r} doesn't read")
     year = int(m[3]) if m[3] else start_year + (1 if two_years and first_month is not None and month < first_month else 0)
@@ -707,6 +719,120 @@ async def read_paired_season(src: SeasonSource, store: RevisionStore, seeded: di
         raise WikipediaSourceError(f"{pins[0].title}: `wikipedia_row_qids` names {', '.join(map(repr, stale))}, which no fixture shows")
     if not matches:
         raise WikipediaSourceError(f"{pins[0].title}: no paired matchday tables")
+    return WikipediaSeason(matches, pins[0].title, clubs)
+
+
+_BOX_ROUND = re.compile(r"^(?:speelronde|inhaalronde)\s+(\d+)$", re.I)  # `Speelronde 7`, its replays' `Inhaalronde 7`
+_CALLED_OFF = re.compile(r"^(?:afgelast|uitgesteld)\b", re.I)  # called off or postponed: played later
+_BOX_ABANDONED = re.compile(r"^gest(?:aakt\b|\.)", re.I)  # `Gest. 57' (0 – 0)`: abandoned, replayed later
+_BOX_TIME = re.compile(r"^(\d{1,2})\s*[:;.]\s*(\d{2})\b")  # `20:45`, `20:45 uur`, `14;30`
+
+
+def box_time(text: str) -> time | None:
+    """The kickoff a box gives: `20:45 uur` → 20:45; None when it gives none."""
+    m = _BOX_TIME.match(text)
+    if not m:
+        return None
+    if int(m[1]) > 23 or int(m[2]) > 59:
+        raise ValueError(f"time {text!r} doesn't read")
+    return time(int(m[1]), int(m[2]))
+
+
+def _box_labels(boxes: list[TemplateBox], rounds: dict[str, str] | None, where: str) -> list[str]:
+    """Each box's round label, from its heading: `Speelronde 7` and its replays' `Inhaalronde 7` are
+    `Matchday 7`; a heading the season's `rounds` names takes the label given, such as a bare
+    `Inhaalronde` holding replays from several rounds (eredivisie-from-dutch-wikipedia D3)."""
+    named = {h.lower(): label for h, label in (rounds or {}).items()}
+    out: list[str] = []
+    for b in boxes:
+        heading = b.heading[-1] if b.heading else ""
+        if heading.lower() in named:
+            out.append(named[heading.lower()])
+        elif m := _BOX_ROUND.match(heading):
+            out.append(f"Matchday {int(m[1])}")
+        else:
+            raise WikipediaSourceError(
+                f"{where}: {b.home} v {b.away}: heading {heading or 'none'!r} names no matchday; name its round in `rounds`"
+            )
+    return out
+
+
+async def read_box_league_season(src: SeasonSource, store: RevisionStore, seeded: dict[str, str]) -> WikipediaSeason:
+    """A league season from one match box per match under its matchday's heading
+    (eredivisie-from-dutch-wikipedia D1–D4): the date, kickoff, score, scorers, attendance and
+    referee each box gives. A box called off or postponed isn't a match: the box under its
+    `Inhaalronde` is, and one must follow. An abandoned match is kept, cancelled, before its replay."""
+    pins = src.wikipedia_source
+    assert pins, f"{src.label} has no Wikipedia pins"
+    given = src.wikipedia_qids or {}
+    two_years = bool(_TWO_YEARS.match(src.label))
+    abandoned = {(a.day, a.home, a.away) for a in src.wikipedia_abandoned or []}
+    matches: list[ParsedMatch] = []
+    clubs: dict[str, str] = {}
+    linked: set[str] = set()
+    used: set[str] = set()  # the `rounds` headings some box sits under
+    first_month: int | None = None
+    for pin in pins:
+        where = f"{pin.title} ({'' if pin.wiki == 'en' else pin.wiki + ' '}revision {pin.revision})"
+        boxes = parse_template_boxes(await store.html(pin))
+        if missing := [b for b in boxes if b.home is None or b.away is None]:
+            raise WikipediaSourceError(f"{where}: a box doesn't link its clubs (date {missing[0].date!r})")
+        titles = {t for b in boxes for t in (b.home, b.away) if t}
+        linked |= titles
+        qid_of = {t: q for t, q in given.items() if t in titles} | await store.qids(pin, titles - given.keys())
+        for title in sorted(titles):
+            if title not in qid_of:
+                raise WikipediaSourceError(f"{where}: club article {title!r} has no Wikidata QID")
+        labels = _box_labels(boxes, src.rounds, where)
+        used |= {b.heading[-1].lower() for b in boxes if b.heading} & {h.lower() for h in src.rounds or {}}
+        if first_month is None:
+            first_month = opening_month([b.date for b, label in zip(boxes, labels, strict=True) if label == "Matchday 1" and b.date])
+        pending: dict[tuple[str, str], str] = {}  # clubs → the label of a match called off, not yet played
+        for box, label in zip(boxes, labels, strict=True):
+            assert box.home is not None and box.away is not None
+            home, away = (seeded.get(qid_of[t], qid_of[t]) for t in (box.home, box.away))
+            clubs.setdefault(home, box.home)
+            clubs.setdefault(away, box.away)
+            if home == away:
+                raise WikipediaSourceError(f"{where}: {label}: {box.home} v {box.away} is one club twice")
+            try:
+                day = list_day(box.date, src.start_year, two_years, first_month) if box.date else None
+                kickoff = box_time(box.time) if day else None
+            except ValueError as exc:
+                raise WikipediaSourceError(f"{where}: {label}: {box.home} v {box.away}: {exc}") from exc
+            if _CALLED_OFF.match(box.score):
+                pending[(home, away)] = label
+                continue
+            pending.pop((home, away), None)
+            if _BOX_ABANDONED.match(box.score) or (day, home, away) in abandoned:
+                abandoned.discard((day, home, away))
+                matches.append(ParsedMatch(len(matches) + 1, label, day, kickoff, None, home, away, None, status=MatchStatus.CANCELLED))
+                continue
+            goals = score_of(box.score)
+            if goals is None:
+                raise WikipediaSourceError(f"{where}: {label}: {box.home} v {box.away} reads {box.score!r}, not a score")
+            matches.append(
+                ParsedMatch(
+                    len(matches) + 1, label, day, kickoff, None, home, away, ParsedScore(*goals, DecidedBy.REGULAR),
+                    goals=[
+                        ParsedGoal(Side.HOME if g.home else Side.AWAY, g.name, g.minute, g.added_minute, g.penalty, g.own_goal, None)
+                        for g in box.goals or ()
+                    ],
+                    goals_listed=box.goals is not None, attendance=box.attendance, referee=box.referee,
+                )
+            )
+        if pending:
+            listed = ", ".join(f"{clubs[h]} v {clubs[a]} ({label})" for (h, a), label in pending.items())
+            raise WikipediaSourceError(f"{where}: called off and never played: {listed}")
+    if abandoned:
+        listed = ", ".join(f"{home} v {away} on {day}" for day, home, away in sorted(abandoned))
+        raise WikipediaSourceError(f"{pins[0].title}: `wikipedia_abandoned` lists {listed}, which no box holds")
+    if stale := sorted(set(given) - linked):
+        raise WikipediaSourceError(f"{pins[0].title}: `wikipedia_qids` names {', '.join(map(repr, stale))}, which no box links")
+    if missing := sorted(h for h in src.rounds or {} if h.lower() not in used):
+        raise WikipediaSourceError(f"{pins[0].title}: no boxes under the renamed heading(s) {', '.join(map(repr, missing))}")
+    if not matches:
+        raise WikipediaSourceError(f"{pins[0].title}: no match boxes")
     return WikipediaSeason(matches, pins[0].title, clubs)
 
 

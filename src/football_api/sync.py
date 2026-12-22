@@ -301,6 +301,10 @@ class SeasonContext:
     revisions: RevisionStore | None = None  # pinned Wikipedia revisions: a squads article (wikipedia-squads-and-coaches)
     # team_id → QID → the person of the team's one squad entry with that QID (scorers-from-match-boxes D3)
     qids: dict[uuid.UUID, dict[str, uuid.UUID]] = field(default_factory=lambda: dict[uuid.UUID, dict[str, uuid.UUID]]())
+    # match id → the referee and attendance its source line gives, a Wikipedia box (eredivisie-from-dutch-wikipedia D2)
+    officials: dict[uuid.UUID, tuple[str | None, int | None]] = field(
+        default_factory=lambda: dict[uuid.UUID, tuple[str | None, int | None]]()
+    )
 
 
 async def resolve_team(session: AsyncSession, path: str, line_no: int, name: str, year: int) -> uuid.UUID:
@@ -798,8 +802,12 @@ async def sync_match(session: AsyncSession, ctx: SeasonContext, m: ParsedMatch, 
     await session.flush()
     await ensure_ref(session, EntityType.MATCH, match.id, ctx.ref_source, key)
     ctx.seen.add(match.id)
+    if m.referee is not None or m.attendance is not None:
+        ctx.officials[match.id] = (m.referee, m.attendance)
     if m.goals_listed:
         await sync_goals(session, ctx, match, m)
+    else:  # the source no longer lists them, or the season keeps none (scorers-from-match-boxes D2)
+        await session.execute(delete(Goal).where(Goal.match_id == match.id))
     return match
 
 
@@ -891,7 +899,8 @@ async def sync_event_rows[R: (LineupEntry, Substitution, Card)](
 
 
 async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[MatchKey, list[Match]]) -> None:
-    """Lineups, substitutions, cards, referee and attendance from the season's events file."""
+    """Lineups, substitutions, cards, referee and attendance from the season's events file; without
+    one, the referee and attendance the match's own source gives (eredivisie-from-dutch-wikipedia D2)."""
     matches = [m for group in synced.values() for m in group]
     linked: dict[uuid.UUID, MatchEvents] = {}
     if ctx.src.events:
@@ -905,8 +914,9 @@ async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[Ma
     cards: dict[tuple[uuid.UUID, Side], list[dict[str, object]]] = {}
     for match in matches:
         events = linked.get(match.id, MatchEvents())
-        match.referee_name = event_name(events.referee) if events.referee else None
-        match.attendance = events.attendance
+        referee, attendance = ctx.officials.get(match.id, (None, None))
+        match.referee_name = event_name(events.referee) if events.referee else referee
+        match.attendance = events.attendance if events.attendance is not None else attendance
         for side, team_id, side_events in (
             (Side.HOME, match.home_team_id, events.home),
             (Side.AWAY, match.away_team_id, events.away),

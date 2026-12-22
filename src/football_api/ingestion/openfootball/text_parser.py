@@ -91,6 +91,9 @@ class ParsedMatch:
     goals_listed: bool = False
     status: MatchStatus = MatchStatus.COMPLETED
     awarded: bool = False  # decided off the pitch; the score is whatever the source records
+    # From a Wikipedia match box (eredivisie-from-dutch-wikipedia D2); an events file gives them otherwise.
+    attendance: int | None = None
+    referee: str | None = None
 
 
 def parse_score(text: str) -> ParsedScore:

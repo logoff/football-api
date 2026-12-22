@@ -143,6 +143,14 @@ async def test_goal_list_shrinks_after_source_correction(
     assert [g.ordinal for g in after] == [1, 2, 3, 4, 5]
     assert [g.id for g in after] == [g.id for g in before[:5]]
 
+    # A match whose scorers the source stops listing keeps none of them.
+    lines = "                  (Lionel MESSI 23'(p), 108', Angel DI MARIA 36';\n                   Kylian MBAPPE 80'(p), 81')\n"
+    text = path.read_text(encoding="utf-8")
+    assert lines in text
+    path.write_text(text.replace(lines, ""), encoding="utf-8")
+    await sync(fixture_competitions, fixture_teams)
+    assert await goals_of(final) == []
+
 
 async def test_postponed_match_keeps_a_single_row(
     fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
