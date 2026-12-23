@@ -96,6 +96,14 @@ class Coverage(StrEnum):
     NONE = "none"
 
 
+class CardCoverage(StrEnum):
+    """A season's `cards` coverage (eredivisie-venues-and-red-cards D5)."""
+
+    FULL = "full"  # every card
+    DISMISSALS = "dismissals"  # only sendings-off, each with the booking before a second yellow
+    NONE = "none"
+
+
 class Stage(StrEnum):
     QUALIFYING = "QUALIFYING"
     PRELIMINARY = "PRELIMINARY"

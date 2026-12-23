@@ -30,6 +30,7 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from football_api.domain.enums import (
+    CardCoverage,
     CardKind,
     CompetitionFormat,
     CompetitionScope,
@@ -100,7 +101,9 @@ class Season(Base):
     substitutions_coverage: Mapped[Coverage] = mapped_column(
         _enum(Coverage, "coverage"), server_default=Coverage.NONE.value
     )
-    cards_coverage: Mapped[Coverage] = mapped_column(_enum(Coverage, "coverage"), server_default=Coverage.NONE.value)
+    cards_coverage: Mapped[CardCoverage] = mapped_column(
+        _enum(CardCoverage, "card_coverage"), server_default=CardCoverage.NONE.value
+    )
     # Where the season's data comes from: `{publisher, license, pages: [{title, url}]}` (season-sources).
     source: Mapped[dict[str, Any]] = mapped_column(JSONB)
 

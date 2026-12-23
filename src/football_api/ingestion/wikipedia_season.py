@@ -16,7 +16,7 @@ from typing import Any, Protocol
 from zoneinfo import ZoneInfo
 
 from football_api.domain.enums import DecidedBy, License, MatchStatus, Publisher, Side, Stage
-from football_api.ingestion.openfootball.text_parser import ParsedGoal, ParsedMatch, ParsedScore, normalize_stage
+from football_api.ingestion.openfootball.text_parser import ParsedBoxCard, ParsedGoal, ParsedMatch, ParsedScore, normalize_stage
 from football_api.ingestion.seeds import SeasonSource, TeamSeed, WikipediaPin
 from football_api.ingestion.wikis import revision_url, title_key
 from football_api.ingestion.title_qids import TitleQids
@@ -230,12 +230,17 @@ def box_goals(box: MatchBox, scorers: dict[str, str], swapped: bool = False) -> 
 def keep_scorers_if_complete(matches: list[ParsedMatch]) -> int:
     """A season keeps its box scorers only when every match played lists them, as many as its score,
     since scorer coverage is the season's: otherwise no match keeps them (scorers-from-match-boxes D2).
-    An awarded or unplayed match has none to list. Returns the number of matches without scorers."""
+    Its boxes' sendings-off go with them (eredivisie-venues-and-red-cards D4). An awarded or unplayed
+    match has none to list. Returns the number of matches without scorers."""
     played = [m for m in matches if m.score is not None and not m.awarded]
     missing = sum(not m.goals_listed for m in played)
     for m in matches:
         if missing or m.awarded or m.score is None:
             m.goals, m.goals_listed = [], False
+        if missing:
+            m.cards = None
+        elif m.cards is not None and (m.awarded or m.score is None):
+            m.cards = []
     return missing
 
 
@@ -875,6 +880,10 @@ async def read_box_league_season(src: SeasonSource, store: RevisionStore, seeded
                     ],
                     goals_listed=box.goals is not None, attendance=box.attendance, referee=box.referee,
                     venue_name=box.stadium or None, venue_qid=ground_qid[box.stadium] if box.stadium else None,
+                    cards=[
+                        ParsedBoxCard(Side.HOME if c.home else Side.AWAY, c.name, c.minute[0], c.minute[1], c.kind)
+                        for c in box.cards
+                    ],
                 )
             )
         if pending:

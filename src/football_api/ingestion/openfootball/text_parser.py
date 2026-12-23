@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from datetime import date, time, timedelta
 from pathlib import Path
 
-from football_api.domain.enums import DecidedBy, MatchStatus, Side, Stage
+from football_api.domain.enums import CardKind, DecidedBy, MatchStatus, Side, Stage
 
 MONTHS = {m: i for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
 
@@ -75,6 +75,17 @@ class ParsedGoal:
     qid: str | None = None  # the scorer's Wikidata item, when a Wikipedia box links their article
 
 
+@dataclass(frozen=True)
+class ParsedBoxCard:
+    """A card a Wikipedia match box lists (eredivisie-venues-and-red-cards D3)."""
+
+    side: Side
+    name: str
+    minute: int
+    added_minute: int | None
+    kind: CardKind
+
+
 @dataclass
 class ParsedMatch:
     line_no: int
@@ -95,6 +106,8 @@ class ParsedMatch:
     # From a Wikipedia match box (eredivisie-from-dutch-wikipedia D2); an events file gives them otherwise.
     attendance: int | None = None
     referee: str | None = None
+    # A box's sendings-off, each with the booking before a second yellow; None when the source lists no cards.
+    cards: list[ParsedBoxCard] | None = None
 
 
 def parse_score(text: str) -> ParsedScore:

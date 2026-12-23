@@ -9,15 +9,15 @@
 
 ## 2. Sendings-off
 
-- [ ] 2.1 `card_coverage` enum and migration (D5).
-- [ ] 2.2 Box parser reads `{{rode kaart}}` into cards (D3); box seasons keep them with their scorers (D4).
-- [ ] 2.3 Sync stores a match's own cards when no events file gives them, and sets `dismissals`; API and GraphQL descriptions.
-- [ ] 2.4 Verify with `just test`, `just typecheck` and the migration checks.
+- [x] 2.1 `card_coverage` enum and migration (D5).
+- [x] 2.2 Box parser reads `{{rode kaart}}` into cards (D3); box seasons keep them with their scorers (D4).
+- [x] 2.3 Sync stores a match's own cards when no events file gives them, and sets `dismissals`; API and GraphQL descriptions.
+- [x] 2.4 Verify with `just test`, `just typecheck` and the migration checks.
 
 ## 3. Data and docs
 
 - [ ] 3.1 Verify with `just sync-competition Q167541` against main: only venues, cards and coverage change.
-- [ ] 3.2 README: Eredivisie venues and cards, coverage.
+- [x] 3.2 README: Eredivisie venues and cards, coverage.
 
 ## 4. Close
 

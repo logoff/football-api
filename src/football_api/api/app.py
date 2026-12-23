@@ -22,6 +22,7 @@ data, with Wikidata identifiers.
 competitions and seasons; every season and match says which in a `coverage` field. Line-ups,
 substitutions and cards (`expand=lineups,substitutions,cards`) cover every FIFA World Cup and
 FIFA Club World Cup, and the 2025-26 Premier League, La Liga, Bundesliga, Serie A and Ligue 1.
+The Eredivisie's 2010-11 to 2017-18 seasons list sendings-off only, with `cards` coverage `dismissals`.
 """
 
 
