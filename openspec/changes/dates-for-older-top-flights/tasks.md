@@ -2,9 +2,9 @@
 
 ## 1. La Liga
 
-- [ ] 1.1 Match lists read `N:N` with a time column, and `—` as no kickoff (D2). Verify with tests.
-- [ ] 1.2 Pin 1929 and 1929-30 on Spanish Wikipedia (D1). Verify with `just sync-competition Q324867`: their 180 matches gain dates and matchdays, Racing v Europa 1929-30 becomes 6–0, and nothing else changes.
-- [ ] 1.3 README: La Liga paragraph, sources table, known errors.
+- [x] 1.1 Match lists read `N:N` with a time column, and `—` as no kickoff (D2). Verify with tests.
+- [x] 1.2 Pin 1929 and 1929-30 on Spanish Wikipedia (D1). Verify with `just sync-competition Q324867`: their 180 matches gain dates and matchdays, Racing v Europa 1929-30 becomes 6–0, and nothing else changes.
+- [x] 1.3 README: La Liga paragraph, sources table, known errors.
 
 ## 2. Primeira Liga
 
