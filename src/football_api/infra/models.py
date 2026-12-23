@@ -41,6 +41,7 @@ from football_api.domain.enums import (
     LineupRole,
     MatchStatus,
     Played,
+    ScorersCoverage,
     SeasonStatus,
     Side,
     Stage,
@@ -95,7 +96,7 @@ class Season(Base):
     starts_on: Mapped[date | None] = mapped_column(Date)
     ends_on: Mapped[date | None] = mapped_column(Date)
     status: Mapped[SeasonStatus] = mapped_column(_enum(SeasonStatus, "season_status"))
-    scorers_coverage: Mapped[Coverage] = mapped_column(_enum(Coverage, "coverage"))
+    scorers_coverage: Mapped[ScorersCoverage] = mapped_column(_enum(ScorersCoverage, "scorer_coverage"))
     players_coverage: Mapped[Coverage] = mapped_column(_enum(Coverage, "coverage"))
     lineups_coverage: Mapped[Coverage] = mapped_column(_enum(Coverage, "coverage"), server_default=Coverage.NONE.value)
     substitutions_coverage: Mapped[Coverage] = mapped_column(

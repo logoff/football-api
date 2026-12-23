@@ -41,9 +41,10 @@ competitions, from their first seasons where the sources reach.
 `search` (competitions, teams, players, coaches by name; case, accents and small typos don't \
 matter), then pass the hit's `id`.
 - Check `coverage` before saying something didn't happen. A season or match lists scorers, \
-squads, line-ups, substitutions and cards only where its coverage says `full` (`dismissals` for \
-cards: only sendings-off). `none` means not known, not zero. `top_scorers` reports how many \
-seasons in scope list their scorers: say so when it's fewer than all.
+squads, line-ups, substitutions and cards only where its coverage says `full` (`partial` for \
+scorers: only some matches' scorers; `dismissals` for cards: only sendings-off). `none` means not \
+known, not zero. `top_scorers` reports how many seasons in scope list every match's scorers and \
+how many only some: say so when it's fewer than all.
 - Some older seasons have no match dates (`kickoff_utc` null). `from` and `to` leave undated \
 matches out; filter by `season_id` instead to include them.
 - Records count completed matches: a tie decided on penalties is drawn, with shoot-outs counted \
@@ -174,7 +175,7 @@ def create_mcp_server() -> MCPServer:
         limit: Annotated[int, Field(ge=1, le=queries.SCORERS_MAX_LIMIT)] = queries.SCORERS_DEFAULT_LIMIT,
     ) -> ScorerTallyOut:
         """Scorers ranked by goals, without own goals. `coverage` says how many of the seasons in scope
-        list their scorers: goals in the others aren't counted."""
+        list every match's scorers and how many only some: goals not listed aren't counted."""
         return await _call(
             lambda s: v1.list_scorers(
                 s, competition_id=competition_id, season_id=season_id, team_id=team_id, player_id=player_id,

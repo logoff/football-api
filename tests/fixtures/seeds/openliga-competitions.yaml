@@ -1,0 +1,13 @@
+# The Bundesliga fixture season with goals from an openliga file, only for the openliga tests.
+- name: Bundesliga
+  country: DE
+  team_kind: CLUB
+  scope: DOMESTIC
+  format: LEAGUE
+  wikidata: Q82595
+  seasons:
+    - label: 2024-25
+      start_year: 2024
+      file: deutschland/2024-25/1-bundesliga.txt
+      tz: Europe/Berlin
+      goals: deutschland/openliga/2024-25_de.1.txt

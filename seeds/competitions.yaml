@@ -1607,30 +1607,35 @@
       file: deutschland/2020-21/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2020-21/de.1.json
+      goals: deutschland/openliga/2020-21_de.1.txt
       wikipedia: "2020–21 Bundesliga"
     - label: 2021-22
       start_year: 2021
       file: deutschland/2021-22/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2021-22/de.1.json
+      goals: deutschland/openliga/2021-22_de.1.txt
       wikipedia: "2021–22 Bundesliga"
     - label: 2022-23
       start_year: 2022
       file: deutschland/2022-23/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2022-23/de.1.json
+      goals: deutschland/openliga/2022-23_de.1.txt
       wikipedia: "2022–23 Bundesliga"
     - label: 2023-24
       start_year: 2023
       file: deutschland/2023-24/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2023-24/de.1.json
+      goals: deutschland/openliga/2023-24_de.1.txt
       wikipedia: "2023–24 Bundesliga"
     - label: 2024-25
       start_year: 2024
       file: deutschland/2024-25/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2024-25/de.1.json
+      goals: deutschland/openliga/2024-25_de.1.txt
       wikipedia: "2024–25 Bundesliga"
     - label: 2025-26
       start_year: 2025
@@ -1644,6 +1649,7 @@
       file: deutschland/2026-27/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2026-27/de.1.json
+      goals: deutschland/openliga/2026-27_de.1.txt
       wikipedia: "2026–27 Bundesliga"
 
 - name: Serie A
@@ -6391,26 +6397,31 @@
       start_year: 2020
       file: deutschland/2020-21/cup.txt
       tz: Europe/Berlin
+      goals: deutschland/openliga/2020-21_de.cup.txt
       wikipedia: "2020–21 DFB-Pokal"
     - label: 2021-22
       start_year: 2021
       file: deutschland/2021-22/cup.txt
       tz: Europe/Berlin
+      goals: deutschland/openliga/2021-22_de.cup.txt
       wikipedia: "2021–22 DFB-Pokal"
     - label: 2022-23
       start_year: 2022
       file: deutschland/2022-23/cup.txt
       tz: Europe/Berlin
+      goals: deutschland/openliga/2022-23_de.cup.txt
       wikipedia: "2022–23 DFB-Pokal"
     - label: 2023-24
       start_year: 2023
       file: deutschland/2023-24/cup.txt
       tz: Europe/Berlin
+      goals: deutschland/openliga/2023-24_de.cup.txt
       wikipedia: "2023–24 DFB-Pokal"
     - label: 2024-25
       start_year: 2024
       file: deutschland/2024-25/cup.txt
       tz: Europe/Berlin
+      goals: deutschland/openliga/2024-25_de.cup.txt
       wikipedia: "2024–25 DFB-Pokal"
 
 - name: Coppa Italia

@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from sqlalchemy import func, select
 
-from football_api.domain.enums import CompetitionFormat, Coverage, DecidedBy, EntityType, MatchStatus, Played, Side, Stage, TeamKind
+from football_api.domain.enums import CompetitionFormat, DecidedBy, EntityType, MatchStatus, Played, ScorersCoverage, Side, Stage, TeamKind
 from football_api.infra.db import get_sessionmaker
 from football_api.infra.models import ExternalRef, Goal, Match, Season, Team, TeamSeason
 from football_api.ingestion.openfootball.text_parser import normalize_stage
@@ -1200,7 +1200,7 @@ async def test_box_scorers_are_stored_when_every_match_lists_them(fresh_db: Path
     report = await wiki_sync(cup(season_of("1970-71", (SCORED, 300))), fixture_teams + CLUBS, scored_fake(("Di Gray 70'", "")))
     assert not report.failed, report.failed
     async with get_sessionmaker()() as session:
-        assert await session.scalar(select(Season.scorers_coverage)) is Coverage.FULL
+        assert await session.scalar(select(Season.scorers_coverage)) is ScorersCoverage.FULL
         goals = (await session.execute(select(Goal.side, Goal.scorer_name, Goal.minute, Goal.added_minute).join(Match).order_by(Match.kickoff_utc, Goal.ordinal))).all()
         assert [tuple(g) for g in goals] == [
             (Side.HOME, "Ann Smith", 10, None), (Side.HOME, "Bo Jones", 90, 2), (Side.AWAY, "Cy Brown", 55, None), (Side.HOME, "Di Gray", 70, None),
@@ -1213,6 +1213,6 @@ async def test_one_match_without_scorers_leaves_the_season_without(fresh_db: Pat
     report = await wiki_sync(cup(season_of("1970-71", (SCORED, 300))), fixture_teams + CLUBS, scored_fake(None))
     assert not report.failed, report.failed
     async with get_sessionmaker()() as session:
-        assert await session.scalar(select(Season.scorers_coverage)) is Coverage.NONE
+        assert await session.scalar(select(Season.scorers_coverage)) is ScorersCoverage.NONE
         assert await session.scalar(select(func.count()).select_from(Goal)) == 0
 

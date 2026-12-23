@@ -68,7 +68,7 @@ async def test_season_top_scorers(client: httpx.AsyncClient) -> None:
     ]
     first = tally["data"][0]
     assert first["player"]["display_name"] == "Cody Gakpo" and [t["name"] for t in first["teams"]] == ["Netherlands"]
-    assert tally["coverage"] == {"seasons": 1, "seasons_with_scorers": 1}
+    assert tally["coverage"] == {"seasons": 1, "seasons_with_scorers": 1, "seasons_with_partial_scorers": 0}
 
 
 async def test_scorer_goals_match_the_matches(client: httpx.AsyncClient) -> None:

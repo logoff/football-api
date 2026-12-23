@@ -105,6 +105,14 @@ class Coverage(StrEnum):
     NONE = "none"
 
 
+class ScorersCoverage(StrEnum):
+    """A season's `scorers` coverage (league-goals-from-openliga D3)."""
+
+    FULL = "full"  # every match's scorers
+    PARTIAL = "partial"  # some matches' scorers: a match without goals may have had some
+    NONE = "none"
+
+
 class CardCoverage(StrEnum):
     """A season's `cards` coverage (eredivisie-venues-and-red-cards D5)."""
 

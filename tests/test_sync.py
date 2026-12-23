@@ -10,7 +10,7 @@ import logging
 import pytest
 from sqlalchemy import func, select, text
 
-from football_api.domain.enums import Coverage, DecidedBy, MatchStatus, Played, Stage, VerificationAspect, VerificationReference, VerificationStatus
+from football_api.domain.enums import DecidedBy, ScorersCoverage, MatchStatus, Played, Stage, VerificationAspect, VerificationReference, VerificationStatus
 from football_api.infra.db import get_sessionmaker
 from football_api.infra.models import Competition, ExternalRef, Goal, Match, MatchVerification, Person, PlayerTeamSeason, Season, SeasonCheck, Team, TeamSeason
 from football_api.ingestion.openfootball.squads import parse_more_squads, parse_per_team_squad
@@ -114,8 +114,8 @@ async def test_reconciled_values(synced_db: str) -> None:
         coverage = dict(
             (await session.execute(select(Competition.name, Season.scorers_coverage).join(Season))).all()
         )
-    assert coverage["FIFA World Cup"] is Coverage.FULL
-    assert coverage["Premier League"] is Coverage.NONE
+    assert coverage["FIFA World Cup"] is ScorersCoverage.FULL
+    assert coverage["Premier League"] is ScorersCoverage.NONE
 
 
 async def test_repeat_sync_is_byte_for_byte_identical(

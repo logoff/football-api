@@ -215,10 +215,11 @@ function scorersDemo(list) {
     status(out, "Counting…");
     try {
       const tally = await api(`/v1/scorers?competition_id=${select.value}&limit=10`);
-      const { seasons, seasons_with_scorers: known } = tally.coverage;
+      const { seasons, seasons_with_scorers: known, seasons_with_partial_scorers: partial } = tally.coverage;
       show(out,
         el("p", { class: "coverage" }, el("strong", {}, `${known} of ${seasons}`), seasons === 1 ? " season lists its scorers" : " seasons list their scorers",
-          known < seasons ? ": goals in the others aren't counted." : "."),
+          partial ? [", ", el("strong", {}, `${partial}`), " only some matches'"] : [],
+          known < seasons ? ": goals not listed aren't counted." : "."),
         tally.data.length
           ? el("table", {},
             el("thead", {}, el("tr", {}, el("th", {}, "Scorer"), el("th", {}, "For"), el("th", { class: "num" }, "Goals"), el("th", { class: "num" }, "Pens"))),

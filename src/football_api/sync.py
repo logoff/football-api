@@ -33,7 +33,7 @@ from sqlalchemy import delete, select, text
 from sqlalchemy.exc import ProgrammingError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from football_api.domain.enums import CardCoverage, CoachRole, CompetitionFormat, Coverage, EntityType, MatchStatus, Played, SeasonStatus, Side, Stage, TeamKind
+from football_api.domain.enums import CardCoverage, ScorersCoverage, CoachRole, CompetitionFormat, Coverage, EntityType, MatchStatus, Played, SeasonStatus, Side, Stage, TeamKind
 from football_api.infra.db import get_engine, get_sessionmaker
 from football_api.infra.models import (
     Card,
@@ -55,6 +55,7 @@ from football_api.infra.settings import get_settings
 from football_api.people import IdentityError, assign_people
 from football_api.ingestion.countries import country_of
 from football_api.ingestion.openfootball.events import MatchEvents, SideEvents, parse_events_file
+from football_api.ingestion.openfootball.openliga import adding_up, parse_openliga_file
 from football_api.ingestion.openfootball.json_reader import is_current, read_json
 from football_api.ingestion.openfootball.names import (
     SIMILAR,
@@ -1043,6 +1044,44 @@ def rename_rounds(matches: list[ParsedMatch], s: SeasonSource, path: str) -> lis
     return out
 
 
+async def add_openliga_goals(session: AsyncSession, src: SeasonSource, sources: Path, matches: list[ParsedMatch]) -> None:
+    """The goals of the season's `goals` file, each of its matches linked to the season's match of the same
+    day and teams; a match keeps them only when they add up to its score (league-goals-from-openliga D1, D2)."""
+    assert src.goals
+    key_of: dict[tuple[date | None, uuid.UUID, uuid.UUID], ParsedMatch] = {}
+    for m in matches:
+        home = await resolve_team(session, src.file or src.goals, m.line_no, m.home, src.start_year)
+        away = await resolve_team(session, src.file or src.goals, m.line_no, m.away, src.start_year)
+        key_of[(m.day, home, away)] = m
+        if m.score is not None and not m.awarded and m.score.home == m.score.away == 0:
+            m.goals, m.goals_listed = [], True
+    for om, lines in parse_openliga_file(sources / src.goals, start_year=src.start_year, display_path=src.goals):
+        home = await resolve_team(session, src.goals, om.line_no, om.home, src.start_year)
+        away = await resolve_team(session, src.goals, om.line_no, om.away, src.start_year)
+        m = key_of.get((om.day, home, away))
+        if m is None and om.score is None:
+            continue  # a fixture not played yet, which the two files may date differently
+        if m is None:
+            raise SyncError(f"{src.goals}:{om.line_no}: {om.home} v {om.away} on {om.day} links to no match of {src.file}")
+        if m.score is None or m.awarded or lines is None:
+            continue
+        goals = adding_up(lines, m.score.home, m.score.away)
+        if goals is not None:
+            m.goals, m.goals_listed = goals, True
+
+
+def scorers_coverage(src: SeasonSource, matches: list[ParsedMatch]) -> ScorersCoverage:
+    """`full` when the source lists scorers; for a season with a `goals` file `full` only when every match
+    played that isn't awarded has them, `partial` when some have (league-goals-from-openliga D3)."""
+    if not src.goals:
+        return ScorersCoverage.FULL if any(m.goals_listed for m in matches) else ScorersCoverage.NONE
+    played = [m for m in matches if m.score is not None and not m.awarded]
+    listed = sum(m.goals_listed for m in played)
+    if listed and listed == len(played):
+        return ScorersCoverage.FULL
+    return ScorersCoverage.PARTIAL if listed else ScorersCoverage.NONE
+
+
 async def sync_season(
     session: AsyncSession,
     seed: CompetitionSeed,
@@ -1067,6 +1106,8 @@ async def sync_season(
             log.debug("%s %s: %d played match(es) without their scorers, so none kept", seed.name, src.label, missing)
     else:
         matches, path = read_matches(seed, src, sources)
+        if src.goals:
+            await add_openliga_goals(session, src, sources, matches)
     if not matches:
         raise SyncError(f"{path}: no matches in the source")
     season = await session.scalar(select(Season).where(Season.competition_id == comp.id, Season.label == src.label))
@@ -1080,7 +1121,7 @@ async def sync_season(
         if all(m.status is not MatchStatus.SCHEDULED for m in matches)
         else SeasonStatus.IN_PROGRESS
     )
-    season.scorers_coverage = Coverage.FULL if any(m.goals_listed for m in matches) else Coverage.NONE
+    season.scorers_coverage = scorers_coverage(src, matches)
     season.players_coverage = Coverage.FULL if src.squads else Coverage.NONE
     season.source = source_of(src) if src.wikipedia_source else openfootball_source(src)
     await session.flush()

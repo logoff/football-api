@@ -29,6 +29,7 @@
   openfootball:
     - "1899 Hoffenheim (GER)"
     - "TSG 1899 Hoffenheim"
+    - "TSG Hoffenheim"
 
 - name: "AFC Bournemouth"
   kind: CLUB
@@ -389,6 +390,7 @@
   wikidata: Q6463
   openfootball:
     - "FC St. Pauli 1910"
+    - "FC St. Pauli"
 
 - name: "Fortaleza"
   kind: CLUB
@@ -640,6 +642,7 @@
   wikidata: Q105861
   openfootball:
     - "VfL Bochum 1848"
+    - "VfL Bochum"
 
 - name: "VfL Wolfsburg"
   kind: CLUB

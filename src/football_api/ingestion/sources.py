@@ -14,8 +14,8 @@ GITHUB = "https://github.com/openfootball"
 
 
 def season_files(season: SeasonSource) -> list[str]:
-    """Every openfootball file a season reads: its text file, then the JSON mirror, events and squads."""
-    paths = [p for p in (season.file, season.json_file, season.events) if p]
+    """Every openfootball file a season reads: its text file, then the JSON mirror, events, goals and squads."""
+    paths = [p for p in (season.file, season.json_file, season.events, season.goals) if p]
     if season.squads:
         paths += season.squads.files
     return paths
