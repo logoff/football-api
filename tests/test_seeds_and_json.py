@@ -6,9 +6,9 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from football_api.domain.enums import DecidedBy, TeamKind
+from football_api.domain.enums import DecidedBy, Side, TeamKind
 from football_api.ingestion.openfootball.json_reader import is_current, read_json
-from football_api.ingestion.openfootball.text_parser import ParsedScore, parse_file
+from football_api.ingestion.openfootball.text_parser import ParsedGoal, ParsedScore, parse_file
 from football_api.ingestion.seeds import (
     AwardedSeeds,
     CompetitionSeed,
@@ -64,6 +64,16 @@ def test_json_mirror_missing_results_is_not_current() -> None:
     stale = [replace(m, score=None) if i == 0 else m for i, m in enumerate(mirror)]
     assert not is_current(stale, text)
     assert not is_current(mirror[:-1], text)
+
+
+def test_json_mirror_without_the_text_files_goals_is_not_current() -> None:
+    text = parse_file(SOURCES / "england/2024-25/1-premierleague.txt", start_year=2024, display_path="pl")
+    mirror = read_json(SOURCES / "football.json/2024-25/en.1.json")
+    scored = next(i for i, m in enumerate(text) if m.score and m.score.home + m.score.away > 0)
+    goal = ParsedGoal(Side.HOME, "Alpha", 10, None, False, False)
+    with_goal = [replace(m, goals=[goal], goals_listed=True) if i == scored else m for i, m in enumerate(text)]
+    assert is_current(mirror, text)
+    assert not is_current(mirror, with_goal)
 
 
 def test_json_mirror_with_level_shootout_is_not_current() -> None:
