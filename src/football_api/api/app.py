@@ -34,6 +34,7 @@ def create_app() -> FastAPI:
         openapi_tags=[
             {"name": "catalog", "description": "Competitions, seasons, teams, players, venues"},
             {"name": "matches", "description": "Fixtures, results, goal scorers, line-ups and cards"},
+            {"name": "search", "description": "Competitions, teams, players and coaches by name"},
         ],
     )
     install_error_handlers(app)

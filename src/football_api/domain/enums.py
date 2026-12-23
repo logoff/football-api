@@ -91,6 +91,15 @@ class EntityType(StrEnum):
     MATCH = "match"
 
 
+class SearchKind(StrEnum):
+    """What a name search finds (name-search D2)."""
+
+    COMPETITION = "competition"
+    TEAM = "team"
+    PLAYER = "player"
+    COACH = "coach"
+
+
 class Coverage(StrEnum):
     FULL = "full"
     NONE = "none"

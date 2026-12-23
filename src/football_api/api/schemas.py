@@ -19,6 +19,7 @@ from football_api.domain.enums import (
     MatchStatus,
     Played,
     Publisher,
+    SearchKind,
     SeasonStatus,
     Side,
     Stage,
@@ -293,6 +294,30 @@ class MatchOut(BaseModel):
     cards: list[CardOut] | None = Field(
         default=None, description="Present with `expand=cards`; ordered by minute, then source order"
     )
+
+
+class SearchHitOut(BaseModel):
+    kind: SearchKind
+    id: uuid.UUID = Field(description="The entity's UUID, for its own endpoint (`/v1/teams/{id}`, …)")
+    name: str = Field(examples=["AFC Ajax"], description="The entity's name; a person's display name")
+    matched_name: str = Field(
+        examples=["Ajax"], description="The name that matched: the entity's own, or one a source gave it"
+    )
+    score: float = Field(examples=[1.0], description="How closely `q` matches the name, 0.6 to 1")
+    country: str | None = Field(
+        examples=["NL"], description="A competition's or team's country, or a person's nationality"
+    )
+    seasons: int = Field(
+        examples=[181],
+        description="Seasons in the data: a competition's seasons, a team's team-seasons, a player's squads, "
+        "a coach's coaching entries",
+    )
+    first_year: int | None = Field(examples=[1956], description="The year the entity's first season starts")
+    last_year: int | None = Field(examples=[2026], description="The year the entity's last season ends")
+
+
+class SearchResults(BaseModel):
+    data: list[SearchHitOut] = Field(description="Best match first: by score, then by seasons")
 
 
 class Page[T](BaseModel):

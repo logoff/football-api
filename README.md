@@ -11,6 +11,18 @@ curl localhost:8000/v1/competitions
 
 `just up` builds and starts the API and PostgreSQL. `just sync` clones the openfootball repositories into `.cache/sources`, fetches the pinned Wikipedia revisions the first time, applies migrations, and loads everything. Interactive docs: <http://localhost:8000/docs>.
 
+## Search
+
+Every other lookup is by UUID. `GET /v1/search?q=…` finds competitions, teams, players and coaches by name, so a client can start from what a person types:
+
+```sh
+curl 'localhost:8000/v1/search?q=atletico madrid&limit=3'
+```
+
+Case and accents don't matter, small typos are tolerated (`feyenord`), and part of a name is enough (`ajax` finds AFC Ajax). A team is also found by every spelling the openfootball sources gave it (`Inter` and `Internazionale` find Inter Milan), and a player by every squad's spelling of their name (`Thomas Mueller` finds Thomas Müller). Each hit gives its `kind`, `id` and `name`, the `matched_name`, a `score` from 0.6 to 1, and what tells namesakes apart: `country`, `seasons` in the data, `first_year` and `last_year`. Hits are ordered by score, then by seasons, so `real` lists Real Madrid before Real Sociedad. `kind` limits the kinds (`kind=player,coach`), and `limit` defaults to 10 and goes up to 50. A person who played and coached is a hit of each kind, with one UUID.
+
+Search reads an index that each sync rebuilds once it has written its data. It uses PostgreSQL's `unaccent` and `pg_trgm` extensions, which the migrations create; the role that runs them needs `CREATE` on the database.
+
 ## GraphQL
 
 The same data is served read-only at `/graphql`, with the same fields, filters and values as `/v1` (camelCase names, same UUIDs, enums and UTC timestamps). Objects link to each other, so one request can walk from a competition to its seasons, matches, teams and events. Open <http://localhost:8000/graphql> in a browser for the GraphiQL explorer; the schema is also committed as [`schema.graphql`](schema.graphql).
