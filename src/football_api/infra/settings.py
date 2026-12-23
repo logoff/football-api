@@ -9,6 +9,7 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+asyncpg://football:football@127.0.0.1:5432/football"
     seeds_dir: Path = Path("seeds")
+    site_dir: Path = Path("site")  # the showcase site, served at `/` when it exists (serve-site-at-root D2)
     sources_dir: Path = Path(".cache/sources")
     alembic_ini: Path = Path("alembic.ini")
     wikidata_enabled: bool = True

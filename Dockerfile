@@ -20,6 +20,8 @@ COPY --from=build /app/.venv /app/.venv
 COPY alembic.ini ./
 COPY migrations ./migrations
 COPY seeds ./seeds
+# The showcase site, served at `/` (serve-site-at-root D3).
+COPY site ./site
 # HOME: `nobody` has none, and git needs one to run.
 ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 HOME=/tmp
 USER nobody
