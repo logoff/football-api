@@ -89,6 +89,16 @@ Other clients take the same URL. The server has eleven read-only tools, each ret
 
 A request REST refuses is a tool error with the same code (`not_found`, `query_too_short`). The server's instructions tell the model to find ids with `search`, to read `coverage` before saying something didn't happen, that date filters leave undated matches out, and to credit openfootball, Wikipedia (CC BY-SA 4.0) and Wikidata.
 
+## Showcase site
+
+`site/` is a static site that explains the project, the API and the MCP server, with live demos (search, a head-to-head, top scorers, a season's table) that call the API. It's plain HTML, CSS and JavaScript with no build step: serve the folder from any static host.
+
+The demos call the API at the address in `site/config.js`, by default the origin the site is served from; `?api=<url>` on any page overrides it. The API sends CORS headers for any origin, without credentials, so the site can live on another host. To preview it against the local stack:
+
+```sh
+just site   # http://localhost:8001/?api=http://localhost:8000
+```
+
 ## Records and top scorers
 
 Totals the database adds up, so a client doesn't page through matches to count:
@@ -137,7 +147,7 @@ The sync refuses to run until the API container has applied the migrations (exit
 **v0.1 has no authentication.** The API is read-only and serves public-domain data, so the risk is abuse rather than disclosure.
 
 - **Local and compose:** every published port binds to `127.0.0.1` only (`docker-compose.yml`). Keep it that way; the compose PostgreSQL password is a development default.
-- **Public deployments:** put the API behind a reverse proxy that terminates TLS and enforces a per-client rate limit and a cap on concurrent requests. Route `/graphql` and `/mcp` as well as `/v1`; each MCP tool call does what one REST request does. A proxy counts requests, not what a GraphQL request costs; the [GraphQL limits](#graphql) cap that in the application. API keys and per-key limits are planned for a later gateway change.
+- **Public deployments:** put the API behind a reverse proxy that terminates TLS and enforces a per-client rate limit and a cap on concurrent requests. Route `/graphql` and `/mcp` as well as `/v1`; each MCP tool call does what one REST request does. The API allows cross-origin reads from any site, without cookies or credentials, so the showcase site's demos work from another host; a rate limit applies to them as to any client. A proxy counts requests, not what a GraphQL request costs; the [GraphQL limits](#graphql) cap that in the application. API keys and per-key limits are planned for a later gateway change.
 
 ## Data coverage
 
