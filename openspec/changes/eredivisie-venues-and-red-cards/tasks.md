@@ -2,10 +2,10 @@
 
 ## 1. Venues
 
-- [ ] 1.1 Box parser reads `stadium` (its link) and `location` (D1).
-- [ ] 1.2 `seeds/venues.yaml` and its loader; box reader resolves the stadium's QID and fails on an unseeded ground (D2).
-- [ ] 1.3 Sync upserts venues by QID, adopting an existing `(name, city)` row (D2).
-- [ ] 1.4 Add the stadium titles with `just wikipedia-qids`; verify with `just test` and `just typecheck`.
+- [x] 1.1 Box parser reads `stadium` (its link) and `location` (D1).
+- [x] 1.2 `seeds/venues.yaml` and its loader; box reader resolves the stadium's QID and fails on an unseeded ground (D2).
+- [x] 1.3 Sync upserts venues by QID, adopting an existing `(name, city)` row (D2).
+- [x] 1.4 Add the stadium titles with `just wikipedia-qids`; verify with `just test` and `just typecheck`.
 
 ## 2. Sendings-off
 

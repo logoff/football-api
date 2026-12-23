@@ -87,6 +87,7 @@ class ParsedMatch:
     score: ParsedScore | None
     venue_name: str | None = None
     venue_city: str | None = None
+    venue_qid: str | None = None  # a Wikipedia box's stadium, named from seeds/venues.yaml (eredivisie-venues-and-red-cards D1)
     goals: list[ParsedGoal] = field(default_factory=lambda: list[ParsedGoal]())
     goals_listed: bool = False
     status: MatchStatus = MatchStatus.COMPLETED

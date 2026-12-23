@@ -1,0 +1,44 @@
+# Grounds Wikipedia match boxes link, by Wikidata QID (eredivisie-venues-and-red-cards D2): the name the
+# most recent pinned season gives each most often, its city and country. Fix an entry by hand.
+Q11969: {name: "Polman Stadion", city: "Almelo", country: NL}
+Q207109: {name: "Amsterdam ArenA", city: "Amsterdam", country: NL}
+Q228630: {name: "Zuiderparkstadion", city: "Den Haag", country: NL}
+Q291590: {name: "AFAS Stadion", city: "Alkmaar", country: NL}
+Q318125: {name: "Abe Lenstra Stadion", city: "Heerenveen", country: NL}
+Q330298: {name: "Stadion Feijenoord", city: "Rotterdam", country: NL}
+Q391473: {name: "Geusselt", city: "Maastricht", country: NL}
+Q476674: {name: "Parkstad Limburg Stadion", city: "Kerkrade", country: NL}
+Q500972: {name: "Philips Stadion", city: "Eindhoven", country: NL}
+Q503319: {name: "Olympisch Stadion", city: "Amsterdam", country: NL}
+Q606265: {name: "De Vijverberg", city: "Doetinchem", country: NL}
+Q643426: {name: "Aalsterweg", city: "Eindhoven", country: NL}
+Q668094: {name: "Het Kasteel", city: "Rotterdam", country: NL}
+Q720978: {name: "Cars Jeans Stadion", city: "Den Haag", country: NL}
+Q720983: {name: "Goffertstadion", city: "Nijmegen", country: NL}
+Q727389: {name: "De Grolsch Veste", city: "Enschede", country: NL}
+Q777926: {name: "De Adelaarshorst", city: "Deventer", country: NL}
+Q942073: {name: "Mandemakers Stadion", city: "Waalwijk", country: NL}
+Q1028392: {name: "Cambuurstadion", city: "Leeuwarden", country: NL}
+Q1067235: {name: "GelreDome", city: "Arnhem", country: NL}
+Q1112724: {name: "De Meer", city: "Amsterdam", country: NL}
+Q1139863: {name: "Riwal Hoogwerkers Stadion", city: "Dordrecht", country: NL}
+Q1141104: {name: "MAC³PARK stadion", city: "Zwolle", country: NL}
+Q1220674: {name: "Het Diekman", city: "Enschede", country: NL}
+Q1251370: {name: "Oosterpark", city: "Groningen", country: NL}
+Q1374804: {name: "Noordlease Stadion", city: "Groningen", country: NL}
+Q1408176: {name: "Koning Willem II Stadion", city: "Tilburg", country: NL}
+Q1502513: {name: "Kaalheide", city: "Kerkrade", country: NL}
+Q1517984: {name: "Alkmaarderhout", city: "Alkmaar", country: NL}
+Q1569222: {name: "Fortuna Sittard Stadion", city: "Sittard", country: NL}
+Q1675996: {name: "Stadion Galgenwaard", city: "Utrecht", country: NL}
+Q1855763: {name: "De Vliert", city: "'s-Hertogenbosch", country: NL}
+Q2042096: {name: "Beatrixstraat", city: "Breda", country: NL}
+Q2132300: {name: "Rat Verlegh Stadion", city: "Breda", country: NL}
+Q2230552: {name: "De Kraal", city: "Venlo", country: NL}
+Q2262017: {name: "Seacon Stadion - De Koel -", city: "Venlo", country: NL}
+Q2298643: {name: "Van Donge & De Roo Stadion", city: "Rotterdam", country: NL}
+Q2482651: {name: "Houtrust", city: "Den Haag", country: NL}
+Q2624750: {name: "Mauritsstadion", city: "Geleen", country: NL}
+Q42328470: {name: "De Boschpoort", city: "Maastricht", country: NL}
+Q109588942: {name: "Amsterdamsestraatweg", city: "Utrecht", country: NL}
+Q109603991: {name: "Industriestraat", city: "Tilburg", country: NL}
