@@ -340,11 +340,19 @@ type Query {
   Competitions, teams, players and coaches by name, as `/v1/search`: best match first; `first` defaults to 10 and is at most 50
   """
   search(q: String!, kinds: [SearchKind!] = null, first: Int = null): [SearchHit!]!
+
+  """
+  Scorers by goals, as `/v1/scorers`; `teamId` counts goals for that team; `first` defaults to 20 and is at most 200
+  """
+  scorers(competitionId: UUID = null, seasonId: UUID = null, teamId: UUID = null, playerId: UUID = null, first: Int = null): ScorerTally!
   match(id: UUID!): Match
   matches(
     competitionId: UUID = null
     seasonId: UUID = null
     teamId: UUID = null
+
+    """With `teamId`: only matches against this team"""
+    opponentId: UUID = null
     stage: Stage = null
 
     """Kickoff on or after this UTC date"""
@@ -357,6 +365,53 @@ type Query {
     first: Int = null
     after: String = null
   ): MatchConnection
+}
+
+"""
+Totals over completed matches with a score; a tie decided on penalties is drawn
+"""
+type RecordLine {
+  played: Int!
+  won: Int!
+  drawn: Int!
+  lost: Int!
+  goalsFor: Int!
+  goalsAgainst: Int!
+  wonOnPenalties: Int!
+  lostOnPenalties: Int!
+  awarded: Int!
+}
+
+"""A scorer: a linked player across teams, or a name for a team"""
+type Scorer {
+  name: String!
+
+  """Own goals don't count"""
+  goals: Int!
+  penalties: Int!
+
+  """Matches scored in"""
+  matches: Int!
+
+  """The linked player; null when the goals carry only a name"""
+  player: Player
+
+  """Every team the goals were scored for"""
+  teams: [Team!]!
+}
+
+type ScorerCoverage {
+  """Seasons of the completed matches in scope"""
+  seasons: Int!
+
+  """How many of them list every match's scorers"""
+  seasonsWithScorers: Int!
+}
+
+"""Scorers by goals, as `/v1/scorers`"""
+type ScorerTally {
+  scorers: [Scorer!]!
+  coverage: ScorerCoverage!
 }
 
 """A name search's hit, as `/v1/search` gives it, with its entity"""
@@ -532,6 +587,22 @@ type Team {
 
   """Squad players; with `seasonId`, that season's squad and its coverage"""
   players(seasonId: UUID = null, first: Int = null, after: String = null): PlayerConnection
+
+  """
+  Played, won, drawn and lost over the team's completed matches with a score, as `/v1/teams/{id}/record`; `opponentId` makes it a head-to-head
+  """
+  record(
+    opponentId: UUID = null
+    competitionId: UUID = null
+    seasonId: UUID = null
+    stage: Stage = null
+
+    """Kickoff on or after this UTC date"""
+    from: Date = null
+
+    """Kickoff on or before this UTC date"""
+    to: Date = null
+  ): TeamRecord!
 }
 
 type TeamConnection {
@@ -547,6 +618,15 @@ type TeamEdge {
 enum TeamKind {
   CLUB
   NATIONAL
+}
+
+type TeamRecord {
+  total: RecordLine!
+  home: RecordLine!
+  away: RecordLine!
+  firstKickoff: DateTime
+  lastKickoff: DateTime
+  seasons: Int!
 }
 
 scalar UUID

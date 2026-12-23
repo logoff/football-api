@@ -29,6 +29,7 @@ from football_api.api.graphql.types import (
     PlayerConnection,
     SearchHit,
     SearchKindValue,
+    ScorerTally,
     Season,
     Team,
     Venue,
@@ -166,6 +167,24 @@ class Query:
             hits = await queries.search(s, q, kinds={SearchKind(k.value) for k in kinds} if kinds else None, limit=limit)
         return [SearchHit.of(h) for h in hits]
 
+    @strawberry.field(
+        description="Scorers by goals, as `/v1/scorers`; `teamId` counts goals for that team; "
+        f"`first` defaults to {queries.SCORERS_DEFAULT_LIMIT} and is at most {queries.SCORERS_MAX_LIMIT}"
+    )
+    async def scorers(
+        self,
+        info: GInfo,
+        competition_id: uuid.UUID | None = None,
+        season_id: uuid.UUID | None = None,
+        team_id: uuid.UUID | None = None,
+        player_id: uuid.UUID | None = None,
+        first: int | None = None,
+    ) -> ScorerTally:
+        limit = queries.SCORERS_DEFAULT_LIMIT if first is None else page_size(first)
+        where = queries.MatchFilter(competition_id, season_id, team_id)
+        async with info.context.db() as s:
+            return ScorerTally.of(await queries.scorers(s, where, player_id=player_id, limit=limit))
+
     @strawberry.field
     async def match(self, info: GInfo, id: uuid.UUID) -> Match | None:
         async with info.context.db() as s:
@@ -179,6 +198,9 @@ class Query:
         competition_id: uuid.UUID | None = None,
         season_id: uuid.UUID | None = None,
         team_id: uuid.UUID | None = None,
+        opponent_id: Annotated[
+            uuid.UUID | None, strawberry.argument(description="With `teamId`: only matches against this team")
+        ] = None,
         stage: Stage | None = None,
         from_: Annotated[date | None, strawberry.argument(name="from", description="Kickoff on or after this UTC date")] = None,
         to: Annotated[date | None, strawberry.argument(description="Kickoff on or before this UTC date")] = None,
@@ -193,6 +215,7 @@ class Query:
                 competition_id=competition_id,
                 season_id=season_id,
                 team_id=team_id,
+                opponent_id=opponent_id,
                 stage=stage,
                 from_=from_,
                 to=to,

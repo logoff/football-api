@@ -123,3 +123,51 @@ async def test_own_goals_dont_count(
             goal.is_own_goal = True
         after = {s["name"]: s["goals"] for s in (await get(client, f"/v1/scorers?season_id={wc}&limit=200"))["data"]}
     assert after == before | {"Cody Gakpo": before["Cody Gakpo"] - 1}
+
+
+# --- GraphQL (records spec, Records through GraphQL) -------------------------------------
+
+LINE_FIELDS = "played won drawn lost goalsFor goalsAgainst wonOnPenalties lostOnPenalties awarded"
+
+
+@pytest.mark.parametrize("filters", ["opponent", "", "stage"])
+async def test_graphql_record_as_rest(client: httpx.AsyncClient, filters: str) -> None:
+    from test_graphql import camel, gql
+
+    arg, fra = await team_id(client, "Argentina"), await team_id(client, "France")
+    rest, args = {"opponent": (f"opponent_id={fra}", f'opponentId: "{fra}"'), "": ("", ""), "stage": ("stage=FINAL", "stage: FINAL")}[filters]
+    expected = await get(client, f"/v1/teams/{arg}/record?{rest}")
+    fields = f"total {{ {LINE_FIELDS} }} home {{ {LINE_FIELDS} }} away {{ {LINE_FIELDS} }} firstKickoff lastKickoff seasons"
+    data = await gql(client, f'{{ team(id: "{arg}") {{ record{f"({args})" if args else ""} {{ {fields} }} }} }}')
+    assert data["team"]["record"] == camel(expected)
+
+
+async def test_graphql_scorers_as_rest(client: httpx.AsyncClient) -> None:
+    from test_graphql import gql
+
+    wc = await season_id(client, "FIFA World Cup")
+    expected = await get(client, f"/v1/scorers?season_id={wc}&limit=30")
+    query = f"""{{ scorers(seasonId: "{wc}", first: 30) {{
+      scorers {{ name goals penalties matches player {{ id displayName }} teams {{ id name }} }}
+      coverage {{ seasons seasonsWithScorers }} }} }}"""
+    data = (await gql(client, query))["scorers"]
+    assert data["coverage"] == {"seasons": 1, "seasonsWithScorers": 1}
+    assert data["scorers"] == [
+        {
+            "name": s["name"], "goals": s["goals"], "penalties": s["penalties"], "matches": s["matches"],
+            "player": {"id": s["player"]["id"], "displayName": s["player"]["display_name"]} if s["player"] else None,
+            "teams": s["teams"],
+        }
+        for s in expected["data"]
+    ]
+
+
+async def test_graphql_head_to_head_matches(client: httpx.AsyncClient) -> None:
+    from test_graphql import codes, gql, nodes
+
+    arg, fra = await team_id(client, "Argentina"), await team_id(client, "France")
+    data = await gql(client, f'{{ matches(teamId: "{arg}", opponentId: "{fra}") {{ edges {{ node {{ id }} }} }} }}')
+    rest = (await get(client, f"/v1/matches?team_id={arg}&opponent_id={fra}"))["data"]
+    assert [n["id"] for n in nodes(data["matches"])] == [m["id"] for m in rest]
+    body = await gql(client, f'{{ matches(opponentId: "{fra}") {{ edges {{ node {{ id }} }} }} }}', errors=True)
+    assert codes(body) == ["opponent_without_team"]
