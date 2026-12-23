@@ -1,8 +1,13 @@
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
+from mcp.server.transport_security import TransportSecuritySettings
 
 from football_api.api import v1
 from football_api.api.errors import install_error_handlers
 from football_api.api.graphql.schema import graphql_router
+from football_api.api.mcp_server import create_mcp_server
 
 DESCRIPTION = """
 Football (soccer) statistics from public-domain [openfootball](https://github.com/openfootball)
@@ -17,6 +22,7 @@ data, with Wikidata identifiers.
 - Timestamps are UTC (`Z`).
 - Errors use `{"error": {"code", "message", "details"}}`.
 - The same data is also served read-only over GraphQL at `/graphql` (open it in a browser for an explorer).
+- LLM clients can use it through the Model Context Protocol at `/mcp` (Streamable HTTP, no sign-in).
 
 **Coverage.** Goal scorers, squads, line-ups, substitutions and cards exist only for some
 competitions and seasons; every season and match says which in a `coverage` field. Line-ups,
@@ -27,7 +33,22 @@ The Eredivisie's 2010-11 to 2017-18 seasons list sendings-off only, with `cards`
 
 
 def create_app() -> FastAPI:
+    mcp = create_mcp_server()
+    # Public, read-only and anonymous: the Host check that guards local servers is off (mcp-server D1).
+    mcp_app = mcp.streamable_http_app(
+        streamable_http_path="/mcp",
+        stateless_http=True,
+        json_response=True,
+        transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
+    )
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncGenerator[None]:
+        async with mcp.session_manager.run():
+            yield
+
     app = FastAPI(
+        lifespan=lifespan,
         title="Football API",
         version="0.1.0",
         description=DESCRIPTION,
@@ -46,6 +67,7 @@ def create_app() -> FastAPI:
 
     app.include_router(v1.router)
     app.include_router(graphql_router(), prefix="/graphql", include_in_schema=False)
+    app.router.routes.extend(mcp_app.routes)  # one route, `/mcp`; a mount would redirect `/mcp` to `/mcp/`
     return app
 
 

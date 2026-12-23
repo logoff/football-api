@@ -4,6 +4,12 @@ from typing import Any, cast
 
 import httpx
 import pytest
+from sqlalchemy import select
+
+from football_api.domain.enums import TeamKind
+from football_api.infra.db import get_sessionmaker
+from football_api.infra.models import Season, Team, TeamSeason
+from football_api.ingestion.seeds import CompetitionSeed, TeamSeed
 
 pytestmark = pytest.mark.db
 
@@ -137,3 +143,24 @@ async def test_graphql_refused(client: httpx.AsyncClient, args: str, code: str) 
 
     body = await gql(client, f"{{ search({args}) {{ name }} }}", errors=True)
     assert codes(body) == [code]
+
+
+async def test_a_whole_name_first(
+    fresh_db: object, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    """`france` finds France before a club with more seasons whose name contains it (mcp-server D5)."""
+    from football_api.api.app import create_app
+    from football_api.sync import refresh_search, run_sync
+
+    await run_sync(competitions=fixture_competitions, teams=fixture_teams, refresh_sources=False)
+    async with get_sessionmaker()() as session, session.begin():
+        club = Team(name="Racing Club de France", country="FR", kind=TeamKind.CLUB)
+        session.add(club)
+        await session.flush()
+        for season in (await session.scalars(select(Season))).all():
+            session.add(TeamSeason(team_id=club.id, season_id=season.id))
+        await refresh_search(session)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=create_app()), base_url="http://test") as client:
+        hits = await search(client, "q=france&kind=team")
+    assert [(h["name"], h["score"]) for h in hits[:2]] == [("France", 1.0), ("Racing Club de France", 1.0)]
+    assert hits[0]["seasons"] < hits[1]["seasons"]

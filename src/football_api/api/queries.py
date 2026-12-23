@@ -88,18 +88,20 @@ class SearchHit:
     last_year: int | None
 
 
-# Each entity once, scored by its best name; then score, seasons, name and id (name-search D3, D4).
+# Each entity once, scored by its best name; then score, a whole name equal to `q`, seasons, name and id
+# (name-search D3, D4; mcp-server D5).
 _SEARCH = text("""
 SELECT kind, entity_id, name, matched, score, country, seasons, first_year, last_year FROM (
     SELECT DISTINCT ON (kind, entity_id)
            kind, entity_id, name, matched, country, seasons, first_year, last_year,
-           round(word_similarity(lower(public.unaccent(:q)), folded)::numeric, 2)::float AS score
+           round(word_similarity(lower(public.unaccent(:q)), folded)::numeric, 2)::float AS score,
+           folded = lower(public.unaccent(:q)) AS exact
     FROM search_name
     WHERE lower(public.unaccent(:q)) <% folded
       AND (CAST(:kinds AS text[]) IS NULL OR kind = ANY(CAST(:kinds AS text[])))
-    ORDER BY kind, entity_id, score DESC, matched
+    ORDER BY kind, entity_id, score DESC, exact DESC, matched
 ) hit
-ORDER BY score DESC, seasons DESC, name, entity_id
+ORDER BY score DESC, exact DESC, seasons DESC, name, entity_id
 LIMIT :limit
 """)
 

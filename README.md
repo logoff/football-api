@@ -67,6 +67,28 @@ curl -s localhost:8000/graphql -H 'Content-Type: application/json' \
 - **Limits.** A query is refused before it runs when it is more than 10 levels deep (`query_too_deep`; each level of fields counts, but a connection's `edges { node { … } }` adds none, so `competitions → seasons → matches → homeTeam { name }` is 5), uses more than 20 aliases (`too_many_aliases`), asks for more than 200 items in a list (`page_too_large`), or costs more than 50,000 (`query_too_costly`). Each refusal reports `measured` and `limit`. Introspection is exempt from the depth limit.
 - **Cost** estimates how many objects a query can return: each object counts 1; a list counts its `first` (or 50) times what each item selects; event lists count a fixed size (line-up side 25, scorers 10, substitutions 12, cards 12). 200 matches with every relation, the largest page REST serves, cost 38,400.
 
+## MCP
+
+LLM clients can use the data through the [Model Context Protocol](https://modelcontextprotocol.io) at `/mcp`: Streamable HTTP, stateless, no sign-in. With the stack running locally, add it to Claude Code with:
+
+```sh
+claude mcp add --transport http football http://localhost:8000/mcp
+```
+
+Other clients take the same URL. The server has eleven read-only tools, each returning what the REST endpoint it wraps returns:
+
+| Tool                                | Wraps                                                                                              |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `search`                            | `/v1/search`: names to ids, the first step for every question                                      |
+| `list_competitions`, `list_seasons` | `/v1/competitions`, `/v1/seasons`                                                                  |
+| `get_standings`                     | `/v1/seasons/{id}/standings`, with team names                                                      |
+| `list_matches`, `get_match`         | `/v1/matches` with team names (`opponent_id` for a head-to-head); one match with everything it has |
+| `get_team`, `get_team_record`       | a team and its seasons; `/v1/teams/{id}/record`                                                    |
+| `top_scorers`                       | `/v1/scorers`                                                                                      |
+| `get_player`, `get_coach`           | a player with their squads; a coach with the teams coached                                         |
+
+A request REST refuses is a tool error with the same code (`not_found`, `query_too_short`). The server's instructions tell the model to find ids with `search`, to read `coverage` before saying something didn't happen, that date filters leave undated matches out, and to credit openfootball, Wikipedia (CC BY-SA 4.0) and Wikidata.
+
 ## Records and top scorers
 
 Totals the database adds up, so a client doesn't page through matches to count:
@@ -115,7 +137,7 @@ The sync refuses to run until the API container has applied the migrations (exit
 **v0.1 has no authentication.** The API is read-only and serves public-domain data, so the risk is abuse rather than disclosure.
 
 - **Local and compose:** every published port binds to `127.0.0.1` only (`docker-compose.yml`). Keep it that way; the compose PostgreSQL password is a development default.
-- **Public deployments:** put the API behind a reverse proxy that terminates TLS and enforces a per-client rate limit and a cap on concurrent requests. Route `/graphql` as well as `/v1`. A proxy counts requests, not what a GraphQL request costs; the [GraphQL limits](#graphql) cap that in the application. API keys and per-key limits are planned for a later gateway change.
+- **Public deployments:** put the API behind a reverse proxy that terminates TLS and enforces a per-client rate limit and a cap on concurrent requests. Route `/graphql` and `/mcp` as well as `/v1`; each MCP tool call does what one REST request does. A proxy counts requests, not what a GraphQL request costs; the [GraphQL limits](#graphql) cap that in the application. API keys and per-key limits are planned for a later gateway change.
 
 ## Data coverage
 
