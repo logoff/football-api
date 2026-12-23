@@ -9,8 +9,9 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 
-from sqlalchemy import DateTime, Select, exists, func, literal_column, or_, select, text
+from sqlalchemy import ColumnElement, DateTime, Select, case, exists, func, literal_column, or_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import InstrumentedAttribute
 
 from football_api.api.errors import ApiError
 from football_api.api.pagination import apply_keyset, encode_cursor
@@ -18,6 +19,8 @@ from football_api.domain.enums import (
     CompetitionFormat,
     Coverage,
     SearchKind,
+    DecidedBy,
+    MatchStatus,
     EntityType,
     LineupRole,
     Side,
@@ -309,12 +312,46 @@ def _match_select() -> Select[Match, Season]:
     return select(Match, Season).join(Season, Season.id == Match.season_id)
 
 
+@dataclass(frozen=True)
+class MatchFilter:
+    """The match filters of the match list, team records and scorer tallies (team-records-and-top-scorers D1)."""
+
+    competition_id: uuid.UUID | None = None
+    season_id: uuid.UUID | None = None
+    team_id: uuid.UUID | None = None
+    opponent_id: uuid.UUID | None = None
+    stage: Stage | None = None
+    from_: date | None = None
+    to: date | None = None
+
+    def apply[*T](self, stmt: Select[*T]) -> Select[*T]:
+        """Narrow a select that joins `Season` to the filtered matches; undated matches fail `from` and `to`."""
+        if self.opponent_id and not self.team_id:
+            raise ApiError(422, "opponent_without_team", "`opponent_id` needs `team_id`", {})
+        if self.competition_id:
+            stmt = stmt.where(Season.competition_id == self.competition_id)
+        if self.season_id:
+            stmt = stmt.where(Match.season_id == self.season_id)
+        if self.stage:
+            stmt = stmt.where(Match.stage == self.stage)
+        if self.team_id:
+            stmt = stmt.where(or_(Match.home_team_id == self.team_id, Match.away_team_id == self.team_id))
+        if self.opponent_id:
+            stmt = stmt.where(or_(Match.home_team_id == self.opponent_id, Match.away_team_id == self.opponent_id))
+        if self.from_:
+            stmt = stmt.where(Match.kickoff_utc >= datetime.combine(self.from_, time(0), tzinfo=UTC))
+        if self.to:
+            stmt = stmt.where(Match.kickoff_utc < datetime.combine(self.to + timedelta(days=1), time(0), tzinfo=UTC))
+        return stmt
+
+
 async def matches(
     session: AsyncSession,
     *,
     competition_id: uuid.UUID | None = None,
     season_id: uuid.UUID | None = None,
     team_id: uuid.UUID | None = None,
+    opponent_id: uuid.UUID | None = None,
     stage: Stage | None = None,
     from_: date | None = None,
     to: date | None = None,
@@ -323,19 +360,8 @@ async def matches(
     limit: int,
     cursor: str | None,
 ) -> Listing[MatchRow]:
-    stmt = _match_select()
-    if competition_id:
-        stmt = stmt.where(Season.competition_id == competition_id)
-    if season_id:
-        stmt = stmt.where(Match.season_id == season_id)
-    if stage:
-        stmt = stmt.where(Match.stage == stage)
-    if team_id:
-        stmt = stmt.where(or_(Match.home_team_id == team_id, Match.away_team_id == team_id))
-    if from_:
-        stmt = stmt.where(Match.kickoff_utc >= datetime.combine(from_, time(0), tzinfo=UTC))
-    if to:
-        stmt = stmt.where(Match.kickoff_utc < datetime.combine(to + timedelta(days=1), time(0), tzinfo=UTC))
+    where = MatchFilter(competition_id, season_id, team_id, opponent_id, stage, from_, to)
+    stmt = where.apply(_match_select())
     for aspect, status in ((VerificationAspect.RESULT, verification), (VerificationAspect.EVENTS, events_verification)):
         if status:
             stmt = stmt.where(
@@ -350,6 +376,156 @@ async def matches(
     kickoff = func.coalesce(Match.kickoff_utc, literal_column(NO_KICKOFF_SQL, DateTime(timezone=True)))
     rows = (await session.execute(apply_keyset(stmt, [kickoff, Match.id], limit, cursor))).all()
     return _listing(rows, limit, lambda r: (r[0].kickoff_utc or NO_KICKOFF, r[0].id))
+
+
+# --- records -----------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class RecordLine:
+    played: int = 0
+    won: int = 0
+    drawn: int = 0
+    lost: int = 0
+    goals_for: int = 0
+    goals_against: int = 0
+    won_on_penalties: int = 0
+    lost_on_penalties: int = 0
+    awarded: int = 0
+
+    def __add__(self, other: "RecordLine") -> "RecordLine":
+        return RecordLine(*(a + b for a, b in zip(vars(self).values(), vars(other).values(), strict=True)))
+
+
+@dataclass(frozen=True)
+class TeamRecord:
+    total: RecordLine
+    home: RecordLine
+    away: RecordLine
+    first_kickoff: datetime | None
+    last_kickoff: datetime | None
+    seasons: int
+
+
+async def team_record(session: AsyncSession, team_id: uuid.UUID, where: MatchFilter) -> TeamRecord:
+    """A team's completed matches with a score, totalled at home and away (team-records-and-top-scorers D2)."""
+    home = Match.home_team_id == team_id
+    gf = case((home, Match.home_score), else_=Match.away_score)
+    ga = case((home, Match.away_score), else_=Match.home_score)
+    pf = case((home, Match.home_pens), else_=Match.away_pens)
+    pa = case((home, Match.away_pens), else_=Match.home_pens)
+    shootout = Match.decided_by == DecidedBy.PENALTIES
+
+    def count(*conditions: ColumnElement[bool] | InstrumentedAttribute[bool]) -> ColumnElement[int]:
+        return func.count().filter(*conditions) if conditions else func.count()
+
+    stmt = where.apply(
+        select(
+            home.label("home"),
+            count(), count(gf > ga), count(gf == ga), count(gf < ga),
+            func.coalesce(func.sum(gf), 0), func.coalesce(func.sum(ga), 0),
+            count(shootout, pf > pa), count(shootout, pf < pa), count(Match.awarded),
+            func.min(Match.kickoff_utc), func.max(Match.kickoff_utc), func.array_agg(Match.season_id.distinct()),
+        )
+        .join(Season, Season.id == Match.season_id)
+        .where(
+            or_(Match.home_team_id == team_id, Match.away_team_id == team_id),
+            Match.status == MatchStatus.COMPLETED,
+            Match.home_score.is_not(None),
+            Match.away_score.is_not(None),
+        )
+        .group_by(home)
+    )
+    lines = {True: RecordLine(), False: RecordLine()}
+    kickoffs: list[datetime] = []
+    seasons: set[uuid.UUID] = set()
+    for row in await session.execute(stmt):
+        is_home, played, won, drawn, lost, gf_sum, ga_sum, won_pens, lost_pens, awarded, first, last, season_ids = row
+        lines[is_home] = RecordLine(played, won, drawn, lost, int(gf_sum), int(ga_sum), won_pens, lost_pens, awarded)
+        kickoffs += [k for k in (first, last) if k is not None]
+        seasons |= set(season_ids)
+    return TeamRecord(
+        total=lines[True] + lines[False], home=lines[True], away=lines[False],
+        first_kickoff=min(kickoffs, default=None), last_kickoff=max(kickoffs, default=None), seasons=len(seasons),
+    )
+
+
+SCORERS_DEFAULT_LIMIT = 20
+SCORERS_MAX_LIMIT = 200
+
+
+@dataclass(frozen=True)
+class Scorer:
+    player_id: uuid.UUID | None
+    name: str
+    team_ids: list[uuid.UUID]
+    goals: int
+    penalties: int
+    matches: int
+
+
+@dataclass(frozen=True)
+class ScorerTally:
+    scorers: list[Scorer]
+    seasons: int
+    seasons_with_scorers: int
+
+
+async def scorers(
+    session: AsyncSession, where: MatchFilter, *, player_id: uuid.UUID | None, limit: int
+) -> ScorerTally:
+    """Scorers ranked by goals: a linked player across teams, else a name for a team (team-records-and-top-scorers D3).
+
+    `where.team_id` selects the goals scored for that team; coverage counts the seasons of the matches it involves (D4).
+    """
+    scored_for = case((Goal.side == Side.HOME, Match.home_team_id), else_=Match.away_team_id)
+    unlinked = Goal.scorer_player_id.is_(None)
+    name_key = case((unlinked, Goal.scorer_name))
+    team_key = case((unlinked, scored_for))
+    goals = func.count().label("goals")
+    penalties = func.count().filter(Goal.is_penalty).label("penalties")
+    name = func.coalesce(func.min(Person.display_name), func.min(Goal.scorer_name)).label("name")
+    team_filter = MatchFilter(**{**vars(where), "team_id": None, "opponent_id": None})
+    stmt = team_filter.apply(
+        select(
+            Goal.scorer_player_id, name, func.array_agg(scored_for.distinct()), goals, penalties,
+            func.count(Goal.match_id.distinct()),
+        )
+        .join(Match, Match.id == Goal.match_id)
+        .join(Season, Season.id == Match.season_id)
+        .outerjoin(Person, Person.id == Goal.scorer_player_id)
+        .where(
+            Match.status == MatchStatus.COMPLETED,
+            Goal.is_own_goal.is_(False),
+            or_(Goal.scorer_player_id.is_not(None), Goal.scorer_name.is_not(None)),
+        )
+        .group_by(Goal.scorer_player_id, name_key, team_key)
+        .order_by(goals.desc(), penalties, name, Goal.scorer_player_id, team_key)
+        .limit(limit)
+    )
+    if where.team_id:
+        stmt = stmt.where(scored_for == where.team_id)
+        if where.opponent_id:
+            stmt = stmt.where(or_(Match.home_team_id == where.opponent_id, Match.away_team_id == where.opponent_id))
+    elif where.opponent_id:
+        raise ApiError(422, "opponent_without_team", "`opponent_id` needs `team_id`", {})
+    if player_id:
+        stmt = stmt.where(Goal.scorer_player_id == player_id)
+    rows = (await session.execute(stmt)).all()
+    coverage = where.apply(
+        select(
+            func.count(Season.id.distinct()),
+            func.count(Season.id.distinct()).filter(Season.scorers_coverage == Coverage.FULL),
+        )
+        .select_from(Match)
+        .join(Season, Season.id == Match.season_id)
+        .where(Match.status == MatchStatus.COMPLETED)
+    )
+    seasons, with_scorers = (await session.execute(coverage)).one()
+    return ScorerTally(
+        scorers=[Scorer(r[0], r[1], sorted(r[2]), r[3], r[4], r[5]) for r in rows],
+        seasons=seasons, seasons_with_scorers=with_scorers,
+    )
 
 
 async def match(session: AsyncSession, id: uuid.UUID) -> MatchRow | None:

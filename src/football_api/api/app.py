@@ -35,6 +35,7 @@ def create_app() -> FastAPI:
             {"name": "catalog", "description": "Competitions, seasons, teams, players, venues"},
             {"name": "matches", "description": "Fixtures, results, goal scorers, line-ups and cards"},
             {"name": "search", "description": "Competitions, teams, players and coaches by name"},
+            {"name": "records", "description": "Team records, head-to-head and top scorers"},
         ],
     )
     install_error_handlers(app)
