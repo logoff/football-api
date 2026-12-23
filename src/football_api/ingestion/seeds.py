@@ -120,7 +120,7 @@ _OPENFOOTBALL_FIELDS = ("file", "tz", "json_file", "events", "squads")
 # Options of a Wikipedia season.
 WIKIPEDIA_OPTIONS = (
     "wikipedia_grids", "wikipedia_boxes", "wikipedia_skip", "wikipedia_qids", "wikipedia_abandoned", "wikipedia_tables", "wikipedia_from",
-    "wikipedia_row_qids", "wikipedia_partial_grid", "wikipedia_layout",
+    "wikipedia_row_qids", "wikipedia_partial_grid", "wikipedia_layout", "wikipedia_dates",
 )
 # Season options left out of the season fingerprint while unset, so adding one doesn't change every season's.
 OPTIONAL_FIELDS = (*WIKIPEDIA_OPTIONS, "rounds")
@@ -134,6 +134,21 @@ class AbandonedMatch(_Seed):
     home: str = Field(description="Home team's QID")
     away: str = Field(description="Away team's QID")
     reason: str
+
+
+class DatesSource(_Seed):
+    """Another Wikipedia page that dates a league season read from results grids, matched to the grid's
+    matches by home and away club; the grid keeps the scores (eredivisie-dates-from-other-wikis D1)."""
+
+    layout: Literal["boxes", "paired_lists"] = Field(description="How the page gives its matches, as `wikipedia_layout`")
+    source: list[WikipediaPin] = Field(min_length=1, description="The pages, each pinned to a revision")
+    qids: dict[str, str] | None = Field(
+        default=None, min_length=1, description="As the season's `wikipedia_qids`, for the titles this page links"
+    )
+    row_qids: dict[str, str] | None = Field(
+        default=None, min_length=1, description="As the season's `wikipedia_row_qids`, for the names this page shows"
+    )
+    tz: str = Field(default="UTC", description="IANA zone of the page's kickoff times")
 
 
 class SeasonSource(_Seed):
@@ -214,6 +229,12 @@ class SeasonSource(_Seed):
         "box per match under its matchday's heading (eredivisie-from-dutch-wikipedia D1)",
     )
 
+    wikipedia_dates: DatesSource | None = Field(
+        default=None,
+        description="Another page whose dates and matchdays a league season read from results grids takes, each "
+        "match by its clubs (eredivisie-dates-from-other-wikis D1)",
+    )
+
     wikipedia_tables: bool | None = Field(
         default=None,
         description="Also read the results tables of a cup season's pages, besides its match boxes "
@@ -239,6 +260,8 @@ class SeasonSource(_Seed):
             titles = [p.title for p in self.wikipedia_source]
             if len(titles) != len(set(titles)):
                 raise ValueError(f"season {self.label}: a page is pinned twice")
+            if self.wikipedia_dates is not None and self.wikipedia_layout not in (None, "unlinked_grids"):
+                raise ValueError(f"season {self.label}: `wikipedia_dates` dates a season read from results grids")
         elif given := [f for f in WIKIPEDIA_OPTIONS if getattr(self, f) is not None]:
             raise ValueError(f"season {self.label}: `{given[0]}` needs `wikipedia_source`")
         elif self.file is None or "tz" not in self.model_fields_set:
@@ -263,11 +286,12 @@ class CompetitionSeed(_Seed):
             raise ValueError(f"{self.name}: duplicate season label")
         if self.format is not CompetitionFormat.LEAGUE and any(
             s.wikipedia_grids or s.wikipedia_boxes or s.wikipedia_row_qids or s.wikipedia_partial_grid or s.wikipedia_layout
+            or s.wikipedia_dates
             for s in self.seasons
         ):
             raise ValueError(
-                f"{self.name}: `wikipedia_grids`, `wikipedia_boxes`, `wikipedia_row_qids`, `wikipedia_partial_grid` and "
-                "`wikipedia_layout` are only for leagues, which are read from results grids or match lists"
+                f"{self.name}: `wikipedia_grids`, `wikipedia_boxes`, `wikipedia_row_qids`, `wikipedia_partial_grid`, "
+                "`wikipedia_layout` and `wikipedia_dates` are only for leagues, which are read from results grids or match lists"
             )
         starts = [e.start for e in self.standings]
         if starts != sorted(set(starts)):

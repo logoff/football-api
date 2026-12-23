@@ -10,9 +10,10 @@ the QIDs of the titles it links come from a seed, so a season whose pins haven't
 import re
 from collections.abc import Container, Iterable, Mapping
 from dataclasses import dataclass, replace
-from datetime import date, time
+from datetime import date, datetime, time
 from pathlib import Path
 from typing import Any, Protocol
+from zoneinfo import ZoneInfo
 
 from football_api.domain.enums import DecidedBy, License, MatchStatus, Publisher, Side, Stage
 from football_api.ingestion.openfootball.text_parser import ParsedGoal, ParsedMatch, ParsedScore, normalize_stage
@@ -423,6 +424,49 @@ def _selected(grids: list[tuple[SeasonGrid, WikipediaPin]], sections: list[str] 
 
 
 async def read_grid_season(src: SeasonSource, store: RevisionStore, seeded: dict[str, str]) -> WikipediaSeason:
+    """A league season from its pinned revisions, by its layout, dated by `wikipedia_dates` if it names
+    another page (eredivisie-dates-from-other-wikis D1)."""
+    read = await _read_league(src, store, seeded)
+    if src.wikipedia_dates is not None:
+        read = await dated_by_fixture(read, src, store, seeded)
+    return read
+
+
+async def dated_by_fixture(read: WikipediaSeason, src: SeasonSource, store: RevisionStore, seeded: dict[str, str]) -> WikipediaSeason:
+    """The season's matches with the date, kickoff and matchday its `wikipedia_dates` page gives each, matched
+    by home and away club (eredivisie-dates-from-other-wikis D1, D2). The scores stay the grid's. Every match
+    must have exactly one there, and the page none the season lacks: a season is dated whole or not at all."""
+    d = src.wikipedia_dates
+    assert d is not None
+    other = src.model_copy(update={
+        "wikipedia_source": d.source, "wikipedia_layout": d.layout, "wikipedia_qids": d.qids, "wikipedia_row_qids": d.row_qids,
+        "wikipedia_grids": None, "wikipedia_partial_grid": None, "wikipedia_dates": None, "wikipedia_abandoned": None,
+        "rounds": None, "tz": d.tz,
+    })  # fmt: skip
+    dated = await _read_league(other, store, seeded)
+    pin = d.source[0]
+    where = f"{pin.title} ({'' if pin.wiki == 'en' else pin.wiki + ' '}revision {pin.revision})"
+    by_fixture: dict[tuple[str, str], list[ParsedMatch]] = {}
+    for m in dated.matches:
+        if m.status is not MatchStatus.CANCELLED:  # an abandoned match's box: the replay dates the fixture
+            by_fixture.setdefault((m.home, m.away), []).append(m)
+    zone = ZoneInfo(d.tz)
+    matches: list[ParsedMatch] = []
+    for m in read.matches:
+        found = by_fixture.pop((m.home, m.away), [])
+        if len(found) != 1:
+            fixture = f"{read.clubs.get(m.home, m.home)} v {read.clubs.get(m.away, m.away)}"
+            raise WikipediaSourceError(f"{where}: {len(found) or 'no'} match{'es' if found else ''} for {fixture}, to date it")
+        f = found[0]
+        offset = zone.utcoffset(datetime.combine(f.day, f.kickoff)) if f.day and f.kickoff else None
+        matches.append(replace(m, day=f.day, kickoff=f.kickoff, utc_offset=offset, round_label=f.round_label))
+    if by_fixture:
+        extra = ", ".join(f"{dated.clubs.get(h, h)} v {dated.clubs.get(a, a)}" for h, a in sorted(by_fixture))
+        raise WikipediaSourceError(f"{where}: gives {extra}, which the season's grid doesn't")
+    return WikipediaSeason(matches, read.path, read.clubs)
+
+
+async def _read_league(src: SeasonSource, store: RevisionStore, seeded: dict[str, str]) -> WikipediaSeason:
     """A league season from the results grids of its pinned revisions (D4): one match per cell, the
     row's club at home. Rows and columns pair by position, and must resolve to the same club."""
     if src.wikipedia_layout == "lists":
