@@ -110,3 +110,29 @@ async def test_scorer_people(fresh_db: Path, fixture_competitions: list[Competit
         assert await _scorer(session, g1) == (squad_gerd, None) and await _scorer(session, g2) == (squad_gerd, None)
         assert await session.scalar(select(PersonAlias.person_id).where(PersonAlias.alias_id == gerd)) == squad_gerd
         assert await session.scalar(select(func.count()).select_from(Person).where(Person.id == gerd)) == 0
+
+
+@pytest.mark.db
+async def test_person_of_goals_that_lost_their_qid(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    """A person of goals alone whose goals no longer keep the QID goes; the goals keep the name."""
+    report = await run_sync(
+        competitions=[c for c in fixture_competitions if c.wikidata == WC], teams=fixture_teams, players=PlayerSeeds(), refresh_sources=False
+    )
+    assert not report.failed, report.failed
+    async with get_sessionmaker()() as session:
+        (goal,) = await _goals(session, 1)
+        await _as_box_goal(session, goal, GERD, "Gerd Müller", "Müller")
+        await session.commit()
+        await assign_people(session, PlayerSeeds())
+        await session.commit()
+        gerd, _ = await _scorer(session, goal)
+        assert gerd is not None
+        await session.execute(update(Goal).where(Goal.id == goal).values(scorer_qid=None, scorer_article=None))
+        await session.commit()
+        await assign_people(session, PlayerSeeds())
+        await session.commit()
+        assert await _scorer(session, goal) == (None, "Gerd Müller")
+        assert await session.get(Person, gerd) is None
+

@@ -1105,7 +1105,9 @@ async def sync_season(
         src,
         season,
         sources,
-        scorer_names_capitalised=squads_style == "more",
+        # Files that write surnames in capitals: the World Cup's, and a league's text file
+        # without squads (league-goals-from-text-files D3).
+        scorer_names_capitalised=squads_style == "more" or (src.squads is None and not src.wikipedia_source),
         squads=defaultdict(list),
         awarded=awarded or AwardedSeeds(),
         ref_source=ref_source,

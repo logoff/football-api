@@ -70,6 +70,8 @@ def is_current(json_matches: list[ParsedMatch], text_matches: list[ParsedMatch])
         return False
     if sum(m.awarded for m in json_matches) < sum(m.awarded for m in text_matches):
         return False  # the mirror lost an `[awarded]` marker
+    if sum(len(m.goals) for m in json_matches) < sum(len(m.goals) for m in text_matches):
+        return False  # football.json has no scorers: the text file's would be lost (league-goals-from-text-files D1)
     for m in json_matches:
         if m.status is MatchStatus.COMPLETED and m.score is None:
             return False

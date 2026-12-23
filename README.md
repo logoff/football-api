@@ -155,13 +155,13 @@ The sync refuses to run until the API container has applied the migrations (exit
 
 | Competition                    | Format     | Seasons                  | Results | Verified           | Goal scorers       | Squads | Line-ups and cards              |
 | ------------------------------ | ---------- | ------------------------ | ------- | ------------------ | ------------------ | ------ | ------------------------------- |
-| Premier League                 | LEAGUE     | 1992-93 to 2026-27 (35)  | ✅      | ✅                 | none               | none   | 2025-26                         |
+| Premier League                 | LEAGUE     | 1992-93 to 2026-27 (35)  | ✅      | ✅                 | 2025-26            | none   | 2025-26                         |
 | Football League First Division | LEAGUE     | 1888-89 to 1991-92 (93)  | ✅      | 1888-89 to 1892-93 | none               | none   | none                            |
-| La Liga                        | LEAGUE     | 1929 to 2026-27 (96)     | ✅      | 2012-13 on         | none               | none   | 2025-26                         |
+| La Liga                        | LEAGUE     | 1929 to 2026-27 (96)     | ✅      | 2012-13 on         | 2025-26            | none   | 2025-26                         |
 | Segunda División               | LEAGUE     | 2012-13 to 2024-25 (13)  | ✅      | ✅                 | none               | none   | none                            |
-| Bundesliga                     | LEAGUE     | 1963-64 to 2026-27 (64)  | ✅      | 2010-11 on         | none               | none   | 2025-26                         |
-| Serie A                        | LEAGUE     | 1929-30 to 2026-27 (95)  | ✅      | 2013-14 on         | none               | none   | 2025-26                         |
-| Ligue 1                        | LEAGUE     | 1932-33 to 2026-27 (89)  | ✅      | 2014-15 on         | none               | none   | 2025-26                         |
+| Bundesliga                     | LEAGUE     | 1963-64 to 2026-27 (64)  | ✅      | 2010-11 on         | 2025-26            | none   | 2025-26                         |
+| Serie A                        | LEAGUE     | 1929-30 to 2026-27 (95)  | ✅      | 2013-14 on         | 2025-26            | none   | 2025-26                         |
+| Ligue 1                        | LEAGUE     | 1932-33 to 2026-27 (89)  | ✅      | 2014-15 on         | 2025-26            | none   | 2025-26                         |
 | Eredivisie                     | LEAGUE     | 1956-57 to 2026-27 (71)  | ✅      | 2018-19 on         | 2010-11 to 2017-18 | none   | sendings-off 2010-11 to 2017-18 |
 | Primeira Liga                  | LEAGUE     | 1934-35 to 2026-27 (93)  | ✅      | 2018-19 on         | none               | none   | none                            |
 | Campeonato Brasileiro Série A  | LEAGUE     | 2003 to 2026 (23)        | ✅      | 2018 on            | none               | none   | none                            |

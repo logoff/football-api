@@ -1,5 +1,6 @@
 """Events ingestion against a real database (match-events spec; design D2, D5, D6)."""
 
+import re
 import uuid
 from pathlib import Path
 
@@ -10,7 +11,7 @@ from sqlalchemy import func, select
 from football_api.api.app import create_app
 from football_api.domain.enums import CardCoverage, CardKind, Coverage, LineupRole, Side, Stage
 from football_api.infra.db import get_sessionmaker
-from football_api.infra.models import Card, Competition, ExternalRef, LineupEntry, Match, Season, Substitution, Team
+from football_api.infra.models import Card, Competition, ExternalRef, Goal, LineupEntry, Match, Season, Substitution, Team
 from football_api.ingestion.seeds import CompetitionSeed, TeamSeed, load_competitions
 from football_api.sync import run_sync
 
@@ -67,6 +68,11 @@ async def coverage_of(competition: str, label: str) -> tuple[Coverage, Coverage,
 async def test_league_season_read_from_its_json_mirror_gets_events(
     fresh_db: Path, events_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
 ) -> None:
+    # Without its scorers the text file adds nothing to the mirror, which is then read
+    # (league-goals-from-text-files D1).
+    text = fresh_db / "england/2025-26/1-premierleague.txt"
+    lines = text.read_text(encoding="utf-8").splitlines(keepends=True)
+    text.write_text("".join(line for line in lines if not re.match(r"\s+\(|\s+[^\s\d].*'\)?$", line)), encoding="utf-8")
     await sync(events_competitions, fixture_teams)
     match = await match_of("Burnley", "Liverpool")
     async with get_sessionmaker()() as session:
@@ -80,6 +86,19 @@ async def test_league_season_read_from_its_json_mirror_gets_events(
         ("Lesley Ugochukwu", 16, CardKind.YELLOW),
         ("Lesley Ugochukwu", 84, CardKind.SECOND_YELLOW),
     ]
+
+
+async def test_league_season_with_scorers_read_from_its_text_file(
+    fresh_db: Path, events_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    await sync(events_competitions, fixture_teams)
+    match = await match_of("Burnley", "Liverpool")
+    async with get_sessionmaker()() as session:
+        refs = list(await session.scalars(select(ExternalRef.source_id).where(ExternalRef.entity_id == match.id)))
+        scorers = list(await session.scalars(select(Goal.scorer_name).where(Goal.match_id == match.id)))
+    assert refs and all(ref.startswith("england/2025-26/1-premierleague.txt#") for ref in refs)
+    assert scorers == ["Mohamed Salah"]
+    assert (match.referee_name, match.attendance) == ("Michael Oliver", 21678)  # events still attach
 
 
 async def test_events_match_that_links_to_no_synced_match_fails(

@@ -643,6 +643,13 @@ async def assign_people(session: AsyncSession, seeds: PlayerSeeds) -> IdentityRe
         if target is None:
             await session.execute(delete(ExternalRef).where(refs))
             await session.execute(delete(PersonAlias).where(PersonAlias.person_id == old_id))
+            # Goals still pointing at a person that goes keep the name instead, as an unlinked
+            # goal does (league-goals-from-text-files D2).
+            await session.execute(
+                update(Goal)
+                .where(Goal.scorer_player_id == old_id)
+                .values(scorer_player_id=None, scorer_name=persons[old_id].display_name)
+            )
         else:
             await session.execute(update(ExternalRef).where(refs).values(entity_id=target))
             await session.execute(update(PersonAlias).where(PersonAlias.person_id == old_id).values(person_id=target))
