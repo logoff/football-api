@@ -43,7 +43,7 @@ The system SHALL store each match with:
 #### Scenario: Coverage on a match
 
 - **WHEN** a client GETs any match
-- **THEN** its `coverage` has `scorers`, `lineups`, `substitutions` and `cards`, with its season's values: each `full` or `none`, and `cards` also `dismissals`
+- **THEN** its `coverage` has `scorers`, `lineups`, `substitutions` and `cards`, with its season's values: each `full` or `none`, `scorers` also `partial` and `cards` also `dismissals`
 
 #### Scenario: Match decided on penalties
 
@@ -165,7 +165,7 @@ The system SHALL record goal scorers for a match where the source data includes 
 - an optional `minute` and an optional `added_minute` for time added at the end of a half or of extra time (`90+5'` → 90 and 5, distinct from `95'`)
 - flags: `is_own_goal`, `is_penalty`
 
-Scorer coverage is the season's: `full` when its source lists the scorers of its matches (ingestion: Scorer coverage of a Wikipedia season), and `none` otherwise. The README MUST state which competitions and seasons have it.
+Scorer coverage is the season's, in its own enum: `full` when its source lists the scorers of its matches (ingestion: Scorer coverage of a Wikipedia season), `partial` when it lists them for some of its matches only (ingestion: Goals from an openliga file), and `none` otherwise. A match without goals in a `partial` season may have had some. The README MUST state which competitions and seasons have it.
 
 #### Scenario: Partial coverage is exposed honestly
 
@@ -209,6 +209,12 @@ Scorer coverage is the season's: `full` when its source lists the scorers of its
 - **GIVEN** a European Cup 1959-60 box crediting Real Madrid with goals by `Di Stéfano`, linked to Alfredo Di Stéfano's article, in a season without squads
 - **WHEN** the match is ingested
 - **THEN** the goals reference the person of that article's QID, and their `scorer_name` is null
+
+#### Scenario: Season with some matches' scorers
+
+- **GIVEN** a Bundesliga 2023-24 match whose openliga goal list doesn't add up to its score
+- **WHEN** a client requests the match with `?expand=scorers`
+- **THEN** the `scorers` array is empty and `coverage.scorers` is `partial`
 
 ### Requirement: Date and timezone semantics
 
