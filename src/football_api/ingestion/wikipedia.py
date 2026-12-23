@@ -1193,6 +1193,8 @@ class TemplateBox:
     goals: tuple[BoxGoal, ...] | None  # as many for each side as the score, else None; () for 0–0
     attendance: int | None
     referee: str | None  # the referee's article, without a disambiguation, or the plain name
+    # The article `stadium` links (eredivisie-venues-and-red-cards D1); "" when it names one without a link.
+    stadium: str | None = None
 
 
 _FOOTBALLBOX = {"footballbox2"}
@@ -1236,6 +1238,13 @@ def _person(wikitext: str) -> str | None:
         return _DISAMBIGUATION.sub("", _link_target(links[0])) or None
     plain = _unwrap(text)
     return plain if plain and not re.search(r"\d", plain) else None
+
+
+def _stadium(wikitext: str) -> str | None:
+    """The article a `stadium` cell links, "" when it names a ground without a link, None when empty."""
+    if (link := _first_link(wikitext)) is not None:
+        return link
+    return "" if _unwrap(wikitext) else None
 
 
 def _attendance(wikitext: str) -> int | None:
@@ -1298,6 +1307,7 @@ def parse_template_boxes(html: str) -> list[TemplateBox]:
                     _first_link(params.get("team1", "")), _first_link(params.get("team2", "")),
                     score, _counted_goals(params, score),
                     _attendance(params.get("attendance", "")), _person(params.get("referee", "")),
+                    _stadium(params.get("stadium", "")),
                 )
             )
     return out

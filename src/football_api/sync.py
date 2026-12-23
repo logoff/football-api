@@ -74,9 +74,12 @@ from football_api.ingestion.seeds import (
     CompetitionSeed,
     SeasonSource,
     TeamSeed,
+    VenueSeed,
+    VenueSeeds,
     load_awarded,
     load_competitions,
     load_players,
+    load_venues,
     load_teams,
     parse_scoped_key,
 )
@@ -301,6 +304,8 @@ class SeasonContext:
     revisions: RevisionStore | None = None  # pinned Wikipedia revisions: a squads article (wikipedia-squads-and-coaches)
     # team_id → QID → the person of the team's one squad entry with that QID (scorers-from-match-boxes D3)
     qids: dict[uuid.UUID, dict[str, uuid.UUID]] = field(default_factory=lambda: dict[uuid.UUID, dict[str, uuid.UUID]]())
+    # seeds/venues.yaml: a Wikipedia box's stadium QID → its venue (eredivisie-venues-and-red-cards D2)
+    venues: Mapping[str, VenueSeed] = field(default_factory=lambda: dict[str, VenueSeed]())
     # match id → the referee and attendance its source line gives, a Wikipedia box (eredivisie-from-dutch-wikipedia D2)
     officials: dict[uuid.UUID, tuple[str | None, int | None]] = field(
         default_factory=lambda: dict[uuid.UUID, tuple[str | None, int | None]]()
@@ -379,6 +384,27 @@ async def upsert_venue(session: AsyncSession, name: str | None, city: str | None
         session.add(venue)
         await session.flush()
     await ensure_ref(session, EntityType.VENUE, venue.id, OPENFOOTBALL, f"{name}, {city}" if city else name)
+    return venue.id
+
+
+async def upsert_seeded_venue(session: AsyncSession, m: ParsedMatch, venues: Mapping[str, VenueSeed]) -> uuid.UUID:
+    """The venue of a Wikipedia box's stadium, by its QID, named from the venue seed; an existing venue
+    of that name and city takes the QID instead of a second one being made (eredivisie-venues-and-red-cards D2)."""
+    assert m.venue_qid is not None
+    seed = venues.get(m.venue_qid)
+    if seed is None:
+        raise SyncError(f"stadium {m.venue_name or m.venue_qid} ({m.venue_qid}) has no entry in seeds/venues.yaml")
+    venue_id = await lookup_ref(session, EntityType.VENUE, WIKIDATA, m.venue_qid)
+    venue = await session.get(Venue, venue_id) if venue_id is not None else None
+    if venue is None:
+        venue = await session.scalar(select(Venue).where(Venue.name == seed.name, Venue.city.is_not_distinct_from(seed.city)))
+    if venue is None:
+        venue = Venue(name=seed.name, city=seed.city, country=seed.country)
+        session.add(venue)
+    else:
+        venue.name, venue.city, venue.country = seed.name, seed.city, seed.country
+    await session.flush()
+    await ensure_ref(session, EntityType.VENUE, venue.id, WIKIDATA, m.venue_qid)
     return venue.id
 
 
@@ -792,7 +818,9 @@ async def sync_match(session: AsyncSession, ctx: SeasonContext, m: ParsedMatch, 
     match.matchday, match.round_label, match.status = matchday, m.round_label, m.status
     match.awarded = m.awarded
     match.played = await played(session, ctx, m, home_id, away_id, path)
-    match.venue_id = await upsert_venue(session, m.venue_name, m.venue_city)
+    match.venue_id = (
+        await upsert_seeded_venue(session, m, ctx.venues) if m.venue_qid else await upsert_venue(session, m.venue_name, m.venue_city)
+    )
     score = m.score
     match.home_score = score.home if score else None
     match.away_score = score.away if score else None
@@ -1007,6 +1035,7 @@ async def sync_season(
     awarded: AwardedSeeds | None = None,
     wikipedia: WikipediaSeasons | None = None,
     players: PlayerSeeds | None = None,
+    venues: Mapping[str, VenueSeed] | None = None,
 ) -> int:
     comp = await upsert_competition(session, seed)
     clubs: dict[str, str] = {}
@@ -1066,6 +1095,7 @@ async def sync_season(
         ref_source=ref_source,
         clubs=clubs,
         revisions=wikipedia.store if wikipedia is not None else None,
+        venues=venues if venues is not None else {},
     )
     await sync_squads(session, ctx)
     await load_name_overrides(session, ctx, players or PlayerSeeds())
@@ -1147,6 +1177,7 @@ async def run_sync(
     teams: list[TeamSeed] | None = None,
     awarded: AwardedSeeds | None = None,
     players: PlayerSeeds | None = None,
+    venues: dict[str, VenueSeed] | None = None,
     refresh_sources: bool = True,
     verify: bool = False,
     full: bool = False,
@@ -1169,6 +1200,7 @@ async def run_sync(
     teams = teams if teams is not None else load_teams()
     awarded = awarded if awarded is not None else load_awarded()
     players = players if players is not None else load_players()
+    venues = venues if venues is not None else load_venues()
     title_qids = wikipedia_qids if wikipedia_qids is not None else load_title_qids()
     sources = settings.sources_dir
     await check_schema()
@@ -1203,6 +1235,8 @@ async def run_sync(
                         [
                             *awarded.season_entries(comp_seed.wikidata, src.label),
                             *players.names_for(comp_seed.wikidata, src.label),
+                            # A box league names its venues from the venue seed (eredivisie-venues-and-red-cards D2).
+                            *([VenueSeeds(venues)] if src.wikipedia_layout == "boxes" else []),
                         ],
                     )
                     last = stored.get((comp_seed.wikidata, src.label))
@@ -1218,7 +1252,7 @@ async def run_sync(
                         targets.append((comp_seed, src))
                         continue
                     async with maker() as session, session.begin():
-                        count = await sync_season(session, comp_seed, src, sources, awarded, wiki_seasons, players)
+                        count = await sync_season(session, comp_seed, src, sources, awarded, wiki_seasons, players, venues)
                         synced_id = await season_id(session, comp_seed, src)
                         assert synced_id is not None
                         linked = wiki_seasons.store.linked_titles(season_pins(src))

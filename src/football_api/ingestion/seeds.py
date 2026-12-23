@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
+from pydantic import BaseModel, ConfigDict, Field, RootModel, TypeAdapter, model_validator
 
 from football_api.domain.enums import CompetitionFormat, CompetitionScope, TeamKind
 from football_api.infra.settings import get_settings
@@ -614,6 +614,33 @@ def load_standings(
         competitions if competitions is not None else load_competitions(),
         teams if teams is not None else load_teams(),
     )
+
+
+class VenueSeed(_Seed):
+    """A ground a Wikipedia match box links, by its Wikidata QID (eredivisie-venues-and-red-cards D2)."""
+
+    name: str = Field(description="The name the most recent pinned season's boxes give the ground")
+    city: str
+    country: str | None = Field(default=None, description="ISO 3166-1 alpha-2, like teams")
+
+
+class VenueSeeds(RootModel[dict[str, VenueSeed]]):
+    """The whole venue seed, as one entry of a season's fingerprint."""
+
+
+_VENUE_QID = re.compile(r"Q[1-9]\d*")
+
+
+def load_venues(path: Path | None = None) -> dict[str, VenueSeed]:
+    """`seeds/venues.yaml`: Wikidata QID → the venue's name, city and country."""
+    path = path or get_settings().seeds_dir / "venues.yaml"
+    data: object = _load(path) if path.exists() else None
+    venues = TypeAdapter(dict[str, VenueSeed]).validate_python(data or {})
+    if bad := sorted(q for q in venues if not _VENUE_QID.fullmatch(q)):
+        raise ValueError(f"venues.yaml: {bad[0]!r} is not a Wikidata QID")
+    if len({(v.name, v.city) for v in venues.values()}) != len(venues):
+        raise ValueError("venues.yaml: two grounds share a name and city")
+    return venues
 
 
 def load_awarded(

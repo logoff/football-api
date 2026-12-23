@@ -206,3 +206,43 @@ def test_box_season_may_give_its_time_zone() -> None:
     assert season().tz == "Europe/Amsterdam"
     with pytest.raises(ValueError, match="excludes tz"):
         season(wikipedia_layout="paired_lists")
+
+
+@pytest.mark.parametrize(
+    ("stadium", "read"),
+    [
+        ("[[Stadion Feijenoord|De Kuip]]", "Stadion Feijenoord"),
+        ("[[Parkstad Limburg Stadion]]Yoshiaki Takagi", "Parkstad Limburg Stadion"),  # stray text after the link
+        ("De Kuip", ""),  # named without a link
+        ("", None),
+    ],
+)
+def test_stadium_reads_as_the_article_it_links(stadium: str, read: str | None) -> None:
+    [b] = parse_template_boxes(section("Speelronde 1", box("1 mei 2015", FEY, "1 – 0", UTR, stadium=stadium)))
+    assert b.stadium == read
+
+
+async def test_box_matches_take_their_stadiums_qid(tmp_path: Path) -> None:
+    """eredivisie-venues-and-red-cards D1: the venue is the item the stadium links; none without one."""
+    page = section(
+        "Speelronde 1",
+        box("2 augustus 2013", FEY, "Gestaakt 19' (0 – 0)", UTR, stadium="[[Stadion Feijenoord|De Kuip]]"),
+        box("3 augustus 2013", AJA, "2 – 1", PSV, stadium=""),
+    ) + section("Inhaalronde 1", box("4 december 2013", FEY, "1 – 1", UTR, stadium="[[Stadion Feijenoord]]"))
+    store = RevisionStore(tmp_path, FakeWikis(page), TitleQids(QIDS | {"[nl] Stadion Feijenoord": "Q330298"}))
+    read = await read_grid_season(season(), store, {})
+    assert [(m.status, m.venue_qid, m.venue_name) for m in read.matches] == [
+        (MatchStatus.CANCELLED, "Q330298", "Stadion Feijenoord"),  # abandoned, but played there
+        (MatchStatus.COMPLETED, None, None),
+        (MatchStatus.COMPLETED, "Q330298", "Stadion Feijenoord"),
+    ]
+
+
+async def test_stadium_without_a_link_or_an_item_fails(tmp_path: Path) -> None:
+    plain = section("Speelronde 1", box("2 augustus 2013", FEY, "1 – 0", UTR, stadium="De Kuip"))
+    with pytest.raises(WikipediaSourceError, match="Feyenoord v FC Utrecht names its stadium without a link"):
+        await read_grid_season(season(), store_of(tmp_path / "plain", plain), {})
+    linked = section("Speelronde 1", box("2 augustus 2013", FEY, "1 – 0", UTR, stadium="[[Het Kasteel]]"))
+    store = RevisionStore(tmp_path / "linked", FakeWikis(linked), TitleQids(QIDS | {"[nl] Het Kasteel": None}))
+    with pytest.raises(WikipediaSourceError, match="stadium article 'Het Kasteel' has no Wikidata QID"):
+        await read_grid_season(season(), store, {})

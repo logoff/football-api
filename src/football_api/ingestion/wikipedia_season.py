@@ -828,6 +828,13 @@ async def read_box_league_season(src: SeasonSource, store: RevisionStore, seeded
         for title in sorted(titles):
             if title not in qid_of:
                 raise WikipediaSourceError(f"{where}: club article {title!r} has no Wikidata QID")
+        # A box's ground is its stadium's item (eredivisie-venues-and-red-cards D1).
+        if unlinked := next((b for b in boxes if b.stadium == ""), None):
+            raise WikipediaSourceError(f"{where}: {unlinked.home} v {unlinked.away} names its stadium without a link")
+        grounds = {b.stadium for b in boxes if b.stadium}
+        ground_qid = await store.qids(pin, grounds)
+        if missing_grounds := sorted(grounds - ground_qid.keys()):
+            raise WikipediaSourceError(f"{where}: stadium article {missing_grounds[0]!r} has no Wikidata QID")
         labels = _box_labels(boxes, src.rounds, where)
         used |= {b.heading[-1].lower() for b in boxes if b.heading} & {h.lower() for h in src.rounds or {}}
         if first_month is None:
@@ -851,7 +858,10 @@ async def read_box_league_season(src: SeasonSource, store: RevisionStore, seeded
             pending.pop((home, away), None)
             if _BOX_ABANDONED.match(box.score) or (day, home, away) in abandoned:
                 abandoned.discard((day, home, away))
-                matches.append(ParsedMatch(len(matches) + 1, label, day, kickoff, None, home, away, None, status=MatchStatus.CANCELLED))
+                venue = ground_qid[box.stadium] if box.stadium else None
+                matches.append(
+                    ParsedMatch(len(matches) + 1, label, day, kickoff, None, home, away, None, status=MatchStatus.CANCELLED, venue_name=box.stadium or None, venue_qid=venue)
+                )
                 continue
             goals = score_of(box.score)
             if goals is None:
@@ -864,6 +874,7 @@ async def read_box_league_season(src: SeasonSource, store: RevisionStore, seeded
                         for g in box.goals or ()
                     ],
                     goals_listed=box.goals is not None, attendance=box.attendance, referee=box.referee,
+                    venue_name=box.stadium or None, venue_qid=ground_qid[box.stadium] if box.stadium else None,
                 )
             )
         if pending:
