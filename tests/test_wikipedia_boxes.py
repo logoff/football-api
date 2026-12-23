@@ -26,7 +26,7 @@ from football_api.ingestion.wikipedia_season import (
 )
 
 TITLE = "Eredivisie 2013/14/Wedstrijden"
-QIDS = {"[nl] Feyenoord": "Q1", "[nl] FC Utrecht": "Q2", "[nl] AFC Ajax": "Q3", "[nl] PSV (voetbalclub)": "Q4"}
+QIDS = {"[nl] Feyenoord": "Q1", "[nl] FC Utrecht": "Q2", "[nl] AFC Ajax": "Q3", "[nl] PSV (voetbalclub)": "Q4", "[nl] Graziano Pellè": "Q5"}
 
 
 def box(day: str, home: str, score: str, away: str, **params: str) -> str:
@@ -172,6 +172,8 @@ async def test_box_season_reads_matchdays_replays_and_details(tmp_path: Path) ->
     first = read.matches[0]
     assert (first.attendance, first.referee, first.goals_listed) == (40000, "Kevin Blom", True)
     assert [(g.side, g.name, g.minute) for g in first.goals] == [(Side.HOME, "Graziano Pellè", m) for m in (10, 20, 30)]
+    # The scorer's article gives their QID (link-box-scorers-by-qid D1).
+    assert {(g.qid, g.article) for g in first.goals} == {("Q5", "[nl] Graziano Pellè")}
     assert not read.matches[2].goals_listed  # 1–1 without its scorers
 
 

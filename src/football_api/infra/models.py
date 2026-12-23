@@ -256,6 +256,10 @@ class Goal(Base):
     side: Mapped[Side] = mapped_column(_enum(Side, "side"))
     scorer_player_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("person.id"))
     scorer_name: Mapped[str | None] = mapped_column(String(128))
+    # A box goal no squad links: its scorer's Wikidata item and article, the title-map key
+    # (link-box-scorers-by-qid D2); the identity pass points the goal at that QID's person (D3, D4).
+    scorer_qid: Mapped[str | None] = mapped_column(String(16), index=True)
+    scorer_article: Mapped[str | None] = mapped_column(String(300))
     minute: Mapped[int | None] = mapped_column(SmallInteger)
     added_minute: Mapped[int | None] = mapped_column(SmallInteger)
     is_own_goal: Mapped[bool] = mapped_column(default=False)
