@@ -190,6 +190,7 @@
     - "1899 Hoffenheim (GER)"
     - "TSG 1899 Hoffenheim"
     - "1899 Hoffenheim"
+    - "TSG Hoffenheim"
 
 - name: "1913 Seregno Calcio"
   kind: CLUB
@@ -1213,6 +1214,7 @@
   wikidata: Q105844
   openfootball:
     - "Arminia Bielefeld"
+    - "DSC Arminia Bielefeld"
 
 - name: "Arnold"
   kind: CLUB
@@ -7208,6 +7210,7 @@
   wikidata: Q325270
   openfootball:
     - "FC-Astoria Walldorf"
+    - "FC Astoria Walldorf"
 
 - name: "FC Astra Giurgiu"
   kind: CLUB
@@ -7866,6 +7869,7 @@
   wikidata: Q782387
   openfootball:
     - "FC Oberneuland"
+    - "FC Oberneuland 1948"
 
 - name: "FC Oleksandriya"
   kind: CLUB
@@ -8162,6 +8166,7 @@
   wikidata: Q827956
   openfootball:
     - "FC Teutonia 05"
+    - "Teutonia Ottensen"
 
 - name: "FC Tiraspol"
   kind: CLUB
@@ -8860,6 +8865,7 @@
   wikidata: Q323237
   openfootball:
     - "Union Fürstenwalde"
+    - "FSV Union Fürstenwalde"
 
 - name: "FSV Wacker 90 Nordhausen"
   kind: CLUB
@@ -12135,6 +12141,7 @@
   wikidata: Q15833252
   openfootball:
     - "MTV Eintracht Celle"
+    - "Eintracht Celle"
 
 - name: "Mushuc Runa"
   kind: CLUB
@@ -15015,6 +15022,7 @@
   wikidata: Q479269
   openfootball:
     - "SC Wiedenbrück"
+    - "SC Wiedenbrück 2000"
 
 - name: "SC Wiener Neustadt"
   kind: CLUB
@@ -15977,6 +15985,7 @@
   wikidata: Q526949
   openfootball:
     - "SpVgg Bayreuth"
+    - "SpVgg Oberfranken Bayreuth"
 
 - name: "SpVgg Beckum"
   kind: CLUB
@@ -16643,6 +16652,7 @@
   wikidata: Q479273
   openfootball:
     - "SV 19 Straelen"
+    - "SV Straelen"
 
 - name: "SV TEC"
   kind: CLUB
@@ -16676,6 +16686,7 @@
   wikidata: Q170134
   openfootball:
     - "Waldhof Mannheim"
+    - "SV Waldhof Mannheim"
 
 - name: "SV Waldkirch"
   kind: CLUB
@@ -17292,6 +17303,7 @@
   wikidata: Q16743331
   openfootball:
     - "TSV Steinbach Haiger"
+    - "TSV Steinbach"
 
 - name: "TSV Vestenbergsgreuth"
   kind: CLUB
@@ -17386,6 +17398,8 @@
   wikidata: Q24037912
   openfootball:
     - "Rot-Weiß Koblenz"
+    - "FC Rot-Weiß Koblenz"
+    - "TuS RW Koblenz"
 
 - name: "Tuttocuoio 1957 San Miniato"
   kind: CLUB
@@ -18576,6 +18590,7 @@
   wikidata: Q479289
   openfootball:
     - "VfV Hildesheim"
+    - "VfV 06 Hildesheim"
 
 - name: "Viborg FF"
   kind: CLUB
@@ -18739,6 +18754,7 @@
   wikidata: Q445897
   openfootball:
     - "VSG Altglienicke"
+    - "VSG Altglienicke Berlin"
 
 - name: "VSS Košice"
   kind: CLUB
@@ -19037,6 +19053,7 @@
   country: "DE"
   openfootball:
     - "Weiche Flensburg 08"
+    - "SC Weiche Flensburg 08"
 
 - name: "Welling United"
   kind: CLUB

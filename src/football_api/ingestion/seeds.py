@@ -116,14 +116,14 @@ class SquadSource(_Seed):
         return self
 
 
-_OPENFOOTBALL_FIELDS = ("file", "tz", "json_file", "events", "squads")
+_OPENFOOTBALL_FIELDS = ("file", "tz", "json_file", "events", "goals", "squads")
 # Options of a Wikipedia season.
 WIKIPEDIA_OPTIONS = (
     "wikipedia_grids", "wikipedia_boxes", "wikipedia_skip", "wikipedia_qids", "wikipedia_abandoned", "wikipedia_tables", "wikipedia_from",
     "wikipedia_row_qids", "wikipedia_partial_grid", "wikipedia_layout", "wikipedia_dates",
 )
 # Season options left out of the season fingerprint while unset, so adding one doesn't change every season's.
-OPTIONAL_FIELDS = (*WIKIPEDIA_OPTIONS, "rounds")
+OPTIONAL_FIELDS = (*WIKIPEDIA_OPTIONS, "rounds", "goals")
 
 
 class AbandonedMatch(_Seed):
@@ -160,6 +160,11 @@ class SeasonSource(_Seed):
     json_file: str | None = Field(default=None, alias="json")
     events: str | None = Field(
         default=None, description="openfootball `-full` text file with the season's lineups, substitutions and cards"
+    )
+    goals: str | None = Field(
+        default=None,
+        description="openfootball text file converted from OpenLigaDB whose goal lines, each with the running "
+        "score, give this season's scorers (league-goals-from-openliga)",
     )
     squads: SquadSource | None = None
     wikipedia: str | None = Field(

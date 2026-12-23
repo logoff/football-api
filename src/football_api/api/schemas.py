@@ -12,6 +12,7 @@ from football_api.domain.enums import (
     CompetitionFormat,
     CompetitionScope,
     CardCoverage,
+    ScorersCoverage,
     Coverage,
     DecidedBy,
     License,
@@ -57,7 +58,9 @@ _EVENTS_SOURCES = (
 
 
 class SeasonCoverage(BaseModel):
-    scorers: Coverage = Field(description="`full` when the source lists goal scorers for this season")
+    scorers: ScorersCoverage = Field(
+        description="`full` when the source lists the goal scorers of this season's matches. `partial` when it lists them for some matches only: a match without goals in such a season may have had some (Bundesliga 2020-21, 2022-23 to 2024-25 and the season in progress, DFB-Pokal 2020-21 and 2024-25)"
+    )
     players: Coverage = Field(description="`full` when the source publishes squad lists for this season")
     lineups: Coverage = Field(description=f"`full` when the source lists the line-ups of this season's matches. {_EVENTS_SOURCES}")
     substitutions: Coverage = Field(
@@ -225,7 +228,7 @@ class CardOut(BaseModel):
 
 
 class MatchCoverage(BaseModel):
-    scorers: Coverage
+    scorers: ScorersCoverage = Field(description="The season's `scorers` coverage: `full`, `partial` or `none`")
     lineups: Coverage = Field(description="The season's `lineups` coverage")
     substitutions: Coverage = Field(description="The season's `substitutions` coverage")
     cards: CardCoverage = Field(description="The season's `cards` coverage: `full`, `dismissals` or `none`")
@@ -358,6 +361,9 @@ class ScorerOut(BaseModel):
 class ScorerCoverage(BaseModel):
     seasons: int = Field(description="Seasons of the completed matches selected by `competition_id`, `season_id` and `team_id`")
     seasons_with_scorers: int = Field(description="How many of them list every match's scorers")
+    seasons_with_partial_scorers: int = Field(
+        description="How many list some matches' scorers only (`partial`): their other matches' goals aren't counted"
+    )
 
 
 class ScorerTallyOut(BaseModel):

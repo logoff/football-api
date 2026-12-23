@@ -18,6 +18,7 @@ from football_api.api.pagination import apply_keyset, encode_cursor
 from football_api.domain.enums import (
     CompetitionFormat,
     Coverage,
+    ScorersCoverage,
     SearchKind,
     DecidedBy,
     MatchStatus,
@@ -471,6 +472,7 @@ class ScorerTally:
     scorers: list[Scorer]
     seasons: int
     seasons_with_scorers: int
+    seasons_with_partial_scorers: int
 
 
 async def scorers(
@@ -517,16 +519,17 @@ async def scorers(
     coverage = where.apply(
         select(
             func.count(Season.id.distinct()),
-            func.count(Season.id.distinct()).filter(Season.scorers_coverage == Coverage.FULL),
+            func.count(Season.id.distinct()).filter(Season.scorers_coverage == ScorersCoverage.FULL),
+            func.count(Season.id.distinct()).filter(Season.scorers_coverage == ScorersCoverage.PARTIAL),
         )
         .select_from(Match)
         .join(Season, Season.id == Match.season_id)
         .where(Match.status == MatchStatus.COMPLETED)
     )
-    seasons, with_scorers = (await session.execute(coverage)).one()
+    seasons, with_scorers, partial = (await session.execute(coverage)).one()
     return ScorerTally(
         scorers=[Scorer(r[0], r[1], sorted(r[2]), r[3], r[4], r[5]) for r in rows],
-        seasons=seasons, seasons_with_scorers=with_scorers,
+        seasons=seasons, seasons_with_scorers=with_scorers, seasons_with_partial_scorers=partial,
     )
 
 

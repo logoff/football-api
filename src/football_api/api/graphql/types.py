@@ -18,6 +18,7 @@ from football_api.domain.enums import (
     CompetitionFormat,
     CompetitionScope,
     CardCoverage,
+    ScorersCoverage,
     Coverage,
     DecidedBy,
     LineupRole,
@@ -59,6 +60,13 @@ class ReferenceValue(enum.Enum):
     WIKIPEDIA = strawberry.enum_value(VerificationReference.WIKIPEDIA.value, name="wikipedia")
 
 
+@strawberry.enum(name="ScorersCoverage", description="`partial`: only some matches' scorers are listed")
+class ScorersCoverageValue(enum.Enum):
+    FULL = strawberry.enum_value(ScorersCoverage.FULL.value, name="full")
+    PARTIAL = strawberry.enum_value(ScorersCoverage.PARTIAL.value, name="partial")
+    NONE = strawberry.enum_value(ScorersCoverage.NONE.value, name="none")
+
+
 @strawberry.enum(name="CardCoverage", description="`dismissals`: only sendings-off, each with the booking before a second yellow")
 class CardCoverageValue(enum.Enum):
     FULL = strawberry.enum_value(CardCoverage.FULL.value, name="full")
@@ -76,6 +84,10 @@ class SearchKindValue(enum.Enum):
 
 def _coverage(value: Coverage) -> CoverageValue:
     return CoverageValue(value.value)
+
+
+def _scorers_coverage(value: ScorersCoverage) -> ScorersCoverageValue:
+    return ScorersCoverageValue(value.value)
 
 
 def _card_coverage(value: CardCoverage) -> CardCoverageValue:
@@ -110,7 +122,7 @@ class Competition:
 
 @strawberry.type
 class SeasonCoverage:
-    scorers: CoverageValue
+    scorers: ScorersCoverageValue
     players: CoverageValue
     lineups: CoverageValue
     substitutions: CoverageValue
@@ -153,7 +165,7 @@ class Season:
             ends_on=s.ends_on,
             status=s.status,
             coverage=SeasonCoverage(
-                scorers=_coverage(s.scorers_coverage),
+                scorers=_scorers_coverage(s.scorers_coverage),
                 players=_coverage(s.players_coverage),
                 lineups=_coverage(s.lineups_coverage),
                 substitutions=_coverage(s.substitutions_coverage),
@@ -626,7 +638,7 @@ class Card:
 
 @strawberry.type
 class MatchCoverage:
-    scorers: CoverageValue
+    scorers: ScorersCoverageValue
     lineups: CoverageValue
     substitutions: CoverageValue
     cards: CardCoverageValue
@@ -687,7 +699,7 @@ class Match:
             referee=x.referee_name,
             attendance=x.attendance,
             coverage=MatchCoverage(
-                scorers=_coverage(season.scorers_coverage),
+                scorers=_scorers_coverage(season.scorers_coverage),
                 lineups=_coverage(season.lineups_coverage),
                 substitutions=_coverage(season.substitutions_coverage),
                 cards=_card_coverage(season.cards_coverage),
@@ -930,6 +942,9 @@ class Scorer:
 class ScorerCoverage:
     seasons: int = strawberry.field(description="Seasons of the completed matches in scope")
     seasons_with_scorers: int = strawberry.field(description="How many of them list every match's scorers")
+    seasons_with_partial_scorers: int = strawberry.field(
+        description="How many list some matches' scorers only (`partial`): their other matches' goals aren't counted"
+    )
 
 
 @strawberry.type(description="Scorers by goals, as `/v1/scorers`")
@@ -941,6 +956,9 @@ class ScorerTally:
     def of(cls, t: queries.ScorerTally) -> Self:
         return cls(
             scorers=[Scorer.of(sc) for sc in t.scorers],
-            coverage=ScorerCoverage(seasons=t.seasons, seasons_with_scorers=t.seasons_with_scorers),
+            coverage=ScorerCoverage(
+                seasons=t.seasons, seasons_with_scorers=t.seasons_with_scorers,
+                seasons_with_partial_scorers=t.seasons_with_partial_scorers,
+            ),
         )
 

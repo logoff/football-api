@@ -683,6 +683,9 @@ async def list_scorers(
             )
             for s in tally.scorers
         ],
-        coverage=ScorerCoverage(seasons=tally.seasons, seasons_with_scorers=tally.seasons_with_scorers),
+        coverage=ScorerCoverage(
+            seasons=tally.seasons, seasons_with_scorers=tally.seasons_with_scorers,
+            seasons_with_partial_scorers=tally.seasons_with_partial_scorers,
+        ),
     )
 

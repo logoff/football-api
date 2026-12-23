@@ -223,7 +223,7 @@ type MatchConnection {
 }
 
 type MatchCoverage {
-  scorers: Coverage!
+  scorers: ScorersCoverage!
   lineups: Coverage!
   substitutions: Coverage!
   cards: CardCoverage!
@@ -406,12 +406,24 @@ type ScorerCoverage {
 
   """How many of them list every match's scorers"""
   seasonsWithScorers: Int!
+
+  """
+  How many list some matches' scorers only (`partial`): their other matches' goals aren't counted
+  """
+  seasonsWithPartialScorers: Int!
 }
 
 """Scorers by goals, as `/v1/scorers`"""
 type ScorerTally {
   scorers: [Scorer!]!
   coverage: ScorerCoverage!
+}
+
+"""`partial`: only some matches' scorers are listed"""
+enum ScorersCoverage {
+  full
+  partial
+  none
 }
 
 """A name search's hit, as `/v1/search` gives it, with its entity"""
@@ -477,7 +489,7 @@ type SeasonConnection {
 }
 
 type SeasonCoverage {
-  scorers: Coverage!
+  scorers: ScorersCoverage!
   players: Coverage!
   lineups: Coverage!
   substitutions: Coverage!
