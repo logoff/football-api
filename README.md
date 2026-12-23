@@ -67,6 +67,16 @@ curl -s localhost:8000/graphql -H 'Content-Type: application/json' \
 - **Limits.** A query is refused before it runs when it is more than 10 levels deep (`query_too_deep`; each level of fields counts, but a connection's `edges { node { … } }` adds none, so `competitions → seasons → matches → homeTeam { name }` is 5), uses more than 20 aliases (`too_many_aliases`), asks for more than 200 items in a list (`page_too_large`), or costs more than 50,000 (`query_too_costly`). Each refusal reports `measured` and `limit`. Introspection is exempt from the depth limit.
 - **Cost** estimates how many objects a query can return: each object counts 1; a list counts its `first` (or 50) times what each item selects; event lists count a fixed size (line-up side 25, scorers 10, substitutions 12, cards 12). 200 matches with every relation, the largest page REST serves, cost 38,400.
 
+## Records and top scorers
+
+Totals the database adds up, so a client doesn't page through matches to count:
+
+- **`GET /v1/teams/{id}/record`:** played, won, drawn and lost, goals for and against, in `total`, `home` and `away`, over the team's completed matches. `opponent_id` makes it a head-to-head, and `competition_id`, `season_id`, `stage`, `from` and `to` narrow it as they narrow `/v1/matches`. A tie decided on penalties counts as drawn, and as a shoot-out won or lost: Argentina's record against France counts the 2022 World Cup final as a draw and a shoot-out won. An awarded match counts with its recorded score, and `awarded` says how many there are. The record also gives its first and last kickoff and how many seasons it spans. `from` and `to` leave undated matches out, as they do for matches.
+- **`GET /v1/scorers`:** scorers by goals, with penalties, matches scored in and the teams scored for, filtered by `competition_id`, `season_id`, `team_id` (goals for that team) and `player_id`. Own goals don't count. Goals linked to a player make one scorer across teams; the others, a name as the source wrote it, are grouped by name and team. `coverage` gives the number of seasons in scope and how many list their scorers: the Eredivisie's all-time list covers the few seasons whose scorers are known, and says so.
+- **`opponent_id` on `/v1/matches`:** with `team_id`, the matches between the two teams.
+
+GraphQL has the same: `team(id:) { record(opponentId: …) { total { won drawn lost } } }`, `scorers(competitionId: …, first: 10)`, and `matches(teamId: …, opponentId: …)`.
+
 ## Container image
 
 CI publishes the API image to GitHub Container Registry once type checks and tests pass:

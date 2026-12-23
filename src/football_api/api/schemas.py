@@ -320,6 +320,51 @@ class SearchResults(BaseModel):
     data: list[SearchHitOut] = Field(description="Best match first: by score, then by seasons")
 
 
+class RecordLineOut(BaseModel):
+    played: int = Field(description="Completed matches with a score")
+    won: int
+    drawn: int = Field(description="Including ties decided on penalties")
+    lost: int
+    goals_for: int = Field(description="Final scores, after extra time; shoot-outs don't count")
+    goals_against: int
+    won_on_penalties: int = Field(description="Shoot-outs won, among the drawn")
+    lost_on_penalties: int
+    awarded: int = Field(description="Matches decided off the pitch, counted with their recorded score")
+
+
+class TeamRecordOut(BaseModel):
+    total: RecordLineOut
+    home: RecordLineOut = Field(description="As the stored home team, a final at a neutral ground included")
+    away: RecordLineOut
+    first_kickoff: UtcDatetime | None = Field(description="The first dated match's kickoff")
+    last_kickoff: UtcDatetime | None = Field(description="The last dated match's kickoff")
+    seasons: int = Field(description="Seasons the matches belong to")
+
+
+class ScorerTeamOut(BaseModel):
+    id: uuid.UUID
+    name: str
+
+
+class ScorerOut(BaseModel):
+    player: PlayerRef | None = Field(description="The linked player; null when the goals carry only a name")
+    name: str = Field(description="The player's display name, or the name as the source writes it")
+    teams: list[ScorerTeamOut] = Field(description="Every team the goals were scored for")
+    goals: int = Field(description="Own goals don't count")
+    penalties: int
+    matches: int = Field(description="Matches scored in")
+
+
+class ScorerCoverage(BaseModel):
+    seasons: int = Field(description="Seasons of the completed matches selected by `competition_id`, `season_id` and `team_id`")
+    seasons_with_scorers: int = Field(description="How many of them list every match's scorers")
+
+
+class ScorerTallyOut(BaseModel):
+    data: list[ScorerOut] = Field(description="Most goals first, then fewer penalties, then name")
+    coverage: ScorerCoverage
+
+
 class Page[T](BaseModel):
     data: list[T]
     next_cursor: str | None = Field(description="Pass as `cursor` to get the next page; null on the last page")

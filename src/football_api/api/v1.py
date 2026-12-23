@@ -34,7 +34,13 @@ from football_api.api.schemas import (
     PlayerRef,
     SearchHitOut,
     SearchResults,
+    RecordLineOut,
+    ScorerCoverage,
+    ScorerOut,
+    ScorerTallyOut,
+    ScorerTeamOut,
     SeasonCoverage,
+    TeamRecordOut,
     SeasonOut,
     SeasonSourceOut,
     StandingAdjustmentOut,
@@ -534,6 +540,13 @@ async def _matches_out(session: AsyncSession, rows: Sequence[MatchRow], expands:
     return out
 
 
+OpponentId = Annotated[
+    uuid.UUID | None, Query(description="With `team_id`: only matches against this team, home or away")
+]
+From = Annotated[date | None, Query(alias="from", description="Kickoff on or after this UTC date; undated matches are left out")]
+To = Annotated[date | None, Query(description="Kickoff on or before this UTC date (inclusive); undated matches are left out")]
+
+
 MatchExpand = Annotated[
     str | None, Query(description="Comma-separated: teams, venue, scorers, lineups, substitutions, cards")
 ]
@@ -545,6 +558,7 @@ async def list_matches(
     competition_id: CompetitionId = None,
     season_id: SeasonId = None,
     team_id: Annotated[uuid.UUID | None, Query(description="Matches where this team plays home or away")] = None,
+    opponent_id: OpponentId = None,
     stage: Stage | None = None,
     from_: Annotated[date | None, Query(alias="from", description="Kickoff on or after this UTC date")] = None,
     to: Annotated[date | None, Query(description="Kickoff on or before this UTC date (inclusive)")] = None,
@@ -564,6 +578,7 @@ async def list_matches(
         competition_id=competition_id,
         season_id=season_id,
         team_id=team_id,
+        opponent_id=opponent_id,
         stage=stage,
         from_=from_,
         to=to,
@@ -611,3 +626,63 @@ async def search(
     sources used. A person who played and coached is a hit of each kind, with one UUID."""
     hits = await queries.search(session, q, kinds=parse_kinds(kind), limit=limit)
     return SearchResults(data=[SearchHitOut(**vars(h)) for h in hits])
+
+
+# --- records -----------------------------------------------------------------------
+
+
+@router.get("/teams/{id}/record", tags=["records"], summary="Get a team's record")
+async def get_team_record(
+    session: Session,
+    id: uuid.UUID,
+    opponent_id: OpponentId = None,
+    competition_id: CompetitionId = None,
+    season_id: SeasonId = None,
+    stage: Stage | None = None,
+    from_: From = None,
+    to: To = None,
+) -> TeamRecordOut:
+    """Played, won, drawn and lost, goals for and against, over the team's completed matches with a score. A tie
+    decided on penalties is drawn, and counted as a shoot-out won or lost; an awarded match counts with its
+    recorded score."""
+    if await session.get(Team, id) is None:
+        raise not_found("team", id)
+    where = queries.MatchFilter(competition_id, season_id, id, opponent_id, stage, from_, to)
+    rec = await queries.team_record(session, id, where)
+    return TeamRecordOut(
+        total=RecordLineOut(**vars(rec.total)), home=RecordLineOut(**vars(rec.home)), away=RecordLineOut(**vars(rec.away)),
+        first_kickoff=rec.first_kickoff, last_kickoff=rec.last_kickoff, seasons=rec.seasons,
+    )
+
+
+@router.get("/scorers", tags=["records"], summary="List top scorers")
+async def list_scorers(
+    session: Session,
+    competition_id: CompetitionId = None,
+    season_id: SeasonId = None,
+    team_id: Annotated[uuid.UUID | None, Query(description="Only goals scored for this team")] = None,
+    player_id: Annotated[uuid.UUID | None, Query(description="Only this player's goals")] = None,
+    limit: Annotated[
+        int, Query(ge=1, le=queries.SCORERS_MAX_LIMIT, description="Most scorers returned")
+    ] = queries.SCORERS_DEFAULT_LIMIT,
+) -> ScorerTallyOut:
+    """Scorers by goals in completed matches. Goals linked to a player make one scorer across teams; others are
+    grouped by the name as written and the team. Own goals don't count. `coverage` says how many of the seasons in
+    scope list their scorers: a season without them adds no goals, not zero goals."""
+    tally = await queries.scorers(
+        session, queries.MatchFilter(competition_id, season_id, team_id), player_id=player_id, limit=limit
+    )
+    teams = await queries.by_id(session, Team, list({t for s in tally.scorers for t in s.team_ids}))
+    return ScorerTallyOut(
+        data=[
+            ScorerOut(
+                player=PlayerRef(id=s.player_id, display_name=s.name) if s.player_id else None,
+                name=s.name,
+                teams=[ScorerTeamOut(id=t, name=teams[t].name) for t in s.team_ids],
+                goals=s.goals, penalties=s.penalties, matches=s.matches,
+            )
+            for s in tally.scorers
+        ],
+        coverage=ScorerCoverage(seasons=tally.seasons, seasons_with_scorers=tally.seasons_with_scorers),
+    )
+
