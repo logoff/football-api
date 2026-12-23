@@ -91,3 +91,46 @@ async def test_cross_origin_reads(client: httpx.AsyncClient) -> None:
         headers={"Origin": "https://example.org", "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type"},
     )
     assert preflight.status_code == 200 and "POST" in preflight.headers["access-control-allow-methods"]
+
+
+# --- served at the API's root (serve-site-at-root) ------------------------------------
+
+
+@pytest.mark.db
+async def test_site_at_the_root(client: httpx.AsyncClient) -> None:
+    home = await client.get("/")
+    assert home.status_code == 200 and home.headers["content-type"].startswith("text/html")
+    assert home.text == (SITE / "index.html").read_text()
+    page = await client.get("/mcp.html")
+    assert page.status_code == 200 and "<table id=\"tools\">" in page.text
+    assert (await client.get("/app.js")).headers["content-type"].startswith(("text/javascript", "application/javascript"))
+
+
+@pytest.mark.db
+async def test_api_paths_unchanged_beside_the_site(client: httpx.AsyncClient) -> None:
+    assert (await client.get("/healthz")).json() == {"status": "ok"}
+    docs = await client.get("/docs")
+    assert docs.status_code == 200 and "swagger" in docs.text.lower()
+    assert (await client.get("/openapi.json")).json()["info"]["title"] == "Football API"
+    assert (await client.get("/v1/competitions?limit=1")).status_code == 200
+    graphql = await client.post("/graphql", json={"query": "{ __typename }"})
+    assert graphql.json() == {"data": {"__typename": "Query"}}
+
+
+@pytest.mark.db
+async def test_unknown_path_gets_the_json_404(client: httpx.AsyncClient) -> None:
+    for path in ("/nothing-here", "/v1/nothing-here"):
+        resp = await client.get(path)
+        assert resp.status_code == 404 and resp.json()["error"]["code"] == "not_found", path
+
+
+def test_api_runs_without_the_site(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    from football_api.api.app import create_app
+    from football_api.infra.settings import get_settings
+
+    monkeypatch.setenv("SITE_DIR", str(tmp_path / "missing"))
+    get_settings.cache_clear()
+    try:
+        assert not any(getattr(r, "name", None) == "site" for r in create_app().routes)
+    finally:
+        get_settings.cache_clear()

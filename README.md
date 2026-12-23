@@ -91,7 +91,7 @@ A request REST refuses is a tool error with the same code (`not_found`, `query_t
 
 ## Showcase site
 
-`site/` is a static site that explains the project, the API and the MCP server, with live demos (search, a head-to-head, top scorers, a season's table) that call the API. It's plain HTML, CSS and JavaScript with no build step: serve the folder from any static host.
+`site/` is a static site that explains the project, the API and the MCP server, with live demos (search, a head-to-head, top scorers, a season's table) that call the API. It's plain HTML, CSS and JavaScript with no build step. The API serves it at `/`, from the folder `SITE_DIR` names (default `site`, included in the image); every API path, `/docs` included, answers as before. Any static host can serve the folder too.
 
 The demos call the API at the address in `site/config.js`, by default the origin the site is served from; `?api=<url>` on any page overrides it. The API sends CORS headers for any origin, without credentials, so the site can live on another host. To preview it against the local stack:
 

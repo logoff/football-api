@@ -1,14 +1,19 @@
+import logging
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from mcp.server.transport_security import TransportSecuritySettings
 
 from football_api.api import v1
 from football_api.api.errors import install_error_handlers
 from football_api.api.graphql.schema import graphql_router
 from football_api.api.mcp_server import create_mcp_server
+from football_api.infra.settings import get_settings
+
+log = logging.getLogger(__name__)
 
 DESCRIPTION = """
 Football (soccer) statistics from public-domain [openfootball](https://github.com/openfootball)
@@ -24,6 +29,7 @@ data, with Wikidata identifiers.
 - Errors use `{"error": {"code", "message", "details"}}`.
 - The same data is also served read-only over GraphQL at `/graphql` (open it in a browser for an explorer).
 - LLM clients can use it through the Model Context Protocol at `/mcp` (Streamable HTTP, no sign-in).
+- The site at `/` explains the project and shows the API at work.
 
 **Coverage.** Goal scorers, squads, line-ups, substitutions and cards exist only for some
 competitions and seasons; every season and match says which in a `coverage` field. Line-ups,
@@ -71,6 +77,13 @@ def create_app() -> FastAPI:
     app.include_router(v1.router)
     app.include_router(graphql_router(), prefix="/graphql", include_in_schema=False)
     app.router.routes.extend(mcp_app.routes)  # one route, `/mcp`; a mount would redirect `/mcp` to `/mcp/`
+    # The showcase site at `/`, after every route so that a route always wins; a file it lacks gets
+    # the API's JSON 404 (serve-site-at-root D1, D2).
+    site = get_settings().site_dir
+    if site.is_dir():
+        app.mount("/", StaticFiles(directory=site, html=True), name="site")
+    else:
+        log.info("no site at %s; serving the API alone", site)
     return app
 
 
