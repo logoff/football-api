@@ -283,6 +283,24 @@ class Team:
     ) -> "PlayerConnection | None":
         return await _players(info, team_id=self.id, season_id=season_id, competition_id=None, first=first, after=after)
 
+    @strawberry.field(
+        description="Played, won, drawn and lost over the team's completed matches with a score, as "
+        "`/v1/teams/{id}/record`; `opponentId` makes it a head-to-head"
+    )
+    async def record(
+        self,
+        info: GInfo,
+        opponent_id: uuid.UUID | None = None,
+        competition_id: uuid.UUID | None = None,
+        season_id: uuid.UUID | None = None,
+        stage: Stage | None = None,
+        from_: Annotated[date | None, strawberry.argument(name="from", description="Kickoff on or after this UTC date")] = None,
+        to: Annotated[date | None, strawberry.argument(description="Kickoff on or before this UTC date")] = None,
+    ) -> "TeamRecord":
+        where = queries.MatchFilter(competition_id, season_id, self.id, opponent_id, stage, from_, to)
+        async with info.context.db() as s:
+            return TeamRecord.of(await queries.team_record(s, self.id, where))
+
 
 @strawberry.type(description="One team-season of a player, as that squad lists them")
 class PlayerSquad:
@@ -843,4 +861,86 @@ class SearchHit:
                 node = await _coach(info, self.id)
         assert node is not None, f"search hit {self.kind} {self.id} has no entity"
         return node
+
+
+# --- records -----------------------------------------------------------------------
+
+
+@strawberry.type(description="Totals over completed matches with a score; a tie decided on penalties is drawn")
+class RecordLine:
+    played: int
+    won: int
+    drawn: int
+    lost: int
+    goals_for: int
+    goals_against: int
+    won_on_penalties: int
+    lost_on_penalties: int
+    awarded: int
+
+    @classmethod
+    def of(cls, line: queries.RecordLine) -> Self:
+        return cls(**vars(line))
+
+
+@strawberry.type
+class TeamRecord:
+    total: RecordLine
+    home: RecordLine
+    away: RecordLine
+    first_kickoff: datetime | None
+    last_kickoff: datetime | None
+    seasons: int
+
+    @classmethod
+    def of(cls, r: queries.TeamRecord) -> Self:
+        return cls(
+            total=RecordLine.of(r.total), home=RecordLine.of(r.home), away=RecordLine.of(r.away),
+            first_kickoff=r.first_kickoff, last_kickoff=r.last_kickoff, seasons=r.seasons,
+        )
+
+
+@strawberry.type(description="A scorer: a linked player across teams, or a name for a team")
+class Scorer:
+    player_id: strawberry.Private[uuid.UUID | None]
+    team_ids: strawberry.Private[list[uuid.UUID]]
+    name: str
+    goals: int = strawberry.field(description="Own goals don't count")
+    penalties: int
+    matches: int = strawberry.field(description="Matches scored in")
+
+    @classmethod
+    def of(cls, sc: queries.Scorer) -> Self:
+        return cls(
+            player_id=sc.player_id, team_ids=sc.team_ids, name=sc.name, goals=sc.goals, penalties=sc.penalties,
+            matches=sc.matches,
+        )
+
+    @strawberry.field(description="The linked player; null when the goals carry only a name")
+    async def player(self, info: GInfo) -> Player | None:
+        p = await info.context.loaders.player.load(self.player_id) if self.player_id else None
+        return Player.of(p) if p else None
+
+    @strawberry.field(description="Every team the goals were scored for")
+    async def teams(self, info: GInfo) -> list[Team]:
+        return [Team.of(t) for t in await info.context.loaders.team.load_many(self.team_ids) if t]
+
+
+@strawberry.type
+class ScorerCoverage:
+    seasons: int = strawberry.field(description="Seasons of the completed matches in scope")
+    seasons_with_scorers: int = strawberry.field(description="How many of them list every match's scorers")
+
+
+@strawberry.type(description="Scorers by goals, as `/v1/scorers`")
+class ScorerTally:
+    scorers: list[Scorer]
+    coverage: ScorerCoverage
+
+    @classmethod
+    def of(cls, t: queries.ScorerTally) -> Self:
+        return cls(
+            scorers=[Scorer.of(sc) for sc in t.scorers],
+            coverage=ScorerCoverage(seasons=t.seasons, seasons_with_scorers=t.seasons_with_scorers),
+        )
 

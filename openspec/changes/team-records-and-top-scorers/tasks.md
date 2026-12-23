@@ -10,5 +10,5 @@
 
 ## 2. GraphQL
 
-- [ ] 2.1 `Team.record`, `scorers`, `matches(opponentId)` (D5); `just graphql-schema`.
-- [ ] 2.2 Tests: parity with REST; verify with `just test` and `just typecheck`.
+- [x] 2.1 `Team.record`, `scorers`, `matches(opponentId)` (D5); `just graphql-schema`.
+- [x] 2.2 Tests: parity with REST; verify with `just test` and `just typecheck`.
