@@ -721,6 +721,13 @@ async def sync_goals(session: AsyncSession, ctx: SeasonContext, match: Match, pa
         if scorer is None and pg.name:
             scorer = resolve_player(pg.name, ctx.squads.get(team_id, []), ctx.names.get(team_id))
         source_name = split_capitalised(pg.name).display if ctx.scorer_names_capitalised and pg.name else pg.name
+        # A goal no squad links keeps its scorer's QID; the identity pass points it at that QID's
+        # person, a link kept while the QID stays (link-box-scorers-by-qid D2, D4).
+        by_qid = scorer is None and pg.qid is not None
+        if by_qid and goal.scorer_qid == pg.qid and goal.scorer_player_id is not None:
+            scorer = goal.scorer_player_id
+        goal.scorer_qid = pg.qid if by_qid else None
+        goal.scorer_article = pg.article if by_qid else None
         goal.side = pg.side
         goal.scorer_player_id = scorer
         goal.scorer_name = None if scorer else source_name

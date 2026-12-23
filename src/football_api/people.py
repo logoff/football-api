@@ -7,6 +7,7 @@ the name rule groups the others; the seed's overrides correct both.
 """
 
 import logging
+import re
 import uuid
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Sequence
@@ -14,7 +15,7 @@ from dataclasses import dataclass, field
 from typing import cast
 from datetime import date
 
-from sqlalchemy import bindparam, delete, select, text, update
+from sqlalchemy import String, bindparam, delete, func, select, text, update
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -25,6 +26,7 @@ from football_api.infra.models import (
     CoachTeamSeason,
     Competition,
     ExternalRef,
+    Goal,
     Person,
     PersonAlias,
     PlayerTeamSeason,
@@ -33,6 +35,7 @@ from football_api.infra.models import (
 )
 from football_api.ingestion.openfootball.names import fold, without_shirt
 from football_api.ingestion.seeds import EntryRef, PlayerSeeds
+from football_api.ingestion.wikis import split_key
 
 log = logging.getLogger(__name__)
 
@@ -376,6 +379,29 @@ def person_qid(group: Sequence[Entry]) -> str | None:
     return linked[-1].qid if linked else None
 
 
+_DISAMBIGUATION = re.compile(r"\s*\([^()]*\)$")
+
+
+def scorer_name(articles: Counter[str]) -> str:
+    """A person of goals alone is named after the article their goals link most often, without a
+    trailing disambiguation, the alphabetically first on a tie (link-box-scorers-by-qid D3)."""
+    key = min(articles.items(), key=lambda kv: (-kv[1], kv[0]))[0]
+    return _DISAMBIGUATION.sub("", split_key(key)[1]) or split_key(key)[1]
+
+
+def qid_holders(groups: Sequence[Sequence[Entry]], ids: Sequence[uuid.UUID | None]) -> dict[str, uuid.UUID]:
+    """Each QID's person: the one holding most of its entries, the oldest UUID on a tie (a split)."""
+    claims: dict[str, list[tuple[int, uuid.UUID]]] = defaultdict(list)
+    for group, person_id in zip(groups, ids, strict=True):
+        assert person_id is not None
+        if (qid := person_qid(group)) is not None:
+            claims[qid].append((sum(e.qid == qid for e in group), person_id))
+    return {qid: min(c, key=lambda x: (-x[0], x[1]))[1] for qid, c in claims.items()}
+
+
+_SCORER_FIELDS = ("full_name", "given_name", "family_name", "birth_year", "dob", "nationality", "position")
+
+
 def describe(entries: Sequence[Entry]) -> str:
     return "; ".join(f"{e.ref.describe() if e.ref else e.name}" for e in entries)
 
@@ -499,6 +525,7 @@ class IdentityReport:
     created: int = 0
     merged: int = 0  # person rows that became aliases
     moved: int = 0  # entries now pointing at another person
+    scorers: int = 0  # people of goals alone (link-box-scorers-by-qid D3)
 
 
 async def assign_people(session: AsyncSession, seeds: PlayerSeeds) -> IdentityReport:
@@ -555,11 +582,63 @@ async def assign_people(session: AsyncSession, seeds: PlayerSeeds) -> IdentityRe
                 report.moved += 1
     await _repoint_events(session, moves)
 
-    # People left without entries become aliases of whoever took most of them.
+    # Each QID a goal keeps is one person: its entries' person, or a person of those goals alone,
+    # found again by the QID's Wikidata reference (link-box-scorers-by-qid D3).
+    holders = qid_holders(groups, ids)
     live = {i for i in ids if i is not None}
+    ref_of = {
+        r.source_id: r.entity_id
+        for r in await session.scalars(
+            select(ExternalRef).where(ExternalRef.entity_type == EntityType.PLAYER, ExternalRef.source == WIKIDATA)
+        )
+    }
+    qid_of_person = {pid: qid for qid, pid in ref_of.items()}
+    articles: dict[str, Counter[str]] = defaultdict(Counter)
+    for qid, article, n in await session.execute(
+        select(Goal.scorer_qid, Goal.scorer_article, func.count()).where(Goal.scorer_qid.is_not(None)).group_by(Goal.scorer_qid, Goal.scorer_article)
+    ):
+        articles[cast(str, qid)][article or ""] += n
+    scorer_people: dict[str, uuid.UUID] = {}
+    for qid in sorted(articles.keys() - holders.keys()):
+        name = scorer_name(articles[qid])
+        pid = ref_of.get(qid)
+        if pid is None or pid not in persons or pid in live:
+            person = Person(display_name=name)
+            session.add(person)
+            await session.flush()
+            persons[person.id] = person
+            pid = person.id
+            report.created += 1
+        person = persons[pid]
+        for attr, value in (("display_name", name), *((f, None) for f in _SCORER_FIELDS)):
+            if getattr(person, attr) != value:
+                setattr(person, attr, value)
+        scorer_people[qid] = pid
+    report.scorers = len(scorer_people)
+    live |= set(scorer_people.values())
+
+    # Goals follow their QID's person; only the rows that differ change (D4).
+    person_of = {qid: holders.get(qid) or scorer_people[qid] for qid in articles}
+    if person_of:
+        qids, pids = zip(*sorted(person_of.items()), strict=True)
+        await session.execute(
+            text(
+                """
+                UPDATE goal g SET scorer_player_id = v.pid, scorer_name = NULL
+                FROM unnest(:qids, :pids) AS v(qid, pid)
+                WHERE g.scorer_qid = v.qid AND (g.scorer_player_id IS DISTINCT FROM v.pid OR g.scorer_name IS NOT NULL)
+                """
+            ).bindparams(bindparam("qids", type_=ARRAY(String)), bindparam("pids", type_=_UUIDS)),
+            {"qids": list(qids), "pids": list(pids)},
+        )
+
+    # People left without entries or goals become aliases of whoever took most of their entries,
+    # or of the person that now holds their QID.
     for old_id in sorted(set(persons) - live):
         targets = took.get(old_id)
         target = min(targets.items(), key=lambda kv: (-kv[1], kv[0]))[0] if targets else None
+        if target is None and (qid := qid_of_person.get(old_id)) is not None:
+            target = holders.get(qid)
         refs = (ExternalRef.entity_type == EntityType.PLAYER) & (ExternalRef.entity_id == old_id)
         if target is None:
             await session.execute(delete(ExternalRef).where(refs))
@@ -578,21 +657,18 @@ async def assign_people(session: AsyncSession, seeds: PlayerSeeds) -> IdentityRe
             select(ExternalRef).where(ExternalRef.entity_type == EntityType.PLAYER, ExternalRef.source == WIKIDATA)
         )
     )
-    claims: dict[str, list[tuple[int, uuid.UUID]]] = defaultdict(list)  # QID → (entries with it, person)
     for group, person_id in zip(groups, ids, strict=True):
         assert person_id is not None
         person = persons[person_id]
         for attr, value in derived(group).items():
             if getattr(person, attr) != value:
                 setattr(person, attr, value)
-        if (qid := person_qid(group)) is not None:
-            claims[qid].append((sum(e.qid == qid for e in group), person_id))
         if len({e.competition_id for e in group}) > 1 and len({e.born for e in group if e.role == PLAYER}) > 1:
             log.debug("joined by nationality across competitions: %s", describe(group))
         if _qid(group) and len({fold(e.name) for e in group if e.role == PLAYER}) > 1:
             log.debug("joined by QID %s: %s", _qid(group), describe(group))
-    # A QID is one person's: the one holding most of its entries, the oldest UUID on a tie (a split).
-    wanted = {(min(c, key=lambda x: (-x[0], x[1]))[1], qid) for qid, c in claims.items()}
+    # A QID is one person's: its entries' (`qid_holders`), or its goals' alone.
+    wanted = {(pid, qid) for qid, pid in holders.items()} | {(pid, qid) for qid, pid in scorer_people.items()}
     for ref in refs:
         if (ref.entity_id, ref.source_id) not in wanted:
             await session.delete(ref)

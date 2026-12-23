@@ -73,6 +73,7 @@ class ParsedGoal:
     is_penalty: bool
     is_own_goal: bool
     qid: str | None = None  # the scorer's Wikidata item, when a Wikipedia box links their article
+    article: str | None = None  # that article, as its title-map key (link-box-scorers-by-qid D2)
 
 
 @dataclass(frozen=True)
