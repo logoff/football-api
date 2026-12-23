@@ -368,7 +368,7 @@ Team identity is defined by the curated seed file `seeds/teams.yaml`, which list
 
 ### Requirement: Player catalog
 
-The system SHALL maintain a catalog of players, created **only** from Open Football squad files and, for seasons without them, from their pinned Wikipedia squads articles. A player is a person: one record for every squad entry the identity rule (ingestion: Player identity) finds to be the same person, across teams, seasons and competitions.
+The system SHALL maintain a catalog of players, created **only** from Open Football squad files, for seasons without them from their pinned Wikipedia squads articles, and from the Wikidata QIDs of Wikipedia box scorers (ingestion: Scorers by QID). A player is a person: one record for every squad entry the identity rule (ingestion: Player identity) finds to be the same person, across teams, seasons and competitions, together with the goals whose scorer has that person's QID; a player no squad lists is a person of their goals alone.
 
 A player has:
 
@@ -482,6 +482,12 @@ Player coverage is:
 - **GIVEN** the 2010 World Cup squad lines `14, PAK Nam Chol, DF, b. 1988/10/03` and `4, PAK Nam Chol, MF, b. 1985/07/02` for North Korea
 - **WHEN** the squads are ingested
 - **THEN** North Korea's 2010 squad has the entries `Pak Nam Chol (14)` and `Pak Nam Chol (4)`, two people
+
+#### Scenario: A player of goals alone
+
+- **GIVEN** box goals of the European Cup and the Cup Winners' Cup linked to Gerd Müller's article, and no squad entry with its QID
+- **WHEN** a client GETs `/v1/players/{id}?expand=squads` with his UUID
+- **THEN** the player is `Gerd Müller` with an empty `squads` list, and every one of those goals references him
 
 ### Requirement: Venue catalog
 
