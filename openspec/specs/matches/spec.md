@@ -43,7 +43,7 @@ The system SHALL store each match with:
 #### Scenario: Coverage on a match
 
 - **WHEN** a client GETs any match
-- **THEN** its `coverage` has `scorers`, `lineups`, `substitutions` and `cards`, each `full` or `none`, with its season's values
+- **THEN** its `coverage` has `scorers`, `lineups`, `substitutions` and `cards`, with its season's values: each `full` or `none`, and `cards` also `dismissals`
 
 #### Scenario: Match decided on penalties
 

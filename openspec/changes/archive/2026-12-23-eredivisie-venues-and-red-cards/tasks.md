@@ -16,9 +16,9 @@
 
 ## 3. Data and docs
 
-- [ ] 3.1 Verify with `just sync-competition Q167541` against main: only venues, cards and coverage change.
+- [x] 3.1 Verify with `just sync-competition Q167541` against main: only venues, cards and coverage change.
 - [x] 3.2 README: Eredivisie venues and cards, coverage.
 
 ## 4. Close
 
-- [ ] 4.1 Verify with `openspec validate eredivisie-venues-and-red-cards`.
+- [x] 4.1 Verify with `openspec validate eredivisie-venues-and-red-cards`.
