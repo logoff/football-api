@@ -8,8 +8,8 @@
 
 ## 2. Primeira Liga
 
-- [ ] 2.1 Pin 2017-18 on Italian Wikipedia with its names (D1). Verify with `just sync-competition Q182994`: its 306 matches gain dates and matchdays, and no score changes.
-- [ ] 2.2 README: Primeira Liga paragraph and sources table.
+- [x] 2.1 Pin 2017-18 on Italian Wikipedia with its names (D1). Verify with `just sync-competition Q182994`: its 306 matches gain dates and matchdays, and no score changes.
+- [x] 2.2 README: Primeira Liga paragraph and sources table.
 
 ## 3. Close
 

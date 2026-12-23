@@ -3139,7 +3139,9 @@
   # 1934-35 to 2017-18 from Wikipedia's results grids (no dates; the Campeonato da Liga until 1937-38):
   # Portuguese Wikipedia's, each season pinning its row names to the clubs, except those whose Portuguese
   # grid is missing or has a score wrong that English Wikipedia's has right (primeira-liga-from-portuguese-wikipedia
-  # D1, D2). Then every season openfootball/europe/portugal has (2018-19 onwards) (eredivisie-and-primeira-liga D1).
+  # D1, D2). 2017-18 from Italian Wikipedia's paired matchday tables instead, with dates, as they agree with
+  # the English grid in every score (dates-for-older-top-flights D1). Then every season
+  # openfootball/europe/portugal has (2018-19 onwards) (eredivisie-and-primeira-liga D1).
   seasons:
     - label: 1934-35
       start_year: 1934
@@ -3561,9 +3563,10 @@
         - {title: "Primeira Liga de 2016–17", revision: 73070801, wiki: pt}
     - label: 2017-18
       start_year: 2017
-      wikipedia_grids: [Season summary]
+      wikipedia_layout: paired_lists
+      wikipedia_row_qids: {"Aves": Q1023163, "Belenenses": Q216510, "Benfica": Q131499, "Boavista": Q219703, "Braga": Q75684, "Chaves": Q543467, "Estoril Praia": Q634829, "Feirense": Q671042, "Guimarães": Q223450, "Marítimo": Q216503, "Moreirense": Q1346314, "Paços de Ferreira": Q371136, "Portimonense": Q621120, "Porto": Q128446, "Rio Ave": Q622432, "Setúbal": Q208585, "Sporting": Q75729, "Tondela": Q1023227}
       wikipedia_source:
-        - {title: "2017–18 Primeira Liga", revision: 1391282531}
+        - {title: "Primeira Liga 2017-2018", revision: 153627234, wiki: it}
     - label: 2018-19
       start_year: 2018
       file: europe/portugal/2018-19_pt1.txt
