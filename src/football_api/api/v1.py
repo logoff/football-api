@@ -32,6 +32,8 @@ from football_api.api.schemas import (
     PlayerSquadOut,
     PlayerPage,
     PlayerRef,
+    SearchHitOut,
+    SearchResults,
     SeasonCoverage,
     SeasonOut,
     SeasonSourceOut,
@@ -46,6 +48,7 @@ from football_api.api.schemas import (
 )
 from football_api.domain.enums import (
     CompetitionFormat,
+    SearchKind,
     Side,
     Stage,
     TeamKind,
@@ -579,3 +582,32 @@ async def get_match(session: Session, id: uuid.UUID, expand: MatchExpand = None)
     if row is None:
         raise not_found("match", id)
     return (await _matches_out(session, [row], expands))[0]
+
+
+# --- search ------------------------------------------------------------------------
+
+
+def parse_kinds(raw: str | None) -> set[SearchKind] | None:
+    kinds = parse_expand(raw, {k.value for k in SearchKind}) if raw else set[str]()
+    return {SearchKind(k) for k in kinds} or None
+
+
+@router.get("/search", tags=["search"], summary="Search by name")
+async def search(
+    session: Session,
+    q: Annotated[
+        str,
+        Query(
+            description="A name or part of one, 2 to 100 characters; case, accents and small typos don't matter",
+            examples=["atletico madrid"],
+        ),
+    ],
+    kind: Annotated[str | None, Query(description="Comma-separated: competition, team, player, coach")] = None,
+    limit: Annotated[
+        int, Query(ge=1, le=queries.SEARCH_MAX_LIMIT, description="Most hits returned")
+    ] = queries.SEARCH_DEFAULT_LIMIT,
+) -> SearchResults:
+    """Competitions, teams, players and coaches by any name the data has for them, including the spellings
+    sources used. A person who played and coached is a hit of each kind, with one UUID."""
+    hits = await queries.search(session, q, kinds=parse_kinds(kind), limit=limit)
+    return SearchResults(data=[SearchHitOut(**vars(h)) for h in hits])

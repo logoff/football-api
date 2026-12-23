@@ -9,13 +9,15 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 
-from sqlalchemy import DateTime, Select, exists, func, literal_column, or_, select
+from sqlalchemy import DateTime, Select, exists, func, literal_column, or_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from football_api.api.errors import ApiError
 from football_api.api.pagination import apply_keyset, encode_cursor
 from football_api.domain.enums import (
     CompetitionFormat,
     Coverage,
+    SearchKind,
     EntityType,
     LineupRole,
     Side,
@@ -61,6 +63,56 @@ def _listing[R](rows: Sequence[R], limit: int, key: Callable[[R], Sequence[objec
     items = list(rows[:limit])
     cursors = [encode_cursor(key(r)) for r in items]
     return Listing(items, cursors, cursors[-1] if len(rows) > limit else None)
+
+
+# --- search ------------------------------------------------------------------------
+
+SEARCH_DEFAULT_LIMIT = 10
+SEARCH_MAX_LIMIT = 50
+SEARCH_TERM_LENGTH = (2, 100)
+
+
+@dataclass(frozen=True)
+class SearchHit:
+    kind: SearchKind
+    id: uuid.UUID
+    name: str
+    matched_name: str
+    score: float
+    country: str | None
+    seasons: int
+    first_year: int | None
+    last_year: int | None
+
+
+# Each entity once, scored by its best name; then score, seasons, name and id (name-search D3, D4).
+_SEARCH = text("""
+SELECT kind, entity_id, name, matched, score, country, seasons, first_year, last_year FROM (
+    SELECT DISTINCT ON (kind, entity_id)
+           kind, entity_id, name, matched, country, seasons, first_year, last_year,
+           round(word_similarity(lower(public.unaccent(:q)), folded)::numeric, 2)::float AS score
+    FROM search_name
+    WHERE lower(public.unaccent(:q)) <% folded
+      AND (CAST(:kinds AS text[]) IS NULL OR kind = ANY(CAST(:kinds AS text[])))
+    ORDER BY kind, entity_id, score DESC, matched
+) hit
+ORDER BY score DESC, seasons DESC, name, entity_id
+LIMIT :limit
+""")
+
+
+async def search(session: AsyncSession, q: str, *, kinds: set[SearchKind] | None, limit: int) -> list[SearchHit]:
+    """Competitions, teams, players and coaches with a name close to `q`, the likeliest first (name-search D6)."""
+    term = q.strip()
+    shortest, longest = SEARCH_TERM_LENGTH
+    if not shortest <= len(term) <= longest:
+        code = "query_too_short" if len(term) < shortest else "query_too_long"
+        raise ApiError(422, code, f"`q` needs {shortest} to {longest} characters", {"min_length": shortest, "max_length": longest})
+    rows = await session.execute(_SEARCH, {"q": term, "kinds": sorted(kinds) if kinds else None, "limit": limit})
+    return [
+        SearchHit(SearchKind(r.kind), r.entity_id, r.name, r.matched, r.score, r.country, r.seasons, r.first_year, r.last_year)
+        for r in rows
+    ]
 
 
 # --- catalog -----------------------------------------------------------------------

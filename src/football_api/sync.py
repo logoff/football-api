@@ -1180,6 +1180,11 @@ async def run_lock() -> AsyncGenerator[None]:
             await conn.commit()
 
 
+async def refresh_search(session: AsyncSession) -> None:
+    """Rebuild the name search's view from the data just written, without blocking reads (name-search D1)."""
+    await session.execute(text("REFRESH MATERIALIZED VIEW CONCURRENTLY search_name"))
+
+
 async def run_sync(
     *,
     competitions: list[CompetitionSeed] | None = None,
@@ -1284,6 +1289,8 @@ async def run_sync(
             "people: %d (%d new, %d merged into others, %d squad entries moved)",
             identity.people, identity.created, identity.merged, identity.moved,
         )
+        async with maker() as session, session.begin():
+            await refresh_search(session)
         if verify and settings.wikipedia_enabled:
             changed = None if full else {(c.wikidata, s.label) for c, s in report.synced}
             if reference is not None:

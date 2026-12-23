@@ -779,6 +779,25 @@ async def test_graphql_player_to_coach(fresh_db: Path, fixture_competitions: lis
         assert coach["id"] == messi["id"] and coach["dob"] == "1987-06-24"
 
 
+@pytest.mark.db
+async def test_search_finds_a_coach_who_played_as_both(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    """One person, a player hit and a coach hit with one UUID, from the index the sync rebuilt (name-search D1, D2)."""
+    from football_api.api.app import create_app
+
+    html = SQUADS_HTML.replace('href="./Lionel_Scaloni" title="Lionel Scaloni"', 'href="./Lionel_Messi" title="Lionel Messi"')
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=create_app()), base_url="http://test") as client:
+        assert (await client.get("/v1/search?q=messi")).json()["data"] == []
+        await sync_with(with_squads_pin([c for c in fixture_competitions if c.wikidata == WC]), fixture_teams, FakeSquadsWiki(html))
+        hits = (await client.get("/v1/search?q=lionel")).json()["data"]
+        messi = {h["kind"]: h for h in hits if h["name"] == "Lionel Messi"}
+        assert messi.keys() == {"player", "coach"} and messi["player"]["id"] == messi["coach"]["id"]
+        assert messi["coach"]["matched_name"] in {"Lionel Messi", "Lionel Scaloni"}
+        [coach] = (await client.get("/v1/search?q=lionel scaloni&kind=coach")).json()["data"]
+        assert (coach["name"], coach["matched_name"], coach["seasons"]) == ("Lionel Messi", "Lionel Scaloni", 1)
+
+
 # --- squads from the squads article alone (euro-and-copa-america-squads) -------------------
 
 
