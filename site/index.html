@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Football API: football history you can query</title>
+  <meta name="description" content="Results, tables, scorers and line-ups of 37 competitions since 1872, as a REST and GraphQL API and an MCP server for LLMs.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Football <span>API</span></a>
+    <nav>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="mcp.html">MCP</a>
+      <a href="api.html">API</a>
+      <a href="data.html">Data</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Football history you can query, and ask.</h1>
+    <p class="lead">Results, tables, scorers, squads and line-ups from 37 competitions, from the first FA Cup in 1872 to last weekend. Open data, served as a REST and GraphQL API, and as an MCP server your LLM can use to answer from facts, not memory.</p>
+    <div class="buttons">
+      <a class="button primary" href="mcp.html">Connect your LLM</a>
+      <a class="button" href="api.html">Use the API</a>
+      <a class="button" href="data.html">Where the data comes from</a>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>37</b><span>competitions: leagues, cups, continental and world tournaments</span></div>
+    <div class="stat"><b>2,000+</b><span>seasons, back to 1872</span></div>
+    <div class="stat"><b>287,000+</b><span>matches</span></div>
+    <div class="stat"><b>63,000</b><span>goals with scorer and minute</span></div>
+    <div class="stat"><b>22,000</b><span>players and coaches</span></div>
+  </div>
+
+  <section>
+    <h2>Try it on the real data</h2>
+    <p class="sub">Every box below asks the live API. Nothing here is a screenshot.</p>
+
+    <div class="card">
+      <h3>Find anything by name</h3>
+      <label for="search-q">Accents, case and small typos don't matter</label>
+      <input id="search-q" value="feyenord" autocomplete="off">
+      <div id="search-out" style="margin-top:12px"></div>
+      <p class="note">A team is found by every spelling its sources used: try <code>inter</code> or <code>atletico madrid</code>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Head-to-head</h3>
+      <div class="controls">
+        <div class="picker"><label for="h2h-a">Team</label><input id="h2h-a" value="Argentina" autocomplete="off"></div>
+        <div class="picker"><label for="h2h-b">Opponent</label><input id="h2h-b" value="France" autocomplete="off"></div>
+      </div>
+      <div id="h2h-out"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Top scorers</h3>
+        <div class="controls"><div><label for="scorers-comp">Competition</label><select id="scorers-comp"></select></div></div>
+        <div id="scorers-out"></div>
+      </div>
+      <div class="card">
+        <h3>A season's table</h3>
+        <div class="controls">
+          <div><label for="table-comp">League</label><select id="table-comp"></select></div>
+          <div><label for="table-season">Season</label><select id="table-season"></select></div>
+        </div>
+        <div id="table-out"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Honest about what it doesn't know</h2>
+    <p class="sub">Older seasons list results but not always scorers, line-ups or dates. Every season and match says what it covers, and totals say how many seasons they rest on, so neither you nor a model mistakes a gap for a zero.</p>
+    <div class="grid2">
+      <div class="card"><h3>Coverage on every season</h3><p><code>scorers</code>, <code>players</code>, <code>lineups</code>, <code>substitutions</code> and <code>cards</code> each read <code>full</code> or <code>none</code>; the Eredivisie's sendings-off-only seasons read <code>dismissals</code>.</p></div>
+      <div class="card"><h3>Checked against a second source</h3><p>Seasons from openfootball are compared with Wikipedia, score by score and table by table. Each checked match says <code>VERIFIED</code>, <code>MISMATCH</code>, or which source is behind, and the disagreements are one query away.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Data from <a href="https://github.com/openfootball">openfootball</a> (CC0), Wikipedia (CC BY-SA 4.0) and Wikidata. See <a href="data.html">Data</a> for sources and licences.</div>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -41,6 +41,11 @@ psql:
 test *args:
     uv run pytest -n auto {{args}}
 
+# Serve the showcase site on :8001, its demos calling the stack's API on :8000
+site:
+    @echo "http://localhost:8001/?api=http://localhost:8000"
+    python3 -m http.server 8001 --bind 127.0.0.1 --directory site
+
 # Strict type check
 typecheck:
     uv run pyright

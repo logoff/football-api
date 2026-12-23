@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP: football data for your LLM · Football API</title>
+  <meta name="description" content="Connect Claude or any MCP client to the Football API: eleven read-only tools for results, tables, records and scorers.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Football <span>API</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="mcp.html" aria-current="page">MCP</a>
+      <a href="api.html">API</a>
+      <a href="data.html">Data</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Let your LLM answer from the record.</h1>
+    <p class="lead">Ask a model who won a final in 1966 or how Ajax fare against Feyenoord, and it answers from memory, sometimes wrongly. Connect it to this MCP server and it looks the answer up: the same data and totals the API serves, with what each season covers and where it comes from.</p>
+  </section>
+
+  <section>
+    <h2>Connect</h2>
+    <p class="sub">One URL, over Streamable HTTP, with no sign-in: <code data-api>{mcp}</code></p>
+    <h3>Claude Code</h3>
+<pre><code data-api>claude mcp add --transport http football {mcp}</code></pre>
+    <h3>Claude Desktop and claude.ai</h3>
+    <p class="sub">Settings → Connectors → Add custom connector, and paste the URL above.</p>
+    <h3>Any other MCP client</h3>
+    <p class="sub">Most clients take a JSON entry like this one:</p>
+<pre><code data-api>{
+  "mcpServers": {
+    "football": { "type": "http", "url": "{mcp}" }
+  }
+}</code></pre>
+  </section>
+
+  <section>
+    <h2>Ask it things like</h2>
+    <div class="card chat">
+      <div class="q">What's Ajax's record against Feyenoord, and who scored most in the Eredivisie since 2010?</div>
+      <div class="a"><div class="tools">search → get_team_record → top_scorers</div>Ajax lead the fixture with 71 wins to Feyenoord's 35 in 146 matches, with 40 draws. The scorer list covers only the 8 Eredivisie seasons whose scorers are known (2010-11 to 2017-18): Luuk de Jong leads with 66.</div>
+      <div class="q">Has Argentina ever lost to France at a World Cup?</div>
+      <div class="a"><div class="tools">search → list_matches</div>Once: 4–3 in the 2018 round of 16. Argentina won in 1930 and 1978, and the 2022 final was 3–3, won by Argentina on penalties.</div>
+    </div>
+    <p class="note">Illustrative answers, written from what the tools return on the current data.</p>
+  </section>
+
+  <section>
+    <h2>The tools</h2>
+    <p class="sub">Eleven read-only tools. Each returns what the REST endpoint it wraps returns, so its answers match the API's to the digit.</p>
+    <div class="card">
+      <table id="tools">
+        <thead><tr><th>Tool</th><th>What it answers</th></tr></thead>
+        <tbody>
+          <tr><td><code>search</code></td><td>Names to ids, for competitions, teams, players and coaches. The first step for every question.</td></tr>
+          <tr><td><code>list_competitions</code></td><td>What the data covers.</td></tr>
+          <tr><td><code>list_seasons</code></td><td>A competition's seasons, with their coverage and source pages.</td></tr>
+          <tr><td><code>get_standings</code></td><td>A season's table, or its groups, as of any date.</td></tr>
+          <tr><td><code>list_matches</code></td><td>Fixtures and results, filtered by competition, season, team, opponent, stage or date.</td></tr>
+          <tr><td><code>get_match</code></td><td>One match with scorers, line-ups, substitutions, cards, venue and referee.</td></tr>
+          <tr><td><code>get_team</code></td><td>A team and every season it played.</td></tr>
+          <tr><td><code>get_team_record</code></td><td>Won, drawn and lost, goals for and against, at home and away; head-to-head with an opponent.</td></tr>
+          <tr><td><code>top_scorers</code></td><td>Scorer rankings for a competition, season, team or player, with how many seasons list scorers.</td></tr>
+          <tr><td><code>get_player</code></td><td>A player and every squad they were in.</td></tr>
+          <tr><td><code>get_coach</code></td><td>A coach and every team-season coached.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub">The server also tells the model how to use the data honestly: find ids with <code>search</code>, check <code>coverage</code> before saying something didn't happen, mind undated matches, and credit the sources.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Data from <a href="https://github.com/openfootball">openfootball</a> (CC0), Wikipedia (CC BY-SA 4.0) and Wikidata. See <a href="data.html">Data</a> for sources and licences.</div>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

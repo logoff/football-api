@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data · Football API</title>
+  <meta name="description" content="Where the Football API's data comes from, its licences, what it covers and how it is checked.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Football <span>API</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="mcp.html">MCP</a>
+      <a href="api.html">API</a>
+      <a href="data.html" aria-current="page">Data</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Open sources, pinned and checked.</h1>
+    <p class="lead">Everything comes from open data, read from fixed revisions so the same input always gives the same database, and compared across sources where two exist.</p>
+  </section>
+
+  <section>
+    <h2>Sources and licences</h2>
+    <div class="grid2">
+      <div class="card"><h3>openfootball</h3><p>Recent seasons of the big leagues and cups, World Cups, squads and line-ups, from the <a href="https://github.com/openfootball">openfootball</a> project. Public domain (CC0).</p></div>
+      <div class="card"><h3>Wikipedia</h3><p>Older seasons, from English Wikipedia, and from the home country's Wikipedia where it has more (Dutch for the Eredivisie, Portuguese for Portugal and Brazil, Spanish for Argentina, Italian for Serie A), each page pinned to a revision. CC BY-SA 4.0: credit Wikipedia when you reuse it.</p></div>
+      <div class="card"><h3>Wikidata</h3><p>Identifiers for competitions, clubs, players and grounds, so the same club or person is one record across sources. CC0.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What every season says about itself</h2>
+    <p class="sub">A season's <code>coverage</code> says which details it lists, and its <code>source</code> names the pages it was read from.</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>Field</th><th>Values</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>scorers</code></td><td><code>full</code> · <code>none</code></td><td>Every goal's scorer is listed, or none are.</td></tr>
+          <tr><td><code>players</code></td><td><code>full</code> · <code>none</code></td><td>Squads are known.</td></tr>
+          <tr><td><code>lineups</code>, <code>substitutions</code></td><td><code>full</code> · <code>none</code></td><td>Starting line-ups and changes.</td></tr>
+          <tr><td><code>cards</code></td><td><code>full</code> · <code>dismissals</code> · <code>none</code></td><td>Every card, only sendings-off, or none.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub"><code>none</code> means not known, not zero. Some older seasons also have no match dates: their matches sort last, and date filters leave them out.</p>
+  </section>
+
+  <section>
+    <h2>Checked against a second source</h2>
+    <p class="sub">Seasons from openfootball are compared with Wikipedia, score by score and final table by final table. Each checked match carries a status, and <code>/v1/matches?verification=MISMATCH</code> lists every disagreement. Seasons read from Wikipedia itself aren't checked, since there's no second source to compare with.</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>VERIFIED</code></td><td>Both sources have the same score.</td></tr>
+          <tr><td><code>MISMATCH</code></td><td>The scores differ; the stored one is kept as it is.</td></tr>
+          <tr><td><code>UNCONFIRMED</code></td><td>openfootball has a result Wikipedia doesn't have yet.</td></tr>
+          <tr><td><code>SOURCE_BEHIND</code></td><td>Wikipedia has a result openfootball doesn't have yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Open source</h2>
+    <p class="sub">The code that reads the sources and serves the API is open source, along with every pinned revision and curated correction (awarded matches, point deductions, name spellings), each with its own source.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Data from <a href="https://github.com/openfootball">openfootball</a> (CC0), Wikipedia (CC BY-SA 4.0) and Wikidata. See <a href="data.html">Data</a> for sources and licences.</div>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

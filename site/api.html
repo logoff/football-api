@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API · Football API</title>
+  <meta name="description" content="REST and GraphQL access to football results, tables, records and scorers since 1872.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Football <span>API</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="mcp.html">MCP</a>
+      <a href="api.html" aria-current="page">API</a>
+      <a href="data.html">Data</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>One API, two ways to ask.</h1>
+    <p class="lead">Read-only REST under <code>/v1</code> and GraphQL at <code>/graphql</code>, with the same fields and values. No key needed. Interactive docs are at <a data-api-href="/docs" href="#">/docs</a>, and a GraphQL explorer at <a data-api-href="/graphql" href="#">/graphql</a>.</p>
+  </section>
+
+  <section>
+    <h2>Start from a name</h2>
+    <p class="sub">Every resource has a UUID. Search turns what a person types into one:</p>
+<pre><code data-api>curl '{api}/v1/search?q=atletico%20madrid&limit=3'</code></pre>
+  </section>
+
+  <section>
+    <h2>Totals, computed for you</h2>
+    <p class="sub">A team's record, at home and away, and head-to-head with <code>opponent_id</code>. A tie decided on penalties counts as drawn, with shoot-outs counted apart.</p>
+<pre><code data-api>curl '{api}/v1/teams/{team_id}/record?opponent_id={opponent_id}'</code></pre>
+    <p class="sub">Top scorers of a competition, season, team or player. <code>coverage</code> says how many seasons in scope list scorers.</p>
+<pre><code data-api>curl '{api}/v1/scorers?competition_id={competition_id}&limit=10'</code></pre>
+  </section>
+
+  <section>
+    <h2>Matches, tables and people</h2>
+<pre><code data-api># Matches between two teams, with team names
+curl '{api}/v1/matches?team_id={team_id}&opponent_id={opponent_id}&expand=teams'
+
+# One match with everything it has
+curl '{api}/v1/matches/{match_id}?expand=teams,venue,scorers,lineups,substitutions,cards'
+
+# A season's table, as of any date
+curl '{api}/v1/seasons/{season_id}/standings?as_of=2024-12-31&expand=teams'
+
+# A player and their squads
+curl '{api}/v1/players/{player_id}?expand=squads'</code></pre>
+    <p class="sub">Lists are cursor-paginated: pass <code>next_cursor</code> as <code>cursor</code>. Errors are <code>{"error": {"code", "message", "details"}}</code>.</p>
+  </section>
+
+  <section>
+    <h2>GraphQL</h2>
+    <p class="sub">Objects link to each other, so one request can go from a name to a team's seasons, or from a season to its final and its scorers.</p>
+<pre><code>{
+  search(q: "ajax", kinds: [team], first: 1) {
+    name
+    node {
+      ... on Team {
+        record { total { played won drawn lost } }
+      }
+    }
+  }
+  scorers(first: 5) {
+    scorers { name goals teams { name } }
+    coverage { seasons seasonsWithScorers }
+  }
+}</code></pre>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Data from <a href="https://github.com/openfootball">openfootball</a> (CC0), Wikipedia (CC BY-SA 4.0) and Wikidata. See <a href="data.html">Data</a> for sources and licences.</div>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

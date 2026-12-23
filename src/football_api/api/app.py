@@ -2,6 +2,7 @@ from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from mcp.server.transport_security import TransportSecuritySettings
 
 from football_api.api import v1
@@ -60,6 +61,8 @@ def create_app() -> FastAPI:
         ],
     )
     install_error_handlers(app)
+    # Public, anonymous data: any page may read it, without credentials (showcase-site D4).
+    app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
 
     @app.get("/healthz", tags=["ops"], summary="Liveness check")
     async def healthz() -> dict[str, str]:  # pyright: ignore[reportUnusedFunction]
