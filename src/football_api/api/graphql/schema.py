@@ -27,6 +27,8 @@ from football_api.api.graphql.types import (
     CoachConnection,
     Player,
     PlayerConnection,
+    SearchHit,
+    SearchKindValue,
     Season,
     Team,
     Venue,
@@ -34,7 +36,7 @@ from football_api.api.graphql.types import (
     _coaches,  # pyright: ignore[reportPrivateUsage]
     _players,  # pyright: ignore[reportPrivateUsage]
 )
-from football_api.domain.enums import CompetitionFormat, Stage, TeamKind, VerificationStatus
+from football_api.domain.enums import CompetitionFormat, SearchKind, Stage, TeamKind, VerificationStatus
 
 log = logging.getLogger(__name__)
 
@@ -144,6 +146,25 @@ class Query:
         async with info.context.db() as s:
             listing = await queries.venues(s, limit=page_size(first), cursor=after)
         return connection(listing, Venue.of)
+
+    @strawberry.field(
+        description="Competitions, teams, players and coaches by name, as `/v1/search`: best match first; "
+        f"`first` defaults to {queries.SEARCH_DEFAULT_LIMIT} and is at most {queries.SEARCH_MAX_LIMIT}"
+    )
+    async def search(
+        self, info: GInfo, q: str, kinds: list[SearchKindValue] | None = None, first: int | None = None
+    ) -> list[SearchHit]:
+        limit = queries.SEARCH_DEFAULT_LIMIT if first is None else first
+        if limit > queries.SEARCH_MAX_LIMIT:
+            raise GraphQLError(
+                f"`first` is at most {queries.SEARCH_MAX_LIMIT}",
+                extensions={"code": "page_too_large", "measured": limit, "limit": queries.SEARCH_MAX_LIMIT},
+            )
+        if limit < 1:
+            raise GraphQLError("`first` must be at least 1", extensions={"code": "invalid_request"})
+        async with info.context.db() as s:
+            hits = await queries.search(s, q, kinds={SearchKind(k.value) for k in kinds} if kinds else None, limit=limit)
+        return [SearchHit.of(h) for h in hits]
 
     @strawberry.field
     async def match(self, info: GInfo, id: uuid.UUID) -> Match | None:

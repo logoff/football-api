@@ -23,6 +23,7 @@ from football_api.domain.enums import (
     LineupRole,
     MatchStatus,
     Played,
+    SearchKind,
     SeasonStatus,
     Side,
     Stage,
@@ -63,6 +64,14 @@ class CardCoverageValue(enum.Enum):
     FULL = strawberry.enum_value(CardCoverage.FULL.value, name="full")
     DISMISSALS = strawberry.enum_value(CardCoverage.DISMISSALS.value, name="dismissals")
     NONE = strawberry.enum_value(CardCoverage.NONE.value, name="none")
+
+
+@strawberry.enum(name="SearchKind")
+class SearchKindValue(enum.Enum):
+    COMPETITION = strawberry.enum_value(SearchKind.COMPETITION.value, name="competition")
+    TEAM = strawberry.enum_value(SearchKind.TEAM.value, name="team")
+    PLAYER = strawberry.enum_value(SearchKind.PLAYER.value, name="player")
+    COACH = strawberry.enum_value(SearchKind.COACH.value, name="coach")
 
 
 def _coverage(value: Coverage) -> CoverageValue:
@@ -791,3 +800,47 @@ class Standings:
     season_id: uuid.UUID
     as_of: date | None
     tables: list[StandingTable]
+
+
+# --- search ------------------------------------------------------------------------
+
+SearchNode = Annotated[Competition | Team | Player | Coach, strawberry.union("SearchNode")]
+
+
+@strawberry.type(description="A name search's hit, as `/v1/search` gives it, with its entity")
+class SearchHit:
+    kind: SearchKindValue
+    id: uuid.UUID
+    name: str
+    matched_name: str = strawberry.field(description="The name that matched: the entity's own, or one a source gave it")
+    score: float = strawberry.field(description="How closely `q` matches the name, 0.6 to 1")
+    country: str | None = strawberry.field(description="A competition's or team's country, or a person's nationality")
+    seasons: int = strawberry.field(description="Seasons in the data, which rank hits of equal score")
+    first_year: int | None
+    last_year: int | None
+
+    @classmethod
+    def of(cls, h: "queries.SearchHit") -> "SearchHit":
+        return cls(
+            kind=SearchKindValue(h.kind.value), id=h.id, name=h.name, matched_name=h.matched_name, score=h.score,
+            country=h.country, seasons=h.seasons, first_year=h.first_year, last_year=h.last_year,
+        )
+
+    @strawberry.field(description="The competition, team, player or coach")
+    async def node(self, info: GInfo) -> SearchNode:
+        loaders = info.context.loaders
+        match self.kind:
+            case SearchKindValue.COMPETITION:
+                c = await loaders.competition.load(self.id)
+                node = Competition.of(c) if c else None
+            case SearchKindValue.TEAM:
+                t = await loaders.team.load(self.id)
+                node = Team.of(t) if t else None
+            case SearchKindValue.PLAYER:
+                p = await loaders.player.load(self.id)
+                node = Player.of(p) if p else None
+            case SearchKindValue.COACH:
+                node = await _coach(info, self.id)
+        assert node is not None, f"search hit {self.kind} {self.id} has no entity"
+        return node
+

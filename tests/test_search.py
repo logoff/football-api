@@ -83,3 +83,57 @@ async def test_refused(client: httpx.AsyncClient, query: str, code: str | None) 
     assert resp.status_code == 422, resp.text
     if code:
         assert resp.json()["error"]["code"] == code
+
+
+# --- GraphQL (graphql-api spec, Top-level queries; name-search D7) --------------------------
+
+HIT_FIELDS = "kind id name matchedName score country seasons firstYear lastYear"
+
+
+@pytest.mark.parametrize(
+    ("rest", "args"),
+    [
+        ("q=borussia&limit=50", 'q: "borussia", first: 50'),
+        ("q=martinez&kind=player,coach", 'q: "martinez", kinds: [player, coach]'),
+        ("q=copa", 'q: "copa"'),
+    ],
+)
+async def test_graphql_same_hits_as_rest(client: httpx.AsyncClient, rest: str, args: str) -> None:
+    from test_graphql import camel, gql
+
+    data = await gql(client, f"{{ search({args}) {{ {HIT_FIELDS} }} }}")
+    expected = camel(await search(client, rest))
+    assert len(expected) > 1 and data["search"] == expected
+
+
+async def test_graphql_hit_to_its_entity(client: httpx.AsyncClient) -> None:
+    from test_graphql import gql
+
+    query = """{
+      teams: search(q: "leverkusen", kinds: [team], first: 1) { node { __typename ... on Team { name seasons { label } } } }
+      players: search(q: "enzo fernandez", kinds: [player], first: 1) { node { ... on Player { displayName squads { shirtNumber } } } }
+      competitions: search(q: "copa america", first: 1) { node { ... on Competition { name } } }
+    }"""
+    data = await gql(client, query)
+    [team] = data["teams"]
+    assert team["node"]["__typename"] == "Team" and team["node"]["name"] == "Bayer 04 Leverkusen"
+    rest_id = (await search(client, "q=leverkusen&kind=team&limit=1"))[0]["id"]
+    seasons = (await client.get(f"/v1/teams/{rest_id}?expand=seasons")).json()["seasons"]
+    assert team["node"]["seasons"] == [{"label": s["label"]} for s in seasons]
+    assert data["players"][0]["node"]["displayName"] == "Enzo Fernández" and data["players"][0]["node"]["squads"]
+    assert data["competitions"] == [{"node": {"name": "CONMEBOL Copa América"}}]
+
+
+@pytest.mark.parametrize(
+    ("args", "code"),
+    [
+        ('q: "a"', "query_too_short"),
+        ('q: "ajax", first: 51', "page_too_large"),
+        ('q: "ajax", first: 0', "invalid_request"),
+    ],
+)
+async def test_graphql_refused(client: httpx.AsyncClient, args: str, code: str) -> None:
+    from test_graphql import codes, gql
+
+    body = await gql(client, f"{{ search({args}) {{ name }} }}", errors=True)
+    assert codes(body) == [code]

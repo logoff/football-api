@@ -11,5 +11,5 @@
 
 ## 2. GraphQL search
 
-- [ ] 2.1 `search` query, `SearchHit` and the `SearchNode` union (D7); `just graphql-schema`.
-- [ ] 2.2 Tests: parity with REST and the query cost; verify with `just test` and `just typecheck`.
+- [x] 2.1 `search` query, `SearchHit` and the `SearchNode` union (D7); `just graphql-schema`.
+- [x] 2.2 Tests: parity with REST and the query cost; verify with `just test` and `just typecheck`.

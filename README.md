@@ -19,7 +19,16 @@ Every other lookup is by UUID. `GET /v1/search?q=…` finds competitions, teams,
 curl 'localhost:8000/v1/search?q=atletico madrid&limit=3'
 ```
 
-Case and accents don't matter, small typos are tolerated (`feyenord`), and part of a name is enough (`ajax` finds AFC Ajax). A team is also found by every spelling the openfootball sources gave it (`Inter` and `Internazionale` find Inter Milan), and a player by every squad's spelling of their name (`Thomas Mueller` finds Thomas Müller). Each hit gives its `kind`, `id` and `name`, the `matched_name`, a `score` from 0.6 to 1, and what tells namesakes apart: `country`, `seasons` in the data, `first_year` and `last_year`. Hits are ordered by score, then by seasons, so `real` lists Real Madrid before Real Sociedad. `kind` limits the kinds (`kind=player,coach`), and `limit` defaults to 10 and goes up to 50. A person who played and coached is a hit of each kind, with one UUID.
+Case and accents don't matter, small typos are tolerated (`feyenord`), and part of a name is enough (`ajax` finds AFC Ajax). A team is also found by every spelling the openfootball sources gave it (`Inter` and `Internazionale` find Inter Milan), and a player by every squad's spelling of their name (`Thomas Mueller` finds Thomas Müller). Each hit gives its `kind`, `id` and `name`, the `matched_name`, a `score` from 0.6 to 1, and what tells namesakes apart: `country`, `seasons` in the data, `first_year` and `last_year`. Hits are ordered by score, then by seasons, so `real` lists Real Madrid before Real Sociedad. `kind` limits the kinds (`kind=player,coach`), and `limit` defaults to 10 and goes up to 50. A person who played and coached is a hit of each kind, with one UUID. Through GraphQL, `search(q, kinds, first)` gives the same hits, each with its entity as `node`:
+
+```graphql
+{
+  search(q: "leverkusen", kinds: [team], first: 1) {
+    name
+    node { ... on Team { seasons { label } } }
+  }
+}
+```
 
 Search reads an index that each sync rebuilds once it has written its data. It uses PostgreSQL's `unaccent` and `pg_trgm` extensions, which the migrations create; the role that runs them needs `CREATE` on the database.
 

@@ -590,10 +590,11 @@ def readme_queries() -> list[str]:
 
 async def test_readme_examples_run(client: httpx.AsyncClient) -> None:
     queries = readme_queries()
-    assert len(queries) == 2
+    assert len(queries) == 3
     for query in queries:
         data = await gql(client, query)  # within every limit, and answered
-        assert all(connection["edges"] for connection in data.values()), query
+        answers = [cast(Any, v)["edges"] if isinstance(v, dict) else v for v in data.values()]  # a connection, or a list
+        assert all(answers), query
 
 
 async def test_largest_rest_page_is_allowed(client: httpx.AsyncClient) -> None:

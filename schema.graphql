@@ -335,6 +335,11 @@ type Query {
   players(teamId: UUID = null, seasonId: UUID = null, competitionId: UUID = null, first: Int = null, after: String = null): PlayerConnection
   venue(id: UUID!): Venue
   venues(first: Int = null, after: String = null): VenueConnection
+
+  """
+  Competitions, teams, players and coaches by name, as `/v1/search`: best match first; `first` defaults to 10 and is at most 50
+  """
+  search(q: String!, kinds: [SearchKind!] = null, first: Int = null): [SearchHit!]!
   match(id: UUID!): Match
   matches(
     competitionId: UUID = null
@@ -353,6 +358,39 @@ type Query {
     after: String = null
   ): MatchConnection
 }
+
+"""A name search's hit, as `/v1/search` gives it, with its entity"""
+type SearchHit {
+  kind: SearchKind!
+  id: UUID!
+  name: String!
+
+  """The name that matched: the entity's own, or one a source gave it"""
+  matchedName: String!
+
+  """How closely `q` matches the name, 0.6 to 1"""
+  score: Float!
+
+  """A competition's or team's country, or a person's nationality"""
+  country: String
+
+  """Seasons in the data, which rank hits of equal score"""
+  seasons: Int!
+  firstYear: Int
+  lastYear: Int
+
+  """The competition, team, player or coach"""
+  node: SearchNode!
+}
+
+enum SearchKind {
+  competition
+  team
+  player
+  coach
+}
+
+union SearchNode = Competition | Team | Player | Coach
 
 type Season {
   id: UUID!
