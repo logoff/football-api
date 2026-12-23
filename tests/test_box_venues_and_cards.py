@@ -1,4 +1,5 @@
-"""Venues of Wikipedia box seasons, by their stadium's QID (eredivisie-venues-and-red-cards D1, D2)."""
+"""Venues of Wikipedia box seasons, by their stadium's QID, and their sendings-off
+(eredivisie-venues-and-red-cards D1, D2, D4, D5)."""
 
 from dataclasses import replace
 from pathlib import Path
@@ -8,10 +9,10 @@ import pytest
 from sqlalchemy import select
 
 from football_api import sync
-from football_api.domain.enums import EntityType
+from football_api.domain.enums import CardCoverage, CardKind, EntityType, Side
 from football_api.infra.db import get_sessionmaker
-from football_api.infra.models import ExternalRef, Match, Venue
-from football_api.ingestion.openfootball.text_parser import ParsedMatch
+from football_api.infra.models import Card, ExternalRef, Match, Season, Venue
+from football_api.ingestion.openfootball.text_parser import ParsedBoxCard, ParsedMatch
 from football_api.ingestion.seeds import CompetitionSeed, TeamSeed, VenueSeed
 from football_api.sync import run_sync, select_competitions
 
@@ -72,3 +73,43 @@ async def test_stadium_missing_from_the_seed_fails_the_season(
     report = await sync_with(fixture_competitions, fixture_teams, {})
     [(_, _, error)] = report.failed
     assert "stadium De Kuip (Q330298) has no entry in seeds/venues.yaml" in str(error)
+
+
+@pytest.mark.db
+async def test_box_sendings_off_are_stored_with_dismissals_coverage(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A season without an events file stores its boxes' cards, and its `cards` coverage says only
+    sendings-off are listed; a match without cards there had nobody sent off."""
+    read = sync.read_matches
+    janse = [
+        ParsedBoxCard(Side.AWAY, "Jens Janse", 48, None, CardKind.YELLOW),
+        ParsedBoxCard(Side.AWAY, "Jens Janse", 68, None, CardKind.SECOND_YELLOW),
+    ]
+
+    def carded(*args: Any) -> tuple[list[ParsedMatch], str]:
+        matches, path = read(*args)
+        return [replace(m, cards=janse if i == 0 else []) for i, m in enumerate(matches)], path
+
+    monkeypatch.setattr(sync, "read_matches", carded)
+    report = await sync_with(fixture_competitions, fixture_teams, {})
+    assert not report.failed, report.failed
+    async with get_sessionmaker()() as session:
+        season = (await session.scalars(select(Season))).one()
+        assert season.cards_coverage is CardCoverage.DISMISSALS
+        cards = (await session.scalars(select(Card).order_by(Card.ordinal))).all()
+        assert [(c.side, c.player_name, c.minute, c.kind) for c in cards] == [
+            (Side.AWAY, "Jens Janse", 48, CardKind.YELLOW),
+            (Side.AWAY, "Jens Janse", 68, CardKind.SECOND_YELLOW),
+        ]
+
+
+@pytest.mark.db
+async def test_season_without_box_cards_keeps_coverage_none(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    report = await sync_with(fixture_competitions, fixture_teams, {})
+    assert not report.failed, report.failed
+    async with get_sessionmaker()() as session:
+        season = (await session.scalars(select(Season))).one()
+        assert season.cards_coverage is CardCoverage.NONE

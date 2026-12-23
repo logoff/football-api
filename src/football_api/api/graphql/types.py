@@ -17,6 +17,7 @@ from football_api.domain.enums import (
     CoachRole,
     CompetitionFormat,
     CompetitionScope,
+    CardCoverage,
     Coverage,
     DecidedBy,
     LineupRole,
@@ -57,8 +58,19 @@ class ReferenceValue(enum.Enum):
     WIKIPEDIA = strawberry.enum_value(VerificationReference.WIKIPEDIA.value, name="wikipedia")
 
 
+@strawberry.enum(name="CardCoverage", description="`dismissals`: only sendings-off, each with the booking before a second yellow")
+class CardCoverageValue(enum.Enum):
+    FULL = strawberry.enum_value(CardCoverage.FULL.value, name="full")
+    DISMISSALS = strawberry.enum_value(CardCoverage.DISMISSALS.value, name="dismissals")
+    NONE = strawberry.enum_value(CardCoverage.NONE.value, name="none")
+
+
 def _coverage(value: Coverage) -> CoverageValue:
     return CoverageValue(value.value)
+
+
+def _card_coverage(value: CardCoverage) -> CardCoverageValue:
+    return CardCoverageValue(value.value)
 
 
 type GInfo = Info[Context, None]
@@ -93,7 +105,7 @@ class SeasonCoverage:
     players: CoverageValue
     lineups: CoverageValue
     substitutions: CoverageValue
-    cards: CoverageValue
+    cards: CardCoverageValue
 
 
 # Publisher and license are strings, not enums: SPDX identifiers (`CC0-1.0`) aren't valid GraphQL enum values.
@@ -136,7 +148,7 @@ class Season:
                 players=_coverage(s.players_coverage),
                 lineups=_coverage(s.lineups_coverage),
                 substitutions=_coverage(s.substitutions_coverage),
-                cards=_coverage(s.cards_coverage),
+                cards=_card_coverage(s.cards_coverage),
             ),
             source=SeasonSource(
                 publisher=s.source["publisher"],
@@ -590,7 +602,7 @@ class MatchCoverage:
     scorers: CoverageValue
     lineups: CoverageValue
     substitutions: CoverageValue
-    cards: CoverageValue
+    cards: CardCoverageValue
 
 
 @strawberry.type
@@ -651,7 +663,7 @@ class Match:
                 scorers=_coverage(season.scorers_coverage),
                 lineups=_coverage(season.lineups_coverage),
                 substitutions=_coverage(season.substitutions_coverage),
-                cards=_coverage(season.cards_coverage),
+                cards=_card_coverage(season.cards_coverage),
             ),
             license=season.source["license"],
             season_row=season,

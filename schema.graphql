@@ -7,6 +7,15 @@ type Card {
   player: Player
 }
 
+"""
+`dismissals`: only sendings-off, each with the booking before a second yellow
+"""
+enum CardCoverage {
+  full
+  dismissals
+  none
+}
+
 enum CardKind {
   YELLOW
   SECOND_YELLOW
@@ -217,7 +226,7 @@ type MatchCoverage {
   scorers: Coverage!
   lineups: Coverage!
   substitutions: Coverage!
-  cards: Coverage!
+  cards: CardCoverage!
 }
 
 type MatchEdge {
@@ -379,7 +388,7 @@ type SeasonCoverage {
   players: Coverage!
   lineups: Coverage!
   substitutions: Coverage!
-  cards: Coverage!
+  cards: CardCoverage!
 }
 
 type SeasonEdge {

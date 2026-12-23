@@ -8,7 +8,7 @@ import pytest
 from sqlalchemy import func, select
 
 from football_api.api.app import create_app
-from football_api.domain.enums import CardKind, Coverage, LineupRole, Side, Stage
+from football_api.domain.enums import CardCoverage, CardKind, Coverage, LineupRole, Side, Stage
 from football_api.infra.db import get_sessionmaker
 from football_api.infra.models import Card, Competition, ExternalRef, LineupEntry, Match, Season, Substitution, Team
 from football_api.ingestion.seeds import CompetitionSeed, TeamSeed, load_competitions
@@ -52,7 +52,7 @@ async def rows[R: (LineupEntry, Substitution, Card)](model: type[R], match_id: u
         return list(await session.scalars(query.order_by(model.side, model.ordinal)))
 
 
-async def coverage_of(competition: str, label: str) -> tuple[Coverage, Coverage, Coverage]:
+async def coverage_of(competition: str, label: str) -> tuple[Coverage, Coverage, CardCoverage]:
     async with get_sessionmaker()() as session:
         season = await session.scalar(
             select(Season).join(Competition).where(Competition.name == competition, Season.label == label)

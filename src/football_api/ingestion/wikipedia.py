@@ -1180,6 +1180,14 @@ class WikipediaClient:
 
 
 @dataclass(frozen=True)
+class BoxCard:
+    home: bool
+    name: str
+    kind: CardKind
+    minute: Minute
+
+
+@dataclass(frozen=True)
 class TemplateBox:
     """A `{{Footballbox2}}` of Dutch Wikipedia (eredivisie-from-dutch-wikipedia D1), read from the
     template's parameters in Parsoid's `data-mw`; values are as written, footnotes dropped."""
@@ -1195,6 +1203,7 @@ class TemplateBox:
     referee: str | None  # the referee's article, without a disambiguation, or the plain name
     # The article `stadium` links (eredivisie-venues-and-red-cards D1); "" when it names one without a link.
     stadium: str | None = None
+    cards: tuple[BoxCard, ...] = ()  # `{{rode kaart}}` in the scorer lines (D3)
 
 
 _FOOTBALLBOX = {"footballbox2"}
@@ -1252,6 +1261,41 @@ def _attendance(wikitext: str) -> int | None:
     return int(re.sub(r"\D", "", text)) if _ATTENDANCE.match(text) else None
 
 
+def _line_player(line: str) -> tuple[str | None, str | None]:
+    """A scorer line's player: by the article it links, without a disambiguation, or by its plain
+    text without its templates and brackets; and that article."""
+    link = next((m for m in _WIKILINK.finditer(line) if m[1].strip()), None)
+    article = _link_target(link[1]) if link else None
+    if article is not None:
+        return _DISAMBIGUATION.sub("", article), article
+    return _unwrap(re.sub(r"\([^)]*\)", "", line)).strip(_NAME_EDGE) or None, None
+
+
+def _template_cards(wikitext: str, home: bool) -> list[BoxCard]:
+    """One side's `{{rode kaart|N|…}}`, read as `{{sent off}}` (eredivisie-venues-and-red-cards D3):
+    N bookings' minutes, then the dismissal's. A template giving a single minute gives only the
+    dismissal: a red card, or a second yellow when N is 2. A card without a minute is left out."""
+    out: list[BoxCard] = []
+    for line in re.split(r"<br\s*/?>|\n", _REF.sub("", wikitext)):
+        templates = [m for m in _WIKI_TEMPLATE.finditer(line) if m[1].strip().lower() == "rode kaart"]
+        if not templates:
+            continue
+        name, _ = _line_player(line)
+        if name is None or _UNKNOWN_SCORER.match(name):
+            continue
+        for template in templates:
+            args = [a.strip() for a in template[2].split("|")[1:]]
+            minutes = [m for m in map(_minute, args[1:]) if m is not None]
+            if len(minutes) == 1:
+                kind = CardKind.SECOND_YELLOW if args[0] == "2" else CardKind.RED
+                cards = [(kind, minutes[0])]
+            else:
+                params = {str(i): a for i, a in enumerate(args, 1)}
+                cards = [(k, m) for k, m in _row_cards([("sent off", params, None)]) if m is not None]
+            out += [BoxCard(home, name, kind, minute) for kind, minute in cards]
+    return out
+
+
 def _template_goals(wikitext: str, home: bool) -> list[BoxGoal]:
     """One side's `goals1`/`goals2`: a line per scorer (`<br>`), their name (a link or plain text)
     and `{{goal|22|pen.|90+6}}`, minutes each optionally followed by a note: `pen.` a penalty,
@@ -1261,12 +1305,7 @@ def _template_goals(wikitext: str, home: bool) -> list[BoxGoal]:
         templates = [m for m in _WIKI_TEMPLATE.finditer(line) if m[1].strip().lower() == "goal"]
         if not templates:
             continue
-        link = next((m for m in _WIKILINK.finditer(line) if m[1].strip()), None)
-        article = _link_target(link[1]) if link else None
-        if article is not None:
-            name: str | None = _DISAMBIGUATION.sub("", article)
-        else:
-            name = _unwrap(re.sub(r"\([^)]*\)", "", line)).strip(_NAME_EDGE) or None
+        name, article = _line_player(line)
         if name is None or _UNKNOWN_SCORER.match(name):
             continue  # a goal icon without its scorer lists nobody: the side's goals fall short of its score
         for template in templates:
@@ -1308,6 +1347,7 @@ def parse_template_boxes(html: str) -> list[TemplateBox]:
                     score, _counted_goals(params, score),
                     _attendance(params.get("attendance", "")), _person(params.get("referee", "")),
                     _stadium(params.get("stadium", "")),
+                    tuple(_template_cards(params.get("goals1", ""), True) + _template_cards(params.get("goals2", ""), False)),
                 )
             )
     return out

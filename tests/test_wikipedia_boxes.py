@@ -1,6 +1,7 @@
 """Dutch Wikipedia's match boxes: one `{{Footballbox2}}` per match under its matchday's heading, read
 from the template's parameters, with the kickoff, scorers, attendance and referee each gives
-(ingestion spec: Box leagues; eredivisie-from-dutch-wikipedia D1–D4)."""
+(ingestion spec: Box leagues; eredivisie-from-dutch-wikipedia D1–D4), and their stadiums and
+sendings-off (eredivisie-venues-and-red-cards D1–D4)."""
 
 import json
 from collections.abc import Iterable
@@ -10,11 +11,19 @@ from pathlib import Path
 
 import pytest
 
-from football_api.domain.enums import MatchStatus, Side
+from football_api.domain.enums import CardKind, MatchStatus, Side
+from football_api.ingestion.openfootball.text_parser import ParsedBoxCard
 from football_api.ingestion.seeds import SeasonSource
 from football_api.ingestion.title_qids import TitleQids
 from football_api.ingestion.wikipedia import BoxGoal, parse_template_boxes
-from football_api.ingestion.wikipedia_season import RevisionStore, WikipediaSourceError, box_time, list_day, read_grid_season
+from football_api.ingestion.wikipedia_season import (
+    RevisionStore,
+    WikipediaSourceError,
+    box_time,
+    keep_scorers_if_complete,
+    list_day,
+    read_grid_season,
+)
 
 TITLE = "Eredivisie 2013/14/Wedstrijden"
 QIDS = {"[nl] Feyenoord": "Q1", "[nl] FC Utrecht": "Q2", "[nl] AFC Ajax": "Q3", "[nl] PSV (voetbalclub)": "Q4"}
@@ -246,3 +255,41 @@ async def test_stadium_without_a_link_or_an_item_fails(tmp_path: Path) -> None:
     store = RevisionStore(tmp_path / "linked", FakeWikis(linked), TitleQids(QIDS | {"[nl] Het Kasteel": None}))
     with pytest.raises(WikipediaSourceError, match="stadium article 'Het Kasteel' has no Wikidata QID"):
         await read_grid_season(season(), store, {})
+
+
+@pytest.mark.parametrize(
+    ("line", "cards"),
+    [
+        ("{{rode kaart|0|4}} [[Purrel Fränkel|Fränkel]]", [(CardKind.RED, (4, None))]),
+        ("{{rode kaart|2|48|68}} [[Jens Janse|Janse]]", [(CardKind.YELLOW, (48, None)), (CardKind.SECOND_YELLOW, (68, None))]),
+        ("[[Kees Luijckx|Luijckx]] {{rode kaart|1|30|90+2}}", [(CardKind.YELLOW, (30, None)), (CardKind.RED, (90, 2))]),
+        ("Malki {{rode kaart|1|87}}", [(CardKind.RED, (87, None))]),  # one minute: the dismissal's
+        ("[[Alje Schut|Schut]] {{rode kaart|0|}}", []),  # no minute, no card
+    ],
+)
+def test_sendings_off_read_as_sent_off(line: str, cards: list[tuple[CardKind, tuple[int, int | None]]]) -> None:
+    """eredivisie-venues-and-red-cards D3."""
+    [b] = parse_template_boxes(
+        section("Speelronde 1", box("1 mei 2015", FEY, "1 – 0", UTR, goals1="[[Graziano Pellè]] {{goal|10}}", goals2=line))
+    )
+    assert [(c.home, c.kind, c.minute) for c in b.cards] == [(False, kind, minute) for kind, minute in cards]
+    assert all(c.name in line for c in b.cards)
+    assert [g.name for g in b.goals or ()] == ["Graziano Pellè"]  # a card line is no scorer
+
+
+async def test_box_season_keeps_its_sendings_off_with_its_scorers(tmp_path: Path) -> None:
+    """eredivisie-venues-and-red-cards D4: the cards go where the scorers go."""
+    page = section(
+        "Speelronde 1",
+        box("2 augustus 2013", FEY, "1 – 0", UTR, goals1="[[Graziano Pellè]] {{goal|10}}", goals2="{{rode kaart|0|79}} [[Donny Gorter|Gorter]]"),
+        box("3 augustus 2013", AJA, "0 – 0", PSV),
+    )
+    read = await read_grid_season(season(), store_of(tmp_path, page), {})
+    assert [m.cards for m in read.matches] == [[ParsedBoxCard(Side.AWAY, "Donny Gorter", 79, None, CardKind.RED)], []]
+    assert keep_scorers_if_complete(read.matches) == 0
+    assert read.matches[0].cards == [ParsedBoxCard(Side.AWAY, "Donny Gorter", 79, None, CardKind.RED)]
+
+    unlisted = page.replace("{{goal|10}}", "")  # 1–0 without its scorer: the season keeps neither
+    read = await read_grid_season(season(), store_of(tmp_path / "unlisted", unlisted), {})
+    assert keep_scorers_if_complete(read.matches) == 1
+    assert [m.cards for m in read.matches] == [None, None]

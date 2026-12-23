@@ -11,6 +11,7 @@ from football_api.domain.enums import (
     CoachRole,
     CompetitionFormat,
     CompetitionScope,
+    CardCoverage,
     Coverage,
     DecidedBy,
     License,
@@ -62,8 +63,10 @@ class SeasonCoverage(BaseModel):
         description="`full` when the source lists substitutions. `none` for Club World Cup 2018 and 2019, whose "
         "source lists starters only, and for World Cups before 1970, which allowed no substitutions"
     )
-    cards: Coverage = Field(
-        description="`full` when the source lists cards. A match without cards in a `full` season had none"
+    cards: CardCoverage = Field(
+        description="`full` when the source lists cards: a match without cards in a `full` season had none. "
+        "`dismissals` when it lists only sendings-off, each with the booking before a second yellow: a match "
+        "without cards in such a season had no player sent off (Eredivisie 2010-11 to 2017-18)"
     )
 
 
@@ -224,7 +227,7 @@ class MatchCoverage(BaseModel):
     scorers: Coverage
     lineups: Coverage = Field(description="The season's `lineups` coverage")
     substitutions: Coverage = Field(description="The season's `substitutions` coverage")
-    cards: Coverage = Field(description="The season's `cards` coverage")
+    cards: CardCoverage = Field(description="The season's `cards` coverage: `full`, `dismissals` or `none`")
 
 
 class MatchVerificationOut(BaseModel):

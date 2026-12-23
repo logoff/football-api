@@ -33,7 +33,7 @@ from sqlalchemy import delete, select, text
 from sqlalchemy.exc import ProgrammingError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from football_api.domain.enums import CoachRole, CompetitionFormat, Coverage, EntityType, MatchStatus, Played, SeasonStatus, Side, Stage, TeamKind
+from football_api.domain.enums import CardCoverage, CoachRole, CompetitionFormat, Coverage, EntityType, MatchStatus, Played, SeasonStatus, Side, Stage, TeamKind
 from football_api.infra.db import get_engine, get_sessionmaker
 from football_api.infra.models import (
     Card,
@@ -67,7 +67,7 @@ from football_api.ingestion.openfootball.names import (
     words,
 )
 from football_api.ingestion.openfootball.squads import SquadPlayer, parse_more_squads, parse_per_team_squad
-from football_api.ingestion.openfootball.text_parser import ParsedMatch, normalize_stage, parse_file
+from football_api.ingestion.openfootball.text_parser import ParsedBoxCard, ParsedMatch, normalize_stage, parse_file
 from football_api.ingestion.seeds import (
     AwardedSeeds,
     PlayerSeeds,
@@ -310,6 +310,8 @@ class SeasonContext:
     officials: dict[uuid.UUID, tuple[str | None, int | None]] = field(
         default_factory=lambda: dict[uuid.UUID, tuple[str | None, int | None]]()
     )
+    # match id → the sendings-off its Wikipedia box lists (eredivisie-venues-and-red-cards D4)
+    box_cards: dict[uuid.UUID, list[ParsedBoxCard]] = field(default_factory=lambda: dict[uuid.UUID, list[ParsedBoxCard]]())
 
 
 async def resolve_team(session: AsyncSession, path: str, line_no: int, name: str, year: int) -> uuid.UUID:
@@ -832,6 +834,8 @@ async def sync_match(session: AsyncSession, ctx: SeasonContext, m: ParsedMatch, 
     ctx.seen.add(match.id)
     if m.referee is not None or m.attendance is not None:
         ctx.officials[match.id] = (m.referee, m.attendance)
+    if m.cards is not None:
+        ctx.box_cards[match.id] = m.cards
     if m.goals_listed:
         await sync_goals(session, ctx, match, m)
     else:  # the source no longer lists them, or the season keeps none (scorers-from-match-boxes D2)
@@ -928,7 +932,8 @@ async def sync_event_rows[R: (LineupEntry, Substitution, Card)](
 
 async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[MatchKey, list[Match]]) -> None:
     """Lineups, substitutions, cards, referee and attendance from the season's events file; without
-    one, the referee and attendance the match's own source gives (eredivisie-from-dutch-wikipedia D2)."""
+    one, the referee and attendance the match's own source gives (eredivisie-from-dutch-wikipedia D2),
+    and the sendings-off its Wikipedia box lists (eredivisie-venues-and-red-cards D4)."""
     matches = [m for group in synced.values() for m in group]
     linked: dict[uuid.UUID, MatchEvents] = {}
     if ctx.src.events:
@@ -972,12 +977,13 @@ async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[Ma
                 }
                 for s in se.substitutions
             ]
+            listed = se.cards if ctx.src.events else [c for c in ctx.box_cards.get(match.id, []) if c.side is side]
             cards[key] = [
                 {
                     "minute": c.minute, "added_minute": c.added_minute,
                     "player_id": player(c.name), "player_name": event_name(c.name), "kind": c.kind,
                 }
-                for c in se.cards
+                for c in listed
             ]
     match_ids = [m.id for m in matches]
     await sync_event_rows(session, LineupEntry, match_ids, lineups)
@@ -989,7 +995,10 @@ async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[Ma
 
     ctx.season.lineups_coverage = coverage(lineups)
     ctx.season.substitutions_coverage = coverage(substitutions)
-    ctx.season.cards_coverage = coverage(cards)
+    if ctx.src.events:
+        ctx.season.cards_coverage = CardCoverage.FULL if any(cards.values()) else CardCoverage.NONE
+    else:
+        ctx.season.cards_coverage = CardCoverage.DISMISSALS if ctx.box_cards else CardCoverage.NONE
 
 
 def read_matches(seed: CompetitionSeed, s: SeasonSource, sources: Path) -> tuple[list[ParsedMatch], str]:
