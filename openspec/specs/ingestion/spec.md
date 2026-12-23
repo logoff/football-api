@@ -80,13 +80,20 @@ The parser handles, at minimum:
 
 ### Requirement: Open Football JSON path
 
-The system SHALL prefer reading from Open Football JSON mirrors (when available and current for the target season) over text parsing.
+The system SHALL prefer reading from Open Football JSON mirrors (when available and current for the target season) over text parsing. A mirror SHALL NOT be current when it lists fewer goals than the season's text file.
 
 #### Scenario: JSON present and current
 
 - **WHEN** a JSON file is found for the target competition-season under `openfootball/football.json` (or equivalent)
 - **AND** the JSON file's coverage is current for the requested edition
 - **THEN** ingestion reads from JSON in preference to the text DSL
+
+#### Scenario: Text file with scorers
+
+- **GIVEN** Premier League 2025-26, whose text file lists 1,045 goals and whose JSON mirror has every result but no goals
+- **WHEN** the season syncs
+- **THEN** it is read from the text file, with its goals, and its scorer coverage is `full`
+- **AND** a goal the file credits to `MOHAMED SALAH` has `scorer_name` `Mohamed Salah`
 
 ### Requirement: Wikidata SPARQL seed
 
@@ -1359,7 +1366,7 @@ Every season read from Wikipedia SHALL resolve the articles its boxes' scorer li
 
 After the identity pass, each QID such goals keep SHALL be one person: the person whose squad or coaching entries hold that QID, and otherwise a person of those goals alone, who holds the QID's Wikidata reference. A person of goals alone SHALL be named after the article their goals link most often, without a trailing disambiguation in parentheses, the alphabetically first on a tie, and SHALL keep their UUID across syncs.
 
-When a squad or coaching entry later holds their QID, that UUID SHALL become an alias of the entry's person. Every goal with a QID SHALL reference that QID's person, and an unchanged sync SHALL change no goal.
+When a squad or coaching entry later holds their QID, that UUID SHALL become an alias of the entry's person. Every goal with a QID SHALL reference that QID's person, and an unchanged sync SHALL change no goal. A person of goals alone whose QID no goal keeps SHALL be removed, and a goal still referencing them SHALL keep their name as `scorer_name`, without a player reference.
 
 #### Scenario: Goals in two competitions are one player
 
@@ -1390,3 +1397,9 @@ When a squad or coaching entry later holds their QID, that UUID SHALL become an 
 - **GIVEN** goals whose boxes link `Raúl (footballer)`, with no squad entry holding its QID
 - **WHEN** the identity pass runs
 - **THEN** the person's `display_name` is `Raúl`
+
+#### Scenario: Goals that lost their QID
+
+- **GIVEN** a person of goals alone whose goals no longer keep their QID but still reference them
+- **WHEN** the identity pass runs
+- **THEN** the person is removed, and the goals have a null player reference and the person's name as `scorer_name`
