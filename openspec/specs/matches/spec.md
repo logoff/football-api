@@ -160,7 +160,7 @@ The system SHALL store each match with:
 The system SHALL record goal scorers for a match where the source data includes them. Each goal has a UUID and is linked to:
 
 - the match, with an `ordinal` (1-based position within the match in source order)
-- the scoring player: for a goal from a Wikipedia match box, the entry of the scoring side's squad (the other side's for an own goal) with the QID of the scorer's linked article, when exactly one has it; otherwise when the scorer string resolves to one member of that squad, by the steps of match-events: Event player resolution; otherwise `scorer_name` holds the raw source text, null when the source names no scorer, and the player reference is null
+- the scoring player: for a goal from a Wikipedia match box, the entry of the scoring side's squad (the other side's for an own goal) with the QID of the scorer's linked article, when exactly one has it; otherwise when the scorer string resolves to one member of that squad, by the steps of match-events: Event player resolution; otherwise, for a box goal whose linked article has a QID, the person of that QID (ingestion: Scorers by QID, People of goals); otherwise `scorer_name` holds the raw source text, null when the source names no scorer, and the player reference is null
 - the side (`HOME` or `AWAY`)
 - an optional `minute` and an optional `added_minute` for time added at the end of a half or of extra time (`90+5'` → 90 and 5, distinct from `95'`)
 - flags: `is_own_goal`, `is_penalty`
@@ -203,6 +203,12 @@ Scorer coverage is the season's: `full` when its source lists the scorers of its
 - **GIVEN** a Wikipedia box of the Africa Cup of Nations 2021 crediting Guinea with a goal by `Keïta`, linked to the article of one of the squad's two Keïtas
 - **WHEN** the match is ingested
 - **THEN** the goal references the squad entry whose QID is that article's
+
+#### Scenario: Club competition scorer linked by QID
+
+- **GIVEN** a European Cup 1959-60 box crediting Real Madrid with goals by `Di Stéfano`, linked to Alfredo Di Stéfano's article, in a season without squads
+- **WHEN** the match is ingested
+- **THEN** the goals reference the person of that article's QID, and their `scorer_name` is null
 
 ### Requirement: Date and timezone semantics
 
