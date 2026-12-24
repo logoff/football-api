@@ -20,7 +20,7 @@ A middleware buffers a `200` JSON response to a `GET` under `/v1`, hashes the bo
 
 ### D3. `HEAD` as `GET` without the body
 
-The middleware runs a `HEAD` request on any path as a `GET` and drops the body, keeping the status and headers (`Content-Length` included, as RFC 9110 allows). The site's static files already answer `HEAD`, so for them this is a no-op.
+The middleware runs a `HEAD` request on any path as a `GET` and drops the body, keeping the status and headers (`Content-Length` included, as RFC 9110 allows). The site's static files already answer `HEAD`, so for them this is a no-op. `/mcp` is left out: its `GET` opens the MCP event stream, which a `HEAD` must not wait on.
 
 ### D4. Site metadata without the address
 

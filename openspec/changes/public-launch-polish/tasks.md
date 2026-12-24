@@ -1,8 +1,8 @@
 ## 1. HTTP caching
 
-- [ ] 1.1 Middleware: ETag and `Cache-Control` on `/v1` GET `200`s, `304` on a matching `If-None-Match`
-- [ ] 1.2 `HEAD` answered as `GET` without the body
-- [ ] 1.3 Tests: tag, 304, weak and `*`, errors untouched, HEAD of API, site and unknown paths
+- [x] 1.1 Middleware: ETag and `Cache-Control` on `/v1` GET `200`s, `304` on a matching `If-None-Match`
+- [x] 1.2 `HEAD` answered as `GET` without the body
+- [x] 1.3 Tests: tag, 304, weak and `*`, errors untouched, HEAD of API, site and unknown paths
 
 ## 2. Site and docs
 
