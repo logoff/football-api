@@ -196,3 +196,13 @@ async def test_robots_and_favicon_are_served(client: httpx.AsyncClient) -> None:
     assert robots.text.splitlines() == ["User-agent: *", "Allow: /"]
     icon = await client.get("/favicon.svg")
     assert icon.status_code == 200 and icon.headers["content-type"].startswith("image/svg+xml")
+
+
+def test_pages_link_the_repository() -> None:
+    """Every page links the source repository from its nav and its footer."""
+    repo = 'href="https://github.com/logoff/football-api"'
+    for path in PAGES:
+        html = path.read_text()
+        nav = html[html.index("<nav>") : html.index("</nav>")]
+        footer = html[html.index("<footer>") : html.index("</footer>")]
+        assert repo in nav and repo in footer, path.name
