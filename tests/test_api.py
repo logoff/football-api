@@ -158,6 +158,7 @@ async def test_season_source_and_match_license(client: httpx.AsyncClient) -> Non
                 "url": "https://github.com/openfootball/football.json/blob/master/2024-25/en.1.json",
             },
         ],
+        "also": [],
     }
     matches = (await get(client, "/v1/matches?limit=200"))["data"]
     assert matches and {m["license"] for m in matches} == {"CC0-1.0"}

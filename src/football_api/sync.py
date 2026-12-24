@@ -33,7 +33,8 @@ from sqlalchemy import delete, select, text
 from sqlalchemy.exc import ProgrammingError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from football_api.domain.enums import CardCoverage, ScorersCoverage, CoachRole, CompetitionFormat, Coverage, EntityType, MatchStatus, Played, PlayersCoverage, SeasonStatus, Side, Stage, TeamKind
+from football_api.domain.enums import CardCoverage, ScorersCoverage, CoachRole, CompetitionFormat, Coverage, EntityType, MatchStatus, Played, PlayersCoverage, Publisher, SeasonStatus, Side, Stage, TeamKind
+from football_api.box_goals import TeamOf, adds_up, fill_from_boxes
 from football_api.infra.db import get_engine, get_sessionmaker
 from football_api.infra.models import (
     Card,
@@ -100,6 +101,7 @@ from football_api.ingestion.wikipedia_season import (
     keep_scorers_if_complete,
     seeded_qids,
     source_of,
+    also_sources,
 )
 from football_api.season_check import (
     record_sync,
@@ -791,7 +793,9 @@ async def sync_goals(session: AsyncSession, ctx: SeasonContext, match: Match, pa
         scorer = ctx.qids.get(team_id, {}).get(pg.qid) if pg.qid else None
         if scorer is None and pg.name:
             scorer = resolve_player(pg.name, ctx.squads.get(team_id, []), ctx.names.get(team_id))
-        source_name = split_capitalised(pg.name).display if ctx.scorer_names_capitalised and pg.name else pg.name
+        # A box's names are as written, whatever the file's (fill-goals-from-match-boxes D4).
+        capitalised = ctx.scorer_names_capitalised and not parsed.goals_from_boxes
+        source_name = split_capitalised(pg.name).display if capitalised and pg.name else pg.name
         # A goal no squad links keeps its scorer's QID; the identity pass points it at that QID's
         # person, a link kept while the QID stays (link-box-scorers-by-qid D2, D4).
         by_qid = scorer is None and pg.qid is not None
@@ -915,6 +919,7 @@ async def sync_match(session: AsyncSession, ctx: SeasonContext, m: ParsedMatch, 
         ctx.officials[match.id] = (m.referee, m.attendance)
     if m.cards is not None:
         ctx.box_cards[match.id] = m.cards
+    match.goals_source = Publisher.WIKIPEDIA if m.goals_listed and m.goals_from_boxes else None
     if m.goals_listed:
         await sync_goals(session, ctx, match, m)
     else:  # the source no longer lists them, or the season keeps none (scorers-from-match-boxes D2)
@@ -1115,6 +1120,16 @@ def rename_rounds(matches: list[ParsedMatch], s: SeasonSource, path: str) -> lis
     return out
 
 
+def team_ids(session: AsyncSession, src: SeasonSource, path: str) -> TeamOf:
+    """The home and away team of a match of the season's file, through the team aliases."""
+
+    async def of(m: ParsedMatch) -> tuple[uuid.UUID, uuid.UUID]:
+        home = await resolve_team(session, path, m.line_no, m.home, src.start_year)
+        return home, await resolve_team(session, path, m.line_no, m.away, src.start_year)
+
+    return of
+
+
 async def add_openliga_goals(session: AsyncSession, src: SeasonSource, sources: Path, matches: list[ParsedMatch]) -> None:
     """The goals of the season's `goals` file, each of its matches linked to the season's match of the same
     day and teams; a match keeps them only when they add up to its score (league-goals-from-openliga D1, D2)."""
@@ -1139,14 +1154,6 @@ async def add_openliga_goals(session: AsyncSession, src: SeasonSource, sources: 
         goals = adding_up(lines, m.score.home, m.score.away)
         if goals is not None:
             m.goals, m.goals_listed = goals, True
-
-
-def adds_up(m: ParsedMatch) -> bool:
-    """A played match's goals add up when it lists as many as its score, a goalless one with none listed
-    (honest-scorer-coverage D1). A shoot-out's kicks are not goals."""
-    assert m.score is not None
-    total = m.score.home + m.score.away
-    return len(m.goals) == total and (m.goals_listed or total == 0)
 
 
 def short_matches(matches: list[ParsedMatch]) -> list[ParsedMatch]:
@@ -1189,6 +1196,11 @@ async def sync_season(
         matches, path = read_matches(seed, src, sources)
         if src.goals:
             await add_openliga_goals(session, src, sources, matches)
+        if src.goals_wikipedia:  # fill-goals-from-match-boxes
+            if wikipedia is None:
+                raise SyncError(f"{seed.name} {src.label}: goals from Wikipedia, but no Wikipedia reader was given")
+            filled = await fill_from_boxes(session, wikipedia.store, src.goals_wikipedia, matches, team_ids(session, src, path))
+            log.info("%s %s: goals of %d match(es) from Wikipedia match boxes", seed.name, src.label, filled)
     if not matches:
         raise SyncError(f"{path}: no matches in the source")
     season = await session.scalar(select(Season).where(Season.competition_id == comp.id, Season.label == src.label))
@@ -1215,7 +1227,10 @@ async def sync_season(
         else PlayersCoverage.APPEARED if src.squads.style == "lineups"
         else PlayersCoverage.FULL
     )
-    season.source = source_of(src) if src.wikipedia_source else openfootball_source(src)
+    season.source = {
+        **(source_of(src) if src.wikipedia_source else openfootball_source(src)),
+        "also": also_sources(src, scorers=any(m.goals_from_boxes and m.goals_listed for m in matches)),
+    }
     await session.flush()
     ref_source = WIKIPEDIA if src.wikipedia_source else OPENFOOTBALL
     await ensure_ref(session, EntityType.SEASON, season.id, ref_source, src.file or path)

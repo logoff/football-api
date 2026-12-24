@@ -16,6 +16,7 @@ from football_api.domain.enums import (
     EntityType,
     LineupRole,
     MatchStatus,
+    Publisher,
     ScorersCoverage,
     SeasonStatus,
     VerificationAspect,
@@ -826,6 +827,20 @@ async def test_goals_agree(
         await verify_seasons([(wc, wc.seasons[0])], ref)
     assert await cup_statuses(VerificationAspect.GOALS) == {("Argentina", "France", FINAL): VerificationStatus.VERIFIED}
     assert "FIFA World Cup 2022: goals verified against wikipedia: VERIFIED=1 MISMATCH=0 UNCONFIRMED=0 SOURCE_BEHIND=0" in caplog.text
+
+
+async def test_goals_taken_from_the_box_get_no_status(
+    world_cup_final: tuple[CompetitionSeed, FakeReference, tuple[tuple[LineupRow, ...], tuple[LineupRow, ...]]],
+) -> None:
+    """fill-goals-from-match-boxes D6: a box compared with itself measures nothing."""
+    wc, ref, _ = world_cup_final
+    ref.boxes = [final_box()]
+    await verify_seasons([(wc, wc.seasons[0])], ref)
+    assert await cup_statuses(VerificationAspect.GOALS)
+    async with get_sessionmaker()() as session, session.begin():
+        await session.execute(update(Match).values(goals_source=Publisher.WIKIPEDIA))
+    await verify_seasons([(wc, wc.seasons[0])], ref)
+    assert await cup_statuses(VerificationAspect.GOALS) == {}
 
 
 async def test_goals_disagree_and_are_logged(

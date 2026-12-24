@@ -129,14 +129,14 @@ class SquadSource(_Seed):
         return self
 
 
-_OPENFOOTBALL_FIELDS = ("file", "tz", "json_file", "events", "goals", "squads")
+_OPENFOOTBALL_FIELDS = ("file", "tz", "json_file", "events", "goals", "goals_wikipedia", "squads")
 # Options of a Wikipedia season.
 WIKIPEDIA_OPTIONS = (
     "wikipedia_grids", "wikipedia_boxes", "wikipedia_skip", "wikipedia_qids", "wikipedia_abandoned", "wikipedia_tables", "wikipedia_from",
     "wikipedia_row_qids", "wikipedia_partial_grid", "wikipedia_layout", "wikipedia_dates",
 )
 # Season options left out of the season fingerprint while unset, so adding one doesn't change every season's.
-OPTIONAL_FIELDS = (*WIKIPEDIA_OPTIONS, "rounds", "goals")
+OPTIONAL_FIELDS = (*WIKIPEDIA_OPTIONS, "rounds", "goals", "goals_wikipedia")
 
 
 class AbandonedMatch(_Seed):
@@ -189,6 +189,12 @@ class SeasonSource(_Seed):
         min_length=1,
         description="The season article and sub-articles, each pinned to a revision, that this season is read "
         "from instead of openfootball (season-sources)",
+    )
+    goals_wikipedia: list[WikipediaPin] | None = Field(
+        default=None,
+        min_length=1,
+        description="The Wikipedia pages, each pinned to a revision, whose match boxes give the scorers of matches "
+        "this openfootball season lists without them (fill-goals-from-match-boxes)",
     )
     wikipedia_grids: list[str] | None = Field(
         default=None,
@@ -286,6 +292,8 @@ class SeasonSource(_Seed):
             raise ValueError(f"season {self.label}: needs `file` and `tz`, or `wikipedia_source`")
         if self.squads is not None and self.squads.style == "lineups" and not self.events:
             raise ValueError(f"season {self.label}: squads with style `lineups` need an `events` file")
+        if self.goals_wikipedia is not None and len({p.title for p in self.goals_wikipedia}) != len(self.goals_wikipedia):
+            raise ValueError(f"season {self.label}: a goal page is pinned twice")
         return self
 
 

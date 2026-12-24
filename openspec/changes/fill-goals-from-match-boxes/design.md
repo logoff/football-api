@@ -2,7 +2,7 @@
 
 ## Context
 
-The goals check (verify-match-goals) pairs each stored match of a cup or tournament season with a Wikipedia match box, read live from the article the seed names in `wikipedia`. Its spike counted about 9,400 played matches in these seasons that store no goals while their box lists every scorer. `MatchBox.goals` is only set when the box lists as many goals as its score, with each goal's side, minute, penalty, own goal and linked article. Wikipedia seasons already read the same boxes from pinned revisions (`wikipedia_source`), whose linked titles resolve to Wikidata items through `seeds/wikipedia_qids.yaml`.
+The goals check (verify-match-goals) pairs each stored match of a cup or tournament season with a Wikipedia match box, read live from the article the seed names in `wikipedia`. Only 2,468 of the 12,206 played matches of these seasons have goals that add up to their score. `MatchBox.goals` is only set when the box lists as many goals as its score, with each goal's side, minute, penalty, own goal and linked article. Wikipedia seasons already read the same boxes from pinned revisions (`wikipedia_source`), whose linked titles resolve to Wikidata items through `seeds/wikipedia_qids.yaml`.
 
 ## Goals / Non-Goals
 
@@ -60,3 +60,26 @@ A filled match gets no goals status, and an old one is deleted: comparing a box 
 - [A box lists a wrong scorer] → the same as any Wikipedia season; minutes and scorers in the boxes agreed with openfootball in 97% of compared matches.
 - [~10k scorer titles to resolve] → `just wikipedia-qids` batches 50 per request, with the client's back-off on 429.
 - [License change on matches] → said in the API docs and the README.
+
+## Integration run (2026-12-24)
+
+`just goal-pages --write` pinned 146 seasons (640 revisions); FA Cup 2021-22 and EFL Cup 2018-19 have no scorers in their boxes. `just wikipedia-qids` added 4,051 titles (457 without an item). The 17 competitions synced and verified locally in 26 minutes, without failures:
+
+| Competition       |     Played | Add up before | Add up after |    Filled |
+| ----------------- | ---------: | ------------: | -----------: | --------: |
+| Copa Libertadores |      2,209 |           182 |        2,207 |     2,025 |
+| Champions League  |      1,997 |           112 |        1,997 |     1,885 |
+| Copa Sudamericana |      1,507 |           173 |        1,490 |     1,317 |
+| Europa League     |        814 |            40 |          814 |       774 |
+| Conference League |        575 |            33 |          575 |       542 |
+| Euro              |        358 |           157 |          358 |       201 |
+| Copa América      |         86 |            65 |           86 |        21 |
+| Club World Cup    |        224 |           220 |          223 |         3 |
+| World Cup         |      1,068 |         1,068 |        1,068 |         0 |
+| Domestic cups (8) |      3,368 |           418 |          495 |        77 |
+| **Total**         | **12,206** |     **2,468** |    **9,313** | **6,845** |
+
+- 19,882 goals in 91 seasons; 97.6% link to a person (94.4% by the box article's item), every one with a minute.
+- Seasons with scorer coverage `full`: 62 → 110. Domestic cup seasons go from `none` to `partial`.
+- Spot checks, all right: Liverpool 4–0 Barcelona (2018-19), the 2020 Champions League final, the 2019 Libertadores final, the Euro 2016 final.
+- No filled match has a goals status. The goals check: 2,012 verified, 44 mismatches (47 before: Club World Cup shoot-out kicks listed as goals are now replaced by the box's goals), 377 unconfirmed.

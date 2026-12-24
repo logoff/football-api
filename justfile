@@ -62,6 +62,10 @@ wikipedia-pins title *args:
 club-season-pins qid season:
     uv run python -m football_api.club_season_pins {{qid}} {{season}}
 
+# Pin the Wikipedia pages whose match boxes give an openfootball season's scorers, e.g. `just goal-pages --write`
+goal-pages *args:
+    uv run python -m football_api.goal_pages {{args}}
+
 # Add to seeds/wikipedia_qids.yaml the titles the pinned Wikipedia revisions link and it lacks, with their current QIDs
 wikipedia-qids:
     uv run python -m football_api.wikipedia_qids
