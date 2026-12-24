@@ -134,3 +134,65 @@ def test_api_runs_without_the_site(monkeypatch: pytest.MonkeyPatch, tmp_path: Pa
         assert not any(getattr(r, "name", None) == "site" for r in create_app().routes)
     finally:
         get_settings.cache_clear()
+
+
+# --- crawler and preview metadata (public-launch-polish) -----------------------------
+
+
+class _Meta(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.meta: dict[str, str] = {}
+        self.icons: list[str] = []
+        self.title = ""
+        self._in_title = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        a = {k: v or "" for k, v in attrs}
+        if tag == "meta" and (key := a.get("property") or a.get("name")):
+            self.meta[key] = a.get("content", "")
+        if tag == "link" and a.get("rel") == "icon":
+            self.icons.append(a.get("href", ""))
+        self._in_title = tag == "title"
+
+    def handle_endtag(self, tag: str) -> None:
+        self._in_title = False
+
+    def handle_data(self, data: str) -> None:
+        if self._in_title:
+            self.title += data
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
+def test_pages_preview_when_shared(page: Path) -> None:
+    m = _Meta()
+    m.feed(page.read_text())
+    assert m.meta["og:title"] == m.title and m.meta["og:description"] == m.meta["description"]
+    assert m.meta["og:type"] == "website" and m.meta["twitter:card"] == "summary"
+    assert m.icons == ["favicon.svg"]
+
+
+def test_site_names_no_deployment_address() -> None:
+    """Absolute links go to sources only; the deployment's address stays out (D4)."""
+    allowed = {"github.com", "www.w3.org"}  # sources, and the SVG namespace
+    for path in SITE.iterdir():
+        hosts = set(re.findall(r"https?://([^/\s\"'<>)]+)", path.read_text()))
+        assert hosts <= allowed, (path.name, hosts - allowed)
+    assert "og:url" not in "".join(p.read_text() for p in PAGES)
+    assert "Sitemap" not in (SITE / "robots.txt").read_text()
+
+
+def test_api_page_documents_limits() -> None:
+    text = (SITE / "api.html").read_text()
+    section = text[text.index("Limits and caching") :]
+    for needle in ("429", "ETag", "If-None-Match", "cursor", "GraphQL"):
+        assert needle in section, needle
+
+
+@pytest.mark.db
+async def test_robots_and_favicon_are_served(client: httpx.AsyncClient) -> None:
+    robots = await client.get("/robots.txt")
+    assert robots.status_code == 200 and robots.headers["content-type"].startswith("text/plain")
+    assert robots.text.splitlines() == ["User-agent: *", "Allow: /"]
+    icon = await client.get("/favicon.svg")
+    assert icon.status_code == 200 and icon.headers["content-type"].startswith("image/svg+xml")

@@ -6,6 +6,6 @@
 
 ## 2. Site and docs
 
-- [ ] 2.1 `robots.txt`, `favicon.svg`, Open Graph and Twitter tags on every page
-- [ ] 2.2 "Limits and caching" on `api.html`; README Security posture
-- [ ] 2.3 Site tests: robots, favicon linked, tags match title and description, no absolute deployment address
+- [x] 2.1 `robots.txt`, `favicon.svg`, Open Graph and Twitter tags on every page
+- [x] 2.2 "Limits and caching" on `api.html`; README Security posture
+- [x] 2.3 Site tests: robots, favicon linked, tags match title and description, no absolute deployment address
