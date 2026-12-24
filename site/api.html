@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>API · Football API</title>
   <meta name="description" content="REST and GraphQL access to football results, tables, records and scorers since 1872.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="API · Football API">
+  <meta property="og:description" content="REST and GraphQL access to football results, tables, records and scorers since 1872.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -72,6 +77,17 @@ curl '{api}/v1/players/{player_id}?expand=squads'</code></pre>
     coverage { seasons seasonsWithScorers }
   }
 }</code></pre>
+  </section>
+
+  <section id="limits">
+    <h2>Limits and caching</h2>
+    <p class="sub">The API is free and anonymous. A public deployment limits how fast each client may call it, so read politely.</p>
+    <ul>
+      <li><strong>Too many requests:</strong> past the limit, a request gets <code>429</code>. Wait a second or two and retry, slowing down as you go.</li>
+      <li><strong>Revalidate instead of refetching:</strong> every <code>/v1</code> response has an <code>ETag</code> and <code>Cache-Control: public, max-age=300</code>. Send the tag back as <code>If-None-Match</code> and an unchanged answer comes back as an empty <code>304</code>. The data changes once a night.</li>
+      <li><strong>Page through lists:</strong> lists return up to <code>limit</code> items (at most 200) and a <code>next_cursor</code>; pass it as <code>cursor</code> for the next page.</li>
+      <li><strong>GraphQL has its own limits:</strong> a query deeper than 10 levels, with more than 20 aliases or with an estimated cost over 50,000 objects is refused before it runs, with the measured value and the limit.</li>
+    </ul>
   </section>
 </main>
 

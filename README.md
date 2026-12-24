@@ -148,6 +148,8 @@ The sync refuses to run until the API container has applied the migrations (exit
 
 - **Local and compose:** every published port binds to `127.0.0.1` only (`docker-compose.yml`). Keep it that way; the compose PostgreSQL password is a development default.
 - **Public deployments:** put the API behind a reverse proxy that terminates TLS and enforces a per-client rate limit and a cap on concurrent requests. Route `/graphql` and `/mcp` as well as `/v1`; each MCP tool call does what one REST request does. The API allows cross-origin reads from any site, without cookies or credentials, so the showcase site's demos work from another host; a rate limit applies to them as to any client. A proxy counts requests, not what a GraphQL request costs; the [GraphQL limits](#graphql) cap that in the application. API keys and per-key limits are planned for a later gateway change.
+- **Caching:** every `200` from `/v1` carries a strong `ETag` and `Cache-Control: public, max-age=300`; a request whose `If-None-Match` lists the tag (or `*`) gets an empty `304`. Errors carry neither. `HEAD` works wherever `GET` does, except `/mcp`, whose `GET` opens the MCP event stream. A client past a proxy's rate limit gets `429` and should back off and retry; the site's API page says so for its readers.
+- **Crawlers:** the site serves `robots.txt` (everything allowed, no sitemap, since a sitemap needs the deployment's address) and gives every page Open Graph and Twitter card tags, without `og:url` or `og:image` for the same reason. A deployment that wants them adds them where it sets `config.js`.
 
 ## Data coverage
 
