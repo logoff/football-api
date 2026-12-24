@@ -653,6 +653,9 @@ async def assign_people(session: AsyncSession, seeds: PlayerSeeds) -> IdentityRe
         else:
             await session.execute(update(ExternalRef).where(refs).values(entity_id=target))
             await session.execute(update(PersonAlias).where(PersonAlias.person_id == old_id).values(person_id=target))
+            # Goals left with them in other seasons (a goal linked by name) follow the merge
+            # (link-scorers-by-name D6).
+            await session.execute(update(Goal).where(Goal.scorer_player_id == old_id).values(scorer_player_id=target))
             session.add(PersonAlias(alias_id=old_id, person_id=target))
             report.merged += 1
         await session.flush()

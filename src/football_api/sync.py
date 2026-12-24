@@ -53,6 +53,7 @@ from football_api.infra.models import (
 )
 from football_api.infra.settings import get_settings
 from football_api.people import IdentityError, assign_people
+from football_api.scorer_names import link_scorers_by_name
 from football_api.ingestion.countries import country_of
 from football_api.ingestion.openfootball.events import MatchEvents, SideEvents, parse_events_file
 from football_api.ingestion.openfootball.openliga import adding_up, parse_openliga_file
@@ -732,6 +733,7 @@ async def sync_goals(session: AsyncSession, ctx: SeasonContext, match: Match, pa
         goal.side = pg.side
         goal.scorer_player_id = scorer
         goal.scorer_name = None if scorer else source_name
+        goal.scorer_listed_name = source_name
         goal.minute, goal.added_minute = pg.minute, pg.added_minute
         goal.is_penalty, goal.is_own_goal = pg.is_penalty, pg.is_own_goal
     await session.execute(delete(Goal).where(Goal.match_id == match.id, Goal.ordinal > len(parsed.goals)))
@@ -1333,11 +1335,17 @@ async def run_sync(
         try:
             async with maker() as session, session.begin():
                 identity = await assign_people(session, players)
+                # Goals no squad or QID links, by their scorer's name (link-scorers-by-name D1).
+                by_name = await link_scorers_by_name(session)
         except IdentityError as exc:
             raise SyncError(f"person identity: {exc}") from exc
         log.info(
             "people: %d (%d new, %d merged into others, %d squad entries moved)",
             identity.people, identity.created, identity.merged, identity.moved,
+        )
+        log.info(
+            "scorers by name: %d goals, %d linked, %d respelled, %d changed",
+            by_name.goals, by_name.linked, by_name.respelled, by_name.changed,
         )
         async with maker() as session, session.begin():
             await refresh_search(session)
