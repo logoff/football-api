@@ -48,7 +48,7 @@ A scorer tally SHALL give `coverage.seasons`, the number of seasons of the compl
 #### Scenario: Seasons with some matches' scorers
 
 - **WHEN** a client GETs `/v1/scorers?competition_id={bundesliga}`
-- **THEN** `coverage.seasons_with_partial_scorers` counts the seasons whose scorers come from openliga files with some matches left out
+- **THEN** `coverage.seasons_with_partial_scorers` counts the seasons with some matches' goals not adding up to their scores (matches: Goal scorers)
 
 ### Requirement: Head-to-head matches
 
