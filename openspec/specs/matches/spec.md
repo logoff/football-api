@@ -160,7 +160,8 @@ The system SHALL store each match with:
 The system SHALL record goal scorers for a match where the source data includes them. Each goal has a UUID and is linked to:
 
 - the match, with an `ordinal` (1-based position within the match in source order)
-- the scoring player: for a goal from a Wikipedia match box, the entry of the scoring side's squad (the other side's for an own goal) with the QID of the scorer's linked article, when exactly one has it; otherwise when the scorer string resolves to one member of that squad, by the steps of match-events: Event player resolution; otherwise, for a box goal whose linked article has a QID, the person of that QID (ingestion: Scorers by QID, People of goals); otherwise `scorer_name` holds the raw source text, null when the source names no scorer, and the player reference is null
+- the scoring player: for a goal from a Wikipedia match box, the entry of the scoring side's squad (the other side's for an own goal) with the QID of the scorer's linked article, when exactly one has it; otherwise when the scorer string resolves to one member of that squad, by the steps of match-events: Event player resolution; otherwise, for a box goal whose linked article has a QID, the person of that QID (ingestion: Scorers by QID, People of goals); otherwise, for a goal of a team-season without a squad, the person its scorer name resolves to (ingestion: Scorers by name); otherwise `scorer_name` holds the raw source text, or the club's full spelling of an abbreviated name (ingestion: Scorers by name), null when the source names no scorer, and the player reference is null
+- `scorer_listed_name`: the scorer as the source wrote it, null when the source names no scorer
 - the side (`HOME` or `AWAY`)
 - an optional `minute` and an optional `added_minute` for time added at the end of a half or of extra time (`90+5'` → 90 and 5, distinct from `95'`)
 - flags: `is_own_goal`, `is_penalty`
@@ -215,6 +216,12 @@ Scorer coverage is the season's, in its own enum: `full` when its source lists t
 - **GIVEN** a Bundesliga 2023-24 match whose openliga goal list doesn't add up to its score
 - **WHEN** a client requests the match with `?expand=scorers`
 - **THEN** the `scorers` array is empty and `coverage.scorers` is `partial`
+
+#### Scenario: Source spelling kept
+
+- **GIVEN** an openliga goal line `(1-0 H. Kane 12'` that the name pass links to Harry Kane
+- **WHEN** the match is ingested and the identity pass runs
+- **THEN** the goal references Harry Kane, `scorer_name` is null and `scorer_listed_name` is `H. Kane`
 
 ### Requirement: Date and timezone semantics
 
