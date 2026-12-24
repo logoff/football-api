@@ -1072,16 +1072,26 @@ async def add_openliga_goals(session: AsyncSession, src: SeasonSource, sources: 
             m.goals, m.goals_listed = goals, True
 
 
-def scorers_coverage(src: SeasonSource, matches: list[ParsedMatch]) -> ScorersCoverage:
-    """`full` when the source lists scorers; for a season with a `goals` file `full` only when every match
-    played that isn't awarded has them, `partial` when some have (league-goals-from-openliga D3)."""
-    if not src.goals:
-        return ScorersCoverage.FULL if any(m.goals_listed for m in matches) else ScorersCoverage.NONE
-    played = [m for m in matches if m.score is not None and not m.awarded]
-    listed = sum(m.goals_listed for m in played)
-    if listed and listed == len(played):
-        return ScorersCoverage.FULL
-    return ScorersCoverage.PARTIAL if listed else ScorersCoverage.NONE
+def adds_up(m: ParsedMatch) -> bool:
+    """A played match's goals add up when it lists as many as its score, a goalless one with none listed
+    (honest-scorer-coverage D1). A shoot-out's kicks are not goals."""
+    assert m.score is not None
+    total = m.score.home + m.score.away
+    return len(m.goals) == total and (m.goals_listed or total == 0)
+
+
+def short_matches(matches: list[ParsedMatch]) -> list[ParsedMatch]:
+    """The matches played, not awarded, whose goals don't add up to their score (D1)."""
+    return [m for m in matches if m.score is not None and not m.awarded and not adds_up(m)]
+
+
+def scorers_coverage(matches: list[ParsedMatch]) -> ScorersCoverage:
+    """From the season's goals themselves, whatever the source (honest-scorer-coverage D1): `none` when no
+    match lists any, `full` when every match played that isn't awarded adds up to its score, else
+    `partial`."""
+    if not any(m.goals_listed for m in matches):
+        return ScorersCoverage.NONE
+    return ScorersCoverage.PARTIAL if short_matches(matches) else ScorersCoverage.FULL
 
 
 async def sync_season(
@@ -1123,7 +1133,14 @@ async def sync_season(
         if all(m.status is not MatchStatus.SCHEDULED for m in matches)
         else SeasonStatus.IN_PROGRESS
     )
-    season.scorers_coverage = scorers_coverage(src, matches)
+    season.scorers_coverage = scorers_coverage(matches)
+    if season.scorers_coverage is ScorersCoverage.PARTIAL:
+        short = short_matches(matches)
+        log.warning(
+            "%s %s: %d played match(es) whose goals don't add up to the score, so scorers are partial: %s",
+            seed.name, src.label, len(short),
+            ", ".join(f"{path}:{m.line_no} {m.home} v {m.away}" for m in short[:5]) + (", ..." if len(short) > 5 else ""),
+        )
     season.players_coverage = Coverage.FULL if src.squads else Coverage.NONE
     season.source = source_of(src) if src.wikipedia_source else openfootball_source(src)
     await session.flush()
