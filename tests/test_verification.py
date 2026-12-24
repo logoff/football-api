@@ -8,14 +8,24 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
-from sqlalchemy import func, inspect, select, update
+from sqlalchemy import delete, func, inspect, select, update
 
-from football_api.domain.enums import CardKind, Coverage, LineupRole, MatchStatus, SeasonStatus, VerificationAspect, VerificationStatus
+from football_api.domain.enums import (
+    CardKind,
+    Coverage,
+    EntityType,
+    LineupRole,
+    MatchStatus,
+    ScorersCoverage,
+    SeasonStatus,
+    VerificationAspect,
+    VerificationStatus,
+)
 from football_api.infra.db import get_engine, get_sessionmaker
-from football_api.infra.models import Match, MatchVerification, Season, SeasonCheck, StandingVerification, Team
+from football_api.infra.models import ExternalRef, Goal, Match, MatchVerification, Season, SeasonCheck, StandingVerification, Team
 from football_api.ingestion.openfootball.events import SideEvents, parse_events_file
 from football_api.ingestion.seeds import CompetitionSeed, TeamSeed
-from football_api.ingestion.wikipedia import GridCell, LineupRow, MatchBox, ResultsGrid, StandingsLine, StandingsTable, WikipediaUnavailable
+from football_api.ingestion.wikipedia import BoxGoal, GridCell, LineupRow, MatchBox, ResultsGrid, StandingsLine, StandingsTable, WikipediaUnavailable
 from football_api.sync import run_sync
 from football_api import verification
 from football_api.season_check import stored_checks
@@ -788,3 +798,138 @@ async def test_season_without_line_ups_gets_no_events_status(
     await verify_seasons([(wc, wc.seasons[0])], ref)
     assert await cup_statuses(VerificationAspect.EVENTS) == {}
     assert await cup_statuses() == {("Argentina", "France", FINAL): VerificationStatus.VERIFIED}
+
+
+# --- goals (verify-match-goals) ---------------------------------------------------------
+
+# The 2022 final's goals as Wikipedia lists them, matching the stored ones.
+FINAL_GOALS = (
+    BoxGoal(True, "Messi", 23, None, True, False, "Lionel Messi"),
+    BoxGoal(True, "Di María", 36, None, False, False, "Ángel Di María"),
+    BoxGoal(True, "Messi", 108, None, False, False, "Lionel Messi"),
+    BoxGoal(False, "Mbappé", 80, None, True, False, "Kylian Mbappé"),
+    BoxGoal(False, "Mbappé", 81, None, False, False, "Kylian Mbappé"),
+    BoxGoal(False, "Mbappé", 118, None, True, False, "Kylian Mbappé"),
+)
+
+
+def final_box(goals: tuple[BoxGoal, ...] | None = FINAL_GOALS, score: tuple[int, int] = (3, 3)) -> MatchBox:
+    return MatchBox(FINAL, "Argentina", "France", score, (4, 2), goals=goals)
+
+
+async def test_goals_agree(
+    world_cup_final: tuple[CompetitionSeed, FakeReference, tuple[tuple[LineupRow, ...], tuple[LineupRow, ...]]], caplog: pytest.LogCaptureFixture
+) -> None:
+    wc, ref, _ = world_cup_final
+    ref.boxes = [final_box()]
+    with caplog.at_level(logging.INFO, logger="football_api.verification"):
+        await verify_seasons([(wc, wc.seasons[0])], ref)
+    assert await cup_statuses(VerificationAspect.GOALS) == {("Argentina", "France", FINAL): VerificationStatus.VERIFIED}
+    assert "FIFA World Cup 2022: goals verified against wikipedia: VERIFIED=1 MISMATCH=0 UNCONFIRMED=0 SOURCE_BEHIND=0" in caplog.text
+
+
+async def test_goals_disagree_and_are_logged(
+    world_cup_final: tuple[CompetitionSeed, FakeReference, tuple[tuple[LineupRow, ...], tuple[LineupRow, ...]]], caplog: pytest.LogCaptureFixture
+) -> None:
+    wc, ref, _ = world_cup_final
+    # Wikipedia credits Argentina's second to another player, and Mbappé's second two minutes later.
+    goals = tuple(
+        replace(g, name="Mac Allister", article="Alexis Mac Allister") if g.minute == 36
+        else replace(g, minute=83) if g.minute == 81 else g
+        for g in FINAL_GOALS
+    )
+    ref.boxes = [final_box(goals)]
+    await verify_seasons([(wc, wc.seasons[0])], ref)
+    assert await cup_statuses(VerificationAspect.GOALS) == {("Argentina", "France", FINAL): VerificationStatus.MISMATCH}
+    assert (
+        "FIFA World Cup 2022: MISMATCH goals Argentina v France: stored vs wikipedia: "
+        "Argentina: Angel Di Maria 36' vs Mac Allister 36'; France: Kylian Mbappe: 81' vs 83'"
+    ) in caplog.text
+
+    async with get_sessionmaker()() as session:
+        last = (await stored_checks(session))[(wc.wikidata, "2022")]
+    caplog.clear()
+    with caplog.at_level(logging.INFO, logger="football_api.verification"):
+        await verification._report_unchanged(wc, "FIFA World Cup 2022", last)  # pyright: ignore[reportPrivateUsage]
+    since = f"{last.verified_at:%Y-%m-%d}"
+    assert f"FIFA World Cup 2022: MISMATCH goals Argentina v France: stored goals, wikipedia unchanged since {since}" in caplog.text
+    assert "FIFA World Cup 2022: goals verified against wikipedia: VERIFIED=0 MISMATCH=1 UNCONFIRMED=0 SOURCE_BEHIND=0 unchanged" in caplog.text
+
+
+async def test_scorers_pair_by_wikidata_item(
+    world_cup_final: tuple[CompetitionSeed, FakeReference, tuple[tuple[LineupRow, ...], tuple[LineupRow, ...]]],
+) -> None:
+    """A spelling no name rule pairs, linked to the stored scorer's item; and a matching name linked to another item."""
+    wc, ref, _ = world_cup_final
+    ref.boxes = [final_box(tuple(replace(g, name="Fideo") if g.minute == 36 else g for g in FINAL_GOALS))]
+    await verify_seasons([(wc, wc.seasons[0])], ref)
+    assert await cup_statuses(VerificationAspect.GOALS) == {("Argentina", "France", FINAL): VerificationStatus.MISMATCH}
+
+    async with get_sessionmaker()() as session, session.begin():
+        scorer = await session.scalar(select(Goal.scorer_player_id).where(Goal.minute == 36))
+        assert scorer is not None
+        session.add(ExternalRef(entity_type=EntityType.PLAYER, entity_id=scorer, source="wikidata", source_id="Q11111"))
+    ref.qid_of["Ángel Di María"] = "Q11111"
+    await verify_seasons([(wc, wc.seasons[0])], ref)
+    assert await cup_statuses(VerificationAspect.GOALS) == {("Argentina", "France", FINAL): VerificationStatus.VERIFIED}
+
+    ref.qid_of["Ángel Di María"] = "Q22222"
+    ref.boxes = [final_box()]
+    await verify_seasons([(wc, wc.seasons[0])], ref)
+    assert await cup_statuses(VerificationAspect.GOALS) == {("Argentina", "France", FINAL): VerificationStatus.MISMATCH}
+
+
+async def test_box_without_scorers_leaves_goals_unconfirmed(
+    world_cup_final: tuple[CompetitionSeed, FakeReference, tuple[tuple[LineupRow, ...], tuple[LineupRow, ...]]],
+) -> None:
+    wc, ref, _ = world_cup_final
+    ref.boxes = [final_box(None)]
+    await verify_seasons([(wc, wc.seasons[0])], ref)
+    assert await cup_statuses(VerificationAspect.GOALS) == {("Argentina", "France", FINAL): VerificationStatus.UNCONFIRMED}
+
+
+async def test_goals_follow_a_flipped_box(
+    world_cup_final: tuple[CompetitionSeed, FakeReference, tuple[tuple[LineupRow, ...], tuple[LineupRow, ...]]],
+) -> None:
+    wc, ref, _ = world_cup_final
+    flipped = tuple(replace(g, home=not g.home) for g in FINAL_GOALS)
+    ref.boxes = [MatchBox(FINAL, "France", "Argentina", (3, 3), (2, 4), goals=flipped)]
+    await verify_seasons([(wc, wc.seasons[0])], ref)
+    assert await cup_statuses(VerificationAspect.GOALS) == {("Argentina", "France", FINAL): VerificationStatus.VERIFIED}
+
+
+async def test_different_scores_get_no_goals_status(
+    world_cup_final: tuple[CompetitionSeed, FakeReference, tuple[tuple[LineupRow, ...], tuple[LineupRow, ...]]],
+) -> None:
+    wc, ref, _ = world_cup_final
+    ref.boxes = [final_box(FINAL_GOALS[:5], score=(3, 2))]
+    await verify_seasons([(wc, wc.seasons[0])], ref)
+    assert await cup_statuses() == {("Argentina", "France", FINAL): VerificationStatus.MISMATCH}
+    assert await cup_statuses(VerificationAspect.GOALS) == {}
+
+
+async def test_only_the_box_lists_scorers(
+    world_cup_final: tuple[CompetitionSeed, FakeReference, tuple[tuple[LineupRow, ...], tuple[LineupRow, ...]]], caplog: pytest.LogCaptureFixture
+) -> None:
+    wc, ref, _ = world_cup_final
+    ref.boxes = [final_box()]
+    async with get_sessionmaker()() as session, session.begin():
+        final = await session.scalar(select(Match.id).where(func.date(Match.kickoff_utc) == FINAL))
+        await session.execute(delete(Goal).where(Goal.match_id == final))
+        await session.execute(update(Season).values(scorers_coverage=ScorersCoverage.PARTIAL))
+    await verify_seasons([(wc, wc.seasons[0])], ref)
+    assert await cup_statuses(VerificationAspect.GOALS) == {("Argentina", "France", FINAL): VerificationStatus.SOURCE_BEHIND}
+    assert "SOURCE_BEHIND goals" not in caplog.text
+
+
+async def test_season_without_goals_gets_no_goals_status(
+    world_cup_final: tuple[CompetitionSeed, FakeReference, tuple[tuple[LineupRow, ...], tuple[LineupRow, ...]]],
+) -> None:
+    wc, ref, _ = world_cup_final
+    ref.boxes = [final_box()]
+    await verify_seasons([(wc, wc.seasons[0])], ref)
+    assert await cup_statuses(VerificationAspect.GOALS)
+    async with get_sessionmaker()() as session, session.begin():
+        await session.execute(update(Season).values(scorers_coverage=ScorersCoverage.NONE))
+    await verify_seasons([(wc, wc.seasons[0])], ref)
+    assert await cup_statuses(VerificationAspect.GOALS) == {}

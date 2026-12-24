@@ -319,7 +319,7 @@ async def test_openapi_documents_every_endpoint(client: httpx.AsyncClient) -> No
 
 
 async def test_verification_field_and_filter(client: httpx.AsyncClient) -> None:
-    """match-verification spec: `verification` and `events_verification` on matches, and their filters."""
+    """match-verification spec: `verification`, `events_verification` and `goals_verification` on matches, and their filters."""
     pl_season = await season_id(client, "Premier League")
     first, second, *_ = (await get(client, f"/v1/matches?season_id={pl_season}&limit=3"))["data"]
     checked = datetime(2026, 10, 10, 12, 0, tzinfo=UTC)
@@ -327,6 +327,7 @@ async def test_verification_field_and_filter(client: httpx.AsyncClient) -> None:
         (first, VerificationAspect.RESULT, VerificationStatus.VERIFIED),
         (second, VerificationAspect.RESULT, VerificationStatus.MISMATCH),
         (first, VerificationAspect.EVENTS, VerificationStatus.MISMATCH),
+        (second, VerificationAspect.GOALS, VerificationStatus.UNCONFIRMED),
     )
     async with get_sessionmaker()() as session, session.begin():
         for match, aspect, status in rows:
@@ -340,7 +341,11 @@ async def test_verification_field_and_filter(client: httpx.AsyncClient) -> None:
         assert got["verification"] == {"status": "VERIFIED", "reference": "wikipedia", "checked_at": "2026-10-10T12:00:00Z"}
         assert got["events_verification"] == {"status": "MISMATCH", "reference": "wikipedia", "checked_at": "2026-10-10T12:00:00Z"}
         assert got["home_score"] == first["home_score"]
+        assert got["goals_verification"] is None
         assert (await get(client, f"/v1/matches/{second['id']}"))["events_verification"] is None
+        assert (await get(client, f"/v1/matches/{second['id']}"))["goals_verification"]["status"] == "UNCONFIRMED"
+        goals = (await get(client, "/v1/matches?goals_verification=UNCONFIRMED&limit=200"))["data"]
+        assert [m["id"] for m in goals] == [second["id"]]
 
         mismatches = (await get(client, "/v1/matches?verification=MISMATCH&limit=200"))["data"]
         assert [m["id"] for m in mismatches] == [second["id"]]
@@ -364,8 +369,8 @@ async def test_openapi_lists_verification_statuses(client: httpx.AsyncClient) ->
     schema = params["verification"]["schema"]
     enum_ref = next(s["$ref"] for s in schema["anyOf"] if "$ref" in s).rsplit("/", 1)[-1]
     assert spec["components"]["schemas"][enum_ref]["enum"] == ["VERIFIED", "MISMATCH", "UNCONFIRMED", "SOURCE_BEHIND"]
-    assert {"verification", "events_verification"} <= set(spec["components"]["schemas"]["MatchOut"]["properties"])
-    assert "events_verification" in params
+    assert {"verification", "events_verification", "goals_verification"} <= set(spec["components"]["schemas"]["MatchOut"]["properties"])
+    assert {"events_verification", "goals_verification"} <= set(params)
 
 
 async def test_league_standings(client: httpx.AsyncClient, fixture_seeds: None) -> None:

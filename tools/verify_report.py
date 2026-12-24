@@ -22,9 +22,10 @@ from typing import cast
 # `<competition> <season>: verified against wikipedia: VERIFIED=… unpaired=…`
 _MATCHES = re.compile(r"^INFO (?P<label>.+?): verified against wikipedia: (?P<counts>.*)$")
 _EVENTS = re.compile(r"^INFO (?P<label>.+?): events verified against wikipedia: (?P<counts>.*)$")
+_GOALS = re.compile(r"^INFO (?P<label>.+?): goals verified against wikipedia: (?P<counts>.*)$")
 _TABLES = re.compile(r"^INFO (?P<label>.+?): standings checked against wikipedia: (?P<counts>.*)$")
 # `<competition> <season>: MISMATCH <home> v <away>: stored …`, `…: MISMATCH table <team>: stored …`
-# and `…: MISMATCH events <home> v <away>: stored …`
+# `…: MISMATCH events <home> v <away>: stored …` and `…: MISMATCH goals <home> v <away>: stored …`
 _DISAGREEMENT = re.compile(r"^WARNING (?P<key>(?P<label>.+?): (?:MISMATCH|SOURCE_BEHIND) .+?): stored (?P<detail>.*)$")
 _FAILED = re.compile(r"^ERROR (?P<label>.+?): FAILED: (?P<error>.*)$")
 _SEASON = re.compile(r"^(?P<competition>.+) (?P<season>\d{4}(?:-\d{2})?)$")
@@ -35,6 +36,7 @@ class Report:
     matches: dict[str, Counter[str]] = field(default_factory=lambda: defaultdict(Counter))
     tables: dict[str, Counter[str]] = field(default_factory=lambda: defaultdict(Counter))
     events: dict[str, Counter[str]] = field(default_factory=lambda: defaultdict(Counter))
+    goals: dict[str, Counter[str]] = field(default_factory=lambda: defaultdict(Counter))
     disagreements: dict[str, str] = field(default_factory=dict[str, str])
     failed: dict[str, str] = field(default_factory=dict[str, str])
     seasons: int = 0
@@ -45,6 +47,7 @@ class Report:
             "matches": {c: dict(v) for c, v in sorted(self.matches.items())},
             "tables": {c: dict(v) for c, v in sorted(self.tables.items())},
             "events": {c: dict(v) for c, v in sorted(self.events.items())},
+            "goals": {c: dict(v) for c, v in sorted(self.goals.items())},
             "disagreements": dict(sorted(self.disagreements.items())),
             "failed": dict(sorted(self.failed.items())),
         }
@@ -66,6 +69,9 @@ def parse_log(lines: list[str]) -> Report:
         elif m := _EVENTS.match(line):
             for key, value in re.findall(r"(\w+)=(\d+)", m["counts"]):
                 report.events[competition_of(m["label"])][key] += int(value)
+        elif m := _GOALS.match(line):
+            for key, value in re.findall(r"(\w+)=(\d+)", m["counts"]):
+                report.goals[competition_of(m["label"])][key] += int(value)
         elif m := _TABLES.match(line):
             for key, value in re.findall(r"(\w+)=(\d+)", m["counts"]):
                 report.tables[competition_of(m["label"])][key] += int(value)
@@ -101,6 +107,12 @@ def markdown(report: Report, baseline: dict[str, object] | None) -> str:
         out += ["| --- | --: | --: | --: | --: |"]
         for comp, e in sorted(report.events.items()):
             out.append(f"| {comp} | {e['VERIFIED']} | {e['MISMATCH']} | {e['UNCONFIRMED']} | {e['SOURCE_BEHIND']} |")
+        out.append("")
+    if report.goals:
+        out += ["| Competition | Goals verified | Goals mismatch | No reference scorers | Only reference scorers |"]
+        out += ["| --- | --: | --: | --: | --: |"]
+        for comp, g in sorted(report.goals.items()):
+            out.append(f"| {comp} | {g['VERIFIED']} | {g['MISMATCH']} | {g['UNCONFIRMED']} | {g['SOURCE_BEHIND']} |")
         out.append("")
     mismatches = {k: v for k, v in report.disagreements.items() if ": MISMATCH " in k}
     if baseline is not None:

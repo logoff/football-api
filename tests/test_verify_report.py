@@ -110,3 +110,20 @@ def test_events_totals_and_disagreements() -> None:
         "FIFA World Cup 2010: MISMATCH events Serbia v Ghana": "vs wikipedia: Serbia: Aleksandar Lukovic: cards Y 73' vs Y 54', 2Y 74'"
     }
     assert "| FIFA World Cup | 127 | 1 | 0 | 0 |" in vr.markdown(report, None)
+
+
+GOALS_LOG = """\
+INFO FIFA Club World Cup 2000: verified against wikipedia: VERIFIED=15 MISMATCH=0 UNCONFIRMED=0 SOURCE_BEHIND=0 unpaired=0
+INFO FIFA Club World Cup 2000: goals verified against wikipedia: VERIFIED=14 MISMATCH=1 UNCONFIRMED=0 SOURCE_BEHIND=0
+WARNING FIFA Club World Cup 2000: MISMATCH goals Raja Club Athletic v Al-Nassr: stored vs wikipedia: Al-Nassr: Mahdi Al-Dosari 24' vs Al-Bishi 24'
+INFO FIFA Club World Cup 2001: goals verified against wikipedia: VERIFIED=3 MISMATCH=0 UNCONFIRMED=0 SOURCE_BEHIND=2 unchanged
+"""
+
+
+def test_goals_totals_and_disagreements() -> None:
+    """verify-match-goals D5: a goals summary line per season and one line per mismatch."""
+    report = vr.parse_log(GOALS_LOG.splitlines())
+    assert report.goals["FIFA Club World Cup"]["VERIFIED"] == 17
+    assert report.goals["FIFA Club World Cup"]["SOURCE_BEHIND"] == 2
+    assert list(report.disagreements) == ["FIFA Club World Cup 2000: MISMATCH goals Raja Club Athletic v Al-Nassr"]
+    assert "| FIFA Club World Cup | 17 | 1 | 0 | 2 |" in vr.markdown(report, None)

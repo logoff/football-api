@@ -216,6 +216,7 @@ class Season:
         to: date | None = None,
         verification: VerificationStatus | None = None,
         events_verification: VerificationStatus | None = None,
+        goals_verification: VerificationStatus | None = None,
         first: int | None = None,
         after: str | None = None,
     ) -> Connection["Match"] | None:
@@ -229,6 +230,7 @@ class Season:
                 to=to,
                 verification=verification,
                 events_verification=events_verification,
+                goals_verification=goals_verification,
                 limit=page_size(first),
                 cursor=after,
             )
@@ -751,6 +753,10 @@ class Match:
     @strawberry.field(description="Line-ups, substitutions and cards checked against the reference's line-up table")
     async def events_verification(self, info: GInfo) -> Verification | None:
         return Verification.of((await info.context.loaders.verifications.load(self.id)).get(VerificationAspect.EVENTS))
+
+    @strawberry.field(description="Scorers, minutes, penalties and own goals checked against the reference's match box")
+    async def goals_verification(self, info: GInfo) -> Verification | None:
+        return Verification.of((await info.context.loaders.verifications.load(self.id)).get(VerificationAspect.GOALS))
 
     @strawberry.field
     async def scorers(self, info: GInfo) -> list[Goal]:
