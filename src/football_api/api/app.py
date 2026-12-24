@@ -9,6 +9,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 
 from football_api.api import v1
 from football_api.api.errors import install_error_handlers
+from football_api.api.http_cache import HttpCacheMiddleware
 from football_api.api.graphql.schema import graphql_router
 from football_api.api.mcp_server import create_mcp_server
 from football_api.infra.settings import get_settings
@@ -69,6 +70,8 @@ def create_app() -> FastAPI:
     install_error_handlers(app)
     # Public, anonymous data: any page may read it, without credentials (showcase-site D4).
     app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
+    # ETags, cache lifetime and HEAD, outside CORS so its headers are tagged too (public-launch-polish D1–D3).
+    app.add_middleware(HttpCacheMiddleware)
 
     @app.get("/healthz", tags=["ops"], summary="Liveness check")
     async def healthz() -> dict[str, str]:  # pyright: ignore[reportUnusedFunction]

@@ -31,7 +31,7 @@ A `200` or `304` response to a `GET` under `/v1` SHALL carry `Cache-Control: pub
 
 ### Requirement: HEAD requests
 
-A `HEAD` request SHALL get the status and headers a `GET` of the same URL would, with no body.
+A `HEAD` request to any path but `/mcp` SHALL get the status and headers a `GET` of the same URL would, with no body. `GET /mcp` opens the MCP event stream, so `HEAD /mcp` stays the MCP server's to answer.
 
 #### Scenario: HEAD of an API path
 
