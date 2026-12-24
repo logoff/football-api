@@ -10,7 +10,8 @@ or its turn in the weekly rotation (skip-unchanged-seasons D5). Otherwise its st
 reported as unchanged (D6).
 
 A cup or tournament match whose box is followed by a line-up table also gets a status for its
-line-ups, substitutions and cards (verify-match-events), stored under its own aspect.
+line-ups, substitutions and cards (verify-match-events), stored under its own aspect, and one for
+its goals against the box's scorers (verify-match-goals).
 """
 
 import logging
@@ -34,6 +35,7 @@ from football_api.domain.enums import (
     DecidedBy,
     EntityType,
     LineupRole,
+    ScorersCoverage,
     Side,
     Stage,
     VerificationAspect,
@@ -41,13 +43,17 @@ from football_api.domain.enums import (
     VerificationStatus,
 )
 from football_api.events_check import StoredSide, compare_match
+from football_api.goals_check import GoalItem
+from football_api.goals_check import compare_match as compare_goals
 from football_api.infra.db import get_sessionmaker
 from football_api.infra.models import (
     Card,
     ExternalRef,
+    Goal,
     LineupEntry,
     Match,
     MatchVerification,
+    Person,
     PlayerTeamSeason,
     Season,
     StandingVerification,
@@ -263,6 +269,82 @@ async def _record_events(
     await _store_status(session, match, VerificationAspect.EVENTS, status, now)
 
 
+GoalSides = tuple[list[GoalItem], list[GoalItem]]
+
+
+async def _stored_goals(session: AsyncSession, season_id: uuid.UUID) -> tuple[dict[uuid.UUID, GoalSides], bool]:
+    """The season's stored goals by match, each side's under the side it counts for, with the
+    scorer's Wikidata item where known; and whether any of them is marked a penalty (D3)."""
+    person_qid = (
+        select(ExternalRef.source_id)
+        .where(ExternalRef.entity_type == EntityType.PLAYER, ExternalRef.source == WIKIDATA, ExternalRef.entity_id == Goal.scorer_player_id)
+        .limit(1)
+        .scalar_subquery()
+    )
+    rows = await session.execute(
+        select(Goal, Person.display_name, person_qid)
+        .join(Match, Match.id == Goal.match_id)
+        .outerjoin(Person, Person.id == Goal.scorer_player_id)
+        .where(Match.season_id == season_id)
+        .order_by(Goal.match_id, Goal.ordinal)
+    )
+    goals: dict[uuid.UUID, GoalSides] = {}
+    penalties = False
+    for goal, display, qid in rows:
+        sides = goals.setdefault(goal.match_id, ([], []))
+        minute = (goal.minute, goal.added_minute) if goal.minute is not None else None
+        item = GoalItem(goal.scorer_name or display, minute, goal.is_penalty, goal.is_own_goal, qid or goal.scorer_qid)
+        sides[0 if goal.side is Side.HOME else 1].append(item)
+        penalties = penalties or goal.is_penalty
+    return goals, penalties
+
+
+def _boxed_goals(box: MatchBox, scorer_qids: dict[str, str], flipped: bool = False) -> GoalSides | None:
+    """A box's scorers by side, in the stored match's home/away order; None when it lists none."""
+    if box.goals is None:
+        return None
+    sides: GoalSides = ([], [])
+    for g in box.goals:
+        minute = (g.minute, g.added_minute) if g.minute is not None else None
+        item = GoalItem(g.name, minute, g.penalty, g.own_goal, scorer_qids.get(g.article) if g.article else None)
+        sides[0 if g.home != flipped else 1].append(item)
+    return sides
+
+
+async def _record_goals(
+    session: AsyncSession,
+    label: str,
+    names: dict[uuid.UUID, str],
+    match: Match,
+    stored: GoalSides | None,
+    boxed: GoalSides | None,
+    ref_score: Score | None,
+    penalties: bool,
+    now: datetime,
+    counts: Counter[VerificationStatus],
+) -> None:
+    """Compare one stored match's goals with its box's scorers and upsert, or remove, its goals
+    status (verify-match-goals D1)."""
+    score, _ = _stored(match)
+    status: VerificationStatus | None = None
+    if score is not None and score == ref_score:
+        listed = bool(stored) or score == (0, 0)
+        if listed and boxed is not None:
+            home, away = names[match.home_team_id], names[match.away_team_id]
+            diffs = compare_goals(stored or ([], []), boxed, penalties=penalties)
+            found = [f"{team}: {d}" for team, side in ((home, diffs[0]), (away, diffs[1])) for d in side]
+            status = VerificationStatus.MISMATCH if found else VerificationStatus.VERIFIED
+            if found:
+                log.warning("%s: MISMATCH goals %s v %s: stored vs wikipedia: %s", label, home, away, "; ".join(found))
+        elif listed:
+            status = VerificationStatus.UNCONFIRMED
+        elif boxed is not None:
+            status = VerificationStatus.SOURCE_BEHIND  # counted in the summary, not logged per match (D5)
+    if status is not None:
+        counts[status] += 1
+    await _store_status(session, match, VerificationAspect.GOALS, status, now)
+
+
 async def _team_names(session: AsyncSession) -> dict[uuid.UUID, str]:
     return {team_id: name for team_id, name in await session.execute(select(Team.id, Team.name))}
 
@@ -335,12 +417,15 @@ async def apply_boxes(
     boxes: list[MatchBox],
     title_qids: dict[str, str],
     now: datetime,
-) -> tuple[Counter[VerificationStatus], int, Counter[VerificationStatus]]:
+    scorer_qids: dict[str, str] | None = None,
+) -> tuple[Counter[VerificationStatus], int, Counter[VerificationStatus], Counter[VerificationStatus]]:
     """Compare one cup season with its match boxes and upsert the statuses.
 
-    Returns the count per status, the number of stored matches no box paired with, and the count
-    per events status.
+    Returns the count per status, the number of stored matches no box paired with, the count per
+    events status and the count per goals status. `scorer_qids` maps box scorers' articles to
+    their Wikidata items.
     """
+    scorer_qids = scorer_qids or {}
     team_of_title = await _teams_of_titles(session, label, sorted({t for b in boxes for t in (b.home, b.away)}), title_qids)
     by_pairing: dict[tuple[uuid.UUID, uuid.UUID], list[MatchBox]] = {}
     for box in boxes:
@@ -361,8 +446,19 @@ async def apply_boxes(
                 MatchVerification.match_id.in_(season_matches), MatchVerification.aspect == VerificationAspect.EVENTS
             )
         )
+    # A season that stores no goals gets no goals statuses (verify-match-goals D1).
+    with_goals = season is not None and season.scorers_coverage is not ScorersCoverage.NONE
+    goals, penalties = await _stored_goals(session, season_id) if with_goals else ({}, False)
+    if not with_goals:
+        season_matches = select(Match.id).where(Match.season_id == season_id)
+        await session.execute(
+            delete(MatchVerification).where(
+                MatchVerification.match_id.in_(season_matches), MatchVerification.aspect == VerificationAspect.GOALS
+            )
+        )
     counts: Counter[VerificationStatus] = Counter()
     events_counts: Counter[VerificationStatus] = Counter()
+    goals_counts: Counter[VerificationStatus] = Counter()
     paired = 0
     used: set[int] = set()
     left: list[Match] = []
@@ -374,6 +470,10 @@ async def apply_boxes(
             await _record(session, label, names, match, box.score, box.shootout, now, counts)
             if with_events:
                 await _record_events(session, label, names, match, events.get(match.id), box.lineups, now, events_counts)
+            if with_goals:
+                await _record_goals(
+                    session, label, names, match, goals.get(match.id), _boxed_goals(box, scorer_qids), box.score, penalties, now, goals_counts
+                )
         done = {match.id for match, _ in pairs}
         left += [m for m in matches if m.id not in done]
     # At neutral venues the sources may name the teams the other way round: a match left over pairs
@@ -393,7 +493,12 @@ async def apply_boxes(
             if with_events:
                 lineups = (box.lineups[1], box.lineups[0]) if box.lineups else None
                 await _record_events(session, label, names, match, events.get(match.id), lineups, now, events_counts)
-    return counts, sum(len(m) for m in stored.values()) - paired, events_counts
+            if with_goals:
+                await _record_goals(
+                    session, label, names, match, goals.get(match.id), _boxed_goals(box, scorer_qids, flipped=True),
+                    _flip(box.score), penalties, now, goals_counts,
+                )
+    return counts, sum(len(m) for m in stored.values()) - paired, events_counts, goals_counts
 
 
 def _flip(score: tuple[int, int] | None) -> tuple[int, int] | None:
@@ -517,6 +622,7 @@ async def _report_unchanged(seed: CompetitionSeed, label: str, last: StoredCheck
         names = await _team_names(session)
         counts: Counter[VerificationStatus] = Counter()
         events: Counter[VerificationStatus] = Counter()
+        goals: Counter[VerificationStatus] = Counter()
         rows = await session.execute(
             select(Match, MatchVerification.aspect, MatchVerification.status)
             .join(MatchVerification, MatchVerification.match_id == Match.id)
@@ -532,6 +638,11 @@ async def _report_unchanged(seed: CompetitionSeed, label: str, last: StoredCheck
                     stored_events = "none" if status is VerificationStatus.SOURCE_BEHIND else "events"
                     log.warning("%s: %s events %s v %s: stored %s, %s", label, status.value, home, away, stored_events, since)
                 continue
+            if aspect is VerificationAspect.GOALS:
+                goals[status] += 1
+                if status is VerificationStatus.MISMATCH:  # SOURCE_BEHIND is only counted (verify-match-goals D5)
+                    log.warning("%s: MISMATCH goals %s v %s: stored goals, %s", label, home, away, since)
+                continue
             counts[status] += 1
             if disagrees:
                 stored, stored_pens = _stored(match)
@@ -545,6 +656,10 @@ async def _report_unchanged(seed: CompetitionSeed, label: str, last: StoredCheck
         if events:
             log.info(
                 "%s: events verified against wikipedia: %s unchanged", label, " ".join(f"{s.value}={events[s]}" for s in VerificationStatus)
+            )
+        if goals:
+            log.info(
+                "%s: goals verified against wikipedia: %s unchanged", label, " ".join(f"{s.value}={goals[s]}" for s in VerificationStatus)
             )
         if not _has_standings(seed):
             return
@@ -590,18 +705,20 @@ async def _verify_matches(
                 return False, None
             title_qids = _as_seeded(await reference.qids(sorted({t for b in boxes for t in (b.home, b.away)})))
             grid = None
+            scorer_qids = await _scorer_qids(reference, label, boxes)
         else:
             grid = await reference.results_grid(src.wikipedia)
             if grid is None:
                 log.warning("%s: no results grid in %r; statuses unchanged", label, src.wikipedia)
                 return False, None
             title_qids = _as_seeded(await reference.qids(grid.teams))
-            boxes = []
+            boxes, scorer_qids = [], {}
     except WikipediaUnavailable as exc:
         log.warning("%s: reference unavailable (%s); statuses unchanged", label, exc)
         return False, None
     unpaired = None
     events: Counter[VerificationStatus] = Counter()
+    goals: Counter[VerificationStatus] = Counter()
     async with get_sessionmaker()() as session, session.begin():
         sid = await season_id(session, seed, src)
         if sid is None:
@@ -610,7 +727,7 @@ async def _verify_matches(
         if grid is not None:
             counts = await apply_grid(session, label, sid, grid, title_qids, now)
         else:
-            counts, unpaired, events = await apply_boxes(session, label, sid, boxes, title_qids, now)
+            counts, unpaired, events, goals = await apply_boxes(session, label, sid, boxes, title_qids, now, scorer_qids)
     log.info(
         "%s: verified against wikipedia: %s%s",
         label,
@@ -619,7 +736,22 @@ async def _verify_matches(
     )
     if events:
         log.info("%s: events verified against wikipedia: %s", label, " ".join(f"{s.value}={events[s]}" for s in VerificationStatus))
+    if goals:
+        log.info("%s: goals verified against wikipedia: %s", label, " ".join(f"{s.value}={goals[s]}" for s in VerificationStatus))
     return True, unpaired
+
+
+async def _scorer_qids(reference: ResultsReference, label: str, boxes: list[MatchBox]) -> dict[str, str]:
+    """The Wikidata item of each scorer article the boxes link; empty when the lookup fails, so
+    names decide (verify-match-goals D2)."""
+    articles = sorted({g.article for b in boxes for g in b.goals or () if g.article})
+    if not articles:
+        return {}
+    try:
+        return await reference.qids(articles)
+    except WikipediaUnavailable as exc:
+        log.warning("%s: scorer items unavailable (%s); goals are paired by name", label, exc)
+        return {}
 
 
 # --- standings (verify-standings design) ----------------------------------------------

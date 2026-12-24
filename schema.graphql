@@ -207,6 +207,11 @@ type Match {
   Line-ups, substitutions and cards checked against the reference's line-up table
   """
   eventsVerification: Verification
+
+  """
+  Scorers, minutes, penalties and own goals checked against the reference's match box
+  """
+  goalsVerification: Verification
   scorers: [Goal!]!
   lineups: Lineups!
 
@@ -371,6 +376,7 @@ type Query {
     to: Date = null
     verification: VerificationStatus = null
     eventsVerification: VerificationStatus = null
+    goalsVerification: VerificationStatus = null
     first: Int = null
     after: String = null
   ): MatchConnection
@@ -479,7 +485,7 @@ type Season {
   source: SeasonSource!
   competition: Competition
   teams(kind: TeamKind = null, first: Int = null, after: String = null): TeamConnection
-  matches(teamId: UUID = null, stage: Stage = null, from: Date = null, to: Date = null, verification: VerificationStatus = null, eventsVerification: VerificationStatus = null, first: Int = null, after: String = null): MatchConnection
+  matches(teamId: UUID = null, stage: Stage = null, from: Date = null, to: Date = null, verification: VerificationStatus = null, eventsVerification: VerificationStatus = null, goalsVerification: VerificationStatus = null, first: Int = null, after: String = null): MatchConnection
 
   """
   The season's coaches, from its Wikipedia squads article; with `teamId`, one team's

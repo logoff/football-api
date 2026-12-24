@@ -289,6 +289,11 @@ class MatchOut(BaseModel):
         "`UNCONFIRMED` when it has no table for the match, `SOURCE_BEHIND` when only it has line-ups; "
         "null when the match isn't checked"
     )
+    goals_verification: MatchVerificationOut | None = Field(
+        description="Scorers, minutes, penalties and own goals checked against the same reference's match box: "
+        "`UNCONFIRMED` when the box lists no scorers, `SOURCE_BEHIND` when only it lists them; "
+        "null when the match isn't checked (no paired box, the scores differ, or the season stores no goals)"
+    )
     home_team: TeamOut | None = Field(default=None, description="Present with `expand=teams`")
     away_team: TeamOut | None = Field(default=None, description="Present with `expand=teams`")
     venue: VenueOut | None = Field(default=None, description="Present with `expand=venue`")

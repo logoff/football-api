@@ -131,7 +131,7 @@ def create_mcp_server() -> MCPServer:
         return await _call(
             lambda s: v1.list_matches(
                 s, competition_id=competition_id, season_id=season_id, team_id=team_id, opponent_id=opponent_id,
-                stage=stage, from_=from_, to=to, verification=None, events_verification=None, expand="teams",
+                stage=stage, from_=from_, to=to, verification=None, events_verification=None, goals_verification=None, expand="teams",
                 limit=limit, cursor=cursor,
             )
         )

@@ -286,7 +286,7 @@ MATCH = f"""
   id competitionId seasonId stage matchday occurrence roundLabel kickoffUtc originalKickoffUtc status
   homeTeamId awayTeamId venueId homeScore awayScore decidedBy homePens awayPens awarded played referee attendance
   coverage {{ scorers lineups substitutions cards }} license
-  verification {VERIFICATION} eventsVerification {VERIFICATION}
+  verification {VERIFICATION} eventsVerification {VERIFICATION} goalsVerification {VERIFICATION}
   homeTeam {{ {TEAM} }} awayTeam {{ {TEAM} }} venue {{ {VENUE} }}
   scorers {{ ordinal side player {REF} name minute addedMinute isPenalty isOwnGoal }}
   lineups {{ home {LINEUP} away {LINEUP} }}
@@ -346,6 +346,7 @@ async def test_verification_parity(client: httpx.AsyncClient) -> None:
         (first, VerificationAspect.RESULT, VerificationStatus.VERIFIED),
         (second, VerificationAspect.RESULT, VerificationStatus.MISMATCH),
         (first, VerificationAspect.EVENTS, VerificationStatus.MISMATCH),
+        (second, VerificationAspect.GOALS, VerificationStatus.UNCONFIRMED),
     )
     async with get_sessionmaker()() as session, session.begin():
         for match, aspect, status in rows:
@@ -359,6 +360,7 @@ async def test_verification_parity(client: httpx.AsyncClient) -> None:
             ("&verification=MISMATCH", "verification: MISMATCH"),
             ("&verification=VERIFIED", "verification: VERIFIED"),
             ("&events_verification=MISMATCH", "eventsVerification: MISMATCH"),
+            ("&goals_verification=UNCONFIRMED", "goalsVerification: UNCONFIRMED"),
             ("&verification=SOURCE_BEHIND", "verification: SOURCE_BEHIND"),
         ):
             await assert_matches_parity(client, rest, args)

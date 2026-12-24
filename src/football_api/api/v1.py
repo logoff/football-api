@@ -493,6 +493,7 @@ async def _matches_out(session: AsyncSession, rows: Sequence[MatchRow], expands:
             license=season.source["license"],
             verification=verification_out(checks.get((m.id, VerificationAspect.RESULT))),
             events_verification=verification_out(checks.get((m.id, VerificationAspect.EVENTS))),
+            goals_verification=verification_out(checks.get((m.id, VerificationAspect.GOALS))),
         )
         if "teams" in expands:
             home, away = teams.get(m.home_team_id), teams.get(m.away_team_id)
@@ -568,6 +569,9 @@ async def list_matches(
     events_verification: Annotated[
         VerificationStatus | None, Query(description="Only matches with this events verification status")
     ] = None,
+    goals_verification: Annotated[
+        VerificationStatus | None, Query(description="Only matches with this goals verification status")
+    ] = None,
     expand: MatchExpand = None,
     limit: Limit = DEFAULT_LIMIT,
     cursor: Cursor = None,
@@ -584,6 +588,7 @@ async def list_matches(
         to=to,
         verification=verification,
         events_verification=events_verification,
+        goals_verification=goals_verification,
         limit=limit,
         cursor=cursor,
     )

@@ -92,6 +92,22 @@ WARNING FIFA Club World Cup 2000: MISMATCH goals Raja Club Athletic v Al-Nassr: 
 
 The infra report alerts on any `MISMATCH` not in its known list. Goals mismatches are counted in its message without alerting until a flag (`ALERT_GOALS`) is turned on after a first triage, exactly as events. That infra change is deployed before this one.
 
+## Integration run
+
+Verification of the 148 seasons on a local database synced from `main`, live Wikipedia, 10 minutes:
+
+| Competition         | Verified | Mismatch | No box scorers (`UNCONFIRMED`) | Only box scorers (`SOURCE_BEHIND`) |
+| ------------------- | -------: | -------: | -----------------------------: | ---------------------------------: |
+| FIFA World Cup      |    1,036 |       32 |                              0 |                                  0 |
+| FIFA Club World Cup |      215 |        8 |                              0 |                                  0 |
+| UEFA Euro           |      147 |        4 |                              0 |                                125 |
+| Copa América        |       59 |        1 |                              0 |                                  0 |
+| DFB-Pokal           |        5 |        2 |                            263 |                                  0 |
+
+1,462 of 1,509 compared matches agree (96.9%). The spike's higher counts for the Champions League, Libertadores and Sudamericana were 0-0 matches in seasons that store no goals; those seasons get no goals status (D1).
+
+The 47 mismatches, checked by hand: 35 minutes only (mostly early World Cups, and Euro 1988, where every minute differs by two); 5 Club World Cup matches whose files list shoot-out kicks as goals (2018, 2020) or credit an own goal to the wrong side (2018); 4 own goals credited differently (Pogba / Behich and Ruiz / Sommer in 2018, Palmer / Hincapié at Copa América 2024, Vagnoman in the DFB-Pokal); one scorer (Al-Dosari / Al-Bishi, 2000); one penalty flag; one nickname no item settles (`Goiko` / `Goikoetxea`). A scorer difference first also logged its own-goal flag; it is now one line showing both goals' marks.
+
 ## Risks / Trade-offs
 
 - **Spelling variants without links.** Old boxes often don't link scorers; names then decide, and some variants will show up as mismatches. The first triage will tell.

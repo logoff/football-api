@@ -206,6 +206,7 @@ class Query:
         to: Annotated[date | None, strawberry.argument(description="Kickoff on or before this UTC date")] = None,
         verification: VerificationStatus | None = None,
         events_verification: VerificationStatus | None = None,
+        goals_verification: VerificationStatus | None = None,
         first: int | None = None,
         after: str | None = None,
     ) -> Connection[Match] | None:
@@ -221,6 +222,7 @@ class Query:
                 to=to,
                 verification=verification,
                 events_verification=events_verification,
+                goals_verification=goals_verification,
                 limit=page_size(first),
                 cursor=after,
             )

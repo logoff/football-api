@@ -361,12 +361,17 @@ async def matches(
     to: date | None = None,
     verification: VerificationStatus | None = None,
     events_verification: VerificationStatus | None = None,
+    goals_verification: VerificationStatus | None = None,
     limit: int,
     cursor: str | None,
 ) -> Listing[MatchRow]:
     where = MatchFilter(competition_id, season_id, team_id, opponent_id, stage, from_, to)
     stmt = where.apply(_match_select())
-    for aspect, status in ((VerificationAspect.RESULT, verification), (VerificationAspect.EVENTS, events_verification)):
+    for aspect, status in (
+        (VerificationAspect.RESULT, verification),
+        (VerificationAspect.EVENTS, events_verification),
+        (VerificationAspect.GOALS, goals_verification),
+    ):
         if status:
             stmt = stmt.where(
                 exists().where(
@@ -541,7 +546,7 @@ async def match(session: AsyncSession, id: uuid.UUID) -> MatchRow | None:
 async def verifications(
     session: AsyncSession, match_ids: Sequence[uuid.UUID]
 ) -> dict[tuple[uuid.UUID, VerificationAspect], MatchVerification]:
-    """Each match's result and events checks against the reference, by (match, aspect)."""
+    """Each match's result, events and goals checks against the reference, by (match, aspect)."""
     rows = await session.scalars(
         select(MatchVerification).where(
             MatchVerification.match_id.in_(match_ids),

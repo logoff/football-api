@@ -159,7 +159,8 @@ class VerificationReference(StrEnum):
 
 
 class VerificationAspect(StrEnum):
-    """What of a match a status is about (verify-match-events D4)."""
+    """What of a match a status is about (verify-match-events D4, verify-match-goals D4)."""
 
     RESULT = "RESULT"  # the score and shootout
     EVENTS = "EVENTS"  # line-ups, substitutions and cards
+    GOALS = "GOALS"  # scorers, minutes, penalties and own goals (verify-match-goals)
