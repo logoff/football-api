@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change public-launch-polish. Update Purpose after archive.
+Cheap, correct repeat reads of the REST API: entity tags, a cache lifetime and `HEAD`, for clients and shared caches in front of a public deployment.
 
 ## Requirements
 
