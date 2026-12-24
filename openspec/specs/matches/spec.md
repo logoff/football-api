@@ -166,7 +166,7 @@ The system SHALL record goal scorers for a match where the source data includes 
 - an optional `minute` and an optional `added_minute` for time added at the end of a half or of extra time (`90+5'` → 90 and 5, distinct from `95'`)
 - flags: `is_own_goal`, `is_penalty`
 
-Scorer coverage is the season's, in its own enum: `full` when its source lists the scorers of its matches (ingestion: Scorer coverage of a Wikipedia season), `partial` when it lists them for some of its matches only (ingestion: Goals from an openliga file), and `none` otherwise. A match without goals in a `partial` season may have had some. The README MUST state which competitions and seasons have it.
+Scorer coverage is the season's, in its own enum, from its goals whatever the source: `none` when no match lists any, `full` when every match played that isn't awarded lists as many goals as its score, after extra time and without a shoot-out (a goalless match may list none), and `partial` otherwise. A `partial` season keeps the goals it lists. The sync SHALL log, for each `partial` season, the matches whose goals don't add up, with their source line. A match without goals in a `partial` season may have had some. The README MUST state which competitions and seasons have it.
 
 #### Scenario: Partial coverage is exposed honestly
 
@@ -222,6 +222,24 @@ Scorer coverage is the season's, in its own enum: `full` when its source lists t
 - **GIVEN** an openliga goal line `(1-0 H. Kane 12'` that the name pass links to Harry Kane
 - **WHEN** the match is ingested and the identity pass runs
 - **THEN** the goal references Harry Kane, `scorer_name` is null and `scorer_listed_name` is `H. Kane`
+
+#### Scenario: Goals short of the score
+
+- **GIVEN** a Euro 1996 openfootball file listing 3 goals over its 31 matches
+- **WHEN** the season is synced
+- **THEN** its `scorers` coverage is `partial`, its 3 goals are kept, and the sync logs the matches whose goals don't add up
+
+#### Scenario: Shoot-out kicks listed as goals
+
+- **GIVEN** a Club World Cup 2018 match drawn 3–3 after extra time whose file lists 13 goals, its shoot-out kicks among them
+- **WHEN** the season is synced
+- **THEN** its `scorers` coverage is `partial`
+
+#### Scenario: Goalless matches need no list
+
+- **GIVEN** a season whose matches all list goals adding up to their scores, except 0–0 draws, which list none
+- **WHEN** the season is synced
+- **THEN** its `scorers` coverage is `full`
 
 ### Requirement: Date and timezone semantics
 
