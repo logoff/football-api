@@ -1,7 +1,7 @@
 """Add to `seeds/wikipedia_qids.yaml` the titles the pinned revisions link and the seed lacks, each
 with its current QID (pinned-wikipedia-qids D2). Entries already there are never changed.
 
-Reads every pinned season and squads article, from the revision cache or Wikipedia, as the sync would.
+Reads every pinned season, squads article and club article, from the revision cache or Wikipedia, as the sync would.
 A season that fails to read for another reason is reported: its titles are added once it reads.
 """
 
@@ -11,6 +11,7 @@ import sys
 from contextlib import AsyncExitStack
 
 from football_api.infra.settings import get_settings
+from football_api.ingestion.club_articles import candidates
 from football_api.ingestion.seeds import load_competitions, load_teams
 from football_api.ingestion.title_qids import load_title_qids, write_title_qids
 from football_api.ingestion.wikis import Wikis
@@ -34,6 +35,8 @@ async def run() -> int:
                         await read(src, store, comp.format, seeded)
                     if src.squads and (pin := src.squads.wikipedia):
                         await store.qids(pin, squad_titles(parse_squad_sections(await store.html(pin))))
+                    for club_pin in src.squads.clubs.values() if src.squads else ():  # club-squads-from-lineups D3
+                        await store.qids(club_pin, {c.title for c in candidates(await store.html(club_pin))})
                 except Exception as exc:  # noqa: BLE001 — report every season that can't be read
                     failed += 1
                     print(f"# {comp.name} {src.label}: {exc}", file=sys.stderr)

@@ -284,7 +284,7 @@ type PlayerConnection {
 }
 
 type PlayerCoverage {
-  players: Coverage!
+  players: PlayersCoverage!
 }
 
 type PlayerEdge {
@@ -306,6 +306,15 @@ type PlayerSquad {
   wikipediaName: String
   team: Team!
   season: Season!
+}
+
+"""
+`appeared`: the squads are the players who appeared in the season's matches
+"""
+enum PlayersCoverage {
+  full
+  appeared
+  none
 }
 
 type Query {
@@ -490,7 +499,7 @@ type SeasonConnection {
 
 type SeasonCoverage {
   scorers: ScorersCoverage!
-  players: Coverage!
+  players: PlayersCoverage!
   lineups: Coverage!
   substitutions: Coverage!
   cards: CardCoverage!

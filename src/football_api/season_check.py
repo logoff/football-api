@@ -70,12 +70,14 @@ def season_inputs(src: SeasonSource, sources: Path) -> list[str]:
 
 
 def season_pins(src: SeasonSource) -> list[WikipediaPin]:
-    """Every Wikipedia revision the season is pinned to: its pages, the pages that date it, and its squads article."""
+    """Every Wikipedia revision the season is pinned to: its pages, the pages that date it, its squads article and its club articles."""
     pins = list(src.wikipedia_source or [])
     if src.wikipedia_dates:  # eredivisie-dates-from-other-wikis D1
         pins += src.wikipedia_dates.source
     if src.squads and src.squads.wikipedia:
         pins.append(src.squads.wikipedia)
+    if src.squads:  # club season articles (club-squads-from-lineups D2)
+        pins += [src.squads.clubs[team] for team in sorted(src.squads.clubs)]
     return pins
 
 

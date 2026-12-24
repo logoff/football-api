@@ -15,7 +15,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date
 from importlib.metadata import version
 from typing import Any, cast
-from urllib.parse import quote, unquote
+from urllib.parse import quote, unquote, urlsplit
 
 import httpx
 from bs4 import BeautifulSoup, Tag
@@ -27,6 +27,7 @@ USER_AGENT = f"football-api/{version('football-api')} (+https://github.com/logof
 TIMEOUT = 20.0
 MAX_RETRY_AFTER = 30.0
 TITLES_PER_QUERY = 50
+WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 PAGE_CACHE_SIZE = 16  # pages kept per client; a season reads at most about a dozen
 _SCORE = re.compile(r"^(\d+)\s*[–−-]\s*(\d+)$")
 _BOX_SCORE = re.compile(r"^(\d+)\s*[–−-]\s*(\d+)\b")
@@ -1169,6 +1170,34 @@ class WikipediaClient:
             for title, page in await self._query(titles, {"prop": "pageprops", "ppprop": "wikibase_item"})
             if "wikibase_item" in cast(dict[str, Any], page.get("pageprops", {}))
         }
+
+    async def pages(self, titles: Iterable[str]) -> dict[str, tuple[str, int]]:
+        """Each title that exists → the title it ends at after normalisation and redirects, and that
+        page's current revision ID."""
+        return {
+            title: (cast(str, page["title"]), cast(int, page["lastrevid"]))
+            for title, page in await self._query(titles, {"prop": "info"})
+            if "lastrevid" in page
+        }
+
+    async def sitelinks(self, qids: Iterable[str]) -> dict[str, str]:
+        """Each Wikidata item → its article's title on this client's wiki, for the items that have one."""
+        wiki = urlsplit(self._api).hostname or ""
+        site = wiki.split(".")[0] + "wiki"
+        found: dict[str, str] = {}
+        wanted = sorted(set(qids))
+        for i in range(0, len(wanted), TITLES_PER_QUERY):
+            resp = await self._get(
+                WIKIDATA_API,
+                {"action": "wbgetentities", "format": "json", "props": "sitelinks", "sitefilter": site, "ids": "|".join(wanted[i : i + TITLES_PER_QUERY])},
+            )
+            if resp.status_code != 200:
+                raise WikipediaUnavailable(f"sitelinks: HTTP {resp.status_code}")
+            for qid, entity in cast(dict[str, dict[str, Any]], resp.json().get("entities", {})).items():
+                link = cast(dict[str, dict[str, str]], entity.get("sitelinks", {})).get(site)
+                if link:
+                    found[qid] = link["title"]
+        return found
 
     async def revisions(self, titles: Iterable[str]) -> dict[str, int]:
         """The current revision ID of each title that exists, following normalisation and redirects."""

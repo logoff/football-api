@@ -33,7 +33,7 @@ from sqlalchemy import delete, select, text
 from sqlalchemy.exc import ProgrammingError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from football_api.domain.enums import CardCoverage, ScorersCoverage, CoachRole, CompetitionFormat, Coverage, EntityType, MatchStatus, Played, SeasonStatus, Side, Stage, TeamKind
+from football_api.domain.enums import CardCoverage, ScorersCoverage, CoachRole, CompetitionFormat, Coverage, EntityType, MatchStatus, Played, PlayersCoverage, SeasonStatus, Side, Stage, TeamKind
 from football_api.infra.db import get_engine, get_sessionmaker
 from football_api.infra.models import (
     Card,
@@ -53,7 +53,7 @@ from football_api.infra.models import (
 )
 from football_api.infra.settings import get_settings
 from football_api.people import IdentityError, assign_people
-from football_api.scorer_names import link_scorers_by_name
+from football_api.scorer_names import annotate_lineup_entries, link_scorers_by_name
 from football_api.ingestion.countries import country_of
 from football_api.ingestion.openfootball.events import MatchEvents, SideEvents, parse_events_file
 from football_api.ingestion.openfootball.openliga import adding_up, parse_openliga_file
@@ -68,6 +68,7 @@ from football_api.ingestion.openfootball.names import (
     with_shirt,
     words,
 )
+from football_api.ingestion.club_articles import candidates, match_candidate, plain_title
 from football_api.ingestion.openfootball.squads import SquadPlayer, parse_more_squads, parse_per_team_squad
 from football_api.ingestion.openfootball.text_parser import ParsedBoxCard, ParsedMatch, normalize_stage, parse_file
 from football_api.ingestion.seeds import (
@@ -423,7 +424,10 @@ async def sync_squads(session: AsyncSession, ctx: SeasonContext) -> None:
     # (team, squad line, external ref source and key, what Wikipedia says of it if known yet)
     listed: list[tuple[uuid.UUID, SquadPlayer, str, Annotation | None]] = []
     coaches: Coaches | None = None
-    if squad_src.style == "wikipedia":
+    if squad_src.style == "lineups":
+        listed = await lineup_squads(session, ctx)
+        coaches = {}
+    elif squad_src.style == "wikipedia":
         rows, coaches = await wikipedia_squads(session, ctx)
         twice = {k for k, n in Counter((t, sp.name.display) for t, sp, _ in rows).items() if n > 1}
         for team_id, sp, wiki in rows:
@@ -494,9 +498,74 @@ async def sync_squads(session: AsyncSession, ctx: SeasonContext) -> None:
             await session.delete(entry)
     await session.flush()
     entries = {k: e for k, e in existing.items() if k in kept}
-    if coaches is None:
+    if squad_src.style == "lineups":
+        annotated = await annotate_from_club_articles(session, ctx, entries)
+    elif coaches is None:
         annotated, coaches = await annotate_squads(ctx, entries)
-    await store_annotations(session, ctx, entries, annotated, coaches)
+    await store_annotations(session, ctx, entries, annotated, coaches or {})
+
+
+async def lineup_squads(session: AsyncSession, ctx: SeasonContext) -> list[tuple[uuid.UUID, SquadPlayer, str, Annotation | None]]:
+    """Each club's squad from the events file: every distinct player its line-ups, substitutions and
+    cards name, in the file's spelling (club-squads-from-lineups D1)."""
+    path = ctx.src.events
+    if path is None:
+        raise SyncError(f"{ctx.seed.name} {ctx.src.label}: squads with style `lineups` need an events file")
+    listed: list[tuple[uuid.UUID, SquadPlayer, str, Annotation | None]] = []
+    seen: set[tuple[uuid.UUID, str]] = set()
+    for pm, events in parse_events_file(ctx.sources / path, start_year=ctx.src.start_year, display_path=path):
+        for team, side in ((pm.home, events.home), (pm.away, events.away)):
+            if side is None:
+                continue
+            team_id = await resolve_team(session, path, pm.line_no, team, ctx.src.start_year)
+            raws = [e.name for e in side.entries]
+            raws += [n for sub in side.substitutions for n in (sub.player_off, sub.player_on)]
+            raws += [c.name for c in side.cards]
+            for raw in raws:
+                name = split_capitalised(raw)
+                if (team_id, name.display) in seen:
+                    continue
+                seen.add((team_id, name.display))
+                sp = SquadPlayer(team=team, name=name, shirt_number=None, position=None, birth_year=None, dob=None, nationality_code=None)
+                listed.append((team_id, sp, f"{path}#{team}#{name.display}", None))
+    return listed
+
+
+async def annotate_from_club_articles(
+    session: AsyncSession, ctx: SeasonContext, entries: dict[tuple[uuid.UUID, str], PlayerTeamSeason]
+) -> dict[tuple[uuid.UUID, str], Annotation]:
+    """Each entry the links of its club's pinned season article name, with the article's title as its
+    Wikipedia name and the title's QID (club-squads-from-lineups D3). A title two entries of one club
+    match annotates neither."""
+    clubs = ctx.src.squads.clubs if ctx.src.squads else {}
+    if not clubs:
+        return {}
+    if ctx.revisions is None:
+        raise SyncError(f"{ctx.seed.name} {ctx.src.label}: club articles are pinned, but no Wikipedia reader was given")
+    path = ctx.src.events or ""
+    by_team: dict[uuid.UUID, list[tuple[tuple[uuid.UUID, str], PlayerTeamSeason]]] = defaultdict(list)
+    for key, entry in entries.items():
+        by_team[entry.team_id].append((key, entry))
+    annotated: dict[tuple[uuid.UUID, str], Annotation] = {}
+    left: list[str] = []
+    for team, pin in sorted(clubs.items()):
+        team_id = await resolve_team(session, path, 0, team, ctx.src.start_year)
+        found = candidates(await ctx.revisions.html(pin))
+        qids = await ctx.revisions.qids(pin, {c.title for c in found})
+        matched = {key: match_candidate(entry.listed_name, found) for key, entry in by_team.get(team_id, [])}
+        titles = Counter(c.title for c in matched.values() if c is not None)
+        for key, c in matched.items():
+            if c is None or titles[c.title] > 1:
+                left.append(f"{team}: {key[1]}")
+                continue
+            annotated[key] = (plain_title(c.title), None, qids.get(c.title))
+    log.info(
+        "%s %s: %d of %d squad entries matched a club article's player (%d clubs pinned)",
+        ctx.seed.name, ctx.src.label, len(annotated), len(entries), len(clubs),
+    )
+    if left:
+        log.debug("%s %s: entries without a club article player: %s", ctx.seed.name, ctx.src.label, ", ".join(sorted(left)))
+    return annotated
 
 
 async def wikipedia_squads(
@@ -1141,7 +1210,11 @@ async def sync_season(
             seed.name, src.label, len(short),
             ", ".join(f"{path}:{m.line_no} {m.home} v {m.away}" for m in short[:5]) + (", ..." if len(short) > 5 else ""),
         )
-    season.players_coverage = Coverage.FULL if src.squads else Coverage.NONE
+    season.players_coverage = (
+        PlayersCoverage.NONE if not src.squads
+        else PlayersCoverage.APPEARED if src.squads.style == "lineups"
+        else PlayersCoverage.FULL
+    )
     season.source = source_of(src) if src.wikipedia_source else openfootball_source(src)
     await session.flush()
     ref_source = WIKIPEDIA if src.wikipedia_source else OPENFOOTBALL
@@ -1167,7 +1240,7 @@ async def sync_season(
         sources,
         # Files that write surnames in capitals: the World Cup's, and a league's text file
         # without squads (league-goals-from-text-files D3).
-        scorer_names_capitalised=squads_style == "more" or (src.squads is None and not src.wikipedia_source),
+        scorer_names_capitalised=squads_style in ("more", "lineups") or (src.squads is None and not src.wikipedia_source),
         squads=defaultdict(list),
         awarded=awarded or AwardedSeeds(),
         ref_source=ref_source,
@@ -1351,11 +1424,14 @@ async def run_sync(
         # People across every squad entry, whatever this run synced (players-as-persons D2).
         try:
             async with maker() as session, session.begin():
+                # Line-up squad entries no club article named, by known people (club-squads-from-lineups D4).
+                by_known = await annotate_lineup_entries(session)
                 identity = await assign_people(session, players)
                 # Goals no squad or QID links, by their scorer's name (link-scorers-by-name D1).
                 by_name = await link_scorers_by_name(session)
         except IdentityError as exc:
             raise SyncError(f"person identity: {exc}") from exc
+        log.info("line-up squad entries named by known people: %d", by_known)
         log.info(
             "people: %d (%d new, %d merged into others, %d squad entries moved)",
             identity.people, identity.created, identity.merged, identity.moved,

@@ -18,6 +18,7 @@ from football_api.api.pagination import apply_keyset, encode_cursor
 from football_api.domain.enums import (
     CompetitionFormat,
     Coverage,
+    PlayersCoverage,
     ScorersCoverage,
     SearchKind,
     DecidedBy,
@@ -284,10 +285,10 @@ async def person(session: AsyncSession, id: uuid.UUID) -> Person | None:
     return found
 
 
-async def squad_coverage(session: AsyncSession, season_id: uuid.UUID) -> Coverage:
+async def squad_coverage(session: AsyncSession, season_id: uuid.UUID) -> PlayersCoverage:
     """A team-season squad's coverage: the season's `players` coverage, `none` for an unknown season."""
     season = await session.get(Season, season_id)
-    return season.players_coverage if season else Coverage.NONE
+    return season.players_coverage if season else PlayersCoverage.NONE
 
 
 async def venues(session: AsyncSession, *, limit: int, cursor: str | None) -> Listing[Venue]:
