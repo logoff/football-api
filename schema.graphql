@@ -419,7 +419,7 @@ type ScorerTally {
   coverage: ScorerCoverage!
 }
 
-"""`partial`: only some matches' scorers are listed"""
+"""`partial`: some matches' goals don't add up to their score"""
 enum ScorersCoverage {
   full
   partial

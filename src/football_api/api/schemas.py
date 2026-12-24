@@ -59,7 +59,7 @@ _EVENTS_SOURCES = (
 
 class SeasonCoverage(BaseModel):
     scorers: ScorersCoverage = Field(
-        description="`full` when the source lists the goal scorers of this season's matches. `partial` when it lists them for some matches only: a match without goals in such a season may have had some (Bundesliga 2020-21, 2022-23 to 2024-25 and the season in progress, DFB-Pokal 2020-21 and 2024-25)"
+        description="`full` when every match played lists as many goals as its score. `partial` when some don't add up: a match in such a season may lack some or all of its goals (Bundesliga 2020-21, 2022-23 to 2024-25 and the season in progress, DFB-Pokal 2020-21 and 2024-25, Euro 1972 to 1980 and 1996 to 2008, Club World Cup 2018 and 2020)"
     )
     players: Coverage = Field(description="`full` when the source publishes squad lists for this season")
     lineups: Coverage = Field(description=f"`full` when the source lists the line-ups of this season's matches. {_EVENTS_SOURCES}")

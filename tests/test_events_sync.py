@@ -235,4 +235,5 @@ async def test_api_formation_is_null_without_line_groups(
     assert body["lineups"]["home"]["formation"] is body["lineups"]["away"]["formation"] is None
     assert len(body["lineups"]["home"]["entries"]) == 11
     assert body["substitutions"] == body["cards"] == []
-    assert body["coverage"] == {"scorers": "full", "lineups": "full", "substitutions": "none", "cards": "none"}
+    # The file lists this match's shoot-out kicks among its goals, so its scorers don't add up (honest-scorer-coverage).
+    assert body["coverage"] == {"scorers": "partial", "lineups": "full", "substitutions": "none", "cards": "none"}

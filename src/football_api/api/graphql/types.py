@@ -60,7 +60,7 @@ class ReferenceValue(enum.Enum):
     WIKIPEDIA = strawberry.enum_value(VerificationReference.WIKIPEDIA.value, name="wikipedia")
 
 
-@strawberry.enum(name="ScorersCoverage", description="`partial`: only some matches' scorers are listed")
+@strawberry.enum(name="ScorersCoverage", description="`partial`: some matches' goals don't add up to their score")
 class ScorersCoverageValue(enum.Enum):
     FULL = strawberry.enum_value(ScorersCoverage.FULL.value, name="full")
     PARTIAL = strawberry.enum_value(ScorersCoverage.PARTIAL.value, name="partial")
