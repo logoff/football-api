@@ -105,6 +105,14 @@ class Coverage(StrEnum):
     NONE = "none"
 
 
+class PlayersCoverage(StrEnum):
+    """A season's `players` coverage (club-squads-from-lineups D5)."""
+
+    FULL = "full"  # squad lists
+    APPEARED = "appeared"  # the players who appeared in its matches
+    NONE = "none"
+
+
 class ScorersCoverage(StrEnum):
     """A season's `scorers` coverage (league-goals-from-openliga D3)."""
 

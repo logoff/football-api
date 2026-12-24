@@ -215,6 +215,29 @@
       tz: Europe/London
       json: football.json/2025-26/en.1.json
       events: england/2025-26/1-premierleague-full.txt
+      squads:
+        style: lineups
+        clubs:
+          "Arsenal": {title: "2025–26 Arsenal F.C. season", revision: 1392936112}
+          "Aston Villa": {title: "2025–26 Aston Villa F.C. season", revision: 1392936111}
+          "Bournemouth": {title: "2025–26 AFC Bournemouth season", revision: 1392936099}
+          "Brentford": {title: "2025–26 Brentford F.C. season", revision: 1392936117}
+          "Brighton & Hove Albion": {title: "2025–26 Brighton & Hove Albion F.C. season", revision: 1392936124}
+          "Burnley": {title: "2025–26 Burnley F.C. season", revision: 1392936136}
+          "Chelsea FC": {title: "2025–26 Chelsea F.C. season", revision: 1392936149}
+          "Crystal Palace": {title: "2025–26 Crystal Palace F.C. season", revision: 1392936153}
+          "Everton": {title: "2025–26 Everton F.C. season", revision: 1392936160}
+          "Fulham": {title: "2025–26 Fulham F.C. season", revision: 1392936167}
+          "Leeds United": {title: "2025–26 Leeds United F.C. season", revision: 1392936173}
+          "Liverpool": {title: "2025–26 Liverpool F.C. season", revision: 1392936182}
+          "Manchester City": {title: "2025–26 Manchester City F.C. season", revision: 1392936215}
+          "Manchester United": {title: "2025–26 Manchester United F.C. season", revision: 1388511386}
+          "Newcastle United": {title: "2025–26 Newcastle United F.C. season", revision: 1392981939}
+          "Nottingham Forest": {title: "2025–26 Nottingham Forest F.C. season", revision: 1392936199}
+          "Sunderland": {title: "2025–26 Sunderland A.F.C. season", revision: 1392936226}
+          "Tottenham Hotspur": {title: "2025–26 Tottenham Hotspur F.C. season", revision: 1392936236}
+          "West Ham United": {title: "2025–26 West Ham United F.C. season", revision: 1392936248}
+          "Wolverhampton Wanderers": {title: "2025–26 Wolverhampton Wanderers F.C. season", revision: 1392936255}
       wikipedia: "2025–26 Premier League"
     - label: 2026-27
       start_year: 2026
@@ -1139,6 +1162,28 @@
       tz: Europe/Madrid
       json: football.json/2025-26/es.1.json
       events: espana/2025-26/1-liga-full.txt
+      squads:
+        style: lineups
+        clubs:
+          "Athletic Club": {title: "2025–26 Athletic Bilbao season", revision: 1388519716}
+          "Atlético de Madrid": {title: "2025–26 Atlético Madrid season", revision: 1388515343}
+          "Barcelona": {title: "2025–26 FC Barcelona season", revision: 1391188938}
+          "CA Osasuna": {title: "2025–26 CA Osasuna season", revision: 1388521097}
+          "Deportivo Alavés": {title: "2025–26 Deportivo Alavés season", revision: 1388707215}
+          "Elche CF": {title: "2025–26 Elche CF season", revision: 1388515918}
+          "Getafe CF": {title: "2025–26 Getafe CF season", revision: 1388524442}
+          "Girona FC": {title: "2025–26 Girona FC season", revision: 1388521643}
+          "Levante UD": {title: "2025–26 Levante UD season", revision: 1388521043}
+          "RC Celta": {title: "2025–26 RC Celta de Vigo season", revision: 1388519840}
+          "RCD Espanyol": {title: "2025–26 RCD Espanyol season", revision: 1388723653}
+          "Rayo Vallecano": {title: "2025–26 Rayo Vallecano season", revision: 1388515332}
+          "Real Betis": {title: "2025–26 Real Betis season", revision: 1388522287}
+          "Real Madrid C.F.": {title: "2025–26 Real Madrid CF season", revision: 1392131064}
+          "Real Oviedo": {title: "2025–26 Real Oviedo season", revision: 1388517421}
+          "Real Sociedad": {title: "2025–26 Real Sociedad season", revision: 1388708225}
+          "Sevilla": {title: "2025–26 Sevilla FC season", revision: 1388518709}
+          "Valencia CF": {title: "2025–26 Valencia CF season", revision: 1388713015}
+          "Villarreal": {title: "2025–26 Villarreal CF season", revision: 1388518688}
       wikipedia: "2025–26 La Liga"
     - label: 2026-27
       start_year: 2026
@@ -1643,6 +1688,27 @@
       tz: Europe/Berlin
       json: football.json/2025-26/de.1.json
       events: deutschland/2025-26/1-bundesliga-full.txt
+      squads:
+        style: lineups
+        clubs:
+          "1. FC Köln": {title: "2025–26 1. FC Köln season", revision: 1388518649}
+          "1. FSV Mainz 05": {title: "2025–26 1. FSV Mainz 05 season", revision: 1388519092}
+          "Bayer Leverkusen": {title: "2025–26 Bayer 04 Leverkusen season", revision: 1389661868}
+          "Borussia Dortmund": {title: "2025–26 Borussia Dortmund season", revision: 1388515615}
+          "Borussia M'gladbach": {title: "2025–26 Borussia Mönchengladbach season", revision: 1388518965}
+          "Eintracht Frankfurt": {title: "2025–26 Eintracht Frankfurt season", revision: 1388513883}
+          "FC Augsburg": {title: "2025–26 FC Augsburg season", revision: 1388515623}
+          "FC Bayern München": {title: "2025–26 FC Bayern Munich season", revision: 1388515595}
+          "Hamburger SV": {title: "2025–26 Hamburger SV season", revision: 1388515608}
+          "Heidenheim": {title: "2025–26 1. FC Heidenheim season", revision: 1388519171}
+          "RB Leipzig": {title: "2025–26 RB Leipzig season", revision: 1388515602}
+          "SC Freiburg": {title: "2025–26 SC Freiburg season", revision: 1388518776}
+          "St. Pauli": {title: "2025–26 FC St. Pauli season", revision: 1388515586}
+          "TSG 1899 Hoffenheim": {title: "2025–26 TSG 1899 Hoffenheim season", revision: 1388519554}
+          "Union Berlin": {title: "2025–26 1. FC Union Berlin season", revision: 1388515619}
+          "VfB Stuttgart": {title: "2025–26 VfB Stuttgart season", revision: 1388515576}
+          "Werder Bremen": {title: "2025–26 SV Werder Bremen season", revision: 1388515639}
+          "Wolfsburg": {title: "2025–26 VfL Wolfsburg season", revision: 1388518767}
       wikipedia: "2025–26 Bundesliga"
     - label: 2026-27
       start_year: 2026
@@ -2242,6 +2308,24 @@
       tz: Europe/Rome
       json: football.json/2025-26/it.1.json
       events: italy/2025-26/1-seriea-full.txt
+      squads:
+        style: lineups
+        clubs:
+          "AS Roma": {title: "2025–26 AS Roma season", revision: 1388515429}
+          "Atalanta": {title: "2025–26 Atalanta BC season", revision: 1388515299}
+          "Bologna": {title: "2025–26 Bologna FC 1909 season", revision: 1388515292}
+          "Cagliari": {title: "2025–26 Cagliari Calcio season", revision: 1388520093}
+          "Como": {title: "2025–26 Como 1907 season", revision: 1388514100}
+          "Cremonese": {title: "2025–26 US Cremonese season", revision: 1388516635}
+          "FC Internazionale Milano": {title: "2025–26 Inter Milan season", revision: 1388515322}
+          "Fiorentina": {title: "2025–26 ACF Fiorentina season", revision: 1388515287}
+          "Hellas Verona": {title: "2025–26 Hellas Verona FC season", revision: 1388515421}
+          "Juventus FC": {title: "2025–26 Juventus FC season", revision: 1388515313}
+          "Lazio": {title: "2025–26 SS Lazio season", revision: 1388515275}
+          "Lecce": {title: "2025–26 US Lecce season", revision: 1388516904}
+          "Milan": {title: "2025–26 AC Milan season", revision: 1388513994}
+          "Napoli": {title: "2025–26 SSC Napoli season", revision: 1388515271}
+          "Udinese": {title: "2025–26 Udinese Calcio season", revision: 1392038165}
       wikipedia: "2025–26 Serie A"
     - label: 2026-27
       start_year: 2026
@@ -2679,6 +2763,18 @@
       tz: Europe/Paris
       json: football.json/2025-26/fr.1.json
       events: europe/france/2025-26_fr1-full.txt
+      squads:
+        style: lineups
+        clubs:
+          "AS Monaco": {title: "2025–26 AS Monaco FC season", revision: 1388515459}
+          "Lens": {title: "2025–26 RC Lens season", revision: 1388519822}
+          "Lille": {title: "2025–26 Lille OSC season", revision: 1388515471}
+          "Olympique Lyonnais": {title: "2025–26 Olympique Lyonnais season", revision: 1388515466}
+          "Olympique Marseille": {title: "2025–26 Olympique de Marseille season", revision: 1388515450}
+          "Paris FC": {title: "2025–26 Paris FC season", revision: 1388516665}
+          "Paris Saint-Germain": {title: "2025–26 Paris Saint-Germain FC season", revision: 1388515440}
+          "RC Strasbourg Alsace": {title: "2025–26 RC Strasbourg Alsace season", revision: 1388515455}
+          "Rennes": {title: "2025–26 Stade Rennais FC season", revision: 1388520629}
       wikipedia: "2025–26 Ligue 1"
     - label: 2026-27
       start_year: 2026

@@ -21,7 +21,7 @@ from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
-from football_api.domain.enums import EntityType
+from football_api.domain.enums import EntityType, PlayersCoverage
 from football_api.infra.models import (
     CoachTeamSeason,
     Competition,
@@ -74,10 +74,18 @@ class Entry:
     qid: str | None = None  # the Wikidata QID its Wikipedia row or coach line links
     wiki_name: str | None = None  # the name as its Wikipedia row writes it
     wiki_dob: date | None = None
+    # Its season's squads come from line-ups, where a player moving club mid-season has an entry at
+    # each club (club-squads-from-lineups D6).
+    transfers: bool = False
 
     @property
     def season_id(self) -> uuid.UUID:
         return self.key[1]
+
+    @property
+    def slot(self) -> tuple[uuid.UUID, uuid.UUID | None]:
+        """What a person holds once: a season, or a team-season where players move club mid-season."""
+        return (self.key[1], self.key[0] if self.transfers else None)
 
     @property
     def born(self) -> date | None:
@@ -94,15 +102,16 @@ class _Group:
     entries: list[Entry] = field(default_factory=lambda: list[Entry]())
 
     @property
-    def seasons(self) -> set[uuid.UUID]:
-        return {e.season_id for e in self.entries if e.role == PLAYER}
+    def seasons(self) -> set[tuple[uuid.UUID, uuid.UUID | None]]:
+        """The slots its playing entries hold (`Entry.slot`)."""
+        return {e.slot for e in self.entries if e.role == PLAYER}
 
     def has_nationality(self, nationality: str) -> bool:
         return any(e.nationality == nationality for e in self.entries)
 
     def accepts(self, entries: Iterable[Entry]) -> bool:
-        """A person is in at most one squad per season."""
-        return self.seasons.isdisjoint(e.season_id for e in entries)
+        """A person is in at most one squad per season, or per team-season where players move club."""
+        return self.seasons.isdisjoint(e.slot for e in entries)
 
 
 def _by_season(entries: Sequence[Entry]) -> list[list[Entry]]:
@@ -113,7 +122,7 @@ def _by_season(entries: Sequence[Entry]) -> list[list[Entry]]:
     for e in entries:
         if e.role != PLAYER:
             continue
-        part = next((p for p in parts if all(x.season_id != e.season_id for x in p)), None)
+        part = next((p for p in parts if all(x.slot != e.slot for x in p)), None)
         if part is None:
             parts.append([e])
         else:
@@ -303,7 +312,7 @@ def group_entries(entries: Sequence[Entry], seeds: PlayerSeeds) -> list[list[Ent
         if len({e.qid for e in merged if e.qid}) > 1:
             log.info("players.yaml same (%s): joins QIDs %s", override.source, sorted({e.qid for e in merged if e.qid}))
         playing = [e for e in merged if e.role == PLAYER]
-        if len({e.season_id for e in playing}) != len(playing):
+        if len({e.slot for e in playing}) != len(playing):
             raise IdentityError(f"players.yaml same ({override.source}): one person twice in a season")
         groups = [g for g in groups if not any(e.key in keys for e in g)] + [merged]
     return groups
@@ -413,7 +422,10 @@ async def load_entries(session: AsyncSession) -> list[Entry]:
     comp_ref = aliased(ExternalRef)
     team_ref = aliased(ExternalRef)
     rows = await session.execute(
-        select(PlayerTeamSeason, Season.label, Season.starts_on, Season.competition_id, comp_ref.source_id, team_ref.source_id)
+        select(
+            PlayerTeamSeason, Season.label, Season.starts_on, Season.competition_id, comp_ref.source_id, team_ref.source_id,
+            Season.players_coverage,
+        )
         .join(Season, Season.id == PlayerTeamSeason.season_id)
         .join(Competition, Competition.id == Season.competition_id)
         .join(Team, Team.id == PlayerTeamSeason.team_id)
@@ -429,7 +441,7 @@ async def load_entries(session: AsyncSession) -> list[Entry]:
         )
     )
     entries: list[Entry] = []
-    for pts, label, starts_on, competition_id, comp_qid, team_qid in rows:
+    for pts, label, starts_on, competition_id, comp_qid, team_qid, players_coverage in rows:
         ref = EntryRef(competition=comp_qid, season=label, team=team_qid, name=pts.listed_name) if comp_qid and team_qid else None
         entries.append(
             Entry(
@@ -448,6 +460,7 @@ async def load_entries(session: AsyncSession) -> list[Entry]:
                 qid=pts.wikidata_id,
                 wiki_name=pts.wikipedia_name,
                 wiki_dob=pts.wikipedia_dob,
+                transfers=players_coverage is PlayersCoverage.APPEARED,
             )
         )
     coaches = await session.execute(
@@ -492,31 +505,35 @@ async def load_entries(session: AsyncSession) -> list[Entry]:
 
 _UUIDS = ARRAY(PG_UUID(as_uuid=True))
 
-# Events point at the person of their team-season's entry: (old person, season) → new person.
+# Events point at the person of their team-season's entry: (old person, season, team) → new person.
+# The team keeps apart a player's two clubs of one season (club-squads-from-lineups D6); an own goal's
+# scorer plays for the side it isn't credited to.
 _REPOINT = {
-    "goal": ["scorer_player_id"],
-    "lineup_entry": ["player_id"],
-    "substitution": ["player_off_id", "player_on_id"],
-    "card": ["player_id"],
+    "goal": (["scorer_player_id"], "t.is_own_goal"),
+    "lineup_entry": (["player_id"], "false"),
+    "substitution": (["player_off_id", "player_on_id"], "false"),
+    "card": (["player_id"], "false"),
 }
 
 
-async def _repoint_events(session: AsyncSession, moves: list[tuple[uuid.UUID, uuid.UUID, uuid.UUID]]) -> None:
+async def _repoint_events(session: AsyncSession, moves: list[tuple[uuid.UUID, uuid.UUID, uuid.UUID, uuid.UUID]]) -> None:
     if not moves:
         return
-    olds, seasons, news = (list(col) for col in zip(*moves, strict=True))
-    for table, columns in _REPOINT.items():
+    olds, seasons, teams, news = (list(col) for col in zip(*moves, strict=True))
+    for table, (columns, own) in _REPOINT.items():
         for column in columns:
             stmt = text(
                 f"""
                 UPDATE {table} t SET {column} = v.new
-                FROM unnest(:olds, :seasons, :news) AS v(old, season, new), match m
+                FROM unnest(:olds, :seasons, :teams, :news) AS v(old, season, team, new), match m
                 WHERE t.match_id = m.id AND m.season_id = v.season AND t.{column} = v.old
+                  AND v.team = CASE WHEN (t.side = 'HOME') <> {own} THEN m.home_team_id ELSE m.away_team_id END
                 """
             ).bindparams(
-                bindparam("olds", type_=_UUIDS), bindparam("seasons", type_=_UUIDS), bindparam("news", type_=_UUIDS)
+                bindparam("olds", type_=_UUIDS), bindparam("seasons", type_=_UUIDS),
+                bindparam("teams", type_=_UUIDS), bindparam("news", type_=_UUIDS),
             )
-            await session.execute(stmt, {"olds": olds, "seasons": seasons, "news": news})
+            await session.execute(stmt, {"olds": olds, "seasons": seasons, "teams": teams, "news": news})
 
 
 @dataclass
@@ -546,7 +563,7 @@ async def assign_people(session: AsyncSession, seeds: PlayerSeeds) -> IdentityRe
             report.created += 1
 
     # Entries and events follow their new person.
-    moves: list[tuple[uuid.UUID, uuid.UUID, uuid.UUID]] = []
+    moves: list[tuple[uuid.UUID, uuid.UUID, uuid.UUID, uuid.UUID]] = []
     took: dict[uuid.UUID, Counter[uuid.UUID]] = defaultdict(Counter)  # old person → new person → entries
     for group, new_id in zip(groups, ids, strict=True):
         assert new_id is not None
@@ -578,7 +595,7 @@ async def assign_people(session: AsyncSession, seeds: PlayerSeeds) -> IdentityRe
                     .values(player_id=new_id)
                 )
                 if e.person_id is not None:
-                    moves.append((e.person_id, season_id, new_id))
+                    moves.append((e.person_id, season_id, team_id, new_id))
                 report.moved += 1
     await _repoint_events(session, moves)
 

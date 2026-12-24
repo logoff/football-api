@@ -88,9 +88,10 @@ class WikipediaPin(_Seed):
 
 
 class SquadSource(_Seed):
-    style: Literal["more", "per-team", "wikipedia"] = Field(
+    style: Literal["more", "per-team", "wikipedia", "lineups"] = Field(
         description="The squad files' format, or `wikipedia`: the squads article is the only source of the "
-        "season's squads (euro-and-copa-america-squads D1)"
+        "season's squads (euro-and-copa-america-squads D1), or `lineups`: each club's squad is the players its "
+        "events file names (club-squads-from-lineups D1)"
     )
     files: list[str] = Field(default_factory=lambda: list[str]())
     wikipedia: WikipediaPin | None = Field(
@@ -104,8 +105,20 @@ class SquadSource(_Seed):
         "season's teams' names, or null for a squad the season leaves out (euro-and-copa-america-squads D2)",
     )
 
+    clubs: dict[str, WikipediaPin] = Field(
+        default_factory=lambda: dict[str, WikipediaPin](),
+        description="With style `lineups`: each club's English Wikipedia season article, pinned, by the team's name in "
+        "the events file; its squad and statistics sections annotate the club's entries (club-squads-from-lineups D2)",
+    )
+
     @model_validator(mode="after")
     def _source(self) -> "SquadSource":
+        if self.style == "lineups":
+            if self.files or self.wikipedia is not None or self.sections is not None:
+                raise ValueError("squads with style `lineups` take no files, `wikipedia` pin or `sections`")
+            return self
+        if self.clubs:
+            raise ValueError("`clubs` is only for squads with style `lineups`")
         if self.style == "wikipedia":
             if self.wikipedia is None or self.files:
                 raise ValueError("squads with style `wikipedia` need a `wikipedia` pin and no files")
@@ -271,6 +284,8 @@ class SeasonSource(_Seed):
             raise ValueError(f"season {self.label}: `{given[0]}` needs `wikipedia_source`")
         elif self.file is None or "tz" not in self.model_fields_set:
             raise ValueError(f"season {self.label}: needs `file` and `tz`, or `wikipedia_source`")
+        if self.squads is not None and self.squads.style == "lineups" and not self.events:
+            raise ValueError(f"season {self.label}: squads with style `lineups` need an `events` file")
         return self
 
 

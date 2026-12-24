@@ -18,6 +18,7 @@ from football_api.domain.enums import (
     CompetitionFormat,
     CompetitionScope,
     CardCoverage,
+    PlayersCoverage,
     ScorersCoverage,
     Coverage,
     DecidedBy,
@@ -60,6 +61,13 @@ class ReferenceValue(enum.Enum):
     WIKIPEDIA = strawberry.enum_value(VerificationReference.WIKIPEDIA.value, name="wikipedia")
 
 
+@strawberry.enum(name="PlayersCoverage", description="`appeared`: the squads are the players who appeared in the season's matches")
+class PlayersCoverageValue(enum.Enum):
+    FULL = strawberry.enum_value(PlayersCoverage.FULL.value, name="full")
+    APPEARED = strawberry.enum_value(PlayersCoverage.APPEARED.value, name="appeared")
+    NONE = strawberry.enum_value(PlayersCoverage.NONE.value, name="none")
+
+
 @strawberry.enum(name="ScorersCoverage", description="`partial`: some matches' goals don't add up to their score")
 class ScorersCoverageValue(enum.Enum):
     FULL = strawberry.enum_value(ScorersCoverage.FULL.value, name="full")
@@ -84,6 +92,10 @@ class SearchKindValue(enum.Enum):
 
 def _coverage(value: Coverage) -> CoverageValue:
     return CoverageValue(value.value)
+
+
+def _players_coverage(value: PlayersCoverage) -> PlayersCoverageValue:
+    return PlayersCoverageValue(value.value)
 
 
 def _scorers_coverage(value: ScorersCoverage) -> ScorersCoverageValue:
@@ -123,7 +135,7 @@ class Competition:
 @strawberry.type
 class SeasonCoverage:
     scorers: ScorersCoverageValue
-    players: CoverageValue
+    players: PlayersCoverageValue
     lineups: CoverageValue
     substitutions: CoverageValue
     cards: CardCoverageValue
@@ -166,7 +178,7 @@ class Season:
             status=s.status,
             coverage=SeasonCoverage(
                 scorers=_scorers_coverage(s.scorers_coverage),
-                players=_coverage(s.players_coverage),
+                players=_players_coverage(s.players_coverage),
                 lineups=_coverage(s.lineups_coverage),
                 substitutions=_coverage(s.substitutions_coverage),
                 cards=_card_coverage(s.cards_coverage),
@@ -483,7 +495,7 @@ async def _coaches(
 
 @strawberry.type
 class PlayerCoverage:
-    players: CoverageValue
+    players: PlayersCoverageValue
 
 
 @strawberry.type
@@ -513,7 +525,7 @@ async def _players(
             s, team_id=team_id, season_id=season_id, competition_id=competition_id, limit=page_size(first), cursor=after
         )
         coverage = (
-            PlayerCoverage(players=_coverage(await queries.squad_coverage(s, season_id))) if team_id and season_id else None
+            PlayerCoverage(players=_players_coverage(await queries.squad_coverage(s, season_id))) if team_id and season_id else None
         )
     edges, info_ = edges_of(listing, Player.of)
     return PlayerConnection(

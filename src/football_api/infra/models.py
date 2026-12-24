@@ -41,6 +41,7 @@ from football_api.domain.enums import (
     LineupRole,
     MatchStatus,
     Played,
+    PlayersCoverage,
     ScorersCoverage,
     SeasonStatus,
     Side,
@@ -97,7 +98,7 @@ class Season(Base):
     ends_on: Mapped[date | None] = mapped_column(Date)
     status: Mapped[SeasonStatus] = mapped_column(_enum(SeasonStatus, "season_status"))
     scorers_coverage: Mapped[ScorersCoverage] = mapped_column(_enum(ScorersCoverage, "scorer_coverage"))
-    players_coverage: Mapped[Coverage] = mapped_column(_enum(Coverage, "coverage"))
+    players_coverage: Mapped[PlayersCoverage] = mapped_column(_enum(PlayersCoverage, "players_coverage"))
     lineups_coverage: Mapped[Coverage] = mapped_column(_enum(Coverage, "coverage"), server_default=Coverage.NONE.value)
     substitutions_coverage: Mapped[Coverage] = mapped_column(
         _enum(Coverage, "coverage"), server_default=Coverage.NONE.value
@@ -171,7 +172,7 @@ class PlayerTeamSeason(Base):
 
     __tablename__ = "player_team_season"
     __table_args__ = (
-        UniqueConstraint("player_id", "season_id", deferrable=True, initially="DEFERRED"),
+        UniqueConstraint("player_id", "team_id", "season_id", deferrable=True, initially="DEFERRED"),
     )
 
     team_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("team.id"), primary_key=True)

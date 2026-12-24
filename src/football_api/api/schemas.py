@@ -12,6 +12,7 @@ from football_api.domain.enums import (
     CompetitionFormat,
     CompetitionScope,
     CardCoverage,
+    PlayersCoverage,
     ScorersCoverage,
     Coverage,
     DecidedBy,
@@ -61,7 +62,9 @@ class SeasonCoverage(BaseModel):
     scorers: ScorersCoverage = Field(
         description="`full` when every match played lists as many goals as its score. `partial` when some don't add up: a match in such a season may lack some or all of its goals (Bundesliga 2020-21, 2022-23 to 2024-25 and the season in progress, DFB-Pokal 2020-21 and 2024-25, Euro 1972 to 1980 and 1996 to 2008, Club World Cup 2018 and 2020)"
     )
-    players: Coverage = Field(description="`full` when the source publishes squad lists for this season")
+    players: PlayersCoverage = Field(
+        description="`full` when the source publishes squad lists for this season; `appeared` when the squads are the players who appeared in its matches (the 2025-26 seasons of the Premier League, La Liga, Serie A, Bundesliga and Ligue 1)"
+    )
     lineups: Coverage = Field(description=f"`full` when the source lists the line-ups of this season's matches. {_EVENTS_SOURCES}")
     substitutions: Coverage = Field(
         description="`full` when the source lists substitutions. `none` for Club World Cup 2018 and 2019, whose "
@@ -377,7 +380,7 @@ class Page[T](BaseModel):
 
 
 class PlayerCoverage(BaseModel):
-    players: Coverage
+    players: PlayersCoverage
 
 
 class PlayerPage(Page[PlayerOut]):

@@ -17,7 +17,7 @@ from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from football_api.domain.enums import Side
+from football_api.domain.enums import PlayersCoverage, Side
 from football_api.infra.models import Goal, Match, Person, PlayerTeamSeason, Season
 from football_api.ingestion.openfootball.names import fold, short_name_matches
 
@@ -191,3 +191,48 @@ async def link_scorers_by_name(session: AsyncSession) -> NameReport:
         )
     return report
 
+
+
+async def annotate_lineup_entries(session: AsyncSession) -> int:
+    """Squad entries from line-ups that no club article annotated take the QID of the one person with
+    a QID the scorer-name steps find for their name, club and year (club-squads-from-lineups D4).
+    Runs before the identity pass, over every season, so the result doesn't depend on which seasons
+    synced first; the QIDs it gave are decided again each time. Returns the number of entries annotated."""
+    year = cast(extract("year", func.coalesce(Season.starts_on, Season.ends_on)), Integer)
+    rows = (
+        await session.execute(
+            select(PlayerTeamSeason, Season.players_coverage, year)
+            .join(Season, Season.id == PlayerTeamSeason.season_id)
+            .where(year.is_not(None))
+        )
+    ).all()
+    of_qid: dict[uuid.UUID, str] = {}
+    known: list[Known] = []
+    held: Counter[tuple[uuid.UUID, uuid.UUID, str]] = Counter()
+    left: list[tuple[PlayerTeamSeason, NamedGoal]] = []
+    for entry, coverage, y in rows:
+        # An article annotates with a name; a QID without one is this pass's own.
+        if coverage is PlayersCoverage.APPEARED and entry.wikipedia_name is None:
+            left.append((entry, NamedGoal(uuid.uuid4(), entry.listed_name, entry.team_id, y)))
+        elif entry.wikidata_id is not None:
+            key = uuid.uuid5(uuid.NAMESPACE_URL, entry.wikidata_id)
+            of_qid[key] = entry.wikidata_id
+            held[(entry.team_id, entry.season_id, entry.wikidata_id)] += 1
+            for spelling in {entry.listed_name, entry.wikipedia_name}:
+                if spelling is not None:
+                    known.append(Known(key, spelling, entry.team_id, y))
+    outcomes = resolve_names([g for _, g in left], known)
+    chosen = {g.id: of_qid[p] for _, g in left if (p := outcomes[g.id][0]) is not None}
+    # A QID another entry of the team-season holds, or two entries would take, is neither's: one person
+    # plays once in a season (players-as-persons D2).
+    wanted = Counter((e.team_id, e.season_id, chosen[g.id]) for e, g in left if g.id in chosen)
+    annotated = 0
+    for entry, g in left:
+        qid = chosen.get(g.id)
+        if qid is not None and (held[(entry.team_id, entry.season_id, qid)] or wanted[(entry.team_id, entry.season_id, qid)] > 1):
+            qid = None
+        if entry.wikidata_id != qid:
+            entry.wikidata_id = qid
+        annotated += qid is not None
+    await session.flush()
+    return annotated

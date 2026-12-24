@@ -58,6 +58,10 @@ graphql-schema:
 wikipedia-pins title *args:
     uv run python -m football_api.wikipedia_pins "{{title}}" {{args}}
 
+# Print the `squads` block pinning a season's club articles, e.g. `just club-season-pins Q9448 2025-26`
+club-season-pins qid season:
+    uv run python -m football_api.club_season_pins {{qid}} {{season}}
+
 # Add to seeds/wikipedia_qids.yaml the titles the pinned Wikipedia revisions link and it lacks, with their current QIDs
 wikipedia-qids:
     uv run python -m football_api.wikipedia_qids
