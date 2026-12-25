@@ -149,10 +149,19 @@ class SourcePage:
 
 
 @strawberry.type
+class AlsoSource:
+    part: str = strawberry.field(description="`scorers` or `players`")
+    publisher: str
+    license: str
+    pages: list[SourcePage]
+
+
+@strawberry.type
 class SeasonSource:
     publisher: str
     license: str
     pages: list[SourcePage]
+    also: list[AlsoSource] = strawberry.field(description="Other sources parts of the season come from")
 
 
 @strawberry.type
@@ -187,6 +196,13 @@ class Season:
                 publisher=s.source["publisher"],
                 license=s.source["license"],
                 pages=[SourcePage(title=p["title"], url=p["url"]) for p in s.source["pages"]],
+                also=[
+                    AlsoSource(
+                        part=a["part"], publisher=a["publisher"], license=a["license"],
+                        pages=[SourcePage(title=p["title"], url=p["url"]) for p in a["pages"]],
+                    )
+                    for a in s.source.get("also", [])
+                ],
             ),
             row=s,
         )
@@ -718,7 +734,7 @@ class Match:
                 substitutions=_coverage(season.substitutions_coverage),
                 cards=_card_coverage(season.cards_coverage),
             ),
-            license=season.source["license"],
+            license=queries.match_license(x, season).value,
             season_row=season,
         )
 

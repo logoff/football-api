@@ -85,10 +85,21 @@ class SourcePage(BaseModel):
     url: str = Field(description="The page or file read; for Wikipedia, the exact revision")
 
 
+class AlsoSourceOut(BaseModel):
+    part: Literal["scorers", "players"] = Field(
+        description="What this source gives: `scorers` for matches the season's source lists without their goals, "
+        "`players` for players' names and Wikidata items"
+    )
+    publisher: Publisher
+    license: License = Field(description=_LICENSE)
+    pages: list[SourcePage] = Field(description="What it was read from")
+
+
 class SeasonSourceOut(BaseModel):
     publisher: Publisher
     license: License = Field(description=_LICENSE)
     pages: list[SourcePage] = Field(description="What the season was read from")
+    also: list[AlsoSourceOut] = Field(default_factory=list[AlsoSourceOut], description="Other sources parts of the season come from")
 
 
 class SeasonOut(_Out):
@@ -279,7 +290,9 @@ class MatchOut(BaseModel):
     referee: str | None = Field(description="Referee's name, when the source gives it", examples=["Alireza Faghani"])
     attendance: int | None = Field(description="Spectators, when the source gives it", examples=[81118])
     coverage: MatchCoverage
-    license: License = Field(description=f"The license of the match's season. {_LICENSE}")
+    license: License = Field(
+        description=f"The license of the match's season, or `CC-BY-SA-4.0` when its goals came from Wikipedia match boxes. {_LICENSE}"
+    )
     verification: MatchVerificationOut | None = Field(
         description="Score check against an independent open reference; null when the match isn't verified. "
         "Only the outcome is shown, never the reference's own values"

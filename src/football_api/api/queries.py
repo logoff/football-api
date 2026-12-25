@@ -16,6 +16,8 @@ from sqlalchemy.orm import InstrumentedAttribute
 from football_api.api.errors import ApiError
 from football_api.api.pagination import apply_keyset, encode_cursor
 from football_api.domain.enums import (
+    License,
+    Publisher,
     CompetitionFormat,
     Coverage,
     PlayersCoverage,
@@ -622,3 +624,9 @@ async def by_id[M: (Competition, Season, Team, Person, Venue)](
     if not ids:
         return {}
     return {row.id: row for row in await session.scalars(select(model).where(model.id.in_(ids)))}
+
+
+def match_license(match: Match, season: Season) -> License:
+    """The match's season's license, or CC BY-SA when its goals came from Wikipedia match boxes
+    (fill-goals-from-match-boxes D5)."""
+    return License.CC_BY_SA if match.goals_source is Publisher.WIKIPEDIA else License(season.source["license"])

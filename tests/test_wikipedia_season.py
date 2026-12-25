@@ -33,6 +33,7 @@ from football_api.ingestion.wikipedia_season import (
     read_season,
     round_label,
     seeded_qids,
+    also_sources,
     source_of,
 )
 from football_api.season_tables import season_tables
@@ -292,6 +293,22 @@ def test_source_links_each_pinned_revision() -> None:
             {"title": GROUPS, "url": "https://en.wikipedia.org/w/index.php?oldid=200"},
         ],
     }
+
+
+def test_also_names_the_goal_pages_and_the_players_pages() -> None:
+    """fill-goals-from-match-boxes D5: goal pages only once a match took its goals from them."""
+    src = SeasonSource.model_validate(
+        {
+            "label": "2018", "start_year": 2018, "file": "worldcup/2018--russia/cup.txt", "tz": "UTC",
+            "goals_wikipedia": [{"title": "2018 FIFA World Cup", "revision": 7}],
+            "squads": {"style": "more", "files": ["worldcup/2018--russia/squads.txt"], "wikipedia": {"title": "2018 FIFA World Cup squads", "revision": 9}},
+        }
+    )
+    wiki = {"publisher": "Wikipedia", "license": "CC-BY-SA-4.0"}
+    players = {"part": "players", **wiki, "pages": [{"title": "2018 FIFA World Cup squads", "url": "https://en.wikipedia.org/w/index.php?oldid=9"}]}
+    scorers = {"part": "scorers", **wiki, "pages": [{"title": "2018 FIFA World Cup", "url": "https://en.wikipedia.org/w/index.php?oldid=7"}]}
+    assert also_sources(src, scorers=True) == [scorers, players]
+    assert also_sources(src, scorers=False) == [players]
 
 
 def test_source_links_the_revision_on_its_wiki() -> None:

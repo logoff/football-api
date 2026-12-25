@@ -102,6 +102,7 @@ class ParsedMatch:
     venue_qid: str | None = None  # a Wikipedia box's stadium, named from seeds/venues.yaml (eredivisie-venues-and-red-cards D1)
     goals: list[ParsedGoal] = field(default_factory=lambda: list[ParsedGoal]())
     goals_listed: bool = False
+    goals_from_boxes: bool = False  # the goals came from a pinned Wikipedia match box (fill-goals-from-match-boxes D4)
     status: MatchStatus = MatchStatus.COMPLETED
     awarded: bool = False  # decided off the pitch; the score is whatever the source records
     # From a Wikipedia match box (eredivisie-from-dutch-wikipedia D2); an events file gives them otherwise.

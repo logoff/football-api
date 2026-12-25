@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from football_api.api import queries
 from football_api.api.errors import ERROR_RESPONSES, ApiError, not_found, undated_season
 from football_api.api.pagination import DEFAULT_LIMIT, Cursor, Limit
-from football_api.api.queries import MatchRow
+from football_api.api.queries import MatchRow, match_license
 from football_api.api.schemas import (
     CardOut,
     CoachCoverage,
@@ -490,7 +490,7 @@ async def _matches_out(session: AsyncSession, rows: Sequence[MatchRow], expands:
                 substitutions=season.substitutions_coverage,
                 cards=season.cards_coverage,
             ),
-            license=season.source["license"],
+            license=match_license(m, season),
             verification=verification_out(checks.get((m.id, VerificationAspect.RESULT))),
             events_verification=verification_out(checks.get((m.id, VerificationAspect.EVENTS))),
             goals_verification=verification_out(checks.get((m.id, VerificationAspect.GOALS))),

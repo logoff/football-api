@@ -1,3 +1,11 @@
+type AlsoSource {
+  """`scorers` or `players`"""
+  part: String!
+  publisher: String!
+  license: String!
+  pages: [SourcePage!]!
+}
+
 type Card {
   side: Side!
   minute: Int!
@@ -520,6 +528,9 @@ type SeasonSource {
   publisher: String!
   license: String!
   pages: [SourcePage!]!
+
+  """Other sources parts of the season come from"""
+  also: [AlsoSource!]!
 }
 
 enum SeasonStatus {

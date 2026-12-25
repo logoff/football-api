@@ -42,6 +42,7 @@ from football_api.domain.enums import (
     MatchStatus,
     Played,
     PlayersCoverage,
+    Publisher,
     ScorersCoverage,
     SeasonStatus,
     Side,
@@ -246,6 +247,8 @@ class Match(Base):
     played: Mapped[Played | None] = mapped_column(_enum(Played, "played"))
     referee_name: Mapped[str | None] = mapped_column(String(128))
     attendance: Mapped[int | None]
+    # `Wikipedia` when the goals came from a pinned match box; null: from the season's source (fill-goals-from-match-boxes D4).
+    goals_source: Mapped[Publisher | None] = mapped_column(_enum(Publisher, "publisher"))
 
 
 class Goal(Base):
