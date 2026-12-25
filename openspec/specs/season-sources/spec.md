@@ -8,7 +8,7 @@ Say where each season's data comes from and under which license it is served, so
 
 ### Requirement: Season source
 
-Every season SHALL name its source. The source gives the publisher (`openfootball` or `Wikipedia`), the license as an SPDX identifier (`CC0-1.0` or `CC-BY-SA-4.0`) and the pages it was read from. Each page has a URL, and for Wikipedia the URL names the exact revision read, on the wiki it was read from. The source SHALL be served on the season in REST and GraphQL.
+Every season SHALL name its source. The source gives the publisher (`openfootball` or `Wikipedia`), the license as an SPDX identifier (`CC0-1.0` or `CC-BY-SA-4.0`) and the pages it was read from. Each page has a URL, and for Wikipedia the URL names the exact revision read, on the wiki it was read from. The source SHALL also list, in `also`, every other source parts of the season come from: each with its part (`scorers` or `players`), publisher, license and pages. The source SHALL be served on the season in REST and GraphQL.
 
 #### Scenario: Season from openfootball
 
@@ -37,15 +37,33 @@ Every season SHALL name its source. The source gives the publisher (`openfootbal
 - **WHEN** the sync runs
 - **THEN** the season's source links the new revision
 
+#### Scenario: Scorers from Wikipedia
+
+- **GIVEN** Champions League 2015-16, synced from openfootball, some of whose matches took their goals from pinned match boxes
+- **WHEN** a client GETs the season
+- **THEN** its source's `also` has part `scorers`, publisher `Wikipedia`, license `CC-BY-SA-4.0` and the pinned pages
+
+#### Scenario: Players from Wikipedia
+
+- **GIVEN** World Cup 2018, whose squads take players' names from a pinned Wikipedia squads article
+- **WHEN** a client GETs the season
+- **THEN** its source's `also` has part `players` linking that article at its revision
+
 ### Requirement: License on matches
 
-Every match SHALL carry the license of its season's source, in REST and GraphQL. That way, a client listing matches across seasons knows the terms that apply to each one.
+Every match SHALL carry the license of its season's source, in REST and GraphQL, except a match whose goals came from Wikipedia match boxes, which SHALL carry `CC-BY-SA-4.0`. That way, a client listing matches across seasons knows the terms that apply to each one.
 
 #### Scenario: Mixed listing
 
 - **GIVEN** Real Madrid's Champions League matches of 2010-11 (Wikipedia) and 2011-12 (openfootball)
 - **WHEN** a client lists them
 - **THEN** each match from 2010-11 has license `CC-BY-SA-4.0`, and each from 2011-12 has `CC0-1.0`
+
+#### Scenario: Goals from Wikipedia
+
+- **GIVEN** a Champions League 2015-16 match whose goals came from its pinned match box
+- **WHEN** a client GETs it
+- **THEN** its license is `CC-BY-SA-4.0`
 
 ### Requirement: Attribution and share-alike
 
