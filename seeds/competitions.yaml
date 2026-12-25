@@ -4841,16 +4841,25 @@
       file: england/2018-19/facup.txt
       tz: Europe/London
       wikipedia: "2018–19 FA Cup"
+      goals_wikipedia:
+        - {title: "2018–19 FA Cup", revision: 1393100938}
+        - {title: "2018–19 FA Cup qualifying rounds", revision: 1393099909}
     - label: 2019-20
       start_year: 2019
       file: england/2019-20/facup.txt
       tz: Europe/London
       wikipedia: "2019–20 FA Cup"
+      goals_wikipedia:
+        - {title: "2019–20 FA Cup", revision: 1393102486}
+        - {title: "2019–20 FA Cup qualifying rounds", revision: 1393102833}
     - label: 2020-21
       start_year: 2020
       file: england/2020-21/facup.txt
       tz: Europe/London
       wikipedia: "2020–21 FA Cup"
+      goals_wikipedia:
+        - {title: "2020–21 FA Cup", revision: 1393104007}
+        - {title: "2020–21 FA Cup qualifying rounds", revision: 1393104153}
     - label: 2021-22
       start_year: 2021
       file: england/2021-22/facup.txt
@@ -4861,16 +4870,25 @@
       file: england/2022-23/facup.txt
       tz: Europe/London
       wikipedia: "2022–23 FA Cup"
+      goals_wikipedia:
+        - {title: "2022–23 FA Cup", revision: 1393106170}
+        - {title: "2022–23 FA Cup qualifying rounds", revision: 1393106085}
     - label: 2023-24
       start_year: 2023
       file: england/2023-24/facup.txt
       tz: Europe/London
       wikipedia: "2023–24 FA Cup"
+      goals_wikipedia:
+        - {title: "2023–24 FA Cup", revision: 1393107331}
+        - {title: "2023–24 FA Cup qualifying rounds", revision: 1393109012}
     - label: 2024-25
       start_year: 2024
       file: england/2024-25/facup.txt
       tz: Europe/London
       wikipedia: "2024–25 FA Cup"
+      goals_wikipedia:
+        - {title: "2024–25 FA Cup", revision: 1393111053}
+        - {title: "2024–25 FA Cup qualifying rounds", revision: 1393111208}
 
 - name: EFL Cup
   country: "GB-ENG"
@@ -5240,31 +5258,43 @@
       file: england/2019-20/eflcup.txt
       tz: Europe/London
       wikipedia: "2019–20 EFL Cup"
+      goals_wikipedia:
+        - {title: "2019–20 EFL Cup", revision: 1393102876}
     - label: 2020-21
       start_year: 2020
       file: england/2020-21/eflcup.txt
       tz: Europe/London
       wikipedia: "2020–21 EFL Cup"
+      goals_wikipedia:
+        - {title: "2020–21 EFL Cup", revision: 1393103985}
     - label: 2021-22
       start_year: 2021
       file: england/2021-22/eflcup.txt
       tz: Europe/London
       wikipedia: "2021–22 EFL Cup"
+      goals_wikipedia:
+        - {title: "2021–22 EFL Cup", revision: 1393105123}
     - label: 2022-23
       start_year: 2022
       file: england/2022-23/eflcup.txt
       tz: Europe/London
       wikipedia: "2022–23 EFL Cup"
+      goals_wikipedia:
+        - {title: "2022–23 EFL Cup", revision: 1393106053}
     - label: 2023-24
       start_year: 2023
       file: england/2023-24/eflcup.txt
       tz: Europe/London
       wikipedia: "2023–24 EFL Cup"
+      goals_wikipedia:
+        - {title: "2023–24 EFL Cup", revision: 1393107338}
     - label: 2024-25
       start_year: 2024
       file: england/2024-25/eflcup.txt
       tz: Europe/London
       wikipedia: "2024–25 EFL Cup"
+      goals_wikipedia:
+        - {title: "2024–25 EFL Cup", revision: 1393110927}
 
 - name: Copa del Rey
   country: "ES"
@@ -6051,26 +6081,36 @@
       file: espana/2020-21/cup.txt
       tz: Europe/Madrid
       wikipedia: "2020–21 Copa del Rey"
+      goals_wikipedia:
+        - {title: "2020–21 Copa del Rey", revision: 1393103972}
     - label: 2021-22
       start_year: 2021
       file: espana/2021-22/cup.txt
       tz: Europe/Madrid
       wikipedia: "2021–22 Copa del Rey"
+      goals_wikipedia:
+        - {title: "2021–22 Copa del Rey", revision: 1393105240}
     - label: 2022-23
       start_year: 2022
       file: espana/2022-23/cup.txt
       tz: Europe/Madrid
       wikipedia: "2022–23 Copa del Rey"
+      goals_wikipedia:
+        - {title: "2022–23 Copa del Rey", revision: 1393106152}
     - label: 2023-24
       start_year: 2023
       file: espana/2023-24/cup.txt
       tz: Europe/Madrid
       wikipedia: "2023–24 Copa del Rey"
+      goals_wikipedia:
+        - {title: "2023–24 Copa del Rey", revision: 1393107349}
     - label: 2024-25
       start_year: 2024
       file: espana/2024-25/cup.txt
       tz: Europe/Madrid
       wikipedia: "2024–25 Copa del Rey"
+      goals_wikipedia:
+        - {title: "2024–25 Copa del Rey", revision: 1393109533}
 
 - name: DFB-Pokal
   country: "DE"
@@ -6484,41 +6524,62 @@
       file: deutschland/2018-19/cup.txt
       tz: Europe/Berlin
       wikipedia: "2018–19 DFB-Pokal"
+      goals_wikipedia:
+        - {title: "2018–19 DFB-Pokal", revision: 1393099353}
+        - {title: "2018–19 DFB-Pokal Frauen", revision: 1393100451}
     - label: 2019-20
       start_year: 2019
       file: deutschland/2019-20/cup.txt
       tz: Europe/Berlin
       wikipedia: "2019–20 DFB-Pokal"
+      goals_wikipedia:
+        - {title: "2019–20 DFB-Pokal", revision: 1393100313}
+        - {title: "2019–20 DFB-Pokal Frauen", revision: 1393102732}
     - label: 2020-21
       start_year: 2020
       file: deutschland/2020-21/cup.txt
       tz: Europe/Berlin
       goals: deutschland/openliga/2020-21_de.cup.txt
       wikipedia: "2020–21 DFB-Pokal"
+      goals_wikipedia:
+        - {title: "2020–21 DFB-Pokal", revision: 1393102154}
+        - {title: "2020–21 DFB-Pokal Frauen", revision: 1393104035}
     - label: 2021-22
       start_year: 2021
       file: deutschland/2021-22/cup.txt
       tz: Europe/Berlin
       goals: deutschland/openliga/2021-22_de.cup.txt
       wikipedia: "2021–22 DFB-Pokal"
+      goals_wikipedia:
+        - {title: "2021–22 DFB-Pokal", revision: 1393103470}
+        - {title: "2021–22 DFB-Pokal Frauen", revision: 1393105058}
     - label: 2022-23
       start_year: 2022
       file: deutschland/2022-23/cup.txt
       tz: Europe/Berlin
       goals: deutschland/openliga/2022-23_de.cup.txt
       wikipedia: "2022–23 DFB-Pokal"
+      goals_wikipedia:
+        - {title: "2022–23 DFB-Pokal", revision: 1393105630}
+        - {title: "2022–23 DFB-Pokal Frauen", revision: 1393106128}
     - label: 2023-24
       start_year: 2023
       file: deutschland/2023-24/cup.txt
       tz: Europe/Berlin
       goals: deutschland/openliga/2023-24_de.cup.txt
       wikipedia: "2023–24 DFB-Pokal"
+      goals_wikipedia:
+        - {title: "2023–24 DFB-Pokal", revision: 1393106743}
+        - {title: "2023–24 DFB-Pokal Frauen", revision: 1393108849}
     - label: 2024-25
       start_year: 2024
       file: deutschland/2024-25/cup.txt
       tz: Europe/Berlin
       goals: deutschland/openliga/2024-25_de.cup.txt
       wikipedia: "2024–25 DFB-Pokal"
+      goals_wikipedia:
+        - {title: "2024–25 DFB-Pokal", revision: 1393107291}
+        - {title: "2024–25 DFB-Pokal Frauen", revision: 1393110701}
 
 - name: Coppa Italia
   country: "IT"
@@ -6976,26 +7037,40 @@
       file: italy/2020-21/cup.txt
       tz: Europe/Rome
       wikipedia: "2020–21 Coppa Italia"
+      goals_wikipedia:
+        - {title: "2020–21 Coppa Italia", revision: 1393102787}
     - label: 2021-22
       start_year: 2021
       file: italy/2021-22/cup.txt
       tz: Europe/Rome
       wikipedia: "2021–22 Coppa Italia"
+      goals_wikipedia:
+        - {title: "2021–22 Coppa Italia", revision: 1393104789}
+        - {title: "2021–22 Coppa Italia Serie C", revision: 1393105353}
+        - {title: "2021–22 Coppa Italia Serie D", revision: 1393105515}
     - label: 2022-23
       start_year: 2022
       file: italy/2022-23/cup.txt
       tz: Europe/Rome
       wikipedia: "2022–23 Coppa Italia"
+      goals_wikipedia:
+        - {title: "2022–23 Coppa Italia", revision: 1393106303}
+        - {title: "2022–23 Coppa Italia Serie C", revision: 1393110508}
+        - {title: "2022–23 Coppa Italia Serie D", revision: 1393106500}
     - label: 2023-24
       start_year: 2023
       file: italy/2023-24/cup.txt
       tz: Europe/Rome
       wikipedia: "2023–24 Coppa Italia"
+      goals_wikipedia:
+        - {title: "2023–24 Coppa Italia", revision: 1393109058}
     - label: 2024-25
       start_year: 2024
       file: italy/2024-25/cup.txt
       tz: Europe/Rome
       wikipedia: "2024–25 Coppa Italia"
+      goals_wikipedia:
+        - {title: "2024–25 Coppa Italia", revision: 1393110921}
 
 - name: Coupe de France
   country: "FR"
@@ -7460,6 +7535,10 @@
       file: europe/france/2024-25_frcup.txt
       tz: Europe/Paris
       wikipedia: "2024–25 Coupe de France"
+      goals_wikipedia:
+        - {title: "2024–25 Coupe de France", revision: 1393111839}
+        - {title: "2024–25 Coupe de France preliminary rounds", revision: 1393113269}
+        - {title: "2024–25 Coupe de France Féminine", revision: 1393111973}
 
 - name: KNVB Cup
   country: "NL"
@@ -7834,6 +7913,8 @@
       tz: Europe/Amsterdam
       rounds: {"1. Vorrunde": "Preliminary round 1", "2. Vorrunde": "Preliminary round 2"}
       wikipedia: "2024–25 KNVB Cup"
+      goals_wikipedia:
+        - {title: "2024–25 KNVB Cup", revision: 1393111160}
 
 - name: Taça de Portugal
   country: "PT"
@@ -8169,6 +8250,8 @@
       file: europe/portugal/2024-25_ptcup.txt
       tz: Europe/Lisbon
       wikipedia: "2024–25 Taça de Portugal"
+      goals_wikipedia:
+        - {title: "2024–25 Taça de Portugal", revision: 1393111331}
 
 - name: FA Community Shield
   country: "GB-ENG"
@@ -9476,86 +9559,146 @@
       file: champions-league/2011-12/cl.txt
       tz: Europe/Berlin
       wikipedia: "2011–12 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2011–12 UEFA Champions League", revision: 1388598828}
+        - {title: "2011–12 UEFA Champions League group stage", revision: 1384760383}
+        - {title: "2011–12 UEFA Champions League knockout phase", revision: 1390238532}
       json: football.json/2011-12/uefa.cl.json
     - label: 2012-13
       start_year: 2012
       file: champions-league/2012-13/cl.txt
       tz: Europe/Berlin
       wikipedia: "2012–13 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2012–13 UEFA Champions League", revision: 1388604430}
+        - {title: "2012–13 UEFA Champions League group stage", revision: 1385535968}
+        - {title: "2012–13 UEFA Champions League knockout phase", revision: 1339625163}
       json: football.json/2012-13/uefa.cl.json
     - label: 2013-14
       start_year: 2013
       file: champions-league/2013-14/cl.txt
       tz: Europe/Berlin
       wikipedia: "2013–14 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2013–14 UEFA Champions League", revision: 1388608922}
+        - {title: "2013–14 UEFA Champions League knockout phase", revision: 1382291407}
+        - {title: "2013–14 UEFA Champions League group stage", revision: 1385343450}
       json: football.json/2013-14/uefa.cl.json
     - label: 2014-15
       start_year: 2014
       file: champions-league/2014-15/cl.txt
       tz: Europe/Berlin
       wikipedia: "2014–15 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2014–15 UEFA Champions League", revision: 1389000971}
+        - {title: "2014–15 UEFA Champions League knockout phase", revision: 1380389147}
+        - {title: "2014–15 UEFA Champions League group stage", revision: 1380388853}
       json: football.json/2014-15/uefa.cl.json
     - label: 2015-16
       start_year: 2015
       file: champions-league/2015-16/cl.txt
       tz: Europe/Berlin
       wikipedia: "2015–16 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2015–16 UEFA Champions League", revision: 1388611276}
+        - {title: "2015–16 UEFA Champions League knockout phase", revision: 1390239237}
+        - {title: "2015–16 UEFA Champions League group stage", revision: 1376278446}
       json: football.json/2015-16/uefa.cl.json
     - label: 2016-17
       start_year: 2016
       file: champions-league/2016-17/cl.txt
       tz: Europe/Berlin
       wikipedia: "2016–17 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2016–17 UEFA Champions League", revision: 1388613989}
+        - {title: "2016–17 UEFA Champions League group stage", revision: 1376278761}
+        - {title: "2016–17 UEFA Champions League knockout phase", revision: 1376278767}
       json: football.json/2016-17/uefa.cl.json
     - label: 2017-18
       start_year: 2017
       file: champions-league/2017-18/cl.txt
       tz: Europe/Berlin
       wikipedia: "2017–18 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2017–18 UEFA Champions League", revision: 1388615642}
+        - {title: "2017–18 UEFA Champions League group stage", revision: 1390239590}
+        - {title: "2017–18 UEFA Champions League knockout phase", revision: 1390239732}
       json: football.json/2017-18/uefa.cl.json
     - label: 2018-19
       start_year: 2018
       file: champions-league/2018-19/cl.txt
       tz: Europe/Berlin
       wikipedia: "2018–19 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2018–19 UEFA Champions League", revision: 1390268721}
+        - {title: "2018–19 UEFA Champions League knockout phase", revision: 1390240600}
+        - {title: "2018–19 UEFA Champions League group stage", revision: 1370542715}
       json: football.json/2018-19/uefa.cl.json
     - label: 2019-20
       start_year: 2019
       file: champions-league/2019-20/cl.txt
       tz: Europe/Berlin
       wikipedia: "2019–20 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2019–20 UEFA Champions League", revision: 1388619395}
+        - {title: "2019–20 UEFA Champions League knockout phase", revision: 1390240817}
+        - {title: "2019–20 UEFA Champions League group stage", revision: 1376279645}
       json: football.json/2019-20/uefa.cl.json
     - label: 2020-21
       start_year: 2020
       file: champions-league/2020-21/cl.txt
       tz: Europe/Berlin
       wikipedia: "2020–21 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2020–21 UEFA Champions League", revision: 1388621603}
+        - {title: "2020–21 UEFA Champions League knockout phase", revision: 1390241037}
+        - {title: "2020–21 UEFA Champions League group stage", revision: 1371414121}
     - label: 2021-22
       start_year: 2021
       file: champions-league/2021-22/cl.txt
       tz: Europe/Berlin
       wikipedia: "2021–22 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2021–22 UEFA Champions League", revision: 1388622894}
+        - {title: "2021–22 UEFA Champions League knockout phase", revision: 1382291442}
+        - {title: "2021–22 UEFA Champions League group stage", revision: 1376279952}
     - label: 2022-23
       start_year: 2022
       file: champions-league/2022-23/cl.txt
       tz: Europe/Berlin
       wikipedia: "2022–23 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2022–23 UEFA Champions League", revision: 1388623249}
+        - {title: "2022–23 UEFA Champions League knockout phase", revision: 1382291478}
+        - {title: "2022–23 UEFA Champions League group stage", revision: 1303952051}
     - label: 2023-24
       start_year: 2023
       file: champions-league/2023-24/cl.txt
       tz: Europe/Berlin
       wikipedia: "2023–24 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2023–24 UEFA Champions League", revision: 1388668516}
+        - {title: "2023–24 UEFA Champions League group stage", revision: 1371428685}
+        - {title: "2023–24 UEFA Champions League knockout phase", revision: 1382292803}
     - label: 2024-25
       start_year: 2024
       file: champions-league/2024-25/cl.txt
       tz: Europe/Berlin
       wikipedia: "2024–25 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2024–25 UEFA Champions League", revision: 1388668068}
+        - {title: "2024–25 UEFA Champions League knockout phase", revision: 1390241709}
+        - {title: "2024–25 UEFA Champions League league phase", revision: 1390241909}
       json: football.json/2024-25/uefa.cl.json
     - label: 2025-26
       start_year: 2025
       file: champions-league/2025-26/cl.txt
       tz: Europe/Berlin
       wikipedia: "2025–26 UEFA Champions League"
+      goals_wikipedia:
+        - {title: "2025–26 UEFA Champions League", revision: 1391711055}
+        - {title: "2025–26 UEFA Champions League league phase", revision: 1390420923}
+        - {title: "2025–26 UEFA Champions League knockout phase", revision: 1382293433}
 
 - name: UEFA Europa League
   team_kind: CLUB
@@ -9847,26 +9990,46 @@
       file: champions-league/2020-21/el.txt
       tz: Europe/Berlin
       wikipedia: "2020–21 UEFA Europa League"
+      goals_wikipedia:
+        - {title: "2020–21 UEFA Europa League", revision: 1388621590}
+        - {title: "2020–21 UEFA Europa League group stage", revision: 1371415875}
+        - {title: "2020–21 UEFA Europa League knockout phase", revision: 1375824729}
     - label: 2021-22
       start_year: 2021
       file: champions-league/2021-22/el.txt
       tz: Europe/Berlin
       wikipedia: "2021–22 UEFA Europa League"
+      goals_wikipedia:
+        - {title: "2021–22 UEFA Europa League", revision: 1388622901}
+        - {title: "2021–22 UEFA Europa League group stage", revision: 1370543775}
+        - {title: "2021–22 UEFA Europa League knockout phase", revision: 1390311021}
     - label: 2022-23
       start_year: 2022
       file: champions-league/2022-23/el.txt
       tz: Europe/Berlin
       wikipedia: "2022–23 UEFA Europa League"
+      goals_wikipedia:
+        - {title: "2022–23 UEFA Europa League", revision: 1388622295}
+        - {title: "2022–23 UEFA Europa League group stage", revision: 1353207161}
+        - {title: "2022–23 UEFA Europa League knockout phase", revision: 1390311414}
     - label: 2023-24
       start_year: 2023
       file: champions-league/2023-24/el.txt
       tz: Europe/Berlin
       wikipedia: "2023–24 UEFA Europa League"
+      goals_wikipedia:
+        - {title: "2023–24 UEFA Europa League", revision: 1388624115}
+        - {title: "2023–24 UEFA Europa League group stage", revision: 1392935795}
+        - {title: "2023–24 UEFA Europa League knockout phase", revision: 1392935805}
     - label: 2024-25
       start_year: 2024
       file: champions-league/2024-25/el.txt
       tz: Europe/Berlin
       wikipedia: "2024–25 UEFA Europa League"
+      goals_wikipedia:
+        - {title: "2024–25 UEFA Europa League", revision: 1388625308}
+        - {title: "2024–25 UEFA Europa League league phase", revision: 1390312371}
+        - {title: "2024–25 UEFA Europa League knockout phase", revision: 1390312606}
 
 - name: UEFA Cup Winners' Cup
   team_kind: CLUB
@@ -10065,21 +10228,37 @@
       file: champions-league/2021-22/conf.txt
       tz: Europe/Berlin
       wikipedia: "2021–22 UEFA Europa Conference League"
+      goals_wikipedia:
+        - {title: "2021–22 UEFA Europa Conference League", revision: 1388622911}
+        - {title: "2021–22 UEFA Europa Conference League group stage", revision: 1369672581}
+        - {title: "2021–22 UEFA Europa Conference League knockout phase", revision: 1382291576}
     - label: 2022-23
       start_year: 2022
       file: champions-league/2022-23/conf.txt
       tz: Europe/Berlin
       wikipedia: "2022–23 UEFA Europa Conference League"
+      goals_wikipedia:
+        - {title: "2022–23 UEFA Europa Conference League", revision: 1388623282}
+        - {title: "2022–23 UEFA Europa Conference League group stage", revision: 1360931800}
+        - {title: "2022–23 UEFA Europa Conference League knockout phase", revision: 1309030445}
     - label: 2023-24
       start_year: 2023
       file: champions-league/2023-24/conf.txt
       tz: Europe/Berlin
       wikipedia: "2023–24 UEFA Europa Conference League"
+      goals_wikipedia:
+        - {title: "2023–24 UEFA Europa Conference League", revision: 1388624122}
+        - {title: "2023–24 UEFA Europa Conference League group stage", revision: 1390280417}
+        - {title: "2023–24 UEFA Europa Conference League knockout phase", revision: 1304428946}
     - label: 2024-25
       start_year: 2024
       file: champions-league/2024-25/conf.txt
       tz: Europe/Berlin
       wikipedia: "2024–25 UEFA Conference League"
+      goals_wikipedia:
+        - {title: "2024–25 UEFA Conference League", revision: 1388627050}
+        - {title: "2024–25 UEFA Conference League league phase", revision: 1391683563}
+        - {title: "2024–25 UEFA Conference League knockout phase", revision: 1390283307}
 
 - name: UEFA Super Cup
   team_kind: CLUB
@@ -10447,77 +10626,171 @@
       file: south-america/copa-libertadores/2012_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2012 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2012 Copa Libertadores", revision: 1388604478}
+        - {title: "2012 Copa Libertadores Finals", revision: 1385536007}
+        - {title: "2012 Copa Libertadores first stage", revision: 1128924742}
+        - {title: "2012 Copa Libertadores second stage", revision: 1373953254}
+        - {title: "2012 Copa Libertadores knockout stages", revision: 1364454243}
     - label: "2013"
       start_year: 2013
       file: south-america/copa-libertadores/2013_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2013 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2013 Copa Libertadores", revision: 1388607598}
+        - {title: "2013 Copa Libertadores Finals", revision: 1389103972}
+        - {title: "2013 Copa Libertadores first stage", revision: 1070855339}
+        - {title: "2013 Copa Libertadores second stage", revision: 1382315919}
+        - {title: "2013 Copa Libertadores knockout stage", revision: 1382315135}
     - label: "2014"
       start_year: 2014
       file: south-america/copa-libertadores/2014_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2014 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2014 Copa Libertadores", revision: 1388610375}
+        - {title: "2014 Copa Libertadores Finals", revision: 1382314770}
+        - {title: "2014 Copa Libertadores first stage", revision: 1380980307}
+        - {title: "2014 Copa Libertadores second stage", revision: 1337954177}
+        - {title: "2014 Copa Libertadores knockout stages", revision: 1382314876}
     - label: "2015"
       start_year: 2015
       file: south-america/copa-libertadores/2015_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2015 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2015 Copa Libertadores", revision: 1391097298}
+        - {title: "2015 Copa Libertadores Finals", revision: 1387733950}
+        - {title: "2015 Copa Libertadores first stage", revision: 1337954133}
+        - {title: "2015 Copa Libertadores second stage", revision: 1357685100}
+        - {title: "2015 Copa Libertadores final stages", revision: 1370976953}
     - label: "2016"
       start_year: 2016
       file: south-america/copa-libertadores/2016_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2016 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2016 Copa Libertadores", revision: 1388613356}
+        - {title: "2016 Copa Libertadores Finals", revision: 1379631498}
+        - {title: "2016 Copa Libertadores first stage", revision: 1386062575}
+        - {title: "2016 Copa Libertadores second stage", revision: 1386062437}
+        - {title: "2016 Copa Libertadores final stages", revision: 1364454958}
+        - {title: "2016 Copa Libertadores de Beach Soccer", revision: 1388619421}
     - label: "2017"
       start_year: 2017
       file: south-america/copa-libertadores/2017_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2017 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2017 Copa Libertadores", revision: 1388615095}
+        - {title: "2017 Copa Libertadores group stage", revision: 1379878307}
+        - {title: "2017 Copa Libertadores qualifying stages", revision: 1337954165}
+        - {title: "2017 Copa Libertadores final stages", revision: 1364455024}
+        - {title: "2017 Copa Libertadores Finals", revision: 1379631550}
+        - {title: "2017 Copa Libertadores de Beach Soccer", revision: 1388619510}
     - label: "2018"
       start_year: 2018
       file: south-america/copa-libertadores/2018_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2018 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2018 Copa Libertadores", revision: 1388616987}
+        - {title: "2018 Copa Libertadores Finals", revision: 1387385262}
+        - {title: "2018 Copa Libertadores qualifying stages", revision: 1380454195}
+        - {title: "2018 Copa Libertadores group stage", revision: 1354602561}
+        - {title: "2018 Copa Libertadores final stages", revision: 1382289765}
+        - {title: "2018 Copa Libertadores de Beach Soccer", revision: 1388620793}
     - label: "2019"
       start_year: 2019
       file: south-america/copa-libertadores/2019_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2019 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2019 Copa Libertadores", revision: 1389704872}
+        - {title: "2019 Copa Libertadores Final", revision: 1389705087}
+        - {title: "2019 Copa Libertadores qualifying stages", revision: 1373953634}
+        - {title: "2019 Copa Libertadores group stage", revision: 1348973457}
+        - {title: "2019 Copa Libertadores final stages", revision: 1389704885}
+        - {title: "2019 Copa Libertadores de Beach Soccer", revision: 1389430748}
     - label: "2020"
       start_year: 2020
       file: south-america/copa-libertadores/2020_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2020 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2020 Copa Libertadores", revision: 1388620309}
+        - {title: "2020 Copa Libertadores Final", revision: 1391597542}
+        - {title: "2020 Copa Libertadores qualifying stages", revision: 1286992714}
+        - {title: "2020 Copa Libertadores group stage", revision: 1365100383}
+        - {title: "2020 Copa Libertadores final stages", revision: 1382316141}
     - label: "2021"
       start_year: 2021
       file: south-america/copa-libertadores/2021_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2021 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2021 Copa Libertadores", revision: 1388622595}
+        - {title: "2021 Copa Libertadores Final", revision: 1389704991}
+        - {title: "2021 Copa Libertadores qualifying stages", revision: 1375972629}
+        - {title: "2021 Copa Libertadores group stage", revision: 1363263442}
+        - {title: "2021 Copa Libertadores final stages", revision: 1382316104}
     - label: "2022"
       start_year: 2022
       file: south-america/copa-libertadores/2022_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2022 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2022 Copa Libertadores", revision: 1388624403}
+        - {title: "2022 Copa Libertadores Final", revision: 1389705038}
+        - {title: "2022 Copa Libertadores qualifying stages", revision: 1376431536}
+        - {title: "2022 Copa Libertadores group stage", revision: 1376431487}
+        - {title: "2022 Copa Libertadores final stages", revision: 1382292005}
     - label: "2023"
       start_year: 2023
       file: south-america/copa-libertadores/2023_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2023 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2023 Copa Libertadores", revision: 1388625228}
+        - {title: "2023 Copa Libertadores final", revision: 1389705156}
+        - {title: "2023 Copa Libertadores qualifying stages", revision: 1381128425}
+        - {title: "2023 Copa Libertadores group stage", revision: 1377028447}
+        - {title: "2023 Copa Libertadores final stages", revision: 1382293159}
     - label: "2024"
       start_year: 2024
       file: south-america/copa-libertadores/2024_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2024 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2024 Copa Libertadores", revision: 1388626633}
+        - {title: "2024 Copa Libertadores final", revision: 1388980426}
+        - {title: "2024 Copa Libertadores qualifying stages", revision: 1375972796}
+        - {title: "2024 Copa Libertadores group stage", revision: 1361254562}
+        - {title: "2024 Copa Libertadores final stages", revision: 1382293220}
     - label: "2025"
       start_year: 2025
       file: south-america/copa-libertadores/2025_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2025 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2025 Copa Libertadores", revision: 1390808745}
+        - {title: "2025 Copa Libertadores final", revision: 1385594323}
+        - {title: "2025 Copa Libertadores qualifying stages", revision: 1375972838}
+        - {title: "2025 Copa Libertadores group stage", revision: 1352501864}
+        - {title: "2025 Copa Libertadores final stages", revision: 1382292848}
       json: football.json/2025/copa.l.json
     - label: "2026"
       start_year: 2026
       file: south-america/copa-libertadores/2026_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2026 Copa Libertadores"
+      goals_wikipedia:
+        - {title: "2026 Copa Libertadores", revision: 1390964664}
+        - {title: "2026 Copa Libertadores final", revision: 1389647114}
+        - {title: "2026 Copa Libertadores qualifying stages", revision: 1378878400}
+        - {title: "2026 Copa Libertadores group stage", revision: 1367588191}
+        - {title: "2026 Copa Libertadores final stages", revision: 1389114718}
 
 - name: CONMEBOL Copa Sudamericana
   team_kind: CLUB
@@ -10539,66 +10812,139 @@
       file: south-america/copa-libertadores/2012_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2012 Copa Sudamericana"
+      goals_wikipedia:
+        - {title: "2012 Copa Sudamericana", revision: 1388605239}
+        - {title: "2012 Copa Sudamericana Finals", revision: 1378663712}
+        - {title: "2012 Copa Sudamericana preliminary stages", revision: 1293471891}
+        - {title: "2012 Copa Sudamericana final stages", revision: 1109810094}
     - label: "2013"
       start_year: 2013
       file: south-america/copa-libertadores/2013_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2013 Copa Sudamericana"
+      goals_wikipedia:
+        - {title: "2013 Copa Sudamericana", revision: 1388608416}
+        - {title: "2013 Copa Sudamericana Finals", revision: 1391064501}
+        - {title: "2013 Copa Sudamericana elimination phase", revision: 1373953771}
+        - {title: "2013 Copa Sudamericana final stages", revision: 1382294462}
     - label: "2014"
       start_year: 2014
       file: south-america/copa-libertadores/2014_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2014 Copa Sudamericana"
+      goals_wikipedia:
+        - {title: "2014 Copa Sudamericana", revision: 1388610380}
+        - {title: "2014 Copa Sudamericana Finals", revision: 1392307226}
+        - {title: "2014 Copa Sudamericana elimination phase", revision: 1337954163}
+        - {title: "2014 Copa Sudamericana final stages", revision: 1390847770}
     - label: "2015"
       start_year: 2015
       file: south-america/copa-libertadores/2015_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2015 Copa Sudamericana"
+      goals_wikipedia:
+        - {title: "2015 Copa Sudamericana", revision: 1391097308}
+        - {title: "2015 Copa Sudamericana Finals", revision: 1372459615}
+        - {title: "2015 Copa Sudamericana elimination stages", revision: 1390305583}
+        - {title: "2015 Copa Sudamericana final stages", revision: 1373953653}
     - label: "2016"
       start_year: 2016
       file: south-america/copa-libertadores/2016_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2016 Copa Sudamericana"
+      goals_wikipedia:
+        - {title: "2016 Copa Sudamericana", revision: 1388613369}
+        - {title: "2016 Copa Sudamericana Finals", revision: 1388491346}
+        - {title: "2016 Copa Sudamericana elimination stages", revision: 1352500286}
+        - {title: "2016 Copa Sudamericana final stages", revision: 1352500303}
     - label: "2017"
       start_year: 2017
       file: south-america/copa-libertadores/2017_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2017 Copa Sudamericana"
+      goals_wikipedia:
+        - {title: "2017 Copa Sudamericana", revision: 1388615097}
+        - {title: "2017 Copa Sudamericana first stage", revision: 1367054803}
+        - {title: "2017 Copa Sudamericana second stage", revision: 1198089617}
+        - {title: "2017 Copa Sudamericana final stages", revision: 1310102351}
+        - {title: "2017 Copa Sudamericana Finals", revision: 1382001648}
     - label: "2018"
       start_year: 2018
       file: south-america/copa-libertadores/2018_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2018 Copa Sudamericana"
+      goals_wikipedia:
+        - {title: "2018 Copa Sudamericana", revision: 1388617121}
+        - {title: "2018 Copa Sudamericana Finals", revision: 1342343416}
+        - {title: "2018 Copa Sudamericana first stage", revision: 1338713106}
+        - {title: "2018 Copa Sudamericana second stage", revision: 1338713118}
+        - {title: "2018 Copa Sudamericana final stages", revision: 1338713137}
     - label: "2019"
       start_year: 2019
       file: south-america/copa-libertadores/2019_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2019 Copa Sudamericana"
+      goals_wikipedia:
+        - {title: "2019 Copa Sudamericana", revision: 1388618883}
+        - {title: "2019 Copa Sudamericana Final", revision: 1374680001}
+        - {title: "2019 Copa Sudamericana first stage", revision: 1390305594}
+        - {title: "2019 Copa Sudamericana second stage", revision: 1337954156}
+        - {title: "2019 Copa Sudamericana final stages", revision: 1374680010}
     - label: "2020"
       start_year: 2020
       file: south-america/copa-libertadores/2020_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2020 Copa Sudamericana"
+      goals_wikipedia:
+        - {title: "2020 Copa Sudamericana", revision: 1388620318}
+        - {title: "2020 Copa Sudamericana Final", revision: 1341272642}
+        - {title: "2020 Copa Sudamericana first stage", revision: 1381950321}
+        - {title: "2020 Copa Sudamericana second stage", revision: 1367264250}
+        - {title: "2020 Copa Sudamericana final stages", revision: 1375974491}
     - label: "2021"
       start_year: 2021
       file: south-america/copa-libertadores/2021_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2021 Copa Sudamericana"
+      goals_wikipedia:
+        - {title: "2021 Copa Sudamericana", revision: 1388622606}
+        - {title: "2021 Copa Sudamericana final", revision: 1342340829}
+        - {title: "2021 Copa Sudamericana first stage", revision: 1077496166}
+        - {title: "2021 Copa Sudamericana group stage", revision: 1375975001}
+        - {title: "2021 Copa Sudamericana final stages", revision: 1382290844}
     - label: "2022"
       start_year: 2022
       file: south-america/copa-libertadores/2022_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2022 Copa Sudamericana"
+      goals_wikipedia:
+        - {title: "2022 Copa Sudamericana", revision: 1388624409}
+        - {title: "2022 Copa Sudamericana Final", revision: 1376431771}
+        - {title: "2022 Copa Sudamericana first stage", revision: 1281506082}
+        - {title: "2022 Copa Sudamericana group stage", revision: 1376432154}
+        - {title: "2022 Copa Sudamericana final stages", revision: 1382290912}
     - label: "2023"
       start_year: 2023
       file: south-america/copa-libertadores/2023_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2023 Copa Sudamericana"
+      goals_wikipedia:
+        - {title: "2023 Copa Sudamericana", revision: 1390999707}
+        - {title: "2023 Copa Sudamericana final", revision: 1382324289}
+        - {title: "2023 Copa Sudamericana first stage", revision: 1377028832}
+        - {title: "2023 Copa Sudamericana group stage", revision: 1377028843}
+        - {title: "2023 Copa Sudamericana final stages", revision: 1382290495}
     - label: "2024"
       start_year: 2024
       file: south-america/copa-libertadores/2024_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2024 Copa Sudamericana"
+      goals_wikipedia:
+        - {title: "2024 Copa Sudamericana", revision: 1388626931}
+        - {title: "2024 Copa Sudamericana final", revision: 1342340643}
+        - {title: "2024 Copa Sudamericana first stage", revision: 1281506471}
+        - {title: "2024 Copa Sudamericana group stage", revision: 1377687878}
+        - {title: "2024 Copa Sudamericana final stages", revision: 1382293740}
     - label: "2025"
       start_year: 2025
       rounds: {First stage: Preliminary round}
@@ -10819,6 +11165,9 @@
       tz: inline
       events: club-worldcup/more/2000_clubworldcup-full.txt
       wikipedia: "2000 FIFA Club World Championship"
+      goals_wikipedia:
+        - {title: "2000 FIFA Club World Championship", revision: 1388583687}
+        - {title: "2000 FIFA Club World Championship Final", revision: 1367692988}
       squads:
         style: more
         files: [club-worldcup/more/2000_clubworldcup-squads.txt]
@@ -10829,6 +11178,9 @@
       tz: inline
       events: club-worldcup/more/2005_clubworldcup-full.txt
       wikipedia: "2005 FIFA Club World Championship"
+      goals_wikipedia:
+        - {title: "2005 FIFA Club World Championship", revision: 1388586930}
+        - {title: "2005 FIFA Club World Championship Final", revision: 1383403250}
       squads:
         style: more
         files: [club-worldcup/more/2005_clubworldcup-squads.txt]
@@ -10839,6 +11191,9 @@
       tz: inline
       events: club-worldcup/more/2006_clubworldcup-full.txt
       wikipedia: "2006 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2006 FIFA Club World Cup", revision: 1388585351}
+        - {title: "2006 FIFA Club World Cup Final", revision: 1371931962}
       squads:
         style: more
         files: [club-worldcup/more/2006_clubworldcup-squads.txt]
@@ -10849,6 +11204,9 @@
       tz: inline
       events: club-worldcup/more/2007_clubworldcup-full.txt
       wikipedia: "2007 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2007 FIFA Club World Cup", revision: 1388588335}
+        - {title: "2007 FIFA Club World Cup Final", revision: 1371931958}
       squads:
         style: more
         files: [club-worldcup/more/2007_clubworldcup-squads.txt]
@@ -10859,6 +11217,9 @@
       tz: inline
       events: club-worldcup/more/2008_clubworldcup-full.txt
       wikipedia: "2008 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2008 FIFA Club World Cup", revision: 1388593335}
+        - {title: "2008 FIFA Club World Cup final", revision: 1388807058}
       squads:
         style: more
         files: [club-worldcup/more/2008_clubworldcup-squads.txt]
@@ -10869,6 +11230,9 @@
       tz: inline
       events: club-worldcup/more/2009_clubworldcup-full.txt
       wikipedia: "2009 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2009 FIFA Club World Cup", revision: 1388594226}
+        - {title: "2009 FIFA Club World Cup Final", revision: 1381759273}
       squads:
         style: more
         files: [club-worldcup/more/2009_clubworldcup-squads.txt]
@@ -10879,6 +11243,9 @@
       tz: inline
       events: club-worldcup/more/2010_clubworldcup-full.txt
       wikipedia: "2010 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2010 FIFA Club World Cup", revision: 1388595082}
+        - {title: "2010 FIFA Club World Cup Final", revision: 1376414217}
       squads:
         style: more
         files: [club-worldcup/more/2010_clubworldcup-squads.txt]
@@ -10889,6 +11256,9 @@
       tz: inline
       events: club-worldcup/more/2011_clubworldcup-full.txt
       wikipedia: "2011 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2011 FIFA Club World Cup", revision: 1388596846}
+        - {title: "2011 FIFA Club World Cup Final", revision: 1382858079}
       squads:
         style: more
         files: [club-worldcup/more/2011_clubworldcup-squads.txt]
@@ -10899,6 +11269,9 @@
       tz: inline
       events: club-worldcup/more/2012_clubworldcup-full.txt
       wikipedia: "2012 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2012 FIFA Club World Cup", revision: 1388596857}
+        - {title: "2012 FIFA Club World Cup Final", revision: 1383514010}
       squads:
         style: more
         files: [club-worldcup/more/2012_clubworldcup-squads.txt]
@@ -10909,6 +11282,9 @@
       tz: inline
       events: club-worldcup/more/2013_clubworldcup-full.txt
       wikipedia: "2013 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2013 FIFA Club World Cup", revision: 1388949854}
+        - {title: "2013 FIFA Club World Cup Final", revision: 1362774998}
       squads:
         style: more
         files: [club-worldcup/more/2013_clubworldcup-squads.txt]
@@ -10919,6 +11295,9 @@
       tz: inline
       events: club-worldcup/more/2014_clubworldcup-full.txt
       wikipedia: "2014 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2014 FIFA Club World Cup", revision: 1389001004}
+        - {title: "2014 FIFA Club World Cup Final", revision: 1367298726}
       squads:
         style: more
         files: [club-worldcup/more/2014_clubworldcup-squads.txt]
@@ -10929,6 +11308,9 @@
       tz: inline
       events: club-worldcup/more/2015_clubworldcup-full.txt
       wikipedia: "2015 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2015 FIFA Club World Cup", revision: 1388609828}
+        - {title: "2015 FIFA Club World Cup Final", revision: 1379590332}
       squads:
         style: more
         files: [club-worldcup/more/2015_clubworldcup-squads.txt]
@@ -10939,6 +11321,9 @@
       tz: inline
       events: club-worldcup/more/2016_clubworldcup-full.txt
       wikipedia: "2016 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2016 FIFA Club World Cup", revision: 1388610812}
+        - {title: "2016 FIFA Club World Cup Final", revision: 1371931979}
       squads:
         style: more
         files: [club-worldcup/more/2016_clubworldcup-squads.txt]
@@ -10949,6 +11334,9 @@
       tz: inline
       events: club-worldcup/more/2017_clubworldcup-full.txt
       wikipedia: "2017 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2017 FIFA Club World Cup", revision: 1388613443}
+        - {title: "2017 FIFA Club World Cup Final", revision: 1387978673}
       squads:
         style: more
         files: [club-worldcup/more/2017_clubworldcup-squads.txt]
@@ -10959,6 +11347,9 @@
       tz: inline
       events: club-worldcup/more/2018_clubworldcup-full.txt
       wikipedia: "2018 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2018 FIFA Club World Cup", revision: 1388613447}
+        - {title: "2018 FIFA Club World Cup Final", revision: 1392967603}
       squads:
         style: more
         files: [club-worldcup/more/2018_clubworldcup-squads.txt]
@@ -10969,6 +11360,9 @@
       tz: inline
       events: club-worldcup/more/2019_clubworldcup-full.txt
       wikipedia: "2019 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2019 FIFA Club World Cup", revision: 1388621795}
+        - {title: "2019 FIFA Club World Cup final", revision: 1366002078}
       squads:
         style: more
         files: [club-worldcup/more/2019_clubworldcup-squads.txt]
@@ -10979,6 +11373,9 @@
       tz: inline
       events: club-worldcup/more/2020_clubworldcup-full.txt
       wikipedia: "2020 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2020 FIFA Club World Cup", revision: 1392967573}
+        - {title: "2020 FIFA Club World Cup Final", revision: 1388728785}
       squads:
         style: more
         files: [club-worldcup/more/2020_clubworldcup-squads.txt]
@@ -10989,6 +11386,9 @@
       tz: inline
       events: club-worldcup/more/2021_clubworldcup-full.txt
       wikipedia: "2021 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2021 FIFA Club World Cup", revision: 1388623579}
+        - {title: "2021 FIFA Club World Cup Final", revision: 1389084676}
       squads:
         style: more
         files: [club-worldcup/more/2021_clubworldcup-squads.txt]
@@ -10999,6 +11399,9 @@
       tz: inline
       events: club-worldcup/more/2022_clubworldcup-full.txt
       wikipedia: "2022 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2022 FIFA Club World Cup", revision: 1392632703}
+        - {title: "2022 FIFA Club World Cup final", revision: 1389084605}
       squads:
         style: more
         files: [club-worldcup/more/2022_clubworldcup-squads.txt]
@@ -11009,6 +11412,9 @@
       tz: inline
       events: club-worldcup/more/2023_clubworldcup-full.txt
       wikipedia: "2023 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2023 FIFA Club World Cup", revision: 1388626455}
+        - {title: "2023 FIFA Club World Cup final", revision: 1389084465}
       squads:
         style: more
         files: [club-worldcup/more/2023_clubworldcup-squads.txt]
@@ -11019,6 +11425,18 @@
       tz: inline
       events: club-worldcup/more/2025_clubworldcup-full.txt
       wikipedia: "2025 FIFA Club World Cup"
+      goals_wikipedia:
+        - {title: "2025 FIFA Club World Cup", revision: 1392812037}
+        - {title: "2025 FIFA Club World Cup final", revision: 1390770689}
+        - {title: "2025 FIFA Club World Cup Group A", revision: 1376281101}
+        - {title: "2025 FIFA Club World Cup Group B", revision: 1361625153}
+        - {title: "2025 FIFA Club World Cup Group C", revision: 1383307368}
+        - {title: "2025 FIFA Club World Cup Group D", revision: 1369635590}
+        - {title: "2025 FIFA Club World Cup Group E", revision: 1361026705}
+        - {title: "2025 FIFA Club World Cup Group F", revision: 1361026794}
+        - {title: "2025 FIFA Club World Cup Group G", revision: 1307518030}
+        - {title: "2025 FIFA Club World Cup Group H", revision: 1382214353}
+        - {title: "2025 FIFA Club World Cup knockout stage", revision: 1376281233}
       squads:
         style: more
         files: [club-worldcup/more/2025_clubworldcup-squads.txt]
@@ -11063,6 +11481,14 @@
       tz: inline
       events: worldcup/more/1930_full.txt
       wikipedia: "1930 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1930 FIFA World Cup", revision: 1392564912}
+        - {title: "1930 FIFA World Cup final", revision: 1389103750}
+        - {title: "1930 FIFA World Cup Group 1", revision: 1382071080}
+        - {title: "1930 FIFA World Cup knockout stage", revision: 1389085916}
+        - {title: "1930 FIFA World Cup Group 2", revision: 1381311172}
+        - {title: "1930 FIFA World Cup Group 3", revision: 1381411340}
+        - {title: "1930 FIFA World Cup Group 4", revision: 1383794528}
       squads:
         style: more
         files: [worldcup/more/1930_squads.txt]
@@ -11073,6 +11499,10 @@
       tz: inline
       events: worldcup/more/1934_full.txt
       wikipedia: "1934 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1934 FIFA World Cup", revision: 1389911962}
+        - {title: "1934 FIFA World Cup final tournament", revision: 1388807595}
+        - {title: "1934 FIFA World Cup final", revision: 1370476727}
       squads:
         style: more
         files: [worldcup/more/1934_squads.txt]
@@ -11083,6 +11513,10 @@
       tz: inline
       events: worldcup/more/1938_full.txt
       wikipedia: "1938 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1938 FIFA World Cup", revision: 1388579837}
+        - {title: "1938 FIFA World Cup final tournament", revision: 1388331846}
+        - {title: "1938 FIFA World Cup final", revision: 1370476759}
       squads:
         style: more
         files: [worldcup/more/1938_squads.txt]
@@ -11095,6 +11529,13 @@
       rounds: {"Final Round": "Second group stage"}
       events: worldcup/more/1950_full.txt
       wikipedia: "1950 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1950 FIFA World Cup", revision: 1393075779}
+        - {title: "1950 FIFA World Cup Group 1", revision: 1386936026}
+        - {title: "1950 FIFA World Cup Group 2", revision: 1379240614}
+        - {title: "1950 FIFA World Cup Group 3", revision: 1379240760}
+        - {title: "1950 FIFA World Cup Group 4", revision: 1370476785}
+        - {title: "1950 FIFA World Cup final round", revision: 1379240898}
       squads:
         style: more
         files: [worldcup/more/1950_squads.txt]
@@ -11105,6 +11546,14 @@
       tz: inline
       events: worldcup/more/1954_full.txt
       wikipedia: "1954 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1954 FIFA World Cup", revision: 1388579868}
+        - {title: "1954 FIFA World Cup Final", revision: 1389073607}
+        - {title: "1954 FIFA World Cup Group 1", revision: 1379241103}
+        - {title: "1954 FIFA World Cup knockout stage", revision: 1382031696}
+        - {title: "1954 FIFA World Cup Group 2", revision: 1382031573}
+        - {title: "1954 FIFA World Cup Group 3", revision: 1382031647}
+        - {title: "1954 FIFA World Cup Group 4", revision: 1379241483}
       squads:
         style: more
         files: [worldcup/more/1954_squads.txt]
@@ -11115,6 +11564,14 @@
       tz: inline
       events: worldcup/more/1958_full.txt
       wikipedia: "1958 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1958 FIFA World Cup", revision: 1388579886}
+        - {title: "1958 FIFA World Cup final", revision: 1392328332}
+        - {title: "1958 FIFA World Cup Group 1", revision: 1371765703}
+        - {title: "1958 FIFA World Cup Group 2", revision: 1382882607}
+        - {title: "1958 FIFA World Cup Group 3", revision: 1381736609}
+        - {title: "1958 FIFA World Cup Group 4", revision: 1381757467}
+        - {title: "1958 FIFA World Cup knockout stage", revision: 1382268752}
       squads:
         style: more
         files: [worldcup/more/1958_squads.txt]
@@ -11125,6 +11582,14 @@
       tz: inline
       events: worldcup/more/1962_full.txt
       wikipedia: "1962 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1962 FIFA World Cup", revision: 1388579899}
+        - {title: "1962 FIFA World Cup Group 1", revision: 1383581527}
+        - {title: "1962 FIFA World Cup Group 2", revision: 1383573226}
+        - {title: "1962 FIFA World Cup Group 3", revision: 1381200832}
+        - {title: "1962 FIFA World Cup Group 4", revision: 1383593614}
+        - {title: "1962 FIFA World Cup knockout stage", revision: 1375839558}
+        - {title: "1962 FIFA World Cup final", revision: 1391577132}
       squads:
         style: more
         files: [worldcup/more/1962_squads.txt]
@@ -11135,6 +11600,14 @@
       tz: inline
       events: worldcup/more/1966_full.txt
       wikipedia: "1966 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1966 FIFA World Cup", revision: 1388579909}
+        - {title: "1966 FIFA World Cup final", revision: 1393154320}
+        - {title: "1966 FIFA World Cup Group 1", revision: 1379880707}
+        - {title: "1966 FIFA World Cup Group 2", revision: 1370476946}
+        - {title: "1966 FIFA World Cup Group 3", revision: 1380425700}
+        - {title: "1966 FIFA World Cup Group 4", revision: 1370476950}
+        - {title: "1966 FIFA World Cup knockout stage", revision: 1377432584}
       squads:
         style: more
         files: [worldcup/more/1966_squads.txt]
@@ -11145,6 +11618,14 @@
       tz: inline
       events: worldcup/more/1970_full.txt
       wikipedia: "1970 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1970 FIFA World Cup", revision: 1391073101}
+        - {title: "1970 FIFA World Cup Final", revision: 1389375675}
+        - {title: "1970 FIFA World Cup Group 1", revision: 1370476967}
+        - {title: "1970 FIFA World Cup Group 2", revision: 1370476969}
+        - {title: "1970 FIFA World Cup Group 3", revision: 1376672119}
+        - {title: "1970 FIFA World Cup Group 4", revision: 1376549370}
+        - {title: "1970 FIFA World Cup knockout stage", revision: 1377001935}
       squads:
         style: more
         files: [worldcup/more/1970_squads.txt]
@@ -11155,6 +11636,16 @@
       tz: inline
       events: worldcup/more/1974_full.txt
       wikipedia: "1974 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1974 FIFA World Cup", revision: 1393105142}
+        - {title: "1974 FIFA World Cup final", revision: 1391869442}
+        - {title: "1974 FIFA World Cup Group A", revision: 1382026232}
+        - {title: "1974 FIFA World Cup Group 1", revision: 1393083349}
+        - {title: "1974 FIFA World Cup Group 2", revision: 1391485869}
+        - {title: "1974 FIFA World Cup Group 3", revision: 1392228259}
+        - {title: "1974 FIFA World Cup Group 4", revision: 1377444635}
+        - {title: "1974 FIFA World Cup Group B", revision: 1384666342}
+        - {title: "1974 FIFA World Cup knockout stage", revision: 1376674253}
       squads:
         style: more
         files: [worldcup/more/1974_squads.txt]
@@ -11165,6 +11656,16 @@
       tz: inline
       events: worldcup/more/1978_full.txt
       wikipedia: "1978 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1978 FIFA World Cup", revision: 1388579995}
+        - {title: "1978 FIFA World Cup final", revision: 1392989007}
+        - {title: "1978 FIFA World Cup Group 1", revision: 1379065928}
+        - {title: "1978 FIFA World Cup Group 2", revision: 1377265607}
+        - {title: "1978 FIFA World Cup Group 3", revision: 1376212366}
+        - {title: "1978 FIFA World Cup Group 4", revision: 1376998594}
+        - {title: "1978 FIFA World Cup Group A", revision: 1391870553}
+        - {title: "1978 FIFA World Cup Group B", revision: 1379066716}
+        - {title: "1978 FIFA World Cup knockout stage", revision: 1376217613}
       squads:
         style: more
         files: [worldcup/more/1978_squads.txt]
@@ -11175,6 +11676,20 @@
       tz: inline
       events: worldcup/more/1982_full.txt
       wikipedia: "1982 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1982 FIFA World Cup", revision: 1391916770}
+        - {title: "1982 FIFA World Cup final", revision: 1389337765}
+        - {title: "1982 FIFA World Cup Group 1", revision: 1377694485}
+        - {title: "1982 FIFA World Cup Group 2", revision: 1376317711}
+        - {title: "1982 FIFA World Cup Group 3", revision: 1376318213}
+        - {title: "1982 FIFA World Cup Group 4", revision: 1381179992}
+        - {title: "1982 FIFA World Cup Group 5", revision: 1376318904}
+        - {title: "1982 FIFA World Cup Group 6", revision: 1376319136}
+        - {title: "1982 FIFA World Cup Group A", revision: 1377695464}
+        - {title: "1982 FIFA World Cup Group B", revision: 1376319543}
+        - {title: "1982 FIFA World Cup Group C", revision: 1376320280}
+        - {title: "1982 FIFA World Cup Group D", revision: 1376320833}
+        - {title: "1982 FIFA World Cup knockout stage", revision: 1377697612}
       squads:
         style: more
         files: [worldcup/more/1982_squads.txt]
@@ -11185,6 +11700,16 @@
       tz: inline
       events: worldcup/more/1986_full.txt
       wikipedia: "1986 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1986 FIFA World Cup", revision: 1392296008}
+        - {title: "1986 FIFA World Cup Final", revision: 1380654665}
+        - {title: "1986 FIFA World Cup Group A", revision: 1391928775}
+        - {title: "1986 FIFA World Cup Group B", revision: 1383235121}
+        - {title: "1986 FIFA World Cup Group C", revision: 1376224191}
+        - {title: "1986 FIFA World Cup Group D", revision: 1376224538}
+        - {title: "1986 FIFA World Cup Group E", revision: 1377305924}
+        - {title: "1986 FIFA World Cup Group F", revision: 1376676908}
+        - {title: "1986 FIFA World Cup knockout stage", revision: 1386086871}
       squads:
         style: more
         files: [worldcup/more/1986_squads.txt]
@@ -11195,6 +11720,16 @@
       tz: inline
       events: worldcup/more/1990_full.txt
       wikipedia: "1990 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1990 FIFA World Cup", revision: 1388580051}
+        - {title: "1990 FIFA World Cup Final", revision: 1380321328}
+        - {title: "1990 FIFA World Cup Group A", revision: 1376674818}
+        - {title: "1990 FIFA World Cup Group B", revision: 1376675290}
+        - {title: "1990 FIFA World Cup Group C", revision: 1376675978}
+        - {title: "1990 FIFA World Cup Group D", revision: 1376972148}
+        - {title: "1990 FIFA World Cup Group E", revision: 1376819401}
+        - {title: "1990 FIFA World Cup Group F", revision: 1376819692}
+        - {title: "1990 FIFA World Cup knockout stage", revision: 1378351834}
       squads:
         style: more
         files: [worldcup/more/1990_squads.txt]
@@ -11205,6 +11740,16 @@
       tz: inline
       events: worldcup/more/1994_full.txt
       wikipedia: "1994 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1994 FIFA World Cup", revision: 1393086851}
+        - {title: "1994 FIFA World Cup Final", revision: 1387849971}
+        - {title: "1994 FIFA World Cup Group A", revision: 1370477233}
+        - {title: "1994 FIFA World Cup Group B", revision: 1370477234}
+        - {title: "1994 FIFA World Cup Group C", revision: 1381250023}
+        - {title: "1994 FIFA World Cup Group D", revision: 1370477238}
+        - {title: "1994 FIFA World Cup Group E", revision: 1387849983}
+        - {title: "1994 FIFA World Cup Group F", revision: 1371387088}
+        - {title: "1994 FIFA World Cup knockout stage", revision: 1381250129}
       squads:
         style: more
         files: [worldcup/more/1994_squads.txt]
@@ -11215,6 +11760,18 @@
       tz: inline
       events: worldcup/more/1998_full.txt
       wikipedia: "1998 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "1998 FIFA World Cup", revision: 1389942644}
+        - {title: "1998 FIFA World Cup final", revision: 1382893508}
+        - {title: "1998 FIFA World Cup knockout stage", revision: 1379191125}
+        - {title: "1998 FIFA World Cup Group A", revision: 1389763929}
+        - {title: "1998 FIFA World Cup Group B", revision: 1373228182}
+        - {title: "1998 FIFA World Cup Group C", revision: 1370477276}
+        - {title: "1998 FIFA World Cup Group D", revision: 1370477279}
+        - {title: "1998 FIFA World Cup Group E", revision: 1388123214}
+        - {title: "1998 FIFA World Cup Group F", revision: 1370477289}
+        - {title: "1998 FIFA World Cup Group G", revision: 1389743060}
+        - {title: "1998 FIFA World Cup Group H", revision: 1379191121}
       squads:
         style: more
         files: [worldcup/more/1998_squads.txt]
@@ -11225,6 +11782,18 @@
       tz: inline
       events: worldcup/more/2002_full.txt
       wikipedia: "2002 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "2002 FIFA World Cup", revision: 1392901368}
+        - {title: "2002 FIFA World Cup final", revision: 1392246981}
+        - {title: "2002 FIFA World Cup Group A", revision: 1370477326}
+        - {title: "2002 FIFA World Cup Group B", revision: 1390413403}
+        - {title: "2002 FIFA World Cup Group C", revision: 1390413873}
+        - {title: "2002 FIFA World Cup Group D", revision: 1370477334}
+        - {title: "2002 FIFA World Cup Group E", revision: 1370477336}
+        - {title: "2002 FIFA World Cup Group F", revision: 1370477340}
+        - {title: "2002 FIFA World Cup Group G", revision: 1370477341}
+        - {title: "2002 FIFA World Cup Group H", revision: 1370477346}
+        - {title: "2002 FIFA World Cup knockout stage", revision: 1390413704}
       squads:
         style: more
         files: [worldcup/more/2002_squads.txt]
@@ -11235,6 +11804,20 @@
       tz: inline
       events: worldcup/more/2006_full.txt
       wikipedia: "2006 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "2006 FIFA World Cup", revision: 1390070360}
+        - {title: "2006 FIFA World Cup Final", revision: 1388269664}
+        - {title: "2006 FIFA World Cup Organizing Committee", revision: 1254497239}
+        - {title: "2006 FIFA World Cup Group A", revision: 1370477365}
+        - {title: "2006 FIFA World Cup Group B", revision: 1370477372}
+        - {title: "2006 FIFA World Cup Group C", revision: 1370477373}
+        - {title: "2006 FIFA World Cup Group D", revision: 1370477375}
+        - {title: "2006 FIFA World Cup Group E", revision: 1373086338}
+        - {title: "2006 FIFA World Cup Group F", revision: 1386651104}
+        - {title: "2006 FIFA World Cup Group G", revision: 1373587834}
+        - {title: "2006 FIFA World Cup Group H", revision: 1370477390}
+        - {title: "2006 FIFA World Cup knockout stage", revision: 1388132597}
+        - {title: "2006 FIFA World Cup sponsorship", revision: 1356186829}
       squads:
         style: more
         files: [worldcup/more/2006_squads.txt]
@@ -11245,6 +11828,19 @@
       tz: inline
       events: worldcup/more/2010_full.txt
       wikipedia: "2010 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "2010 FIFA World Cup", revision: 1391028658}
+        - {title: "2010 FIFA World Cup knockout stage", revision: 1391457043}
+        - {title: "2010 FIFA World Cup final", revision: 1387649347}
+        - {title: "2010 FIFA World Cup Group A", revision: 1386652956}
+        - {title: "2010 FIFA World Cup Group B", revision: 1373597177}
+        - {title: "2010 FIFA World Cup Group C", revision: 1392109379}
+        - {title: "2010 FIFA World Cup Group D", revision: 1392114064}
+        - {title: "2010 FIFA World Cup Group E", revision: 1370477436}
+        - {title: "2010 FIFA World Cup Group F", revision: 1370477442}
+        - {title: "2010 FIFA World Cup Group G", revision: 1387593783}
+        - {title: "2010 FIFA World Cup Group H", revision: 1377338697}
+        - {title: "2010 FIFA World Cup event effects", revision: 1383222193}
       squads:
         style: more
         files: [worldcup/more/2010_squads.txt]
@@ -11255,6 +11851,21 @@
       tz: inline
       events: worldcup/more/2014_full.txt
       wikipedia: "2014 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "2014 FIFA World Cup", revision: 1392408520}
+        - {title: "2014 FIFA World Cup final", revision: 1392058348}
+        - {title: "2014 FIFA World Cup Group A", revision: 1373071488}
+        - {title: "2014 FIFA World Cup Group B", revision: 1393093645}
+        - {title: "2014 FIFA World Cup Group C", revision: 1370477473}
+        - {title: "2014 FIFA World Cup Group D", revision: 1387207452}
+        - {title: "2014 FIFA World Cup Group E", revision: 1387828877}
+        - {title: "2014 FIFA World Cup Group F", revision: 1386303437}
+        - {title: "2014 FIFA World Cup Group G", revision: 1389211322}
+        - {title: "2014 FIFA World Cup Group H", revision: 1382102297}
+        - {title: "2014 FIFA World Cup venues", revision: 1365781886}
+        - {title: "2014 FIFA World Cup knockout stage", revision: 1388950051}
+        - {title: "2014 FIFA World Cup preparations", revision: 1389001010}
+        - {title: "2014 FIFA World Cup marketing", revision: 1389065986}
       squads:
         style: more
         files: [worldcup/more/2014_squads.txt]
@@ -11265,6 +11876,18 @@
       tz: inline
       events: worldcup/more/2018_full.txt
       wikipedia: "2018 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "2018 FIFA World Cup", revision: 1390556416}
+        - {title: "2018 FIFA World Cup final", revision: 1392246858}
+        - {title: "2018 FIFA World Cup Group A", revision: 1376279202}
+        - {title: "2018 FIFA World Cup Group B", revision: 1370477543}
+        - {title: "2018 FIFA World Cup Group C", revision: 1370477547}
+        - {title: "2018 FIFA World Cup Group D", revision: 1372523086}
+        - {title: "2018 FIFA World Cup Group E", revision: 1385650729}
+        - {title: "2018 FIFA World Cup Group F", revision: 1386981293}
+        - {title: "2018 FIFA World Cup Group G", revision: 1393124012}
+        - {title: "2018 FIFA World Cup Group H", revision: 1383256690}
+        - {title: "2018 FIFA World Cup knockout stage", revision: 1383809521}
       squads:
         style: more
         files: [worldcup/more/2018_squads.txt]
@@ -11275,6 +11898,18 @@
       tz: inline
       events: worldcup/more/2022_full.txt
       wikipedia: "2022 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "2022 FIFA World Cup", revision: 1391352176}
+        - {title: "2022 FIFA World Cup final", revision: 1393078966}
+        - {title: "2022 FIFA World Cup Group B", revision: 1383811098}
+        - {title: "2022 FIFA World Cup Group E", revision: 1370477656}
+        - {title: "2022 FIFA World Cup Group A", revision: 1392154669}
+        - {title: "2022 FIFA World Cup knockout stage", revision: 1392579857}
+        - {title: "2022 FIFA World Cup Group C", revision: 1378889653}
+        - {title: "2022 FIFA World Cup Group D", revision: 1370477652}
+        - {title: "2022 FIFA World Cup Group F", revision: 1378148767}
+        - {title: "2022 FIFA World Cup Group G", revision: 1388838375}
+        - {title: "2022 FIFA World Cup Group H", revision: 1388511921}
       squads:
         style: more
         files: [worldcup/more/2022_squads.txt]
@@ -11285,6 +11920,27 @@
       tz: inline
       events: worldcup/more/2026_full.txt
       wikipedia: "2026 FIFA World Cup"
+      goals_wikipedia:
+        - {title: "2026 FIFA World Cup", revision: 1391102607}
+        - {title: "2026 FIFA World Cup final", revision: 1392566343}
+        - {title: "2026 FIFA World Cup draw", revision: 1391929908}
+        - {title: "2026 FIFA World Cup base camps", revision: 1378897622}
+        - {title: "2026 FIFA World Cup Group A", revision: 1390093928}
+        - {title: "2026 FIFA World Cup Group F", revision: 1384531619}
+        - {title: "2026 FIFA World Cup final halftime show", revision: 1392451305}
+        - {title: "2026 FIFA World Cup Group B", revision: 1390093559}
+        - {title: "2026 FIFA World Cup Group C", revision: 1372182378}
+        - {title: "2026 FIFA World Cup Group D", revision: 1382060664}
+        - {title: "2026 FIFA World Cup Group E", revision: 1377632178}
+        - {title: "2026 FIFA World Cup Group G", revision: 1382245714}
+        - {title: "2026 FIFA World Cup Group H", revision: 1385372203}
+        - {title: "2026 FIFA World Cup Group I", revision: 1390093098}
+        - {title: "2026 FIFA World Cup Group J", revision: 1384531788}
+        - {title: "2026 FIFA World Cup Group K", revision: 1382363892}
+        - {title: "2026 FIFA World Cup Group L", revision: 1388224297}
+        - {title: "2026 FIFA World Cup knockout stage", revision: 1392263016}
+        - {title: "2026 FIFA World Cup round of 32", revision: 1384017007}
+        - {title: "2026 FIFA World Cup sponsors", revision: 1386826196}
       squads:
         style: more
         files: [worldcup/more/2026_squads.txt]
@@ -11318,6 +11974,11 @@
       file: euro/1960--france/euro.txt
       tz: Etc/GMT-1
       wikipedia: '1960 European Nations'' Cup'
+      goals_wikipedia:
+        - {title: "1960 European Nations' Cup", revision: 1388580813}
+        - {title: "1960 European Nations' Cup quarter-finals", revision: 1389534082}
+        - {title: "1960 European Nations' Cup final tournament", revision: 1387387692}
+        - {title: "1960 European Nations' Cup final", revision: 1391322565}
       squads:
         style: wikipedia
         wikipedia: {title: "1960 European Nations' Cup squads", revision: 1362075831}
@@ -11326,6 +11987,11 @@
       file: euro/1964--spain/euro.txt
       tz: Etc/GMT-1
       wikipedia: '1964 European Nations'' Cup'
+      goals_wikipedia:
+        - {title: "1964 European Nations' Cup", revision: 1388580828}
+        - {title: "1964 European Nations' Cup quarter-finals", revision: 1389072121}
+        - {title: "1964 European Nations' Cup final tournament", revision: 1389074205}
+        - {title: "1964 European Nations' Cup final", revision: 1383780322}
       squads:
         style: wikipedia
         wikipedia: {title: "1964 European Nations' Cup squads", revision: 1362075995}
@@ -11334,6 +12000,11 @@
       file: euro/1968--italy/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 1968"
+      goals_wikipedia:
+        - {title: "UEFA Euro 1968", revision: 1388580371}
+        - {title: "UEFA Euro 1968 quarter-finals", revision: 1387388001}
+        - {title: "UEFA Euro 1968 final tournament", revision: 1377002615}
+        - {title: "UEFA Euro 1968 final", revision: 1391322267}
       squads:
         style: wikipedia
         wikipedia: {title: "UEFA Euro 1968 squads", revision: 1343532336}
@@ -11342,6 +12013,11 @@
       file: euro/1972--belgium/euro.txt
       tz: Etc/GMT-1
       wikipedia: "UEFA Euro 1972"
+      goals_wikipedia:
+        - {title: "UEFA Euro 1972", revision: 1388580353}
+        - {title: "UEFA Euro 1972 quarter-finals", revision: 1374730326}
+        - {title: "UEFA Euro 1972 final tournament", revision: 1385887282}
+        - {title: "UEFA Euro 1972 Final", revision: 1353835776}
       squads:
         style: wikipedia
         wikipedia: {title: "UEFA Euro 1972 squads", revision: 1391876358}
@@ -11350,6 +12026,11 @@
       file: euro/1976--yugoslavia/euro.txt
       tz: Etc/GMT-1
       wikipedia: "UEFA Euro 1976"
+      goals_wikipedia:
+        - {title: "UEFA Euro 1976", revision: 1388580341}
+        - {title: "UEFA Euro 1976 Final", revision: 1391881983}
+        - {title: "UEFA Euro 1976 quarter-finals", revision: 1374728700}
+        - {title: "UEFA Euro 1976 final tournament", revision: 1364111298}
       squads:
         style: wikipedia
         wikipedia: {title: "UEFA Euro 1976 squads", revision: 1376655032}
@@ -11358,6 +12039,12 @@
       file: euro/1980--italy/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 1980"
+      goals_wikipedia:
+        - {title: "UEFA Euro 1980", revision: 1388580319}
+        - {title: "UEFA Euro 1980 Final", revision: 1391881451}
+        - {title: "UEFA Euro 1980 Group 1", revision: 1391871299}
+        - {title: "UEFA Euro 1980 Group 2", revision: 1376832059}
+        - {title: "UEFA Euro 1980 knockout stage", revision: 1369829047}
       squads:
         style: wikipedia
         wikipedia: {title: "UEFA Euro 1980 squads", revision: 1391865022}
@@ -11378,6 +12065,12 @@
       file: euro/1988--west-germany/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 1988"
+      goals_wikipedia:
+        - {title: "UEFA Euro 1988", revision: 1388580291}
+        - {title: "UEFA Euro 1988 Group 2", revision: 1363638256}
+        - {title: "UEFA Euro 1988 knockout stage", revision: 1376689952}
+        - {title: "UEFA Euro 1988 Group 1", revision: 1376689804}
+        - {title: "UEFA Euro 1988 Final", revision: 1385419019}
       squads:
         style: wikipedia
         wikipedia: {title: "UEFA Euro 1988 squads", revision: 1367508074}
@@ -11401,6 +12094,14 @@
       file: euro/1996--england/euro.txt
       tz: Etc/GMT-1
       wikipedia: "UEFA Euro 1996"
+      goals_wikipedia:
+        - {title: "UEFA Euro 1996", revision: 1388580263}
+        - {title: "UEFA Euro 1996 Group A", revision: 1368174596}
+        - {title: "UEFA Euro 1996 Group B", revision: 1365677701}
+        - {title: "UEFA Euro 1996 Group C", revision: 1358237080}
+        - {title: "UEFA Euro 1996 Group D", revision: 1363955062}
+        - {title: "UEFA Euro 1996 knockout stage", revision: 1346462046}
+        - {title: "UEFA Euro 1996 Final", revision: 1369018433}
       squads:
         style: wikipedia
         wikipedia: {title: "UEFA Euro 1996 squads", revision: 1384429730}
@@ -11409,6 +12110,14 @@
       file: euro/2000--belgium-netherlands/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 2000"
+      goals_wikipedia:
+        - {title: "UEFA Euro 2000", revision: 1393049946}
+        - {title: "UEFA Euro 2000 final", revision: 1377819903}
+        - {title: "UEFA Euro 2000 Group A", revision: 1346464539}
+        - {title: "UEFA Euro 2000 Group B", revision: 1385355352}
+        - {title: "UEFA Euro 2000 Group C", revision: 1346467803}
+        - {title: "UEFA Euro 2000 Group D", revision: 1346468853}
+        - {title: "UEFA Euro 2000 knockout stage", revision: 1346468978}
       squads:
         style: wikipedia
         wikipedia: {title: "UEFA Euro 2000 squads", revision: 1365271618}
@@ -11418,6 +12127,14 @@
       file: euro/2004--portugal/euro.txt
       tz: Etc/GMT-1
       wikipedia: "UEFA Euro 2004"
+      goals_wikipedia:
+        - {title: "UEFA Euro 2004", revision: 1388580200}
+        - {title: "UEFA Euro 2004 Final", revision: 1392610650}
+        - {title: "UEFA Euro 2004 Group B", revision: 1346474672}
+        - {title: "UEFA Euro 2004 Group D", revision: 1364117355}
+        - {title: "UEFA Euro 2004 Group C", revision: 1346474997}
+        - {title: "UEFA Euro 2004 Group A", revision: 1392608867}
+        - {title: "UEFA Euro 2004 knockout stage", revision: 1392611066}
       squads:
         style: wikipedia
         wikipedia: {title: "UEFA Euro 2004 squads", revision: 1386715165}
@@ -11426,6 +12143,14 @@
       file: euro/2008--austria-switzerland/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 2008"
+      goals_wikipedia:
+        - {title: "UEFA Euro 2008", revision: 1388580429}
+        - {title: "UEFA Euro 2008 Final", revision: 1335641268}
+        - {title: "UEFA Euro 2008 Group C", revision: 1346476793}
+        - {title: "UEFA Euro 2008 Group A", revision: 1346476569}
+        - {title: "UEFA Euro 2008 Group B", revision: 1383230579}
+        - {title: "UEFA Euro 2008 Group D", revision: 1346476839}
+        - {title: "UEFA Euro 2008 knockout stage", revision: 1383728908}
       squads:
         style: wikipedia
         wikipedia: {title: "UEFA Euro 2008 squads", revision: 1367792502}
@@ -11434,6 +12159,14 @@
       file: euro/2012--poland-ukraine/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 2012"
+      goals_wikipedia:
+        - {title: "UEFA Euro 2012", revision: 1390443023}
+        - {title: "UEFA Euro 2012 final", revision: 1358889307}
+        - {title: "UEFA Euro 2012 Group A", revision: 1346478322}
+        - {title: "UEFA Euro 2012 Group C", revision: 1364235460}
+        - {title: "UEFA Euro 2012 knockout stage", revision: 1346478946}
+        - {title: "UEFA Euro 2012 Group B", revision: 1388136813}
+        - {title: "UEFA Euro 2012 Group D", revision: 1346478747}
       squads:
         style: wikipedia
         wikipedia: {title: "UEFA Euro 2012 squads", revision: 1386715173}
@@ -11442,6 +12175,17 @@
       file: euro/2016--france/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 2016"
+      goals_wikipedia:
+        - {title: "UEFA Euro 2016", revision: 1390898256}
+        - {title: "UEFA Euro 2016 final", revision: 1393133088}
+        - {title: "UEFA Euro 2016 Group C", revision: 1354051890}
+        - {title: "UEFA Euro 2016 Group F", revision: 1359154497}
+        - {title: "UEFA Euro 2016 knockout stage", revision: 1377824651}
+        - {title: "UEFA Euro 2016 Group B", revision: 1354051823}
+        - {title: "UEFA Euro 2016 Group E", revision: 1348303808}
+        - {title: "UEFA Euro 2016 Group D", revision: 1354052087}
+        - {title: "UEFA Euro 2016 Group A", revision: 1368096367}
+        - {title: "UEFA Euro 2016 riots", revision: 1388477069}
       squads:
         style: wikipedia
         wikipedia: {title: "UEFA Euro 2016 squads", revision: 1383845064}
@@ -11450,6 +12194,16 @@
       file: euro/2021--europe/euro.txt
       tz: Etc/GMT-2
       wikipedia: "UEFA Euro 2020"
+      goals_wikipedia:
+        - {title: "UEFA Euro 2020", revision: 1391518405}
+        - {title: "UEFA Euro 2020 final", revision: 1387747055}
+        - {title: "UEFA Euro 2020 Group C", revision: 1346489824}
+        - {title: "UEFA Euro 2020 Group B", revision: 1371452540}
+        - {title: "UEFA Euro 2020 knockout stage", revision: 1377824622}
+        - {title: "UEFA Euro 2020 Group D", revision: 1346490046}
+        - {title: "UEFA Euro 2020 Group E", revision: 1354052152}
+        - {title: "UEFA Euro 2020 Group F", revision: 1346490912}
+        - {title: "UEFA Euro 2020 Group A", revision: 1368092745}
       squads:
         style: per-team
         files: [euro/2021--europe/squads/*.txt]
@@ -11459,6 +12213,16 @@
       file: euro/2024--germany/euro.txt
       tz: Europe/Berlin
       wikipedia: "UEFA Euro 2024"
+      goals_wikipedia:
+        - {title: "UEFA Euro 2024", revision: 1392586609}
+        - {title: "UEFA Euro 2024 final", revision: 1392950155}
+        - {title: "UEFA Euro 2024 Group F", revision: 1346493952}
+        - {title: "UEFA Euro 2024 Group A", revision: 1368093967}
+        - {title: "UEFA Euro 2024 Group B", revision: 1346492724}
+        - {title: "UEFA Euro 2024 Group E", revision: 1359465480}
+        - {title: "UEFA Euro 2024 knockout stage", revision: 1377824680}
+        - {title: "UEFA Euro 2024 Group D", revision: 1362143982}
+        - {title: "UEFA Euro 2024 Group C", revision: 1346493048}
       squads:
         style: per-team
         files: [euro/2024--germany/squads/*.txt]
@@ -11909,6 +12673,13 @@
       file: copa-america/2011--argentina/copa.txt
       tz: America/Argentina/Buenos_Aires
       wikipedia: "2011 Copa América"
+      goals_wikipedia:
+        - {title: "2011 Copa América", revision: 1388593515}
+        - {title: "2011 Copa América Final", revision: 1376275436}
+        - {title: "2011 Copa América Group A", revision: 1384152874}
+        - {title: "2011 Copa América Group B", revision: 1387436231}
+        - {title: "2011 Copa América Group C", revision: 1376275442}
+        - {title: "2011 Copa América knockout stage", revision: 1387436237}
       squads:
         style: wikipedia
         wikipedia: {title: "2011 Copa América squads", revision: 1376275461}
@@ -11917,6 +12688,12 @@
       file: copa-america/2021--brazil/copa.txt
       tz: inline
       wikipedia: "2021 Copa América"
+      goals_wikipedia:
+        - {title: "2021 Copa América", revision: 1391097447}
+        - {title: "2021 Copa América final", revision: 1387265788}
+        - {title: "2021 Copa América Group A", revision: 1376279824}
+        - {title: "2021 Copa América Group B", revision: 1361905225}
+        - {title: "2021 Copa América knockout stage", revision: 1376279829}
       squads:
         style: per-team
         files: [copa-america/2021--brazil/squads/*.txt]
@@ -11926,6 +12703,15 @@
       file: copa-america/2024--usa/copa.txt
       tz: inline
       wikipedia: "2024 Copa América"
+      goals_wikipedia:
+        - {title: "2024 Copa América", revision: 1392422251}
+        - {title: "2024 Copa América final", revision: 1389738442}
+        - {title: "2024 Copa América Group A", revision: 1384716196}
+        - {title: "2024 Copa América Group B", revision: 1388807114}
+        - {title: "2024 Copa América Group C", revision: 1386780917}
+        - {title: "2024 Copa América Group D", revision: 1377685779}
+        - {title: "2024 Copa América knockout stage", revision: 1387835527}
+        - {title: "2024 Copa América final halftime show", revision: 1360660162}
       squads:
         style: per-team
         files: [copa-america/2024--usa/squads/*.txt]
