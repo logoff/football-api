@@ -1,6 +1,6 @@
 """Line-ups, substitutions and cards from German Wikipedia's match templates
-(lineups-from-german-wikipedia): the parser, the pairing, the seed and pinning tool, and a season
-synced with line-up pages."""
+(lineups-from-german-wikipedia, more-lineups-from-german-wikipedia): the parser, the pairing, the
+seed and pinning tool, and a season synced with line-up pages."""
 
 import json
 import re
@@ -16,13 +16,13 @@ from pydantic import ValidationError
 from sqlalchemy import select
 
 from football_api.api.app import create_app
-from football_api.domain.enums import CardCoverage, CardKind, Coverage, LineupRole, MatchStatus, Publisher, Side
+from football_api.domain.enums import CardCoverage, CardKind, Coverage, LineupRole, MatchStatus, PlayersCoverage, Publisher, Side
 from football_api.infra.db import get_sessionmaker
-from football_api.infra.models import Card, LineupEntry, Match, Season, Substitution, Team
+from football_api.infra.models import Card, LineupEntry, Match, PlayerTeamSeason, Season, Substitution, Team
 from football_api.ingestion.lineup_templates import LineupTemplate, TemplatePlayer, linked_titles, parse_lineup_templates
 from football_api.ingestion.seeds import CompetitionSeed, LineupPages, SeasonSource, TeamSeed, WikipediaPin
 from football_api.ingestion.title_qids import TitleQids
-from football_api.lineup_pages import insert
+from football_api.lineup_pages import insert, qualification
 from football_api.sync import resolve_player, run_sync
 from football_api.template_events import pair_templates
 
@@ -129,6 +129,15 @@ def test_side_without_eleven_starters_is_left_out() -> None:
     assert parse_lineup_templates(template(DATUM="1. Juli 2015", HEIM_SPIELER=ten, GAST_SPIELER=eleven("Y"))) == []
 
 
+def test_side_names_its_team_article() -> None:
+    html = template(DATUM="1. Juni 2019", HEIM_NAME="[[Tottenham Hotspur]]", GAST_NAME="'''[[FC Liverpool]]'''", HEIM_SPIELER=eleven("X"), GAST_SPIELER=eleven("Y"))
+    [t] = parse_lineup_templates(html)
+    assert (t.home.team, t.away.team) == ("Tottenham Hotspur", "FC Liverpool")
+    assert {"Tottenham Hotspur", "FC Liverpool"} <= linked_titles([t])
+    [flag] = parse_lineup_templates(template(DATUM="1. Juli 2016", HEIM_NAME="{{FRA}}", HEIM_SPIELER=eleven("X"), GAST_SPIELER=eleven("Y")))
+    assert flag.home.team is None and flag.away.team is None
+
+
 # --- pairing (D3) -------------------------------------------------------------------------------------
 
 HOME, AWAY, OTHER = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
@@ -200,6 +209,35 @@ def test_too_few_squad_players_pair_nothing() -> None:
     assert pair_templates(templates(), [stored(HOME, AWAY)], few, "t").by_match == {}
 
 
+def clubs(day: str = "10. Juni 2031", home: str = "Heimklub", away: str = "Gastklub") -> list[tuple[LineupTemplate, dict[str, str]]]:
+    html = template(DATUM=day, HEIM_NAME=f"[[{home}]]", GAST_NAME=f"[[{away}]]", HEIM_SPIELER=eleven("X"), GAST_SPIELER=eleven("Y"))
+    return [(t, {"Heimklub": "QHK", "Gastklub": "QGK", "Fremdklub": "QFK"}) for t in parse_lineup_templates(html)]
+
+
+TEAMS = {"QHK": HOME, "QGK": AWAY, "QHK-OLD": HOME}
+
+
+def test_pairs_by_its_clubs_without_squads() -> None:
+    match = stored(HOME, AWAY)
+    events = pair_templates(clubs(), [stored(OTHER, AWAY), match], {}, "t", teams=TEAMS)
+    assert list(events.by_match) == [match.id] and events.by_match[match.id][0].side.team == "Heimklub"
+
+
+def test_clubs_swapped() -> None:
+    match = stored(AWAY, HOME)
+    events = pair_templates(clubs(), [match], {}, "t", teams=TEAMS)
+    assert events.by_match[match.id][0].side.team == "Gastklub"
+
+
+def test_two_matches_of_its_clubs_pair_neither() -> None:
+    replay = stored(HOME, AWAY, date(2031, 6, 11))
+    assert pair_templates(clubs(), [stored(HOME, AWAY), replay], {}, "t", teams=TEAMS).by_match == {}
+
+
+def test_a_club_without_a_team_falls_back_to_squads() -> None:
+    assert pair_templates(clubs(away="Fremdklub"), [stored(HOME, AWAY)], {}, "t", teams=TEAMS).by_match == {}
+
+
 def test_cards_of_the_bench_and_of_a_coach() -> None:
     html = template(DATUM="10. Juni 2031", HEIM_SPIELER=eleven("H"), GAST_SPIELER=eleven("A"), HEIM_GELBE_KARTEN="Hans Bank (89.), Trainer Kurt Coach (90.), Ohne Bezug (91.), H 2")
     match = stored(HOME, AWAY)
@@ -224,6 +262,11 @@ def test_seed_refuses_a_page_twice() -> None:
         LineupPages(pages=[pin, pin])
 
 
+def test_qualification_sub_pages_are_left_out() -> None:
+    assert qualification("Afrika-Cup 2022/Qualifikation/Erste Runde") and qualification("Afrika-Cup 2022/Qualifikation")
+    assert not qualification("Afrika-Cup 2024/Gruppe A") and not qualification("Qualifikation zur Fußball-Weltmeisterschaft 2022")
+
+
 def test_pins_go_after_the_seasons_start_year() -> None:
     text = '- name: X\n  wikidata: Q1\n  seasons:\n    - label: "2016"\n      start_year: 2016\n      file: a.txt\n- name: Y\n  wikidata: Q2\n'
     pins = [WikipediaPin(title="EM 2016/Gruppe A", revision=7, wiki="de")]
@@ -245,17 +288,19 @@ ENGLAND = [
     "Bukayo Saka", "Jude Bellingham", "Phil Foden", "Harry Kane", "Ollie Watkins", "Cole Palmer",
 ]
 PERSON_QIDS = {name: f"Q{9000 + i}" for i, name in enumerate(SPAIN + ENGLAND)}
+SPAIN_LINE = (
+    "[[Unai Simón]] – [[Dani Carvajal]], [[Robin Le Normand]], [[Aymeric Laporte]], [[Marc Cucurella]] – "
+    "[[Rodri (Fußballspieler)|Rodri]] (46. [[Martín Zubimendi]]), [[Fabián Ruiz]] – [[Lamine Yamal]], [[Dani Olmo]], "
+    "[[Nico Williams]] – [[Álvaro Morata]] {{Kapitän}} (68. [[Mikel Oyarzabal]])"
+)
+ENGLAND_LINE = (
+    "[[Jordan Pickford]] – [[Kyle Walker]], [[John Stones]], [[Marc Guéhi]], [[Luke Shaw]] – [[Kobbie Mainoo]] (70. [[Cole Palmer]]), "
+    "[[Declan Rice]] – [[Bukayo Saka]], [[Jude Bellingham]], [[Phil Foden]] – [[Harry Kane]] {{Kapitän}} (61. [[Ollie Watkins]])"
+)
 FINAL = template(
     DATUM="14. Juli 2024 um 21:00 Uhr",
-    HEIM_SPIELER=(
-        "[[Unai Simón]] – [[Dani Carvajal]], [[Robin Le Normand]], [[Aymeric Laporte]], [[Marc Cucurella]] – "
-        "[[Rodri (Fußballspieler)|Rodri]] (46. [[Martín Zubimendi]]), [[Fabián Ruiz]] – [[Lamine Yamal]], [[Dani Olmo]], "
-        "[[Nico Williams]] – [[Álvaro Morata]] {{Kapitän}} (68. [[Mikel Oyarzabal]])"
-    ),
-    GAST_SPIELER=(
-        "[[Jordan Pickford]] – [[Kyle Walker]], [[John Stones]], [[Marc Guéhi]], [[Luke Shaw]] – [[Kobbie Mainoo]] (70. [[Cole Palmer]]), "
-        "[[Declan Rice]] – [[Bukayo Saka]], [[Jude Bellingham]], [[Phil Foden]] – [[Harry Kane]] {{Kapitän}} (61. [[Ollie Watkins]])"
-    ),
+    HEIM_SPIELER=SPAIN_LINE,
+    GAST_SPIELER=ENGLAND_LINE,
     HEIM_GELBE_KARTEN="Olmo (31.)",
     GAST_GELBE_KARTEN="Kane (24.), Stones (73.), Nobody (80.)",
 )
@@ -296,9 +341,9 @@ class FakeWiki:
         raise AssertionError(f"{sorted(titles)[:3]} should be in the title seed")
 
 
-def title_seed() -> TitleQids:
+def title_seed(extra: dict[str, str] | None = None) -> TitleQids:
     german = {"[de] Rodri (Fußballspieler)" if n == "Rodri" else f"[de] {n}": q for n, q in PERSON_QIDS.items()}
-    return TitleQids({**PERSON_QIDS, **german})
+    return TitleQids({**PERSON_QIDS, **german, **(extra or {})})
 
 
 @pytest.mark.db
@@ -351,3 +396,46 @@ async def test_season_takes_its_events_from_its_lineup_pages(
         "part": "lineups", "publisher": "Wikipedia", "license": "CC-BY-SA-4.0",
         "pages": [{"title": LINEUPS_TITLE, "url": "https://de.wikipedia.org/w/index.php?oldid=22"}],
     }
+
+
+TEAM_TITLES = {"[de] Spanische Fußballnationalmannschaft": "Q42267", "[de] Englische Fußballnationalmannschaft": "Q47762"}
+class FakeWikiWithoutSquads(FakeWiki):
+    async def revision_html(self, title: str, revision: int, wiki: str = "en") -> str:
+        assert (title, wiki) == (LINEUPS_TITLE, "de")
+        named = template(
+            DATUM="14. Juli 2024", HEIM_NAME="[[Spanische Fußballnationalmannschaft|Spanien]]",
+            GAST_NAME="'''[[Englische Fußballnationalmannschaft|England]]'''",
+            HEIM_SPIELER=SPAIN_LINE, GAST_SPIELER=ENGLAND_LINE,
+        )
+        return f"<html><body>{named}</body></html>"
+
+
+@pytest.mark.db
+async def test_season_without_squads_takes_them_from_its_templates(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    """more-lineups-from-german-wikipedia D2, D3: the final pairs by its teams' articles, and its
+    players become the squads, each with their article's item."""
+    [euro] = [c for c in fixture_competitions if c.wikidata == "Q260858"]
+    pages = LineupPages(pages=[WikipediaPin(title=LINEUPS_TITLE, revision=22, wiki="de")])
+    season_seed = euro.seasons[0].model_copy(update={"squads": None, "lineups_wikipedia": pages})
+    competitions = [euro.model_copy(update={"seasons": [season_seed]})]
+    report = await run_sync(
+        competitions=competitions, teams=fixture_teams, refresh_sources=False, wikipedia=FakeWikiWithoutSquads(),
+        wikipedia_qids=title_seed(TEAM_TITLES),
+    )
+    assert not report.failed, report.failed
+
+    async with get_sessionmaker()() as session:
+        spain = await session.scalar(select(Team.id).where(Team.name == "Spain"))
+        final = await session.scalar(select(Match).where(Match.home_team_id == spain))
+        assert final is not None and final.events_source is Publisher.WIKIPEDIA
+        entries = (await session.scalars(select(PlayerTeamSeason).where(PlayerTeamSeason.team_id == spain))).all()
+        assert len(entries) == 13  # eleven starters and the two who came on
+        rodri = next(e for e in entries if e.listed_name == "Rodri")
+        assert (rodri.wikipedia_name, rodri.wikidata_id) == ("Rodri", PERSON_QIDS["Rodri"])
+        lineup = (await session.scalars(select(LineupEntry).where(LineupEntry.match_id == final.id))).all()
+        assert len(lineup) == 26 and all(e.player_id is not None for e in lineup)
+        season = await session.scalar(select(Season))
+        assert season is not None and season.players_coverage is PlayersCoverage.APPEARED
+        assert season.lineups_coverage is Coverage.FULL

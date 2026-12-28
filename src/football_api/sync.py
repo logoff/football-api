@@ -321,6 +321,8 @@ class SeasonContext:
     officials: dict[uuid.UUID, tuple[str | None, int | None]] = field(
         default_factory=lambda: dict[uuid.UUID, tuple[str | None, int | None]]()
     )
+    # A team article's QID → the season's team (more-lineups-from-german-wikipedia D2)
+    team_qids: dict[str, uuid.UUID] = field(default_factory=lambda: dict[str, uuid.UUID]())
     # match id → the sendings-off its Wikipedia box lists (eredivisie-venues-and-red-cards D4)
     box_cards: dict[uuid.UUID, list[ParsedBoxCard]] = field(default_factory=lambda: dict[uuid.UUID, list[ParsedBoxCard]]())
 
@@ -425,14 +427,20 @@ Annotation = tuple[str, date | None, str | None]  # Wikipedia's name, date of bi
 Coaches = dict[tuple[uuid.UUID, int], tuple[str, CoachRole, str | None]]  # (team, ordinal) → name, role, QID
 
 
-async def sync_squads(session: AsyncSession, ctx: SeasonContext) -> None:
+async def sync_squads(session: AsyncSession, ctx: SeasonContext, parsed: Sequence[tuple[ParsedMatch, uuid.UUID, uuid.UUID]] = ()) -> None:
+    """The season's squads from its squads source, or without one, from its paired line-up templates
+    (more-lineups-from-german-wikipedia D3); `parsed` holds its matches with their teams, home first."""
     squad_src = ctx.src.squads
-    if squad_src is None:
+    from_templates = squad_src is None and ctx.src.lineups_wikipedia is not None
+    if squad_src is None and not from_templates:
         return
     # (team, squad line, external ref source and key, what Wikipedia says of it if known yet)
     listed: list[tuple[uuid.UUID, SquadPlayer, str, Annotation | None]] = []
     coaches: Coaches | None = None
-    if squad_src.style == "lineups":
+    if squad_src is None:
+        listed = await template_squads(ctx, parsed)
+        coaches = {}
+    elif squad_src.style == "lineups":
         listed = await lineup_squads(session, ctx)
         coaches = {}
     elif squad_src.style == "wikipedia":
@@ -458,7 +466,7 @@ async def sync_squads(session: AsyncSession, ctx: SeasonContext) -> None:
                 # number tells their entries apart (squad-file-rows D4).
                 sp = replace(sp, name=replace(sp.name, display=with_shirt(sp.name.display, sp.shirt_number)))
             listed.append((team_id, sp, f"{ctx.src.file}#{sp.team}#{sp.name.display}", None))
-    ref_source = WIKIPEDIA if squad_src.style == "wikipedia" else OPENFOOTBALL
+    ref_source = WIKIPEDIA if squad_src is None or squad_src.style == "wikipedia" else OPENFOOTBALL
 
     existing: dict[tuple[uuid.UUID, str], PlayerTeamSeason] = {
         (e.team_id, e.listed_name): e
@@ -494,7 +502,9 @@ async def sync_squads(session: AsyncSession, ctx: SeasonContext) -> None:
             existing[(team_id, name)] = entry
         entry.given_name, entry.family_name = sp.name.given, sp.name.family
         entry.birth_year, entry.dob, entry.position = sp.birth_year, sp.dob, sp.position
-        entry.nationality = await squad_nationality(session, ctx, team_id, sp)
+        # A club's template names no nationalities (more-lineups-from-german-wikipedia D3).
+        club_template = from_templates and ctx.seed.team_kind is not TeamKind.NATIONAL
+        entry.nationality = None if club_template else await squad_nationality(session, ctx, team_id, sp)
         entry.shirt_number = sp.shirt_number
         kept.add((team_id, name))
         if wiki is not None:
@@ -506,13 +516,59 @@ async def sync_squads(session: AsyncSession, ctx: SeasonContext) -> None:
             await session.delete(entry)
     await session.flush()
     entries = {k: e for k, e in existing.items() if k in kept}
-    if squad_src.style == "lineups":
+    if squad_src is not None and squad_src.style == "lineups":
         annotated = await annotate_from_club_articles(session, ctx, entries)
     elif coaches is None:
         annotated, coaches = await annotate_squads(ctx, entries)
     await store_annotations(session, ctx, entries, annotated, coaches or {})
     for (team_id, _), (name, _, _) in (coaches or {}).items():
         ctx.coach_names.setdefault(team_id, []).append(name)
+
+
+async def template_squads(
+    ctx: SeasonContext, parsed: Sequence[tuple[ParsedMatch, uuid.UUID, uuid.UUID]]
+) -> list[tuple[uuid.UUID, SquadPlayer, str, Annotation | None]]:
+    """Each team's squad from the line-up templates that pair with its matches by their teams
+    (more-lineups-from-german-wikipedia D3): the starters and substitutes who came on, under the
+    names the template writes, each annotated with their article's title and QID. Two players of
+    one side with one written name are listed under their article titles."""
+    pages = ctx.src.lineups_wikipedia
+    assert pages is not None
+    if ctx.revisions is None:
+        raise SyncError(f"{ctx.seed.name} {ctx.src.label}: line-ups from Wikipedia, but no Wikipedia reader was given")
+    # Stand-ins for the matches, which aren't stored yet: pairing by teams needs only their day,
+    # teams and whether they were played.
+    stand_ins: list[Match] = []
+    for m, home, away in parsed:
+        played = m.status is MatchStatus.COMPLETED and m.score is not None
+        stand_ins.append(
+            Match(
+                id=uuid.uuid4(), home_team_id=home, away_team_id=away, status=m.status, awarded=m.awarded,
+                home_score=m.score.home if played and m.score else None,
+                kickoff_utc=datetime.combine(m.day, time(12), UTC) if m.day else None,
+            )
+        )
+    read = await read_templates(ctx.revisions, pages, ctx.src.start_year)
+    templates = pair_templates(read, stand_ins, {}, f"{ctx.seed.name} {ctx.src.label}", teams=ctx.team_qids)
+    by_id = {m.id: m for m in stand_ins}
+    listed: list[tuple[uuid.UUID, SquadPlayer, str, Annotation | None]] = []
+    seen: set[tuple[uuid.UUID, str]] = set()
+    for match_id, sides in templates.by_match.items():
+        match = by_id[match_id]
+        for team_id, side in ((match.home_team_id, sides[0]), (match.away_team_id, sides[1])):
+            players = [s.player for s in side.side.starters] + list(side.side.came_on)
+            twice = {n for n, k in Counter(p.name for p in players).items() if k > 1}
+            for p in players:
+                name = p.article if p.name in twice and p.article else p.name
+                if (team_id, name) in seen:
+                    continue
+                seen.add((team_id, name))
+                qid = side.qids.get(p.article) if p.article else None
+                sp = SquadPlayer(team=str(team_id), name=PersonName(name), shirt_number=None, position=None, birth_year=None, dob=None, nationality_code=None)
+                wiki: Annotation | None = (plain_title(p.article), None, qid) if p.article else None
+                listed.append((team_id, sp, f"{pages.pages[0].title}#{team_id}#{name}", wiki))
+    log.info("%s %s: squads of %d match(es) from Wikipedia templates", ctx.seed.name, ctx.src.label, len(templates.by_match))
+    return listed
 
 
 async def lineup_squads(session: AsyncSession, ctx: SeasonContext) -> list[tuple[uuid.UUID, SquadPlayer, str, Annotation | None]]:
@@ -965,6 +1021,13 @@ async def played(
     return Played(value)
 
 
+async def season_team_qids(session: AsyncSession, team_ids: set[uuid.UUID], seeded: Mapping[str, str]) -> dict[str, uuid.UUID]:
+    """Each QID a template's team article may name → the season's team: the team's own QID, or one
+    of its `reference_wikidata` (more-lineups-from-german-wikipedia D2)."""
+    own = {qid: team_id for team_id in team_ids if (qid := await team_qid(session, team_id)) is not None}
+    return own | {ref: own[qid] for ref, qid in seeded.items() if qid in own}
+
+
 async def team_qid(session: AsyncSession, team_id: uuid.UUID) -> str | None:
     return await session.scalar(
         select(ExternalRef.source_id).where(
@@ -1039,7 +1102,9 @@ async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[Ma
         if ctx.revisions is None:
             raise SyncError(f"{ctx.seed.name} {ctx.src.label}: line-ups from Wikipedia, but no Wikipedia reader was given")
         read = await read_templates(ctx.revisions, ctx.src.lineups_wikipedia, ctx.src.start_year)
-        templates = pair_templates(read, matches, ctx.qids, f"{ctx.seed.name} {ctx.src.label}", ctx.squads, resolve_player)
+        templates = pair_templates(
+            read, matches, ctx.qids, f"{ctx.seed.name} {ctx.src.label}", ctx.squads, resolve_player, teams=ctx.team_qids
+        )
         log.info("%s %s: line-ups of %d match(es) from Wikipedia templates", ctx.seed.name, ctx.src.label, len(templates.by_match))
 
     lineups: dict[tuple[uuid.UUID, Side], list[dict[str, object]]] = {}
@@ -1355,7 +1420,11 @@ async def sync_season(
         revisions=wikipedia.store if wikipedia is not None else None,
         venues=venues if venues is not None else {},
     )
-    await sync_squads(session, ctx)
+    if src.lineups_wikipedia:
+        ctx.team_qids = await season_team_qids(session, set(team_of.values()), wikipedia.seeded if wikipedia else {})
+    await sync_squads(session, ctx, [(m, team_of[m.home], team_of[m.away]) for m in matches])
+    if src.squads is None and ctx.squads:
+        season.players_coverage = PlayersCoverage.APPEARED  # more-lineups-from-german-wikipedia D3
     await load_name_overrides(session, ctx, players or PlayerSeeds())
     synced: dict[MatchKey, list[Match]] = defaultdict(list)
     for m, occurrence in zip(matches, occurrences(matches, team_of), strict=True):

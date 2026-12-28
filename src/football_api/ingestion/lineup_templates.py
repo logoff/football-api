@@ -75,6 +75,7 @@ class TemplateSide:
     paired: bool  # every change says who replaced whom (D4); else `substitutions` is empty
     cards: tuple[TemplateCard, ...] = ()
     captain_on: frozenset[str] = field(default_factory=frozenset[str])  # names of substitutes marked captain
+    team: str | None = None  # the article `NAME` links: the club or country (more-lineups-from-german-wikipedia D2)
 
 
 @dataclass(frozen=True)
@@ -332,7 +333,11 @@ def _template_side(params: dict[str, str], prefix: str) -> TemplateSide:
     subs = sorted(side.subs, key=lambda s: _order(s.minute)) if paired else []
     came_on = [p for _, p in sorted(side.on, key=lambda x: _order(x[0]))]
     cards = _cards(*(params.get(f"{prefix} {kind} KARTEN", "") for kind in ("GELBE", "GELB ROTE", "ROTE")))
-    return TemplateSide(tuple(side.starters), tuple(dict.fromkeys(came_on)), tuple(subs), paired, cards, frozenset(side.captains))
+    team = _player(params.get(f"{prefix} NAME", ""))
+    return TemplateSide(
+        tuple(side.starters), tuple(dict.fromkeys(came_on)), tuple(subs), paired, cards, frozenset(side.captains),
+        team.article if team else None,
+    )
 
 
 def parse_lineup_templates(html: str, year: int | None = None) -> list[LineupTemplate]:
@@ -353,10 +358,11 @@ def parse_lineup_templates(html: str, year: int | None = None) -> list[LineupTem
 
 
 def linked_titles(templates: list[LineupTemplate]) -> set[str]:
-    """The player articles the templates link: the titles the title map must know."""
+    """The player and team articles the templates link: the titles the title map must know."""
     titles: set[str] = set()
     for t in templates:
         for side in (t.home, t.away):
+            titles |= {side.team} if side.team else set()
             titles |= {s.player.article for s in side.starters if s.player.article}
             titles |= {p.article for p in side.came_on if p.article}
     return titles

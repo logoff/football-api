@@ -11,6 +11,7 @@ from datetime import date
 from football_api.domain.enums import CardKind, MatchStatus
 from football_api.infra.models import Match
 from football_api.ingestion.lineup_templates import (
+    STARTERS,
     LineupTemplate,
     TemplatePlayer,
     TemplateSide,
@@ -30,6 +31,8 @@ MIN_SQUAD_STARTERS = 6  # starters of a side that must be the team's squad playe
 type SquadQids = Mapping[uuid.UUID, Mapping[str, uuid.UUID]]
 # team id → [(person, listed name)] of its squad
 type Rosters = Mapping[uuid.UUID, Sequence[tuple[uuid.UUID, str]]]
+# A team article's QID → the season's team it names: its seeded QID, or one of its `reference_wikidata`
+type TeamQids = Mapping[str, uuid.UUID]
 # A name → the one squad member it names (match-events: Event player resolution).
 type NameResolver = Callable[[str, Sequence[tuple[uuid.UUID, str]]], uuid.UUID | None]
 
@@ -117,6 +120,20 @@ def _fit(template: LineupTemplate, match: Match, qids: Mapping[str, str], squads
     return best
 
 
+def _club_fit(template: LineupTemplate, match: Match, qids: Mapping[str, str], teams: TeamQids) -> bool | None:
+    """Whether the template's two team articles name the match's teams swapped (True) or as written
+    (False); None when they don't name them both (more-lineups-from-german-wikipedia D2)."""
+    home = teams.get(qids.get(template.home.team, "")) if template.home.team else None
+    away = teams.get(qids.get(template.away.team, "")) if template.away.team else None
+    if home is None or away is None:
+        return None
+    if (home, away) == (match.home_team_id, match.away_team_id):
+        return False
+    if (away, home) == (match.home_team_id, match.away_team_id):
+        return True
+    return None
+
+
 def _near(day: date | None, match: Match) -> bool:
     if day is None:
         return True
@@ -137,18 +154,25 @@ def pair_templates(
     label: str,
     rosters: Rosters | None = None,
     resolve: NameResolver | None = None,
+    teams: TeamQids | None = None,
 ) -> TemplateEvents:
-    """Each template with the one played match it fits best within a day (D3); a match takes the first
-    template that pairs with it. A starter counts as a squad player by their article's QID, else, with
-    `rosters` and `resolve`, by their name."""
+    """Each template with the one played match within a day whose teams its two team articles name,
+    by `teams` (more-lineups-from-german-wikipedia D2), else with the one it fits best by its starters
+    (D3); a match takes the first template that pairs with it. A starter counts as a squad player by
+    their article's QID, else, with `rosters` and `resolve`, by their name."""
     events = TemplateEvents()
     known = _Squads(squads, rosters or {}, resolve)
     candidates = [m for m in matches if played(m)]
     for template, qids in templates:
         fits: list[tuple[int, Match, bool]] = []
-        for m in candidates:
-            if _near(template.day, m) and (f := _fit(template, m, qids, known)) is not None:
-                fits.append((f[0], m, f[1]))
+        if teams:
+            for m in candidates:
+                if _near(template.day, m) and (swapped := _club_fit(template, m, qids, teams)) is not None:
+                    fits.append((STARTERS, m, swapped))
+        if not fits:
+            for m in candidates:
+                if _near(template.day, m) and (f := _fit(template, m, qids, known)) is not None:
+                    fits.append((f[0], m, f[1]))
         if not fits:
             log.warning("%s: a line-up template of %s pairs with no stored match", label, template.day)
             continue
