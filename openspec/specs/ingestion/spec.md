@@ -1623,7 +1623,7 @@ A season MAY pin, as `lineups_wikipedia`, the German Wikipedia pages holding its
 
 ### Requirement: Line-up pages tool
 
-`just lineup-pages` SHALL find a season's German article through Wikidata's sitelink of its English article. It SHALL pin that article and its sub-pages that hold a template, and print the block, or with `--write` insert it into the season's seed. A season whose pages hold no template SHALL be skipped.
+`just lineup-pages` SHALL find a season's German article through Wikidata's sitelink of its English article. It SHALL pin that article and its sub-pages that hold a template, leaving out sub-pages under a `/Qualifikation` segment, and print the block, or with `--write` insert it into the season's seed. A season whose pages hold no template SHALL be skipped.
 
 #### Scenario: Pinning a season
 
@@ -1637,9 +1637,15 @@ A season MAY pin, as `lineups_wikipedia`, the German Wikipedia pages holding its
 - **WHEN** `just lineup-pages` runs for the Copa América
 - **THEN** the season is skipped and the seed is unchanged
 
+#### Scenario: Qualification sub-pages
+
+- **GIVEN** AFCON 2021, whose German article `Afrika-Cup 2022` has the sub-page `Afrika-Cup 2022/Qualifikation/Erste Runde` with templates
+- **WHEN** `just lineup-pages Q83145 2021` runs
+- **THEN** the block pins `Afrika-Cup 2022` and not the qualification sub-page
+
 ### Requirement: Line-up template pairing
 
-Each template SHALL pair with the one played match of the season within a day of its date for which at least 6 starters of each side are players of that team's squad, by their articles' Wikidata items or else by their names under the event player resolution rules. Sides SHALL be tried as written and swapped; the candidate with the most such starters wins, and a tie pairs none.
+A template whose two clubs' articles (`HEIM NAME`, `GAST NAME`) name, by their Wikidata items, the two teams of exactly one played match of the season within a day of its date SHALL pair with that match, in either orientation; a seeded team's `reference_wikidata` count as its own. Otherwise each template SHALL pair with the one played match of the season within a day of its date for which at least 6 starters of each side are players of that team's squad, by their articles' Wikidata items or else by their names under the event player resolution rules. Sides SHALL be tried as written and swapped; the candidate with the most such starters wins, and a tie pairs none.
 
 #### Scenario: Neutral venue, sides swapped
 
@@ -1659,9 +1665,15 @@ Each template SHALL pair with the one played match of the season within a day of
 - **WHEN** the season is synced
 - **THEN** the template pairs with neither
 
+#### Scenario: A final paired by its clubs
+
+- **GIVEN** Champions League 2018-19, without squads, and a template of 1 June 2019 naming `Tottenham Hotspur` and `FC Liverpool`, whose items are the seeded teams of that day's final
+- **WHEN** the season is synced
+- **THEN** the template pairs with the final
+
 ### Requirement: Unpaired and repeated templates
 
-A match SHALL take only the first template that pairs with it, in pin order. A template that pairs with no match SHALL be logged and skipped, and the sync goes on.
+A match SHALL take only the first template that pairs with it, in pin order. A template that pairs with no match SHALL be skipped and the sync goes on; it SHALL be logged as a warning when its date falls within a day of the season's matches, and at debug level otherwise, as on a list page holding every edition's final.
 
 #### Scenario: A match repeated on two pages
 
@@ -1671,6 +1683,29 @@ A match SHALL take only the first template that pairs with it, in pin order. A t
 
 #### Scenario: Template for a match not stored
 
-- **GIVEN** a template whose players fit no stored match
+- **GIVEN** a template whose players fit no stored match, dated within the season's days
 - **WHEN** the season is synced
-- **THEN** the sync logs it and goes on
+- **THEN** the sync logs a warning and goes on
+
+#### Scenario: Another season's template on a list page
+
+- **GIVEN** UEFA Super Cup 2019, pinning `Liste der UEFA-Super-Cup-Spiele`, which holds every edition's template
+- **WHEN** the season is synced
+- **THEN** the 2019 template pairs with the 2019 match, and the others are logged at debug level only
+
+### Requirement: Squads from line-up templates
+
+A season with line-up pages and no squads source SHALL take its squads from its paired templates: those pairing by their teams, then those whose starters are players of the first ones, by item or by name. Each paired side's starters and substitutes who came on SHALL be entries of that match's team, under the written name, with the article's title (without a trailing disambiguation) and Wikidata item. Two players of one side with one written name SHALL be listed under their article titles.
+
+#### Scenario: A final's players
+
+- **GIVEN** Champions League 2018-19's final template, with `[[Son Heung-min|Heung-Min Son]]` among Tottenham's starters
+- **WHEN** the season is synced
+- **THEN** Tottenham's 2018-19 Champions League squad has an entry `Heung-Min Son` with the item of `Son Heung-min`
+- **AND** the identity pass joins it to the person other seasons hold with that item
+
+#### Scenario: A player without an article
+
+- **GIVEN** a final template whose starter has no link
+- **WHEN** the season is synced
+- **THEN** the team's squad has an entry under the written name, without an item
