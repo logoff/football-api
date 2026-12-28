@@ -234,6 +234,12 @@ def test_two_matches_of_its_clubs_pair_neither() -> None:
     assert pair_templates(clubs(), [stored(HOME, AWAY), replay], {}, "t", teams=TEAMS).by_match == {}
 
 
+def test_a_template_of_another_season_is_not_worth_a_warning(caplog: pytest.LogCaptureFixture) -> None:
+    caplog.set_level("DEBUG")
+    pair_templates(clubs(day="10. Juni 2029") + clubs(day="11. Juni 2031", away="Fremdklub"), [stored(HOME, AWAY)], {}, "t", teams=TEAMS)
+    assert [(r.levelname, "2029" in r.message) for r in caplog.records] == [("DEBUG", True), ("WARNING", False)]
+
+
 def test_a_club_without_a_team_falls_back_to_squads() -> None:
     assert pair_templates(clubs(away="Fremdklub"), [stored(HOME, AWAY)], {}, "t", teams=TEAMS).by_match == {}
 

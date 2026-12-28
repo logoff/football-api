@@ -50,6 +50,28 @@ A template whose two clubs' articles (`HEIM NAME`, `GAST NAME`) name, by their W
 - **WHEN** the season is synced
 - **THEN** the template pairs with the final
 
+### Requirement: Unpaired and repeated templates
+
+A match SHALL take only the first template that pairs with it, in pin order. A template that pairs with no match SHALL be skipped and the sync goes on; it SHALL be logged as a warning when its date falls within a day of the season's matches, and at debug level otherwise, as on a list page holding every edition's final.
+
+#### Scenario: A match repeated on two pages
+
+- **GIVEN** a final whose template is on the main article and on the knockout sub-page
+- **WHEN** the season is synced
+- **THEN** the final takes the template of the page pinned first, once
+
+#### Scenario: Template for a match not stored
+
+- **GIVEN** a template whose players fit no stored match, dated within the season's days
+- **WHEN** the season is synced
+- **THEN** the sync logs a warning and goes on
+
+#### Scenario: Another season's template on a list page
+
+- **GIVEN** UEFA Super Cup 2019, pinning `Liste der UEFA-Super-Cup-Spiele`, which holds every edition's template
+- **WHEN** the season is synced
+- **THEN** the 2019 template pairs with the 2019 match, and the others are logged at debug level only
+
 ## ADDED Requirements
 
 ### Requirement: Squads from line-up templates

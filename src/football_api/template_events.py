@@ -6,7 +6,7 @@ import re
 import uuid
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 
 from football_api.domain.enums import CardKind, MatchStatus
 from football_api.infra.models import Match
@@ -163,6 +163,8 @@ def pair_templates(
     events = TemplateEvents()
     known = _Squads(squads, rosters or {}, resolve)
     candidates = [m for m in matches if played(m)]
+    days = [m.kickoff_utc.date() for m in matches if m.kickoff_utc is not None]
+    first, last = (min(days) - timedelta(days=1), max(days) + timedelta(days=1)) if days else (None, None)
     for template, qids in templates:
         fits: list[tuple[int, Match, bool]] = []
         if teams:
@@ -174,7 +176,10 @@ def pair_templates(
                 if _near(template.day, m) and (f := _fit(template, m, qids, known)) is not None:
                     fits.append((f[0], m, f[1]))
         if not fits:
-            log.warning("%s: a line-up template of %s pairs with no stored match", label, template.day)
+            # A list page holds other seasons' matches too: only a template within the season's
+            # days is worth a warning (more-lineups-from-german-wikipedia D3).
+            within = template.day is None or (first is not None and last is not None and first <= template.day <= last)
+            (log.warning if within else log.debug)("%s: a line-up template of %s pairs with no stored match", label, template.day)
             continue
         top = max(f for f, _, _ in fits)
         best = [(m, swapped) for f, m, swapped in fits if f == top]
