@@ -563,7 +563,8 @@ async def template_squads(
                 person = known[team_id].setdefault(qid, uuid.uuid4()) if qid else uuid.uuid4()
                 if p.name not in {n for _, n in rosters[team_id]}:
                     rosters[team_id].append((person, p.name))
-    templates = pair_templates(read, stand_ins, known, label, rosters, resolve_player, teams=ctx.team_qids)
+    # The events step pairs these again and logs what doesn't pair.
+    templates = pair_templates(read, stand_ins, known, label, rosters, resolve_player, teams=ctx.team_qids, quiet=True)
     listed: list[tuple[uuid.UUID, SquadPlayer, str, Annotation | None]] = []
     seen: set[tuple[uuid.UUID, str]] = set()
     for match_id, sides in templates.by_match.items():
