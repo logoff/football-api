@@ -1199,6 +1199,21 @@ class WikipediaClient:
                     found[qid] = link["title"]
         return found
 
+    async def subpages(self, title: str) -> list[str]:
+        """The articles whose titles start with `<title>/`, in title order (lineups-from-german-wikipedia D7)."""
+        found: list[str] = []
+        params = {"action": "query", "format": "json", "formatversion": "2", "list": "allpages", "apprefix": f"{title}/", "aplimit": "500"}
+        while True:
+            resp = await self._get(self._api, params)
+            if resp.status_code != 200:
+                raise WikipediaUnavailable(f"allpages: HTTP {resp.status_code}")
+            body = cast(dict[str, Any], resp.json())
+            found += [cast(str, p["title"]) for p in cast(list[dict[str, Any]], body.get("query", {}).get("allpages", []))]
+            more = cast(dict[str, str] | None, body.get("continue"))
+            if not more:
+                return found
+            params = {**params, **more}
+
     async def revisions(self, titles: Iterable[str]) -> dict[str, int]:
         """The current revision ID of each title that exists, following normalisation and redirects."""
         return {
@@ -1399,3 +1414,8 @@ def _templates_of(el: Tag) -> list[tuple[str, dict[str, str], str | None]]:
         about = el.get("about")
         out.append((name, params, about if isinstance(about, str) else None))
     return out
+
+
+def templates_of(el: Tag) -> list[tuple[str, dict[str, str], str | None]]:
+    """The templates one element's `data-mw` holds: (lowercased name, parameters as wikitext, `about` id)."""
+    return _templates_of(el)

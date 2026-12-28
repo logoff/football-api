@@ -70,7 +70,7 @@ def season_inputs(src: SeasonSource, sources: Path) -> list[str]:
 
 
 def season_pins(src: SeasonSource) -> list[WikipediaPin]:
-    """Every Wikipedia revision the season is pinned to: its pages, the pages that date it, its squads article, its club articles and its goal pages."""
+    """Every Wikipedia revision the season is pinned to: its pages, the pages that date it, its squads article, its club articles, its goal pages and its line-up pages."""
     pins = list(src.wikipedia_source or [])
     if src.wikipedia_dates:  # eredivisie-dates-from-other-wikis D1
         pins += src.wikipedia_dates.source
@@ -79,6 +79,7 @@ def season_pins(src: SeasonSource) -> list[WikipediaPin]:
     if src.squads:  # club season articles (club-squads-from-lineups D2)
         pins += [src.squads.clubs[team] for team in sorted(src.squads.clubs)]
     pins += src.goals_wikipedia or []  # fill-goals-from-match-boxes D1
+    pins += src.lineups_wikipedia.pages if src.lineups_wikipedia else []  # lineups-from-german-wikipedia D1
     return pins
 
 

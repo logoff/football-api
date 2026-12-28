@@ -33,8 +33,11 @@ from sqlalchemy import delete, select, text
 from sqlalchemy.exc import ProgrammingError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from football_api.domain.enums import CardCoverage, ScorersCoverage, CoachRole, CompetitionFormat, Coverage, EntityType, MatchStatus, Played, PlayersCoverage, Publisher, SeasonStatus, Side, Stage, TeamKind
+from football_api.domain.enums import CardCoverage, ScorersCoverage, CoachRole, LineupRole, CompetitionFormat, Coverage, EntityType, MatchStatus, Played, PlayersCoverage, Publisher, SeasonStatus, Side, Stage, TeamKind
 from football_api.box_goals import TeamOf, adds_up, fill_from_boxes
+from football_api.template_events import TemplateEvents, pair_templates, read_templates
+from football_api.template_events import played as played_match
+from football_api.ingestion.lineup_templates import TemplatePlayer
 from football_api.infra.db import get_engine, get_sessionmaker
 from football_api.infra.models import (
     Card,
@@ -97,6 +100,7 @@ from football_api.ingestion.wikipedia_season import (
     WIKIPEDIA,
     RevisionClient,
     RevisionStore,
+    lineups_also,
     WikipediaSeasons,
     keep_scorers_if_complete,
     seeded_qids,
@@ -113,7 +117,7 @@ from football_api.season_check import (
     teams_fingerprint,
     with_titles,
 )
-from football_api.verification import ResultsReference, verify_seasons
+from football_api.verification import ResultsReference, verify_pinned_events, verify_seasons
 
 log = logging.getLogger("football_api.sync")
 
@@ -1017,7 +1021,8 @@ async def sync_event_rows[R: (LineupEntry, Substitution, Card)](
 async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[MatchKey, list[Match]]) -> None:
     """Lineups, substitutions, cards, referee and attendance from the season's events file; without
     one, the referee and attendance the match's own source gives (eredivisie-from-dutch-wikipedia D2),
-    and the sendings-off its Wikipedia box lists (eredivisie-venues-and-red-cards D4)."""
+    and the sendings-off its Wikipedia box lists (eredivisie-venues-and-red-cards D4). A season
+    pinning German templates takes its events from them (lineups-from-german-wikipedia D4)."""
     matches = [m for group in synced.values() for m in group]
     linked: dict[uuid.UUID, MatchEvents] = {}
     if ctx.src.events:
@@ -1025,6 +1030,13 @@ async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[Ma
             ctx.sources / ctx.src.events, start_year=ctx.src.start_year, display_path=ctx.src.events
         )
         linked = await link_events(session, ctx.src.events, events_file, synced, ctx.src.start_year)
+    templates: TemplateEvents | None = None
+    if ctx.src.lineups_wikipedia:
+        if ctx.revisions is None:
+            raise SyncError(f"{ctx.seed.name} {ctx.src.label}: line-ups from Wikipedia, but no Wikipedia reader was given")
+        read = await read_templates(ctx.revisions, ctx.src.lineups_wikipedia, ctx.src.start_year)
+        templates = pair_templates(read, matches, ctx.qids, f"{ctx.seed.name} {ctx.src.label}")
+        log.info("%s %s: line-ups of %d match(es) from Wikipedia templates", ctx.seed.name, ctx.src.label, len(templates.by_match))
 
     lineups: dict[tuple[uuid.UUID, Side], list[dict[str, object]]] = {}
     substitutions: dict[tuple[uuid.UUID, Side], list[dict[str, object]]] = {}
@@ -1034,10 +1046,16 @@ async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[Ma
         referee, attendance = ctx.officials.get(match.id, (None, None))
         match.referee_name = event_name(events.referee) if events.referee else referee
         match.attendance = events.attendance if events.attendance is not None else attendance
+        from_template = templates is not None and match.id in templates.by_match
+        match.events_source = Publisher.WIKIPEDIA if from_template else None
         for side, team_id, side_events in (
             (Side.HOME, match.home_team_id, events.home),
             (Side.AWAY, match.away_team_id, events.away),
         ):
+            key = (match.id, side)
+            if templates is not None and from_template:
+                lineups[key], substitutions[key], cards[key] = template_rows(ctx, templates, match.id, side, team_id)
+                continue
             squad = ctx.squads.get(team_id, [])
             names = ctx.names.get(team_id)
 
@@ -1045,7 +1063,6 @@ async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[Ma
                 return resolve_player(raw, squad, names)
 
             se = side_events or SideEvents()
-            key = (match.id, side)
             lineups[key] = [
                 {
                     "player_id": player(e.name), "player_name": event_name(e.name), "role": e.role,
@@ -1077,12 +1094,81 @@ async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[Ma
     def coverage(rows: dict[tuple[uuid.UUID, Side], list[dict[str, object]]]) -> Coverage:
         return Coverage.FULL if any(rows.values()) else Coverage.NONE
 
+    if templates is not None:
+        template_coverage(ctx, templates, matches, substitutions, cards)
+        return
     ctx.season.lineups_coverage = coverage(lineups)
     ctx.season.substitutions_coverage = coverage(substitutions)
     if ctx.src.events:
         ctx.season.cards_coverage = CardCoverage.FULL if any(cards.values()) else CardCoverage.NONE
     else:
         ctx.season.cards_coverage = CardCoverage.DISMISSALS if ctx.box_cards else CardCoverage.NONE
+
+
+type EventRows = list[dict[str, object]]
+
+
+def template_rows(
+    ctx: SeasonContext, templates: TemplateEvents, match_id: uuid.UUID, side: Side, team_id: uuid.UUID
+) -> tuple[EventRows, EventRows, EventRows]:
+    """One side's line-up, substitutions and cards from its paired template (lineups-from-german-wikipedia D4):
+    each player linked by their article's QID, then by name, and named as the template writes them."""
+    events = templates.by_match[match_id][0 if side is Side.HOME else 1]
+    squad = ctx.squads.get(team_id, [])
+    names = ctx.names.get(team_id)
+    by_qid = ctx.qids.get(team_id, {})
+
+    def person(p: TemplatePlayer) -> uuid.UUID | None:
+        qid = events.qids.get(p.article) if p.article else None
+        found = by_qid.get(qid) if qid else None
+        return found if found is not None else resolve_player(p.name, squad, names)
+
+    t = events.side
+    lineup: EventRows = []
+    for s in t.starters:
+        lineup.append({"player_id": person(s.player), "player_name": s.player.name, "role": LineupRole.STARTER, "line_index": s.line, "is_captain": s.captain})
+    for p in t.came_on:
+        lineup.append({"player_id": person(p), "player_name": p.name, "role": LineupRole.SUBSTITUTE, "line_index": None, "is_captain": p.name in t.captain_on})
+    subs: EventRows = [
+        {
+            "minute": s.minute[0], "added_minute": s.minute[1],
+            "player_off_id": person(s.off), "player_off_name": s.off.name,
+            "player_on_id": person(s.on), "player_on_name": s.on.name,
+        }
+        for s in t.substitutions
+    ]
+    cards: EventRows = [
+        {"minute": c.minute, "added_minute": c.added_minute, "player_id": person(c.player), "player_name": c.player.name, "kind": c.kind}
+        for c in templates.cards(match_id, side is Side.HOME, resolve_player)
+    ]
+    return lineup, subs, cards
+
+
+def template_coverage(
+    ctx: SeasonContext,
+    templates: TemplateEvents,
+    matches: list[Match],
+    substitutions: dict[tuple[uuid.UUID, Side], EventRows],
+    cards: dict[tuple[uuid.UUID, Side], EventRows],
+) -> None:
+    """The season's coverage from its templates (lineups-from-german-wikipedia D6), over its played matches."""
+    counted = [m for m in matches if played_match(m)]
+    with_lineups = [m for m in counted if m.id in templates.by_match]
+    every = bool(counted) and len(with_lineups) == len(counted)
+    ctx.season.lineups_coverage = Coverage.NONE if not with_lineups else Coverage.FULL if every else Coverage.PARTIAL
+    all_paired = all(side.side.paired for m in with_lineups for side in templates.by_match[m.id])
+    ctx.season.substitutions_coverage = (
+        Coverage.NONE if not any(substitutions.values()) else Coverage.FULL if every and all_paired else Coverage.PARTIAL
+    )
+    assert ctx.src.lineups_wikipedia is not None
+    complete = every and templates.cards_left_out == 0 and ctx.src.lineups_wikipedia.cards == "full"
+    ctx.season.cards_coverage = (
+        CardCoverage.NONE if not any(cards.values()) else CardCoverage.FULL if complete else CardCoverage.PARTIAL
+    )
+    if with_lineups:
+        ctx.season.source = {**ctx.season.source, "also": [*ctx.season.source.get("also", []), lineups_also(ctx.src.lineups_wikipedia.pages)]}
+    if templates.cards_left_out:
+        log.info("%s %s: %d card(s) without a minute or a player left out", ctx.seed.name, ctx.src.label, templates.cards_left_out)
 
 
 def read_matches(seed: CompetitionSeed, s: SeasonSource, sources: Path) -> tuple[list[ParsedMatch], str]:
@@ -1464,6 +1550,7 @@ async def run_sync(
             else:
                 async with WikipediaClient(rest=settings.wikipedia_rest, api=settings.wikipedia_api) as wiki:
                     await verify_seasons(targets, wiki, changed=changed)
+            await verify_pinned_events(targets, wiki_seasons.store)
     return report
 
 

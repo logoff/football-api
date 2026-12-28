@@ -86,9 +86,9 @@ class SourcePage(BaseModel):
 
 
 class AlsoSourceOut(BaseModel):
-    part: Literal["scorers", "players"] = Field(
+    part: Literal["scorers", "players", "lineups"] = Field(
         description="What this source gives: `scorers` for matches the season's source lists without their goals, "
-        "`players` for players' names and Wikidata items"
+        "`players` for players' names and Wikidata items, `lineups` for matches' line-ups, substitutions and cards"
     )
     publisher: Publisher
     license: License = Field(description=_LICENSE)

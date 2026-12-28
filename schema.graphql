@@ -1,5 +1,5 @@
 type AlsoSource {
-  """`scorers` or `players`"""
+  """`scorers`, `players` or `lineups`"""
   part: String!
   publisher: String!
   license: String!
@@ -16,10 +16,11 @@ type Card {
 }
 
 """
-`dismissals`: only sendings-off, each with the booking before a second yellow
+`partial`: some matches' cards, or some cards of them; `dismissals`: only sendings-off, each with the booking before a second yellow
 """
 enum CardCoverage {
   full
+  partial
   dismissals
   none
 }
@@ -116,8 +117,10 @@ enum CompetitionScope {
   INTERCONTINENTAL
 }
 
+"""`partial`: some of the season's played matches have it, not all"""
 enum Coverage {
   full
+  partial
   none
 }
 

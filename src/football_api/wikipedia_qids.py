@@ -17,6 +17,7 @@ from football_api.ingestion.title_qids import load_title_qids, write_title_qids
 from football_api.ingestion.wikis import Wikis
 from football_api.ingestion.wikipedia_season import RevisionStore, seeded_qids
 from football_api.ingestion.wikipedia_squads import parse_squad_sections, squad_titles
+from football_api.ingestion.lineup_templates import linked_titles, parse_lineup_templates
 from football_api.ingestion.wikipedia import parse_match_boxes
 from football_api.box_goals import box_titles
 from football_api.wikipedia_pins import read
@@ -41,6 +42,8 @@ async def run() -> int:
                         await store.qids(club_pin, {c.title for c in candidates(await store.html(club_pin))})
                     for goal_pin in src.goals_wikipedia or ():  # fill-goals-from-match-boxes D7
                         await store.qids(goal_pin, box_titles(parse_match_boxes(await store.html(goal_pin))))
+                    for lineup_pin in src.lineups_wikipedia.pages if src.lineups_wikipedia else ():  # lineups-from-german-wikipedia D7
+                        await store.qids(lineup_pin, linked_titles(parse_lineup_templates(await store.html(lineup_pin), src.start_year)))
                 except Exception as exc:  # noqa: BLE001 — report every season that can't be read
                     failed += 1
                     print(f"# {comp.name} {src.label}: {exc}", file=sys.stderr)

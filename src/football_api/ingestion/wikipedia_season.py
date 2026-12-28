@@ -137,6 +137,11 @@ def also_sources(src: SeasonSource, *, scorers: bool) -> list[dict[str, Any]]:
     return also
 
 
+def lineups_also(pins: Iterable[WikipediaPin]) -> dict[str, Any]:
+    """The `also` entry of the German pages a season's line-ups came from (lineups-from-german-wikipedia D5)."""
+    return {"part": "lineups", "publisher": Publisher.WIKIPEDIA.value, "license": License.CC_BY_SA.value, "pages": _pages(pins)}
+
+
 def round_label(page_suffix: str, heading: tuple[str, ...]) -> str:
     """`first group stage` + ("Groups", "Group A") → `First group stage / Group A`;
     `` + ("Quarter-finals", "Play-off") → `Quarter-finals`."""
