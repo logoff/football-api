@@ -8,6 +8,6 @@
 
 ## 2. Data and integration
 
-- [ ] 2.1 Pin AFCON 2008–2025 with `just lineup-pages Q83145 --write`, run `just wikipedia-qids`, sync and verify locally.
-- [ ] 2.2 Pin the club competitions' seasons, run `just wikipedia-qids`, sync and verify locally.
-- [ ] 2.3 Record matches filled, coverage and the events check's agreement in the design, check a sample by hand, and verify that `just typecheck`, `just test` and `openspec validate more-lineups-from-german-wikipedia --strict` pass.
+- [x] 2.1 Pin AFCON 2008–2025 with `just lineup-pages Q83145 --write`, run `just wikipedia-qids`, sync and verify locally.
+- [x] 2.2 Pin the club competitions' seasons, run `just wikipedia-qids`, sync and verify locally.
+- [x] 2.3 Record matches filled, coverage and the events check's agreement in the design, check a sample by hand, and verify that `just typecheck`, `just test` and `openspec validate more-lineups-from-german-wikipedia --strict` pass.

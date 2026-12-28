@@ -55,7 +55,9 @@ class CompetitionOut(_Out):
 _EVENTS_SOURCES = (
     "Sources with events: every FIFA World Cup (1930–2026) and FIFA Club World Cup (2000–2025), the 2025-26 "
     "Premier League, La Liga, Bundesliga, Serie A and Ligue 1, and, from German Wikipedia, every UEFA European "
-    "Championship (1960–2024) and the Copa América of 1916 to 1939, 1975 to 1991 and 1999 to 2024"
+    "Championship (1960–2024), the Copa América of 1916 to 1939, 1975 to 1991 and 1999 to 2024, Africa Cup of Nations "
+    "matches (most of 2006 to 2023, finals before), and the finals of the Champions League, Europa League, Cup "
+    "Winners' Cup, Conference League, UEFA Super Cup (1997–2025), Copa Libertadores and Copa Sudamericana"
 )
 
 
@@ -64,7 +66,7 @@ class SeasonCoverage(BaseModel):
         description="`full` when every match played lists as many goals as its score. `partial` when some don't add up: a match in such a season may lack some or all of its goals (Bundesliga 2020-21, 2022-23 to 2024-25 and the season in progress, DFB-Pokal 2020-21 and 2024-25, Euro 1972 to 1980 and 1996 to 2008, Club World Cup 2018 and 2020)"
     )
     players: PlayersCoverage = Field(
-        description="`full` when the source publishes squad lists for this season; `appeared` when the squads are the players who appeared in its matches (the 2025-26 seasons of the Premier League, La Liga, Serie A, Bundesliga and Ligue 1)"
+        description="`full` when the source publishes squad lists for this season; `appeared` when the squads are the players who appeared in its matches (the 2025-26 seasons of the Premier League, La Liga, Serie A, Bundesliga and Ligue 1, and the continental club seasons whose finals' line-ups come from German Wikipedia)"
     )
     lineups: Coverage = Field(
         description=f"`full` when the source lists the line-ups of every match played this season, `partial` when "

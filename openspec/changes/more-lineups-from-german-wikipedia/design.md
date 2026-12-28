@@ -42,4 +42,8 @@ The season's `players` coverage is `appeared`, as with squads from line-ups (clu
 
 ## Integration
 
-To be filled in with the local sync results.
+Local sync with verification of AFCON and the seven club competitions, after `just lineup-pages --write` and `just wikipedia-qids` (5,301 titles added, 1,574 without an item):
+
+- **AFCON:** 19 seasons pinned (2006–2025, and the finals of 1957–2004 that the German articles hold), 193 matches filled: 5,458 line-up entries, 1,212 substitutions, 635 cards, 51 entries unlinked. 2010 and 2012 are full; 2013 and 2015–2025 give only some matches or the final. German Wikipedia dates all six 2008 Group B templates 21 January and 2006's Cameroon v Togo the 21st, so those don't pair. Events check: 80 of 137 compared agree (58%), the rest mostly minutes two to five apart and spellings (`El-Saka`, `El-Saqqa`).
+- **Clubs:** 233 seasons pinned, 297 matches filled: 7,706 line-up entries, 1,129 substitutions, 624 cards, none unlinked. Squads from templates: 6,290 entries, 5,417 with an item (Super Cup 99%, Champions League 95%, Europa League 89%, Cup Winners' Cup 77%, Libertadores 70%, Sudamericana 45%). Each Super Cup season pins `Liste der UEFA-Super-Cup-Spiele` and pairs its one match. Events check: 64 of 91 compared agree (Super Cup, Libertadores, Sudamericana); the other finals have no English line-up table pinned (UNCONFIRMED).
+- **Found while integrating:** a club's campaign page (`UEFA Champions League 1998/99/Manchester United`) names group opponents without links, so its templates paired only in the events step, by starters, leaving players who missed the final without a squad entry. The squads step now pairs those too (D3), first by item, then by name, which linked the last 185 entries.
