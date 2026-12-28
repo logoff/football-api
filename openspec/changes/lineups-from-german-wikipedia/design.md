@@ -98,7 +98,7 @@ The events check runs for seasons whose `lineups` coverage isn't `none` (today o
 ## Risks / Trade-offs
 
 - [German and English minutes differ by one] → the events check already allows a minute either side.
-- [A starter's article has no item, or the squads lack items] → pairing needs only 6 starters a side; a template pairing nothing is logged.
+- [A starter's article has no item, or the squads lack items] → pairing needs only 6 starters a side, found by item or by name; a template pairing nothing is logged.
 - [Red card after a booking read as a second yellow when it was a straight red] → rare; the events check reports it.
 - [Copa América 2021 and 2024 get almost no substitutions] → honest `partial`; stated in the README.
 - [German Wikipedia throttles fast] → the pins are fetched once into the revision cache; the tools pause between requests.
@@ -106,3 +106,13 @@ The events check runs for seasons whose `lineups` coverage isn't `none` (today o
 ## Migration Plan
 
 `partial` is added to the `coverage` and `card_coverage` enums, and `match.events_source` (nullable) is added. Both are additive; the next sync fills them.
+
+## Integration
+
+A local sync of both competitions with verification (2026-12-28), after the fixes it led to (pairing by name, `GELB ROTE KARTEN`, bench and coach cards, the events check's two gaps, two-letter weekdays in openfootball's Euro 2008 file, which had put its knockout matches on June 18):
+
+- **Pins:** 48 seasons, 110 German revisions: every Euro (17) and the Copa América of 1916 to 1939 (15 editions), 1975 to 1991 (6) and 1999 to 2024 (10). 5,417 German titles were added to the title map, 981 without an item.
+- **Filled:** 907 matches (387 Euro, 520 Copa América) with 24,470 line-up entries, 3,836 substitutions and 2,519 cards. 80 line-up entries, 18 substitutions and 4 cards are unlinked. One template pairs with nothing (Copa América 1922).
+- **Coverage:** line-ups `full` in 43 seasons and `partial` in 5 (Euro 2004, Copa América 1922, 1923, 2015, 2016). Substitutions `partial` where minutes clash (Copa América 1975 to 2001, 2015, 2016, 2019 to 2024) and `none` where the templates list none (Euro 1960 to 1968, Copa América 1916 to 1929). Cards `full` in Euro 1976, 1992, 1996, 2008, 2016, 2021 and Copa América 2004, 2024.
+- **Events check:** 514 of 669 compared matches agree (77%), 238 have no English table and 6 have only one. The differences are mostly minutes two or three apart (Euro 1984 and 1988, Copa América 2004 and 2011), cards one Wikipedia lists and the other doesn't, and a few line-ups that differ in a player.
+- **By hand:** the Euro 2024 final has its seven substitutions, the captains Morata and Kane and the four bookings of the German page; Euro 2016's France v Romania gives Payet's 90+4' change to Sissoko.
