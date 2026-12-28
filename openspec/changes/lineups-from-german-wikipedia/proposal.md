@@ -32,7 +32,7 @@ None.
 
 ## Impact
 
-- **Seeds:** `lineups_wikipedia` pins on 32 seasons (17 Euro, 15 Copa América), about 100 German revisions. The player and team articles they link are added to `seeds/wikipedia_qids.yaml` under `de` (several thousand titles).
+- **Seeds:** `lineups_wikipedia` pins on 48 seasons (17 Euro, 31 Copa América), 110 German revisions. The player articles they link are added to `seeds/wikipedia_qids.yaml` under `de` (5,417 titles).
 - **Code:** a parser for `{{Fußball Gruppenspiel}}`, an events step in the season sync, the pinning tool, and the events check for Wikipedia seasons.
 - **Database:** `match.events_source` (nullable), and `partial` added to the `coverage` enum. Migration required.
 - **API:** additive. `partial` becomes a value of `coverage.lineups` and `coverage.substitutions`, a match's license can change to `CC-BY-SA-4.0`, and `also` gets a new part.
