@@ -12962,6 +12962,9 @@
   seasons:
     - label: "1957"
       start_year: 1957
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 1957", revision: 270192050, wiki: de}
       wikipedia_source:
         - {title: "1957 African Cup of Nations", revision: 1388581192}
         - {title: "1957 African Cup of Nations final", revision: 1376618778}
@@ -12971,6 +12974,9 @@
         wikipedia: {title: "1957 African Cup of Nations squads", revision: 1388610369}
     - label: "1959"
       start_year: 1959
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 1959", revision: 268645995, wiki: de}
       rounds: {Final tournament: Group stage}
       wikipedia_source:
         - {title: "1959 African Cup of Nations", revision: 1388581204}
@@ -12979,6 +12985,9 @@
         wikipedia: {title: "1959 African Cup of Nations squads", revision: 1388610425}
     - label: "1962"
       start_year: 1962
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 1962", revision: 273236625, wiki: de}
       wikipedia_source:
         - {title: "1962 African Cup of Nations", revision: 1388581215}
         - {title: "1962 African Cup of Nations final", revision: 1377805009}
@@ -12988,6 +12997,9 @@
         sections: {"United Arab Republic": Q28089}
     - label: "1963"
       start_year: 1963
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 1963", revision: 273426964, wiki: de}
       wikipedia_source:
         - {title: "1963 African Cup of Nations", revision: 1388581231}
       squads:
@@ -12996,6 +13008,9 @@
         sections: {"United Arab Republic": Q28089}
     - label: "1965"
       start_year: 1965
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 1965", revision: 270413567, wiki: de}
       wikipedia_source:
         - {title: "1965 African Cup of Nations", revision: 1388581252}
       squads:
@@ -13055,6 +13070,9 @@
         sections: {"Upper Volta": Q44270}
     - label: "1980"
       start_year: 1980
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 1980/Finalrunde", revision: 271995095, wiki: de}
       wikipedia_source:
         - {title: "1980 African Cup of Nations", revision: 1388581348}
         - {title: "1980 African Cup of Nations final", revision: 1377817944}
@@ -13087,6 +13105,9 @@
         wikipedia: {title: "1986 African Cup of Nations squads", revision: 1388606449}
     - label: "1988"
       start_year: 1988
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 1988", revision: 266899242, wiki: de}
       wikipedia_source:
         - {title: "1988 African Cup of Nations", revision: 1388581403}
         - {title: "1988 African Cup of Nations final", revision: 1377812004}
@@ -13153,6 +13174,9 @@
         wikipedia: {title: "2002 African Cup of Nations squads", revision: 1388588206}
     - label: "2004"
       start_year: 2004
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 2004", revision: 273338410, wiki: de}
       wikipedia_source:
         - {title: "2004 African Cup of Nations", revision: 1388581536}
         - {title: "2004 African Cup of Nations final", revision: 1383748929}
@@ -13161,6 +13185,13 @@
         wikipedia: {title: "2004 African Cup of Nations squads", revision: 1388581753}
     - label: "2006"
       start_year: 2006
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 2006/Finalrunde", revision: 273340671, wiki: de}
+          - {title: "Afrika-Cup 2006/Gruppe A", revision: 261214140, wiki: de}
+          - {title: "Afrika-Cup 2006/Gruppe B", revision: 266560554, wiki: de}
+          - {title: "Afrika-Cup 2006/Gruppe C", revision: 239369581, wiki: de}
+          - {title: "Afrika-Cup 2006/Gruppe D", revision: 258573553, wiki: de}
       wikipedia_source:
         - {title: "2006 Africa Cup of Nations", revision: 1388581523}
         - {title: "2006 Africa Cup of Nations Final", revision: 1337571675}
@@ -13169,6 +13200,13 @@
         wikipedia: {title: "2006 Africa Cup of Nations squads", revision: 1388584141}
     - label: "2008"
       start_year: 2008
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 2008/Finalrunde", revision: 273338487, wiki: de}
+          - {title: "Afrika-Cup 2008/Gruppe A", revision: 251349861, wiki: de}
+          - {title: "Afrika-Cup 2008/Gruppe B", revision: 256236889, wiki: de}
+          - {title: "Afrika-Cup 2008/Gruppe C", revision: 261696600, wiki: de}
+          - {title: "Afrika-Cup 2008/Gruppe D", revision: 271525737, wiki: de}
       wikipedia_source:
         - {title: "2008 Africa Cup of Nations", revision: 1388584692}
         - {title: "2008 Africa Cup of Nations Final", revision: 1342261491}
@@ -13177,6 +13215,13 @@
         wikipedia: {title: "2008 Africa Cup of Nations squads", revision: 1388593289}
     - label: "2010"
       start_year: 2010
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 2010/Finalrunde", revision: 256217271, wiki: de}
+          - {title: "Afrika-Cup 2010/Gruppe A", revision: 247958691, wiki: de}
+          - {title: "Afrika-Cup 2010/Gruppe B", revision: 256265750, wiki: de}
+          - {title: "Afrika-Cup 2010/Gruppe C", revision: 235445846, wiki: de}
+          - {title: "Afrika-Cup 2010/Gruppe D", revision: 223381036, wiki: de}
       wikipedia_source:
         - {title: "2010 Africa Cup of Nations", revision: 1388586456}
         - {title: "2010 Africa Cup of Nations Group A", revision: 1334855737}
@@ -13190,6 +13235,13 @@
         wikipedia: {title: "2010 Africa Cup of Nations squads", revision: 1388600058}
     - label: "2012"
       start_year: 2012
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 2012/Finalrunde", revision: 256236925, wiki: de}
+          - {title: "Afrika-Cup 2012/Gruppe A", revision: 221021276, wiki: de}
+          - {title: "Afrika-Cup 2012/Gruppe B", revision: 256265772, wiki: de}
+          - {title: "Afrika-Cup 2012/Gruppe C", revision: 221072240, wiki: de}
+          - {title: "Afrika-Cup 2012/Gruppe D", revision: 257923765, wiki: de}
       wikipedia_source:
         - {title: "2012 Africa Cup of Nations", revision: 1388587637}
         - {title: "2012 Africa Cup of Nations Final", revision: 1345000844}
@@ -13203,6 +13255,11 @@
         wikipedia: {title: "2012 Africa Cup of Nations squads", revision: 1388607930}
     - label: "2013"
       start_year: 2013
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 2013/Gruppe A", revision: 266970803, wiki: de}
+          - {title: "Afrika-Cup 2013/Gruppe B", revision: 267931992, wiki: de}
+          - {title: "Afrika-Cup 2013", revision: 273338556, wiki: de}
       wikipedia_source:
         - {title: "2013 Africa Cup of Nations", revision: 1388587624}
         - {title: "2013 Africa Cup of Nations Final", revision: 1386781303}
@@ -13216,6 +13273,9 @@
         wikipedia: {title: "2013 Africa Cup of Nations squads", revision: 1388610581}
     - label: "2015"
       start_year: 2015
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 2015", revision: 273340574, wiki: de}
       wikipedia_source:
         - {title: "2015 Africa Cup of Nations", revision: 1388603816}
         - {title: "2015 Africa Cup of Nations Final", revision: 1383867180}
@@ -13229,6 +13289,9 @@
         wikipedia: {title: "2015 Africa Cup of Nations squads", revision: 1388614284}
     - label: "2017"
       start_year: 2017
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 2017", revision: 273340575, wiki: de}
       wikipedia_source:
         - {title: "2017 Africa Cup of Nations", revision: 1388603841}
         - {title: "2017 Africa Cup of Nations Final", revision: 1342261466}
@@ -13242,6 +13305,9 @@
         wikipedia: {title: "2017 Africa Cup of Nations squads", revision: 1388617480}
     - label: "2019"
       start_year: 2019
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 2019", revision: 273292711, wiki: de}
       wikipedia_source:
         - {title: "2019 Africa Cup of Nations", revision: 1388610990}
         - {title: "2019 Africa Cup of Nations Group A", revision: 1276449829}
@@ -13257,6 +13323,9 @@
         wikipedia: {title: "2019 Africa Cup of Nations squads", revision: 1388621750}
     - label: "2021"
       start_year: 2022
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 2022", revision: 273292730, wiki: de}
       wikipedia_source:
         - {title: "2021 Africa Cup of Nations", revision: 1388612864}
         - {title: "2021 Africa Cup of Nations final", revision: 1386285406}
@@ -13272,6 +13341,16 @@
         wikipedia: {title: "2021 Africa Cup of Nations squads", revision: 1388622779}
     - label: "2023"
       start_year: 2024
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 2024/Finalrunde", revision: 273292854, wiki: de}
+          - {title: "Afrika-Cup 2024/Gruppe A", revision: 266788672, wiki: de}
+          - {title: "Afrika-Cup 2024/Gruppe B", revision: 268594266, wiki: de}
+          - {title: "Afrika-Cup 2024/Gruppe C", revision: 267997167, wiki: de}
+          - {title: "Afrika-Cup 2024/Gruppe D", revision: 263335950, wiki: de}
+          - {title: "Afrika-Cup 2024/Gruppe E", revision: 263632453, wiki: de}
+          - {title: "Afrika-Cup 2024/Gruppe F", revision: 268008179, wiki: de}
+          - {title: "Afrika-Cup 2024", revision: 273292738, wiki: de}
       wikipedia_source:
         - {title: "2023 Africa Cup of Nations", revision: 1388613861}
         - {title: "2023 Africa Cup of Nations final", revision: 1377824504}
@@ -13287,6 +13366,9 @@
         wikipedia: {title: "2023 Africa Cup of Nations squads", revision: 1388627724}
     - label: "2025"
       start_year: 2025
+      lineups_wikipedia:
+        pages:
+          - {title: "Afrika-Cup 2025", revision: 273292742, wiki: de}
       wikipedia_source:
         - {title: "2025 Africa Cup of Nations", revision: 1388620175}
         - {title: "2025 Africa Cup of Nations final", revision: 1389095603}
