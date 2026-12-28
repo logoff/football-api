@@ -155,11 +155,13 @@ def pair_templates(
     rosters: Rosters | None = None,
     resolve: NameResolver | None = None,
     teams: TeamQids | None = None,
+    quiet: bool = False,
 ) -> TemplateEvents:
     """Each template with the one played match within a day whose teams its two team articles name,
     by `teams` (more-lineups-from-german-wikipedia D2), else with the one it fits best by its starters
     (D3); a match takes the first template that pairs with it. A starter counts as a squad player by
-    their article's QID, else, with `rosters` and `resolve`, by their name."""
+    their article's QID, else, with `rosters` and `resolve`, by their name. `quiet` logs nothing above
+    debug level."""
     events = TemplateEvents()
     known = _Squads(squads, rosters or {}, resolve)
     candidates = [m for m in matches if played(m)]
@@ -179,12 +181,12 @@ def pair_templates(
             # A list page holds other seasons' matches too: only a template within the season's
             # days is worth a warning (more-lineups-from-german-wikipedia D3).
             within = template.day is None or (first is not None and last is not None and first <= template.day <= last)
-            (log.warning if within else log.debug)("%s: a line-up template of %s pairs with no stored match", label, template.day)
+            (log.warning if within and not quiet else log.debug)("%s: a line-up template of %s pairs with no stored match", label, template.day)
             continue
         top = max(f for f, _, _ in fits)
         best = [(m, swapped) for f, m, swapped in fits if f == top]
         if len(best) > 1:
-            log.warning("%s: a line-up template of %s fits %d matches equally; left out", label, template.day, len(best))
+            (log.debug if quiet else log.warning)("%s: a line-up template of %s fits %d matches equally; left out", label, template.day, len(best))
             continue
         match, swapped = best[0]
         if match.id in events.by_match:

@@ -549,8 +549,18 @@ async def template_squads(
             )
         )
     read = await read_templates(ctx.revisions, pages, ctx.src.start_year)
-    templates = pair_templates(read, stand_ins, {}, f"{ctx.seed.name} {ctx.src.label}", teams=ctx.team_qids)
+    label = f"{ctx.seed.name} {ctx.src.label}"
     by_id = {m.id: m for m in stand_ins}
+    # Pair by teams first; the players of those templates then let the others pair by their starters,
+    # as the events step will with the squads this builds.
+    known: dict[uuid.UUID, dict[str, uuid.UUID]] = defaultdict(dict)
+    for match_id, sides in pair_templates(read, stand_ins, {}, label, teams=ctx.team_qids, quiet=True).by_match.items():
+        match = by_id[match_id]
+        for team_id, side in ((match.home_team_id, sides[0]), (match.away_team_id, sides[1])):
+            for p in [s.player for s in side.side.starters] + list(side.side.came_on):
+                if p.article and (qid := side.qids.get(p.article)):
+                    known[team_id].setdefault(qid, uuid.uuid4())
+    templates = pair_templates(read, stand_ins, known, label, teams=ctx.team_qids)
     listed: list[tuple[uuid.UUID, SquadPlayer, str, Annotation | None]] = []
     seen: set[tuple[uuid.UUID, str]] = set()
     for match_id, sides in templates.by_match.items():
