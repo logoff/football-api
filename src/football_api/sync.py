@@ -311,6 +311,8 @@ class SeasonContext:
     # players.yaml `names`: team_id → folded source spelling → person id (resolve-player-names D4)
     names: dict[uuid.UUID, dict[str, uuid.UUID]] = field(default_factory=lambda: dict[uuid.UUID, dict[str, uuid.UUID]]())
     revisions: RevisionStore | None = None  # pinned Wikipedia revisions: a squads article (wikipedia-squads-and-coaches)
+    # team_id → its coaches' names, from the squads article: a template's card for one is no player's
+    coach_names: dict[uuid.UUID, list[str]] = field(default_factory=lambda: dict[uuid.UUID, list[str]]())
     # team_id → QID → the person of the team's one squad entry with that QID (scorers-from-match-boxes D3)
     qids: dict[uuid.UUID, dict[str, uuid.UUID]] = field(default_factory=lambda: dict[uuid.UUID, dict[str, uuid.UUID]]())
     # seeds/venues.yaml: a Wikipedia box's stadium QID → its venue (eredivisie-venues-and-red-cards D2)
@@ -509,6 +511,8 @@ async def sync_squads(session: AsyncSession, ctx: SeasonContext) -> None:
     elif coaches is None:
         annotated, coaches = await annotate_squads(ctx, entries)
     await store_annotations(session, ctx, entries, annotated, coaches or {})
+    for (team_id, _), (name, _, _) in (coaches or {}).items():
+        ctx.coach_names.setdefault(team_id, []).append(name)
 
 
 async def lineup_squads(session: AsyncSession, ctx: SeasonContext) -> list[tuple[uuid.UUID, SquadPlayer, str, Annotation | None]]:
@@ -1035,7 +1039,7 @@ async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[Ma
         if ctx.revisions is None:
             raise SyncError(f"{ctx.seed.name} {ctx.src.label}: line-ups from Wikipedia, but no Wikipedia reader was given")
         read = await read_templates(ctx.revisions, ctx.src.lineups_wikipedia, ctx.src.start_year)
-        templates = pair_templates(read, matches, ctx.qids, f"{ctx.seed.name} {ctx.src.label}")
+        templates = pair_templates(read, matches, ctx.qids, f"{ctx.seed.name} {ctx.src.label}", ctx.squads, resolve_player)
         log.info("%s %s: line-ups of %d match(es) from Wikipedia templates", ctx.seed.name, ctx.src.label, len(templates.by_match))
 
     lineups: dict[tuple[uuid.UUID, Side], list[dict[str, object]]] = {}
@@ -1124,6 +1128,8 @@ def template_rows(
         return found if found is not None else resolve_player(p.name, squad, names)
 
     t = events.side
+    played = {p for p in (person(s.player) for s in t.starters) if p is not None} | {p for p in map(person, t.came_on) if p is not None}
+    bench = [name for p, name in squad if p not in played]
     lineup: EventRows = []
     for s in t.starters:
         lineup.append({"player_id": person(s.player), "player_name": s.player.name, "role": LineupRole.STARTER, "line_index": s.line, "is_captain": s.captain})
@@ -1139,7 +1145,7 @@ def template_rows(
     ]
     cards: EventRows = [
         {"minute": c.minute, "added_minute": c.added_minute, "player_id": person(c.player), "player_name": c.player.name, "kind": c.kind}
-        for c in templates.cards(match_id, side is Side.HOME, resolve_player)
+        for c in templates.cards(match_id, side is Side.HOME, resolve_player, bench, ctx.coach_names.get(team_id, ()))
     ]
     return lineup, subs, cards
 

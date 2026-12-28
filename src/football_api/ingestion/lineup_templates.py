@@ -301,8 +301,9 @@ def _order(minute: Minute) -> tuple[int, int]:
     return minute[0], minute[1] or 0
 
 
-def _cards(yellow: str, red: str) -> tuple[TemplateCard, ...]:
-    """`name (minute.)` items; a red card for a player booked in the match is a second yellow."""
+def _cards(yellow: str, second: str, red: str) -> tuple[TemplateCard, ...]:
+    """`name (minute.)` items: yellow cards, yellow-red cards (second yellows) and red cards, where
+    a red card for a player booked in the match is a second yellow too."""
 
     def items(text: str) -> list[tuple[str, Minute | None]]:
         out: list[tuple[str, Minute | None]] = []
@@ -317,6 +318,7 @@ def _cards(yellow: str, red: str) -> tuple[TemplateCard, ...]:
 
     booked = items(yellow)
     cards = [TemplateCard(name, CardKind.YELLOW, minute) for name, minute in booked]
+    cards += [TemplateCard(name, CardKind.SECOND_YELLOW, minute) for name, minute in items(second)]
     cards += [
         TemplateCard(name, CardKind.SECOND_YELLOW if name in {n for n, _ in booked} else CardKind.RED, minute)
         for name, minute in items(red)
@@ -329,7 +331,7 @@ def _template_side(params: dict[str, str], prefix: str) -> TemplateSide:
     paired = not side.broken and _pair_minutes(side)
     subs = sorted(side.subs, key=lambda s: _order(s.minute)) if paired else []
     came_on = [p for _, p in sorted(side.on, key=lambda x: _order(x[0]))]
-    cards = _cards(params.get(f"{prefix} GELBE KARTEN", ""), params.get(f"{prefix} ROTE KARTEN", ""))
+    cards = _cards(*(params.get(f"{prefix} {kind} KARTEN", "") for kind in ("GELBE", "GELB ROTE", "ROTE")))
     return TemplateSide(tuple(side.starters), tuple(dict.fromkeys(came_on)), tuple(subs), paired, cards, frozenset(side.captains))
 
 

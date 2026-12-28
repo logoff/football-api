@@ -23,7 +23,7 @@ from football_api.ingestion.lineup_templates import LineupTemplate, TemplatePlay
 from football_api.ingestion.seeds import CompetitionSeed, LineupPages, SeasonSource, TeamSeed, WikipediaPin
 from football_api.ingestion.title_qids import TitleQids
 from football_api.lineup_pages import insert
-from football_api.sync import run_sync
+from football_api.sync import resolve_player, run_sync
 from football_api.template_events import pair_templates
 
 
@@ -108,11 +108,12 @@ def test_cards_second_yellow_and_without_minute() -> None:
     [t] = parse_lineup_templates(
         template(
             DATUM="1. Juli 2016", HEIM_SPIELER=eleven("X"), GAST_SPIELER=eleven("Y"),
-            HEIM_GELBE_KARTEN="X 2 (12.), X 3", HEIM_ROTE_KARTEN="X 2 (70.), X 4 (90.+1)",
+            HEIM_GELBE_KARTEN="X 2 (12.), X 3, X 5 (20.)", HEIM_GELB_ROTE_KARTEN="X 5 (66.)", HEIM_ROTE_KARTEN="X 2 (70.), X 4 (90.+1)",
         )
     )
     assert [(c.name, c.kind, c.minute) for c in t.home.cards] == [
-        ("X 2", CardKind.YELLOW, (12, None)), ("X 3", CardKind.YELLOW, None),
+        ("X 2", CardKind.YELLOW, (12, None)), ("X 3", CardKind.YELLOW, None), ("X 5", CardKind.YELLOW, (20, None)),
+        ("X 5", CardKind.SECOND_YELLOW, (66, None)),
         ("X 2", CardKind.SECOND_YELLOW, (70, None)), ("X 4", CardKind.RED, (90, 1)),
     ]
 
@@ -168,6 +169,16 @@ def test_sides_swapped_at_a_neutral_venue() -> None:
     assert (home.side.starters[0].player.name, away.side.starters[0].player.name) == ("A 1", "H 1")
 
 
+def test_starters_without_an_item_count_by_name() -> None:
+    """Many Copa América players have no German article: their names find them in the squad."""
+    no_items = {HOME: {}, AWAY: SQUADS[AWAY]}
+    rosters = {HOME: [(uuid.uuid4(), f"H {i}") for i in range(1, 12)]}
+    match = stored(HOME, AWAY)
+    assert pair_templates(templates(), [match], no_items, "t").by_match == {}
+    events = pair_templates(templates(), [match], no_items, "t", rosters, resolve_player)
+    assert list(events.by_match) == [match.id]
+
+
 def test_too_far_from_its_day_pairs_nothing() -> None:
     assert pair_templates(templates(day="20. Juni 2031"), [stored(HOME, AWAY)], SQUADS, "t").by_match == {}
 
@@ -187,6 +198,15 @@ def test_a_match_takes_its_first_template() -> None:
 def test_too_few_squad_players_pair_nothing() -> None:
     few = {HOME: dict(list(SQUADS[HOME].items())[:5]), AWAY: SQUADS[AWAY]}
     assert pair_templates(templates(), [stored(HOME, AWAY)], few, "t").by_match == {}
+
+
+def test_cards_of_the_bench_and_of_a_coach() -> None:
+    html = template(DATUM="10. Juni 2031", HEIM_SPIELER=eleven("H"), GAST_SPIELER=eleven("A"), HEIM_GELBE_KARTEN="Hans Bank (89.), Trainer Kurt Coach (90.), Ohne Bezug (91.), H 2")
+    match = stored(HOME, AWAY)
+    events = pair_templates([(t, QIDS) for t in parse_lineup_templates(html)], [match], SQUADS, "t")
+    cards = events.cards(match.id, True, resolve_player, bench=["Hans Bank", "Otto Ersatz"], coaches=["Kurt Coach"])
+    assert [(c.player.name, c.minute) for c in cards] == [("Hans Bank", 89)]
+    assert events.cards_left_out == 2  # a name of nobody, and a card without a minute; the coach's is no player's
 
 
 # --- seed and tool (D1, D7) ------------------------------------------------------------------------------

@@ -25,6 +25,15 @@ class StoredSide:
     substitutions: list[tuple[str, str, Minute]] = field(default_factory=lambda: list[tuple[str, str, Minute]]())  # off, on
     cards: list[tuple[str, CardKind, Minute]] = field(default_factory=lambda: list[tuple[str, CardKind, Minute]]())
     numbers: dict[str, int] = field(default_factory=lambda: dict[str, int]())  # shirt numbers from the squad
+    # False in a season whose cards are `partial`: only the cards stored are checked
+    # (lineups-from-german-wikipedia D8).
+    cards_complete: bool = True
+
+    @property
+    def substitutions_known(self) -> bool:
+        """False for a side whose players came on but whose substitutions weren't stored: a
+        template that doesn't say who replaced whom (lineups-from-german-wikipedia D4, D8)."""
+        return bool(self.substitutions) or not self.substitutes
 
 
 def _spellings(name: str) -> set[str]:
@@ -100,14 +109,17 @@ def _fmt_cards(cards: Sequence[tuple[CardKind, Minute | None]]) -> str:
     return ", ".join(f"{_CARD_MARK[k]} {_fmt_minute(m)}" for k, m in cards) or "none"
 
 
-def _same_cards(a: Sequence[tuple[CardKind, Minute | None]], b: Sequence[tuple[CardKind, Minute | None]]) -> bool:
+def _same_cards(
+    a: Sequence[tuple[CardKind, Minute | None]], b: Sequence[tuple[CardKind, Minute | None]], *, complete: bool = True
+) -> bool:
+    """Each of `a` in `b`; with `complete`, nothing else in `b` either."""
     rest = list(b)
     for kind, minute in a:
         match = next((c for c in rest if c[0] is kind and close(minute, c[1])), None)
         if match is None:
             return False
         rest.remove(match)
-    return not rest
+    return not rest or not complete
 
 
 def _role(starter: bool, came_on: bool) -> str:
@@ -117,6 +129,7 @@ def _role(starter: bool, came_on: bool) -> str:
 def compare_side(stored: StoredSide, rows: Sequence[LineupRow], *, cards: bool, substitutions: bool) -> list[str]:
     """The differences between one side's stored events and its line-up table, one text each.
     Without `substitutions`, only the starters are compared; without `cards`, no cards."""
+    substitutions = substitutions and stored.substitutions_known
     names = list(dict.fromkeys([*stored.starters, *stored.substitutes, *(s for o, i, _ in stored.substitutions for s in (o, i)), *(n for n, _, _ in stored.cards)]))
     pairs = pair_players(names, rows, stored.numbers)
     paired_rows = set(pairs.values())
@@ -146,14 +159,14 @@ def compare_side(stored: StoredSide, rows: Sequence[LineupRow], *, cards: bool, 
                 diffs.append(f"{name}: on {_fmt_minute(on.get(name))} vs {_fmt_minute(row.on)}")
         elif (role == "starter") != row.starter:
             diffs.append(f"{name}: {role} vs {'starter' if row.starter else 'substitute'}")
-        if cards and not _same_cards(by_player.get(name, []), row.cards):
+        if cards and not _same_cards(by_player.get(name, []), row.cards, complete=stored.cards_complete):
             diffs.append(f"{name}: cards {_fmt_cards(by_player.get(name, []))} vs {_fmt_cards(row.cards)}")
     for i, row in enumerate(rows):
         if i in paired_rows:
             continue
         if row.starter or (row.on is not None and substitutions):
             diffs.append(f"{row.name}: only in wikipedia's line-up, as {_role(row.starter, True)}")
-        elif cards and row.cards:
+        elif cards and row.cards and stored.cards_complete:
             diffs.append(f"{row.name}: cards none vs {_fmt_cards(row.cards)}")
     return diffs
 

@@ -30,6 +30,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from football_api.domain.enums import (
+    CardCoverage,
     CompetitionFormat,
     Coverage,
     DecidedBy,
@@ -435,6 +436,10 @@ async def apply_boxes(
     # A season that records no line-ups gets no events statuses (verify-match-events D2).
     with_events = season is not None and season.lineups_coverage is not Coverage.NONE
     events = await _stored_events(session, season_id) if with_events else {}
+    if season is not None and season.cards_coverage is CardCoverage.PARTIAL:
+        for sides in events.values():
+            for stored_side in sides:
+                stored_side.cards_complete = False
     if not with_events:
         season_matches = select(Match.id).where(Match.season_id == season_id)
         await session.execute(

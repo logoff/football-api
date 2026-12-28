@@ -15,9 +15,10 @@ from football_api.domain.enums import CardKind, DecidedBy, MatchStatus, Side, St
 
 MONTHS = {m: i for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
 
-# `Fri Aug 15`, `Aug 15 2025`, `June 14`: weekday optional, month name short or full.
+# `Fri Aug 15`, `Th Jun 19`, `Aug 15 2025`, `June 14`: weekday optional, in two or three letters,
+# month name short or full.
 _DATE_RE = re.compile(
-    r"^\s*(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?"
+    r"^\s*(?:(?:Mo|Tu|We|Th|Fr|Sa|Su)[a-z]?\s+)?"
     r"(?P<mon>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:uary|ruary|ch|il|e|y|ust|tember|ober|ember)?"
     r"\s+(?P<day>\d{1,2})(?:\s+(?P<year>\d{4}))?\b(?P<rest>.*)$"
 )
