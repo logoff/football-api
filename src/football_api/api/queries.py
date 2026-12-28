@@ -628,5 +628,7 @@ async def by_id[M: (Competition, Season, Team, Person, Venue)](
 
 def match_license(match: Match, season: Season) -> License:
     """The match's season's license, or CC BY-SA when its goals came from Wikipedia match boxes
-    (fill-goals-from-match-boxes D5)."""
-    return License.CC_BY_SA if match.goals_source is Publisher.WIKIPEDIA else License(season.source["license"])
+    (fill-goals-from-match-boxes D5) or its events from Wikipedia templates (lineups-from-german-wikipedia D5)."""
+    if Publisher.WIKIPEDIA in (match.goals_source, match.events_source):
+        return License.CC_BY_SA
+    return License(season.source["license"])

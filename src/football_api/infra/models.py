@@ -249,6 +249,9 @@ class Match(Base):
     attendance: Mapped[int | None]
     # `Wikipedia` when the goals came from a pinned match box; null: from the season's source (fill-goals-from-match-boxes D4).
     goals_source: Mapped[Publisher | None] = mapped_column(_enum(Publisher, "publisher"))
+    # `Wikipedia` when the line-ups, substitutions and cards came from a pinned German template; null:
+    # from the season's events file, or none (lineups-from-german-wikipedia D4).
+    events_source: Mapped[Publisher | None] = mapped_column(_enum(Publisher, "publisher"))
 
 
 class Goal(Base):

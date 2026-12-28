@@ -2,7 +2,7 @@
 
 ### Requirement: Events status per match
 
-Each stored match paired with a match box SHALL get an events status, separate from its result status: `VERIFIED` (the stored events and the table agree), `MISMATCH` (they differ), `UNCONFIRMED` (only the stored match has events) or `SOURCE_BEHIND` (only the table exists). A match with neither gets no events status, nor does a match with no paired box, nor a match of a season whose `lineups` coverage is `none`. A season with `partial` line-ups is checked like one with `full`.
+Each stored match paired with a match box SHALL get an events status, separate from its result status: `VERIFIED` (the stored events and the table agree), `MISMATCH` (they differ), `UNCONFIRMED` (only the stored match has events) or `SOURCE_BEHIND` (only the table exists). A match with neither gets no events status, nor does a match with no paired box, nor a match of a season whose `lineups` coverage is `none`. A season with `partial` line-ups is checked like one with `full`. A side with players who came on but no stored substitutions SHALL have its line-up roles compared, not its substitution minutes. In a season whose `cards` coverage is `partial`, only the cards stored SHALL be compared: a card the table lists for a player with none stored is no difference.
 
 #### Scenario: Everything agrees
 
@@ -34,6 +34,12 @@ Each stored match paired with a match box SHALL get an events status, separate f
 - **GIVEN** UEFA Euro 2024, whose stored line-ups come from German Wikipedia, and English Wikipedia's line-up tables for its matches
 - **WHEN** verification runs
 - **THEN** each paired match gets an events status
+
+#### Scenario: Substitutions not stored
+
+- **GIVEN** Copa América 2019's Argentina v Chile, whose template doesn't say who replaced whom, and a table with Dybala off at 66'
+- **WHEN** verification runs
+- **THEN** no difference is reported for Dybala's substitution
 
 #### Scenario: League match
 

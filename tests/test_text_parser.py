@@ -261,6 +261,10 @@ DATE_LAYOUTS = [
         "▪ Group A\nJul 1  21:45   Argentina  1-1  Bolivia\n",
         2011, ("Argentina", "Bolivia", date(2011, 7, 1), time(21, 45), None),
     ),
+    (  # a two-letter weekday before the date: Euro 2008's knockout stage
+        "▪ Quarter-finals\nTh Jun 19\n  20:45   Portugal    2-3    Germany    @ St. Jakob-Park, Basel\n",
+        2008, ("Portugal", "Germany", date(2008, 6, 19), time(20, 45), "St. Jakob-Park, Basel"),
+    ),
 ]
 
 

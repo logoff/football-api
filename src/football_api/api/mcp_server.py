@@ -41,8 +41,8 @@ competitions, from their first seasons where the sources reach.
 `search` (competitions, teams, players, coaches by name; case, accents and small typos don't \
 matter), then pass the hit's `id`.
 - Check `coverage` before saying something didn't happen. A season or match lists scorers, \
-squads, line-ups, substitutions and cards only where its coverage says `full` (`partial` for \
-scorers: only some matches' scorers; `dismissals` for cards: only sendings-off). `none` means not \
+squads, line-ups, substitutions and cards only where its coverage says `full` (`partial`: only \
+some matches', or for cards some cards; `dismissals` for cards: only sendings-off). `none` means not \
 known, not zero. `top_scorers` reports how many seasons in scope list every match's scorers and \
 how many only some: say so when it's fewer than all.
 - Some older seasons have no match dates (`kickoff_utc` null). `from` and `to` leave undated \

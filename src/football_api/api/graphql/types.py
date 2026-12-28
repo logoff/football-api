@@ -50,9 +50,10 @@ UTC_DATETIME = strawberry.scalar(
 
 
 # REST writes these two in lower case; GraphQL enum values follow REST (graphql-api spec, Parity with REST).
-@strawberry.enum(name="Coverage")
+@strawberry.enum(name="Coverage", description="`partial`: some of the season's played matches have it, not all")
 class CoverageValue(enum.Enum):
     FULL = strawberry.enum_value(Coverage.FULL.value, name="full")
+    PARTIAL = strawberry.enum_value(Coverage.PARTIAL.value, name="partial")
     NONE = strawberry.enum_value(Coverage.NONE.value, name="none")
 
 
@@ -75,9 +76,14 @@ class ScorersCoverageValue(enum.Enum):
     NONE = strawberry.enum_value(ScorersCoverage.NONE.value, name="none")
 
 
-@strawberry.enum(name="CardCoverage", description="`dismissals`: only sendings-off, each with the booking before a second yellow")
+@strawberry.enum(
+    name="CardCoverage",
+    description="`partial`: some matches' cards, or some cards of them; `dismissals`: only sendings-off, each with the "
+    "booking before a second yellow",
+)
 class CardCoverageValue(enum.Enum):
     FULL = strawberry.enum_value(CardCoverage.FULL.value, name="full")
+    PARTIAL = strawberry.enum_value(CardCoverage.PARTIAL.value, name="partial")
     DISMISSALS = strawberry.enum_value(CardCoverage.DISMISSALS.value, name="dismissals")
     NONE = strawberry.enum_value(CardCoverage.NONE.value, name="none")
 
@@ -150,7 +156,7 @@ class SourcePage:
 
 @strawberry.type
 class AlsoSource:
-    part: str = strawberry.field(description="`scorers` or `players`")
+    part: str = strawberry.field(description="`scorers`, `players` or `lineups`")
     publisher: str
     license: str
     pages: list[SourcePage]

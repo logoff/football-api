@@ -53,7 +53,7 @@ Alternative: English tables with guessed pairings. Rejected by the user.
 - `DATUM`: `10. Juni 2016` (time and notes after it ignored), read as a day.
 - `HEIM SPIELER` / `GAST SPIELER`: the part before `'''Reserve'''` gives the starters. They are split into lines at `–` and into players at commas outside brackets. Each player is the article its link names (the link's text as their name) or its plain text; `{{Kapitän}}` marks the captain. A bracket after a starter holds its substitution chain: `minute. player` items, comma-separated, each replacing the previous one. Minutes read `77.`, `90.+4′` or `90+4`.
 - `{{Auswechslung|m}}` on a starter and `{{Einwechslung|m}}` on a player below `'''Reserve'''` give minutes only. A reserve without `{{Einwechslung}}` didn't play.
-- `HEIM GELBE KARTEN`, `HEIM ROTE KARTEN` (and `GAST …`): comma-separated `name (minute.)`, `name` alone when no minute is given.
+- `HEIM GELBE KARTEN`, `HEIM GELB ROTE KARTEN`, `HEIM ROTE KARTEN` (and `GAST …`): comma-separated `name (minute.)`, `name` alone when no minute is given.
 
 Other templates in those fields (`{{Torvorlage}}`, flags) are ignored.
 
@@ -61,7 +61,7 @@ Other templates in those fields (`{{Torvorlage}}`, flags) are ignored.
 
 The template's sides have no team article to resolve: Euro pages write the names unlinked, and flags use German codes. Players do: each starter's article resolves to a Wikidata item through `seeds/wikipedia_qids.yaml` (key `de:<title>`), and the season's squads hold their players' items (`ctx.qids`).
 
-A template pairs with the one played match within a day of its date for which both sides' starters mostly belong to the teams' squads. That means at least 6 of each side's starters, as home v home or, with the sides swapped, home v away. Among several candidates, the one with the most such starters wins; a tie pairs none. A match takes at most one template: a page that repeats a match (the main article and a sub-article) gives the first one in pin order. A template pairing no match is logged and skipped.
+A template pairs with the one played match within a day of its date for which both sides' starters mostly belong to the teams' squads. That means at least 6 of each side's starters, as home v home or, with the sides swapped, home v away. A starter belongs by their article's item, else by their name under the event player resolution rules: many Copa América players have no German article, so their links carry no item (Copa 2004 sides reach 2 to 5 by items alone). Among several candidates, the one with the most such starters wins; a tie pairs none. A match takes at most one template: a page that repeats a match (the main article and a sub-article) gives the first one in pin order. A template pairing no match is logged and skipped.
 
 Alternative: map German team names or flag codes to teams. Rejected: a table to curate, with historic codes (`BRD`, `URS`, `TCH`).
 
@@ -69,7 +69,7 @@ Alternative: map German team names or flag codes to teams. Rejected: a table to 
 
 - **Line-ups:** the starters in order, `line_index` the 1-based line, `is_captain` from `{{Kapitän}}`. Then every player who came on, as `SUBSTITUTE`, in order of coming on.
 - **Substitutions:** in brackets, each item is one substitution, with the player before it going off. With minutes only, a starter's `{{Auswechslung|m}}` pairs with the side's one `{{Einwechslung|m}}` when no other change of that side has minute `m`. A match with any change it can't pair that way stores no substitutions at all, though its substitutes still appear in its line-ups. A half-paired list would read as complete.
-- **Cards:** `GELBE KARTEN` are `YELLOW`. In `ROTE KARTEN`, a player already booked in the match gets `SECOND_YELLOW`, and anyone else `RED`. The name resolves to one of the side's players in the template by the event player resolution rules. A card without a minute, or naming none of them, is left out, and the season's cards become `partial` (D6).
+- **Cards:** `GELBE KARTEN` are `YELLOW` and `GELB ROTE KARTEN` `SECOND_YELLOW`. In `ROTE KARTEN`, a player already booked in the match gets `SECOND_YELLOW`, and anyone else `RED`. The name resolves to one of the side's players in the template by the event player resolution rules, else to one of the squad's other players (a booking on the bench), named as the squad lists them. A card naming one of the team's coaches in the squads article (`Trainer Spalletti`) is no player's and is skipped. A card without a minute, or naming none of them, is left out, and the season's cards become `partial` (D6).
 - **Players:** an entry links to the squad member whose item its article has, then by the event player resolution rules over the squad, as box goals do. The name is stored as the template writes it.
 - **Source:** `match.events_source` is `Wikipedia` for a match with events from the template, null otherwise.
 
@@ -93,7 +93,7 @@ Events-file seasons keep their rule (`full` or `none`).
 
 ### D8. Events check
 
-The events check runs for seasons whose `lineups` coverage isn't `none` (today only `full`). For a Wikipedia season with `lineups_wikipedia` (Copa América 1975–2019, Euro 1984 and 1992), it compares the events with its own pinned English pages' tables: events statuses only, no result or goals statuses, as those are the season's source. The rule that Wikipedia seasons aren't verified becomes: not against the Wikipedia they come from.
+The events check runs for seasons whose `lineups` coverage isn't `none` (today only `full`). For a Wikipedia season with `lineups_wikipedia` (Copa América 1975–2019, Euro 1984 and 1992), it compares the events with its own pinned English pages' tables: events statuses only, no result or goals statuses, as those are the season's source. The rule that Wikipedia seasons aren't verified becomes: not against the Wikipedia they come from. Two known gaps aren't differences: a side whose substitutions weren't stored (D4) has its roles compared, not its substitution minutes, and in a season with `cards: partial` only the stored cards are compared, as the table's others are the cards the templates leave out.
 
 ## Risks / Trade-offs
 

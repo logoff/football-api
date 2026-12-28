@@ -30,6 +30,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from football_api.domain.enums import (
+    CardCoverage,
     CompetitionFormat,
     Coverage,
     DecidedBy,
@@ -63,7 +64,9 @@ from football_api.infra.models import (
     Team,
 )
 from football_api.ingestion.seeds import CompetitionSeed, SeasonSource, load_teams
-from football_api.ingestion.wikipedia import LineupRow, MatchBox, ResultsGrid, StandingsLine, StandingsTable, WikipediaUnavailable
+from football_api.ingestion.title_qids import MissingTitlesError
+from football_api.ingestion.wikipedia import LineupRow, MatchBox, ResultsGrid, StandingsLine, StandingsTable, WikipediaUnavailable, merge_boxes, parse_match_boxes
+from football_api.ingestion.wikipedia_season import RevisionStore
 from football_api.season_check import SeasonKey, StoredCheck, record_verification, season_id, stored_checks
 from football_api.season_tables import season_tables, wikidata_ids
 
@@ -409,12 +412,15 @@ async def apply_boxes(
     title_qids: dict[str, str],
     now: datetime,
     scorer_qids: dict[str, str] | None = None,
+    *,
+    events_only: bool = False,
 ) -> tuple[Counter[VerificationStatus], int, Counter[VerificationStatus], Counter[VerificationStatus]]:
     """Compare one cup season with its match boxes and upsert the statuses.
 
     Returns the count per status, the number of stored matches no box paired with, the count per
     events status and the count per goals status. `scorer_qids` maps box scorers' articles to
-    their Wikidata items.
+    their Wikidata items. With `events_only`, only events statuses are recorded: the boxes are the
+    season's own source (lineups-from-german-wikipedia D8).
     """
     scorer_qids = scorer_qids or {}
     team_of_title = await _teams_of_titles(session, label, sorted({t for b in boxes for t in (b.home, b.away)}), title_qids)
@@ -428,8 +434,12 @@ async def apply_boxes(
     names = await _team_names(session)
     season = await session.get(Season, season_id)
     # A season that records no line-ups gets no events statuses (verify-match-events D2).
-    with_events = season is not None and season.lineups_coverage is Coverage.FULL
+    with_events = season is not None and season.lineups_coverage is not Coverage.NONE
     events = await _stored_events(session, season_id) if with_events else {}
+    if season is not None and season.cards_coverage is CardCoverage.PARTIAL:
+        for sides in events.values():
+            for stored_side in sides:
+                stored_side.cards_complete = False
     if not with_events:
         season_matches = select(Match.id).where(Match.season_id == season_id)
         await session.execute(
@@ -438,7 +448,7 @@ async def apply_boxes(
             )
         )
     # A season that stores no goals gets no goals statuses (verify-match-goals D1).
-    with_goals = season is not None and season.scorers_coverage is not ScorersCoverage.NONE
+    with_goals = not events_only and season is not None and season.scorers_coverage is not ScorersCoverage.NONE
     goals, penalties = await _stored_goals(session, season_id) if with_goals else ({}, False)
     if not with_goals:
         season_matches = select(Match.id).where(Match.season_id == season_id)
@@ -458,7 +468,8 @@ async def apply_boxes(
         for match, box in pairs:
             paired += 1
             used.add(id(box))
-            await _record(session, label, names, match, box.score, box.shootout, now, counts)
+            if not events_only:
+                await _record(session, label, names, match, box.score, box.shootout, now, counts)
             if with_events:
                 await _record_events(session, label, names, match, events.get(match.id), box.lineups, now, events_counts)
             if with_goals:
@@ -480,7 +491,8 @@ async def apply_boxes(
             box = reverse[0]
             paired += 1
             used.add(id(box))
-            await _record(session, label, names, match, _flip(box.score), _flip(box.shootout), now, counts)
+            if not events_only:
+                await _record(session, label, names, match, _flip(box.score), _flip(box.shootout), now, counts)
             if with_events:
                 lineups = (box.lineups[1], box.lineups[0]) if box.lineups else None
                 await _record_events(session, label, names, match, events.get(match.id), lineups, now, events_counts)
@@ -550,6 +562,34 @@ async def verify_seasons(
             async with get_sessionmaker()() as session, session.begin():
                 if (sid := await season_id(session, seed, src)) is not None:
                     await record_verification(session, sid, dict(pages), unpaired, now)
+
+
+async def verify_pinned_events(targets: list[tuple[CompetitionSeed, SeasonSource]], store: RevisionStore, *, now: datetime | None = None) -> None:
+    """Compare the events of each Wikipedia season whose line-ups come from another wiki with the
+    line-up tables of its own pinned pages, read from the revision cache (lineups-from-german-wikipedia D8).
+    Only events statuses are recorded; a season that can't be read is skipped with a warning."""
+    now = now or datetime.now(UTC)
+    for seed, src in targets:
+        if not (src.wikipedia_source and src.lineups_wikipedia):
+            continue
+        label = f"{seed.name} {src.label}"
+        try:
+            groups: list[list[MatchBox]] = []
+            title_qids: dict[str, str] = {}
+            for pin in src.wikipedia_source:
+                boxes = parse_match_boxes(await store.html(pin))
+                groups.append(boxes)
+                title_qids |= await store.qids(pin, {t for b in boxes for t in (b.home, b.away)})
+        except (WikipediaUnavailable, MissingTitlesError) as exc:
+            log.warning("%s: pinned pages unavailable (%s); events statuses unchanged", label, exc)
+            continue
+        async with get_sessionmaker()() as session, session.begin():
+            sid = await season_id(session, seed, src)
+            if sid is None:
+                continue
+            _, _, events, _ = await apply_boxes(session, label, sid, merge_boxes(groups), title_qids, now, events_only=True)
+        if events:
+            log.info("%s: events verified against its pinned pages: %s", label, " ".join(f"{s.value}={events[s]}" for s in VerificationStatus))
 
 
 async def _due(

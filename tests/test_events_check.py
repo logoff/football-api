@@ -103,3 +103,21 @@ def test_cards_before_1970_are_not_compared() -> None:
         ["A ONE: cards Y 70' vs none"],
         ["B TWO: cards none vs R 80'"],
     )
+
+
+def test_side_whose_substitutions_were_not_stored_compares_roles_only() -> None:
+    """A template that doesn't say who replaced whom stores who came on, not the substitutions
+    (lineups-from-german-wikipedia D8)."""
+    stored = _side(["A ONE", "B TWO"], substitutes=["C THREE"])
+    rows = [row("A One"), row("B Two", off=(70, None)), row("C Three", starter=False, on=(70, None))]
+    assert compare_side(stored, rows, cards=True, substitutions=True) == []
+    assert compare_side(_side(["A ONE", "C THREE"], substitutes=["B TWO"]), rows, cards=True, substitutions=True) == [
+        "C THREE: starter vs substitute",
+        "B TWO: substitute vs starter",
+    ]
+
+
+def test_partial_cards_check_only_the_cards_stored() -> None:
+    rows = [row("A One", cards=((Y, (54, None)), (Y2, (74, None)))), row("B Two", cards=((Y, (10, None)),)), row("C Three", starter=False, cards=((Y, (5, None)),))]
+    partial = _side(["A ONE", "B TWO"], cards=[("A ONE", Y, (54, None)), ("B TWO", R, (12, None))], cards_complete=False)
+    assert compare_side(partial, rows, cards=True, substitutions=False) == ["B TWO: cards R 12' vs Y 10'"]

@@ -35,7 +35,9 @@ data, with Wikidata identifiers.
 **Coverage.** Goal scorers, squads, line-ups, substitutions and cards exist only for some
 competitions and seasons; every season and match says which in a `coverage` field. Line-ups,
 substitutions and cards (`expand=lineups,substitutions,cards`) cover every FIFA World Cup and
-FIFA Club World Cup, and the 2025-26 Premier League, La Liga, Bundesliga, Serie A and Ligue 1.
+FIFA Club World Cup, the 2025-26 Premier League, La Liga, Bundesliga, Serie A and Ligue 1, and,
+from German Wikipedia, every UEFA European Championship and most Copa Américas; `partial` says
+a season has only some matches' line-ups, substitutions or cards.
 The Eredivisie's 2010-11 to 2017-18 seasons list sendings-off only, with `cards` coverage `dismissals`.
 """
 

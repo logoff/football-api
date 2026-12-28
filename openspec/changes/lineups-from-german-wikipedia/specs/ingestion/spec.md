@@ -28,13 +28,19 @@ A season MAY pin, as `lineups_wikipedia`, the German Wikipedia pages holding its
 
 ### Requirement: Line-up template pairing
 
-Each template SHALL pair with the one played match of the season within a day of its date for which at least 6 starters of each side are players of that team's squad, by their articles' Wikidata items. Sides SHALL be tried as written and swapped; the candidate with the most such starters wins, and a tie pairs none.
+Each template SHALL pair with the one played match of the season within a day of its date for which at least 6 starters of each side are players of that team's squad, by their articles' Wikidata items or else by their names under the event player resolution rules. Sides SHALL be tried as written and swapped; the candidate with the most such starters wins, and a tie pairs none.
 
 #### Scenario: Neutral venue, sides swapped
 
 - **GIVEN** a stored match Portugal v France and a template on the same day listing France first
 - **WHEN** the season is synced
 - **THEN** the template pairs with the match, France's line-up as the away side's
+
+#### Scenario: Players without a German article
+
+- **GIVEN** a Copa América 2004 template whose Venezuela starters link only 3 articles with an item, and whose names match 9 players of Venezuela's squad
+- **WHEN** the season is synced
+- **THEN** the template pairs with that day's Venezuela match
 
 #### Scenario: Tie
 

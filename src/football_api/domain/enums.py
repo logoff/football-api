@@ -102,6 +102,7 @@ class SearchKind(StrEnum):
 
 class Coverage(StrEnum):
     FULL = "full"
+    PARTIAL = "partial"  # some of the season's played matches, not all (lineups-from-german-wikipedia D6)
     NONE = "none"
 
 
@@ -125,6 +126,7 @@ class CardCoverage(StrEnum):
     """A season's `cards` coverage (eredivisie-venues-and-red-cards D5)."""
 
     FULL = "full"  # every card
+    PARTIAL = "partial"  # cards of some matches, or some cards of them (lineups-from-german-wikipedia D6)
     DISMISSALS = "dismissals"  # only sendings-off, each with the booking before a second yellow
     NONE = "none"
 

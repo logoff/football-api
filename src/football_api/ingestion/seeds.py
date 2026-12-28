@@ -136,7 +136,24 @@ WIKIPEDIA_OPTIONS = (
     "wikipedia_row_qids", "wikipedia_partial_grid", "wikipedia_layout", "wikipedia_dates",
 )
 # Season options left out of the season fingerprint while unset, so adding one doesn't change every season's.
-OPTIONAL_FIELDS = (*WIKIPEDIA_OPTIONS, "rounds", "goals", "goals_wikipedia")
+OPTIONAL_FIELDS = (*WIKIPEDIA_OPTIONS, "rounds", "goals", "goals_wikipedia", "lineups_wikipedia")
+
+
+class LineupPages(_Seed):
+    """German Wikipedia pages whose `{{Fußball Gruppenspiel}}` templates give a season's line-ups,
+    substitutions and cards (lineups-from-german-wikipedia D1)."""
+
+    pages: list[WikipediaPin] = Field(min_length=1, description="The pages, each pinned to a revision, in reading order")
+    cards: Literal["full", "partial"] = Field(
+        default="full",
+        description="`partial` when the templates plainly miss cards, which the season's coverage then says (D6)",
+    )
+
+    @model_validator(mode="after")
+    def _distinct(self) -> "LineupPages":
+        if len({(p.wiki, p.title) for p in self.pages}) != len(self.pages):
+            raise ValueError("a line-up page is pinned twice")
+        return self
 
 
 class AbandonedMatch(_Seed):
@@ -195,6 +212,11 @@ class SeasonSource(_Seed):
         min_length=1,
         description="The Wikipedia pages, each pinned to a revision, whose match boxes give the scorers of matches "
         "this openfootball season lists without them (fill-goals-from-match-boxes)",
+    )
+    lineups_wikipedia: LineupPages | None = Field(
+        default=None,
+        description="German Wikipedia pages whose match templates give the line-ups, substitutions and cards of "
+        "a season without an events file (lineups-from-german-wikipedia)",
     )
     wikipedia_grids: list[str] | None = Field(
         default=None,
@@ -292,6 +314,8 @@ class SeasonSource(_Seed):
             raise ValueError(f"season {self.label}: needs `file` and `tz`, or `wikipedia_source`")
         if self.squads is not None and self.squads.style == "lineups" and not self.events:
             raise ValueError(f"season {self.label}: squads with style `lineups` need an `events` file")
+        if self.lineups_wikipedia is not None and self.events is not None:
+            raise ValueError(f"season {self.label}: `lineups_wikipedia` excludes `events`")
         if self.goals_wikipedia is not None and len({p.title for p in self.goals_wikipedia}) != len(self.goals_wikipedia):
             raise ValueError(f"season {self.label}: a goal page is pinned twice")
         return self

@@ -66,6 +66,10 @@ club-season-pins qid season:
 goal-pages *args:
     uv run python -m football_api.goal_pages {{args}}
 
+# Pin the German Wikipedia pages whose match templates give a season's line-ups, e.g. `just lineup-pages Q260858 --write`
+lineup-pages *args:
+    uv run python -m football_api.lineup_pages {{args}}
+
 # Add to seeds/wikipedia_qids.yaml the titles the pinned Wikipedia revisions link and it lacks, with their current QIDs
 wikipedia-qids:
     uv run python -m football_api.wikipedia_qids
