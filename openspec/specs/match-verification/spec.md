@@ -318,7 +318,7 @@ For cups and tournaments, the system SHALL use as the events reference the line-
 
 ### Requirement: Events status per match
 
-Each stored match paired with a match box SHALL get an events status, separate from its result status: `VERIFIED` (the stored events and the table agree), `MISMATCH` (they differ), `UNCONFIRMED` (only the stored match has events) or `SOURCE_BEHIND` (only the table exists). A match with neither gets no events status, nor does a match with no paired box, nor a match of a season whose `lineups` coverage is `none`.
+Each stored match paired with a match box SHALL get an events status, separate from its result status: `VERIFIED` (the stored events and the table agree), `MISMATCH` (they differ), `UNCONFIRMED` (only the stored match has events) or `SOURCE_BEHIND` (only the table exists). A match with neither gets no events status, nor does a match with no paired box, nor a match of a season whose `lineups` coverage is `none`. A season with `partial` line-ups is checked like one with `full`. A side with players who came on but no stored substitutions SHALL have its line-up roles compared, not its substitution minutes. In a season whose `cards` coverage is `partial`, only the cards stored SHALL be compared: a card the table lists for a player with none stored is no difference.
 
 #### Scenario: Everything agrees
 
@@ -341,9 +341,21 @@ Each stored match paired with a match box SHALL get an events status, separate f
 
 #### Scenario: Season that records no line-ups
 
-- **GIVEN** UEFA Euro 2024, whose stored matches have no line-ups, and Wikipedia line-up tables for its matches
+- **GIVEN** Copa América 2016, whose stored matches have no line-ups, and Wikipedia line-up tables for its matches
 - **WHEN** verification runs
 - **THEN** no match gets an events status
+
+#### Scenario: Line-ups from German Wikipedia
+
+- **GIVEN** UEFA Euro 2024, whose stored line-ups come from German Wikipedia, and English Wikipedia's line-up tables for its matches
+- **WHEN** verification runs
+- **THEN** each paired match gets an events status
+
+#### Scenario: Substitutions not stored
+
+- **GIVEN** Copa América 2019's Argentina v Chile, whose template doesn't say who replaced whom, and a table with Dybala off at 66'
+- **WHEN** verification runs
+- **THEN** no difference is reported for Dybala's substitution
 
 #### Scenario: League match
 
@@ -459,7 +471,7 @@ Match responses SHALL include `events_verification`: `null` when the match has n
 
 ### Requirement: Seasons sourced from the reference are not verified
 
-A season whose source is Wikipedia SHALL NOT be verified against Wikipedia, and its matches SHALL get no verification status. The seed load SHALL fail for such a season if it also names a verification article.
+A season whose source is Wikipedia SHALL NOT be verified against Wikipedia's results or goals, and its matches SHALL get no result or goals status. The seed load SHALL fail for such a season if it also names a verification article. A Wikipedia season whose events come from another wiki's pages (`lineups_wikipedia`) SHALL have its events compared with the line-up tables of its own pinned pages, each paired match getting an events status.
 
 #### Scenario: Wikipedia season
 
@@ -472,6 +484,13 @@ A season whose source is Wikipedia SHALL NOT be verified against Wikipedia, and 
 - **GIVEN** a season seeded with `wikipedia_source` and `wikipedia`
 - **WHEN** the seeds load
 - **THEN** the load fails, naming the season
+
+#### Scenario: Wikipedia season with German line-ups
+
+- **GIVEN** Copa América 2015, sourced from English Wikipedia, with line-ups from German Wikipedia
+- **WHEN** verification runs for the Copa América
+- **THEN** each of its matches paired with a box of its pinned pages gets an events status, compared with that box's line-up table
+- **AND** none gets a result or goals status
 
 ### Requirement: Goals status per match
 
