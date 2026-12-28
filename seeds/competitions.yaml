@@ -9282,150 +9282,261 @@
   seasons:
     - label: 1955-56
       start_year: 1955
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1955/56", revision: 268920639, wiki: de}
       wikipedia_source:
         - {title: "1955–56 European Cup", revision: 1384458360}
     - label: 1956-57
       start_year: 1956
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1956/57", revision: 271140730, wiki: de}
       wikipedia_source:
         - {title: "1956–57 European Cup", revision: 1373744102}
     - label: 1957-58
       start_year: 1957
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1957/58", revision: 268920651, wiki: de}
       wikipedia_source:
         - {title: "1957–58 European Cup", revision: 1372203274}
     - label: 1958-59
       start_year: 1958
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1958/59", revision: 268920660, wiki: de}
       wikipedia_source:
         - {title: "1958–59 European Cup", revision: 1381459701}
     - label: 1959-60
       start_year: 1959
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1959/60", revision: 268920680, wiki: de}
       wikipedia_source:
         - {title: "1959–60 European Cup", revision: 1377842270}
     - label: 1960-61
       start_year: 1960
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1960/61", revision: 268920694, wiki: de}
       wikipedia_source:
         - {title: "1960–61 European Cup", revision: 1372203483}
     - label: 1961-62
       start_year: 1961
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1961/62", revision: 268920706, wiki: de}
       wikipedia_source:
         - {title: "1961–62 European Cup", revision: 1372203503}
     - label: 1962-63
       start_year: 1962
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1962/63", revision: 269775986, wiki: de}
       wikipedia_source:
         - {title: "1962–63 European Cup", revision: 1367216806}
     - label: 1963-64
       start_year: 1963
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1963/64", revision: 268920723, wiki: de}
       wikipedia_source:
         - {title: "1963–64 European Cup", revision: 1372204500}
     - label: 1964-65
       start_year: 1964
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1964/65", revision: 270432371, wiki: de}
       wikipedia_source:
         - {title: "1964–65 European Cup", revision: 1372204514}
     - label: 1965-66
       start_year: 1965
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1965/66", revision: 268920817, wiki: de}
       wikipedia_source:
         - {title: "1965–66 European Cup", revision: 1372204751}
     - label: 1966-67
       start_year: 1966
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1966/67", revision: 268920831, wiki: de}
       wikipedia_source:
         - {title: "1966–67 European Cup", revision: 1382031751}
     - label: 1967-68
       start_year: 1967
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1967/68", revision: 268920842, wiki: de}
       wikipedia_source:
         - {title: "1967–68 European Cup", revision: 1372205127}
     - label: 1968-69
       start_year: 1968
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1968/69", revision: 268920854, wiki: de}
       wikipedia_source:
         - {title: "1968–69 European Cup", revision: 1372208868}
     - label: 1969-70
       start_year: 1969
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1969/70", revision: 268920865, wiki: de}
       wikipedia_source:
         - {title: "1969–70 European Cup", revision: 1372210659}
     - label: 1970-71
       start_year: 1970
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1970/71", revision: 270145243, wiki: de}
       wikipedia_source:
         - {title: "1970–71 European Cup", revision: 1379380097}
     - label: 1971-72
       start_year: 1971
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1971/72", revision: 271653664, wiki: de}
       wikipedia_source:
         - {title: "1971–72 European Cup", revision: 1385969576}
     - label: 1972-73
       start_year: 1972
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1972/73", revision: 268920950, wiki: de}
       wikipedia_source:
         - {title: "1972–73 European Cup", revision: 1379298104}
     - label: 1973-74
       start_year: 1973
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1973/74", revision: 268920987, wiki: de}
       wikipedia_source:
         - {title: "1973–74 European Cup", revision: 1372219686}
     - label: 1974-75
       start_year: 1974
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1974/75", revision: 268921009, wiki: de}
       wikipedia_source:
         - {title: "1974–75 European Cup", revision: 1377015253}
     - label: 1975-76
       start_year: 1975
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1975/76", revision: 268921042, wiki: de}
       wikipedia_source:
         - {title: "1975–76 European Cup", revision: 1382031869}
     - label: 1976-77
       start_year: 1976
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1976/77", revision: 268921076, wiki: de}
       wikipedia_source:
         - {title: "1976–77 European Cup", revision: 1382031952}
     - label: 1977-78
       start_year: 1977
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1977/78", revision: 268921111, wiki: de}
       wikipedia_source:
         - {title: "1977–78 European Cup", revision: 1378559430}
     - label: 1978-79
       start_year: 1978
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1978/79", revision: 270181251, wiki: de}
       wikipedia_source:
         - {title: "1978–79 European Cup", revision: 1382032414}
     - label: 1979-80
       start_year: 1979
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1979/80", revision: 268921180, wiki: de}
       wikipedia_source:
         - {title: "1979–80 European Cup", revision: 1372226200}
     - label: 1980-81
       start_year: 1980
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1980/81", revision: 268921214, wiki: de}
       wikipedia_source:
         - {title: "1980–81 European Cup", revision: 1372226360}
     - label: 1981-82
       start_year: 1981
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1981/82", revision: 268921267, wiki: de}
       wikipedia_source:
         - {title: "1981–82 European Cup", revision: 1382247140}
     - label: 1982-83
       start_year: 1982
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1982/83", revision: 268921305, wiki: de}
       wikipedia_source:
         - {title: "1982–83 European Cup", revision: 1382033196}
     - label: 1983-84
       start_year: 1983
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1983/84", revision: 268921334, wiki: de}
       wikipedia_source:
         - {title: "1983–84 European Cup", revision: 1377003126}
     - label: 1984-85
       start_year: 1984
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1984/85", revision: 268921400, wiki: de}
       wikipedia_source:
         - {title: "1984–85 European Cup", revision: 1385859180}
     - label: 1985-86
       start_year: 1985
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1985/86", revision: 268921431, wiki: de}
       wikipedia_source:
         - {title: "1985–86 European Cup", revision: 1376651755}
     - label: 1986-87
       start_year: 1986
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1986/87", revision: 270392548, wiki: de}
       wikipedia_source:
         - {title: "1986–87 European Cup", revision: 1372228786}
     - label: 1987-88
       start_year: 1987
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1987/88", revision: 271365578, wiki: de}
       wikipedia_source:
         - {title: "1987–88 European Cup", revision: 1367217533}
     - label: 1988-89
       start_year: 1988
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1988/89", revision: 271611689, wiki: de}
       wikipedia_source:
         - {title: "1988–89 European Cup", revision: 1367217546}
     - label: 1989-90
       start_year: 1989
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1989/90", revision: 268921614, wiki: de}
       wikipedia_source:
         - {title: "1989–90 European Cup", revision: 1385860951}
     - label: 1990-91
       start_year: 1990
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1990/91", revision: 271801348, wiki: de}
       wikipedia_source:
         - {title: "1990–91 European Cup", revision: 1383176048}
     - label: 1991-92
       start_year: 1991
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Landesmeister 1991/92", revision: 268921704, wiki: de}
       wikipedia_source:
         - {title: "1991–92 European Cup", revision: 1381890272}
         - {title: "1991–92 European Cup first round", revision: 1350883126}
@@ -9433,6 +9544,9 @@
         - {title: "1991–92 European Cup group stage", revision: 1379806682}
     - label: 1992-93
       start_year: 1992
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 1992/93", revision: 269850503, wiki: de}
       wikipedia_source:
         - {title: "1992–93 UEFA Champions League", revision: 1372232688}
         - {title: "1992–93 UEFA Champions League preliminary round", revision: 1304682928}
@@ -9441,6 +9555,9 @@
         - {title: "1992–93 UEFA Champions League group stage", revision: 1381363234}
     - label: 1993-94
       start_year: 1993
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 1993/94", revision: 270483147, wiki: de}
       wikipedia_source:
         - {title: "1993–94 UEFA Champions League", revision: 1375976655}
         - {title: "1993–94 UEFA Champions League preliminary round", revision: 1304682936}
@@ -9450,36 +9567,57 @@
         - {title: "1993–94 UEFA Champions League knockout stage", revision: 1336888359}
     - label: 1994-95
       start_year: 1994
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 1994/95", revision: 271743576, wiki: de}
       wikipedia_source:
         - {title: "1994–95 UEFA Champions League", revision: 1381811915}
         - {title: "1994–95 UEFA Champions League group stage", revision: 1370541750}
         - {title: "1994–95 UEFA Champions League knockout stage", revision: 1336888057}
     - label: 1995-96
       start_year: 1995
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 1995/96", revision: 270025032, wiki: de}
       wikipedia_source:
         - {title: "1995–96 UEFA Champions League", revision: 1381812290}
         - {title: "1995–96 UEFA Champions League group stage", revision: 1370541846}
         - {title: "1995–96 UEFA Champions League knockout stage", revision: 1303948971}
     - label: 1996-97
       start_year: 1996
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 1996/97/Borussia Dortmund", revision: 255278276, wiki: de}
+          - {title: "UEFA Champions League 1996/97", revision: 268921977, wiki: de}
       wikipedia_source:
         - {title: "1996–97 UEFA Champions League", revision: 1381812612}
         - {title: "1996–97 UEFA Champions League group stage", revision: 1370541854}
         - {title: "1996–97 UEFA Champions League knockout stage", revision: 1303949029}
     - label: 1997-98
       start_year: 1997
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 1997/98/Real Madrid", revision: 271239505, wiki: de}
+          - {title: "UEFA Champions League 1997/98", revision: 269850501, wiki: de}
       wikipedia_source:
         - {title: "1997–98 UEFA Champions League", revision: 1380405395}
         - {title: "1997–98 UEFA Champions League group stage", revision: 1370542129}
         - {title: "1997–98 UEFA Champions League knockout stage", revision: 1372650490}
     - label: 1998-99
       start_year: 1998
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 1998/99/Manchester United", revision: 260911193, wiki: de}
+          - {title: "UEFA Champions League 1998/99", revision: 268922083, wiki: de}
       wikipedia_source:
         - {title: "1998–99 UEFA Champions League", revision: 1382370799}
         - {title: "1998–99 UEFA Champions League group stage", revision: 1372870686}
         - {title: "1998–99 UEFA Champions League knockout stage", revision: 1333522146}
     - label: 1999-00
       start_year: 1999
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 1999/2000", revision: 268922202, wiki: de}
       wikipedia_source:
         - {title: "1999–2000 UEFA Champions League", revision: 1375976427}
         - {title: "1999–2000 UEFA Champions League first group stage", revision: 1372864046}
@@ -9487,6 +9625,10 @@
         - {title: "1999–2000 UEFA Champions League knockout stage", revision: 1340314377}
     - label: 2000-01
       start_year: 2000
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2000/01/FC Bayern München", revision: 269268227, wiki: de}
+          - {title: "UEFA Champions League 2000/01", revision: 268922280, wiki: de}
       wikipedia_source:
         - {title: "2000–01 UEFA Champions League", revision: 1375976450}
         - {title: "2000–01 UEFA Champions League first group stage", revision: 1372870841}
@@ -9494,6 +9636,9 @@
         - {title: "2000–01 UEFA Champions League knockout stage", revision: 1360996596}
     - label: 2001-02
       start_year: 2001
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2001/02", revision: 268922375, wiki: de}
       wikipedia_source:
         - {title: "2001–02 UEFA Champions League", revision: 1375976467}
         - {title: "2001–02 UEFA Champions League first group stage", revision: 1372864699}
@@ -9501,6 +9646,10 @@
         - {title: "2001–02 UEFA Champions League knockout stage", revision: 1324788287}
     - label: 2002-03
       start_year: 2002
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2002/03/AC Mailand", revision: 265114612, wiki: de}
+          - {title: "UEFA Champions League 2002/03", revision: 272369557, wiki: de}
       wikipedia_source:
         - {title: "2002–03 UEFA Champions League", revision: 1373258940}
         - {title: "2002–03 UEFA Champions League first group stage", revision: 1370542231}
@@ -9508,54 +9657,87 @@
         - {title: "2002–03 UEFA Champions League knockout stage", revision: 1363538308}
     - label: 2003-04
       start_year: 2003
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2003/04", revision: 271352646, wiki: de}
       wikipedia_source:
         - {title: "2003–04 UEFA Champions League", revision: 1375976497}
         - {title: "2003–04 UEFA Champions League group stage", revision: 1370542263}
         - {title: "2003–04 UEFA Champions League knockout stage", revision: 1324881302}
     - label: 2004-05
       start_year: 2004
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2004/05", revision: 268922503, wiki: de}
       wikipedia_source:
         - {title: "2004–05 UEFA Champions League", revision: 1377070082}
         - {title: "2004–05 UEFA Champions League group stage", revision: 1372596611}
         - {title: "2004–05 UEFA Champions League knockout stage", revision: 1303951418}
     - label: 2005-06
       start_year: 2005
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2005/06/FC Barcelona", revision: 255019619, wiki: de}
+          - {title: "UEFA Champions League 2005/06", revision: 271654043, wiki: de}
       wikipedia_source:
         - {title: "2005–06 UEFA Champions League", revision: 1380377300}
         - {title: "2005–06 UEFA Champions League group stage", revision: 1370542288}
         - {title: "2005–06 UEFA Champions League knockout stage", revision: 1360996482}
     - label: 2006-07
       start_year: 2006
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2006/07/AC Mailand", revision: 263697746, wiki: de}
+          - {title: "UEFA Champions League 2006/07", revision: 269777956, wiki: de}
       wikipedia_source:
         - {title: "2006–07 UEFA Champions League", revision: 1378226775}
         - {title: "2006–07 UEFA Champions League group stage", revision: 1370542303}
         - {title: "2006–07 UEFA Champions League knockout stage", revision: 1303951474}
     - label: 2007-08
       start_year: 2007
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2007/08/Manchester United", revision: 263541075, wiki: de}
+          - {title: "UEFA Champions League 2007/08", revision: 268922659, wiki: de}
       wikipedia_source:
         - {title: "2007–08 UEFA Champions League", revision: 1375285785}
         - {title: "2007–08 UEFA Champions League group stage", revision: 1373467714}
         - {title: "2007–08 UEFA Champions League knockout stage", revision: 1338481994}
     - label: 2008-09
       start_year: 2008
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2008/09/FC Barcelona", revision: 273361940, wiki: de}
+          - {title: "UEFA Champions League 2008/09", revision: 268922699, wiki: de}
       wikipedia_source:
         - {title: "2008–09 UEFA Champions League", revision: 1377480775}
         - {title: "2008–09 UEFA Champions League group stage", revision: 1372860311}
         - {title: "2008–09 UEFA Champions League knockout phase", revision: 1370543130}
     - label: 2009-10
       start_year: 2009
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2009/10/Inter Mailand", revision: 267941063, wiki: de}
+          - {title: "UEFA Champions League 2009/10", revision: 269066869, wiki: de}
       wikipedia_source:
         - {title: "2009–10 UEFA Champions League", revision: 1375284219}
         - {title: "2009–10 UEFA Champions League group stage", revision: 1370542332}
         - {title: "2009–10 UEFA Champions League knockout phase", revision: 1370124934}
     - label: 2010-11
       start_year: 2010
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2010/11", revision: 269808422, wiki: de}
       wikipedia_source:
         - {title: "2010–11 UEFA Champions League", revision: 1377235528}
         - {title: "2010–11 UEFA Champions League group stage", revision: 1385341865}
         - {title: "2010–11 UEFA Champions League knockout phase", revision: 1303951705}
     - label: 2011-12
       start_year: 2011
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2011/12/FC Chelsea", revision: 263854608, wiki: de}
+          - {title: "UEFA Champions League 2011/12", revision: 268951416, wiki: de}
       file: champions-league/2011-12/cl.txt
       tz: Europe/Berlin
       wikipedia: "2011–12 UEFA Champions League"
@@ -9566,6 +9748,9 @@
       json: football.json/2011-12/uefa.cl.json
     - label: 2012-13
       start_year: 2012
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2012/13", revision: 273278597, wiki: de}
       file: champions-league/2012-13/cl.txt
       tz: Europe/Berlin
       wikipedia: "2012–13 UEFA Champions League"
@@ -9576,6 +9761,10 @@
       json: football.json/2012-13/uefa.cl.json
     - label: 2013-14
       start_year: 2013
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2013/14/Real Madrid", revision: 257987071, wiki: de}
+          - {title: "UEFA Champions League 2013/14", revision: 268951731, wiki: de}
       file: champions-league/2013-14/cl.txt
       tz: Europe/Berlin
       wikipedia: "2013–14 UEFA Champions League"
@@ -9586,6 +9775,9 @@
       json: football.json/2013-14/uefa.cl.json
     - label: 2014-15
       start_year: 2014
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2014/15", revision: 268951879, wiki: de}
       file: champions-league/2014-15/cl.txt
       tz: Europe/Berlin
       wikipedia: "2014–15 UEFA Champions League"
@@ -9596,6 +9788,9 @@
       json: football.json/2014-15/uefa.cl.json
     - label: 2015-16
       start_year: 2015
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2015/16", revision: 267234735, wiki: de}
       file: champions-league/2015-16/cl.txt
       tz: Europe/Berlin
       wikipedia: "2015–16 UEFA Champions League"
@@ -9606,6 +9801,9 @@
       json: football.json/2015-16/uefa.cl.json
     - label: 2016-17
       start_year: 2016
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2016/17", revision: 269062175, wiki: de}
       file: champions-league/2016-17/cl.txt
       tz: Europe/Berlin
       wikipedia: "2016–17 UEFA Champions League"
@@ -9616,6 +9814,9 @@
       json: football.json/2016-17/uefa.cl.json
     - label: 2017-18
       start_year: 2017
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2017/18", revision: 268952096, wiki: de}
       file: champions-league/2017-18/cl.txt
       tz: Europe/Berlin
       wikipedia: "2017–18 UEFA Champions League"
@@ -9626,6 +9827,9 @@
       json: football.json/2017-18/uefa.cl.json
     - label: 2018-19
       start_year: 2018
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2018/19", revision: 271820229, wiki: de}
       file: champions-league/2018-19/cl.txt
       tz: Europe/Berlin
       wikipedia: "2018–19 UEFA Champions League"
@@ -9636,6 +9840,9 @@
       json: football.json/2018-19/uefa.cl.json
     - label: 2019-20
       start_year: 2019
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2019/20", revision: 268952242, wiki: de}
       file: champions-league/2019-20/cl.txt
       tz: Europe/Berlin
       wikipedia: "2019–20 UEFA Champions League"
@@ -9646,6 +9853,9 @@
       json: football.json/2019-20/uefa.cl.json
     - label: 2020-21
       start_year: 2020
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2020/21", revision: 267839667, wiki: de}
       file: champions-league/2020-21/cl.txt
       tz: Europe/Berlin
       wikipedia: "2020–21 UEFA Champions League"
@@ -9655,6 +9865,9 @@
         - {title: "2020–21 UEFA Champions League group stage", revision: 1371414121}
     - label: 2021-22
       start_year: 2021
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2021/22", revision: 268510193, wiki: de}
       file: champions-league/2021-22/cl.txt
       tz: Europe/Berlin
       wikipedia: "2021–22 UEFA Champions League"
@@ -9664,6 +9877,9 @@
         - {title: "2021–22 UEFA Champions League group stage", revision: 1376279952}
     - label: 2022-23
       start_year: 2022
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2022/23", revision: 267839759, wiki: de}
       file: champions-league/2022-23/cl.txt
       tz: Europe/Berlin
       wikipedia: "2022–23 UEFA Champions League"
@@ -9673,6 +9889,9 @@
         - {title: "2022–23 UEFA Champions League group stage", revision: 1303952051}
     - label: 2023-24
       start_year: 2023
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2023/24", revision: 267418031, wiki: de}
       file: champions-league/2023-24/cl.txt
       tz: Europe/Berlin
       wikipedia: "2023–24 UEFA Champions League"
@@ -9682,6 +9901,9 @@
         - {title: "2023–24 UEFA Champions League knockout phase", revision: 1382292803}
     - label: 2024-25
       start_year: 2024
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2024/25", revision: 270284017, wiki: de}
       file: champions-league/2024-25/cl.txt
       tz: Europe/Berlin
       wikipedia: "2024–25 UEFA Champions League"
@@ -9692,6 +9914,9 @@
       json: football.json/2024-25/uefa.cl.json
     - label: 2025-26
       start_year: 2025
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Champions League 2025/26", revision: 269007023, wiki: de}
       file: champions-league/2025-26/cl.txt
       tz: Europe/Berlin
       wikipedia: "2025–26 UEFA Champions League"
@@ -9729,123 +9954,210 @@
     # 1993-94; from 1994-95 the preliminary and qualifying rounds are left out, as for the Champions League.
     - label: 1971-72
       start_year: 1971
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1971/72", revision: 272661362, wiki: de}
       wikipedia_source:
         - {title: "1971–72 UEFA Cup", revision: 1380919924}
     - label: 1972-73
       start_year: 1972
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1972/73", revision: 272661357, wiki: de}
       wikipedia_source:
         - {title: "1972–73 UEFA Cup", revision: 1378387814}
     - label: 1973-74
       start_year: 1973
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1973/74", revision: 272661349, wiki: de}
       wikipedia_source:
         - {title: "1973–74 UEFA Cup", revision: 1383050280}
     - label: 1974-75
       start_year: 1974
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1974/75", revision: 272661341, wiki: de}
       wikipedia_source:
         - {title: "1974–75 UEFA Cup", revision: 1381072252}
     - label: 1975-76
       start_year: 1975
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1975/76", revision: 272661333, wiki: de}
       wikipedia_source:
         - {title: "1975–76 UEFA Cup", revision: 1377723668}
     - label: 1976-77
       start_year: 1976
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1976/77", revision: 272661322, wiki: de}
       wikipedia_source:
         - {title: "1976–77 UEFA Cup", revision: 1377472487}
     - label: 1977-78
       start_year: 1977
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1977/78", revision: 272661317, wiki: de}
       wikipedia_source:
         - {title: "1977–78 UEFA Cup", revision: 1366338723}
     - label: 1978-79
       start_year: 1978
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1978/79", revision: 272661315, wiki: de}
       wikipedia_source:
         - {title: "1978–79 UEFA Cup", revision: 1383050566}
     - label: 1979-80
       start_year: 1979
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1979/80", revision: 272661311, wiki: de}
       wikipedia_source:
         - {title: "1979–80 UEFA Cup", revision: 1377473133}
     - label: 1980-81
       start_year: 1980
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1980/81", revision: 272661303, wiki: de}
       wikipedia_source:
         - {title: "1980–81 UEFA Cup", revision: 1382404822}
     - label: 1981-82
       start_year: 1981
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1981/82", revision: 272661297, wiki: de}
       wikipedia_source:
         - {title: "1981–82 UEFA Cup", revision: 1377471978}
     - label: 1982-83
       start_year: 1982
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1982/83", revision: 272661293, wiki: de}
       wikipedia_source:
         - {title: "1982–83 UEFA Cup", revision: 1344026494}
     - label: 1983-84
       start_year: 1983
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1983/84", revision: 272661285, wiki: de}
       wikipedia_source:
         - {title: "1983–84 UEFA Cup", revision: 1376157982}
     - label: 1984-85
       start_year: 1984
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1984/85", revision: 272661281, wiki: de}
       wikipedia_source:
         - {title: "1984–85 UEFA Cup", revision: 1378604608}
     - label: 1985-86
       start_year: 1985
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1985/86", revision: 272661275, wiki: de}
       wikipedia_source:
         - {title: "1985–86 UEFA Cup", revision: 1378694157}
     - label: 1986-87
       start_year: 1986
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1986/87", revision: 272661270, wiki: de}
       wikipedia_source:
         - {title: "1986–87 UEFA Cup", revision: 1377867614}
     - label: 1987-88
       start_year: 1987
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1987/88", revision: 272661265, wiki: de}
       wikipedia_source:
         - {title: "1987–88 UEFA Cup", revision: 1376865574}
     - label: 1988-89
       start_year: 1988
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1988/89", revision: 272661256, wiki: de}
       wikipedia_source:
         - {title: "1988–89 UEFA Cup", revision: 1371785736}
     - label: 1989-90
       start_year: 1989
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1989/90", revision: 272661250, wiki: de}
       wikipedia_source:
         - {title: "1989–90 UEFA Cup", revision: 1380087284}
     - label: 1990-91
       start_year: 1990
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1990/91", revision: 272661245, wiki: de}
       wikipedia_source:
         - {title: "1990–91 UEFA Cup", revision: 1386206516}
     - label: 1991-92
       start_year: 1991
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1991/92", revision: 272661240, wiki: de}
       wikipedia_source:
         - {title: "1991–92 UEFA Cup", revision: 1365907112}
     - label: 1992-93
       start_year: 1992
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1992/93", revision: 272661233, wiki: de}
       wikipedia_source:
         - {title: "1992–93 UEFA Cup", revision: 1365907104}
     - label: 1993-94
       start_year: 1993
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1993/94", revision: 272661227, wiki: de}
       wikipedia_source:
         - {title: "1993–94 UEFA Cup", revision: 1381679891}
     - label: 1994-95
       start_year: 1994
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1994/95", revision: 272661219, wiki: de}
       wikipedia_skip: ["Preliminary round"]
       wikipedia_source:
         - {title: "1994–95 UEFA Cup", revision: 1386204828}
     - label: 1995-96
       start_year: 1995
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1995/96", revision: 272661212, wiki: de}
       wikipedia_skip: ["Preliminary round"]
       wikipedia_source:
         - {title: "1995–96 UEFA Cup", revision: 1376824630}
     - label: 1996-97
       start_year: 1996
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1996/97", revision: 272661205, wiki: de}
       wikipedia_skip: ["Preliminary round", "Qualifying round"]
       wikipedia_source:
         - {title: "1996–97 UEFA Cup", revision: 1374189506}
     - label: 1997-98
       start_year: 1997
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1997/98", revision: 272661197, wiki: de}
       wikipedia_skip: ["First qualifying round", "Second qualifying round"]
       wikipedia_source:
         - {title: "1997–98 UEFA Cup", revision: 1375576184}
     - label: 1998-99
       start_year: 1998
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1998/99", revision: 272661193, wiki: de}
       wikipedia_skip: ["First qualifying round", "Second qualifying round"]
       wikipedia_source:
         - {title: "1998–99 UEFA Cup", revision: 1383355271}
     - label: 1999-00
       start_year: 1999
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 1999/2000", revision: 273032165, wiki: de}
       wikipedia_source:
         - {title: "1999–2000 UEFA Cup", revision: 1386083652}
         - {title: "1999–2000 UEFA Cup first round", revision: 1367983606}
@@ -9853,6 +10165,9 @@
         - {title: "1999–2000 UEFA Cup final phase", revision: 1324788103}
     - label: 2000-01
       start_year: 2000
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 2000/01", revision: 272661151, wiki: de}
       wikipedia_source:
         - {title: "2000–01 UEFA Cup", revision: 1360190451}
         - {title: "2000–01 UEFA Cup first round", revision: 1367794375}
@@ -9860,6 +10175,9 @@
         - {title: "2000–01 UEFA Cup final phase", revision: 1324881013}
     - label: 2001-02
       start_year: 2001
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 2001/02", revision: 272661144, wiki: de}
       wikipedia_source:
         - {title: "2001–02 UEFA Cup", revision: 1368140242}
         - {title: "2001–02 UEFA Cup first round", revision: 1367853540}
@@ -9867,6 +10185,9 @@
         - {title: "2001–02 UEFA Cup final phase", revision: 1370724633}
     - label: 2002-03
       start_year: 2002
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 2002/03", revision: 272661141, wiki: de}
       wikipedia_source:
         - {title: "2002–03 UEFA Cup", revision: 1367789412}
         - {title: "2002–03 UEFA Cup first round", revision: 1375881898}
@@ -9874,6 +10195,9 @@
         - {title: "2002–03 UEFA Cup final phase", revision: 1367794656}
     - label: 2003-04
       start_year: 2003
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 2003/04", revision: 272661137, wiki: de}
       wikipedia_source:
         - {title: "2003–04 UEFA Cup", revision: 1372189982}
         - {title: "2003–04 UEFA Cup first round", revision: 1354864531}
@@ -9881,6 +10205,9 @@
         - {title: "2003–04 UEFA Cup final phase", revision: 1336714910}
     - label: 2004-05
       start_year: 2004
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 2004/05", revision: 272661133, wiki: de}
       wikipedia_source:
         - {title: "2004–05 UEFA Cup", revision: 1370938786}
         - {title: "2004–05 UEFA Cup first round", revision: 1372743421}
@@ -9889,6 +10216,9 @@
         - {title: "2004–05 UEFA Cup knockout stage", revision: 1372870986}
     - label: 2005-06
       start_year: 2005
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 2005/06", revision: 272661129, wiki: de}
       wikipedia_source:
         - {title: "2005–06 UEFA Cup", revision: 1340903526}
         - {title: "2005–06 UEFA Cup first round", revision: 1372645234}
@@ -9897,6 +10227,9 @@
         - {title: "2005–06 UEFA Cup knockout stage", revision: 1324707077}
     - label: 2006-07
       start_year: 2006
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 2006/07", revision: 272661120, wiki: de}
       wikipedia_source:
         - {title: "2006–07 UEFA Cup", revision: 1368858880}
         - {title: "2006–07 UEFA Cup first round", revision: 1376274730}
@@ -9904,6 +10237,9 @@
         - {title: "2006–07 UEFA Cup knockout stage", revision: 1314269637}
     - label: 2007-08
       start_year: 2007
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 2007/08", revision: 272661114, wiki: de}
       wikipedia_source:
         - {title: "2007–08 UEFA Cup", revision: 1383807222}
         - {title: "2007–08 UEFA Cup first round", revision: 1370130534}
@@ -9912,6 +10248,9 @@
         - {title: "2007–08 UEFA Cup knockout stage", revision: 1338481978}
     - label: 2008-09
       start_year: 2008
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA-Pokal 2008/09", revision: 272661107, wiki: de}
       wikipedia_source:
         - {title: "2008–09 UEFA Cup", revision: 1384921672}
         - {title: "2008–09 UEFA Cup first round", revision: 1376274870}
@@ -9920,66 +10259,99 @@
         - {title: "2008–09 UEFA Cup knockout stage", revision: 1376274880}
     - label: 2009-10
       start_year: 2009
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2009/10", revision: 272661093, wiki: de}
       wikipedia_source:
         - {title: "2009–10 UEFA Europa League", revision: 1376275197}
         - {title: "2009–10 UEFA Europa League group stage", revision: 1384430502}
         - {title: "2009–10 UEFA Europa League knockout phase", revision: 1378911741}
     - label: 2010-11
       start_year: 2010
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2010/11", revision: 272661088, wiki: de}
       wikipedia_source:
         - {title: "2010–11 UEFA Europa League", revision: 1360997640}
         - {title: "2010–11 UEFA Europa League group stage", revision: 1384760255}
         - {title: "2010–11 UEFA Europa League knockout phase", revision: 1303953333}
     - label: 2011-12
       start_year: 2011
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2011/12", revision: 272661083, wiki: de}
       wikipedia_source:
         - {title: "2011–12 UEFA Europa League", revision: 1373179122}
         - {title: "2011–12 UEFA Europa League knockout phase", revision: 1385153648}
         - {title: "2011–12 UEFA Europa League group stage", revision: 1385605247}
     - label: 2012-13
       start_year: 2012
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2012/13", revision: 272661079, wiki: de}
       wikipedia_source:
         - {title: "2012–13 UEFA Europa League", revision: 1360997593}
         - {title: "2012–13 UEFA Europa League group stage", revision: 1385154111}
         - {title: "2012–13 UEFA Europa League knockout phase", revision: 1384886140}
     - label: 2013-14
       start_year: 2013
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2013/14", revision: 272661074, wiki: de}
       wikipedia_source:
         - {title: "2013–14 UEFA Europa League", revision: 1360997572}
         - {title: "2013–14 UEFA Europa League group stage", revision: 1385605341}
         - {title: "2013–14 UEFA Europa League knockout phase", revision: 1385343460}
     - label: 2014-15
       start_year: 2014
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2014/15", revision: 272661066, wiki: de}
       wikipedia_source:
         - {title: "2014–15 UEFA Europa League", revision: 1375989908}
         - {title: "2014–15 UEFA Europa League group stage", revision: 1386057042}
         - {title: "2014–15 UEFA Europa League knockout phase", revision: 1385155279}
     - label: 2015-16
       start_year: 2015
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2015/16", revision: 272661062, wiki: de}
       wikipedia_source:
         - {title: "2015–16 UEFA Europa League", revision: 1375990349}
         - {title: "2015–16 UEFA Europa League group stage", revision: 1384761705}
         - {title: "2015–16 UEFA Europa League knockout phase", revision: 1384573828}
     - label: 2016-17
       start_year: 2016
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2016/17", revision: 272661058, wiki: de}
       wikipedia_source:
         - {title: "2016–17 UEFA Europa League", revision: 1373612333}
         - {title: "2016–17 UEFA Europa League group stage", revision: 1385346266}
         - {title: "2016–17 UEFA Europa League knockout phase", revision: 1384762114}
     - label: 2017-18
       start_year: 2017
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2017/18", revision: 272661052, wiki: de}
       wikipedia_source:
         - {title: "2017–18 UEFA Europa League", revision: 1374076355}
         - {title: "2017–18 UEFA Europa League group stage", revision: 1384574626}
         - {title: "2017–18 UEFA Europa League knockout phase", revision: 1384887611}
     - label: 2018-19
       start_year: 2018
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2018/19", revision: 272661048, wiki: de}
       wikipedia_source:
         - {title: "2018–19 UEFA Europa League", revision: 1363225942}
         - {title: "2018–19 UEFA Europa League group stage", revision: 1385347927}
         - {title: "2018–19 UEFA Europa League knockout phase", revision: 1385158317}
     - label: 2019-20
       start_year: 2019
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2019/20", revision: 272661042, wiki: de}
       wikipedia_source:
         - {title: "2019–20 UEFA Europa League", revision: 1375364195}
         - {title: "2019–20 UEFA Europa League knockout phase", revision: 1384888450}
@@ -9987,6 +10359,9 @@
     # 2020-21 onwards: every season openfootball/champions-league has.
     - label: 2020-21
       start_year: 2020
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2020/21", revision: 272661034, wiki: de}
       file: champions-league/2020-21/el.txt
       tz: Europe/Berlin
       wikipedia: "2020–21 UEFA Europa League"
@@ -9996,6 +10371,9 @@
         - {title: "2020–21 UEFA Europa League knockout phase", revision: 1375824729}
     - label: 2021-22
       start_year: 2021
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2021/22", revision: 271383264, wiki: de}
       file: champions-league/2021-22/el.txt
       tz: Europe/Berlin
       wikipedia: "2021–22 UEFA Europa League"
@@ -10005,6 +10383,9 @@
         - {title: "2021–22 UEFA Europa League knockout phase", revision: 1390311021}
     - label: 2022-23
       start_year: 2022
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2022/23", revision: 272661026, wiki: de}
       file: champions-league/2022-23/el.txt
       tz: Europe/Berlin
       wikipedia: "2022–23 UEFA Europa League"
@@ -10014,6 +10395,9 @@
         - {title: "2022–23 UEFA Europa League knockout phase", revision: 1390311414}
     - label: 2023-24
       start_year: 2023
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2023/24", revision: 272661022, wiki: de}
       file: champions-league/2023-24/el.txt
       tz: Europe/Berlin
       wikipedia: "2023–24 UEFA Europa League"
@@ -10023,6 +10407,9 @@
         - {title: "2023–24 UEFA Europa League knockout phase", revision: 1392935805}
     - label: 2024-25
       start_year: 2024
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa League 2024/25", revision: 272661017, wiki: de}
       file: champions-league/2024-25/el.txt
       tz: Europe/Berlin
       wikipedia: "2024–25 UEFA Europa League"
@@ -10047,34 +10434,58 @@
   seasons:
     - label: 1960-61
       start_year: 1960
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1960/61", revision: 269810298, wiki: de}
       wikipedia_source:
         - {title: "1960–61 European Cup Winners' Cup", revision: 1373613232}
     - label: 1961-62
       start_year: 1961
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1961/62", revision: 269810332, wiki: de}
       wikipedia_source:
         - {title: "1961–62 European Cup Winners' Cup", revision: 1372218015}
     - label: 1962-63
       start_year: 1962
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1962/63", revision: 271150975, wiki: de}
       wikipedia_source:
         - {title: "1962–63 European Cup Winners' Cup", revision: 1372218234}
     - label: 1963-64
       start_year: 1963
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1963/64", revision: 271151362, wiki: de}
       wikipedia_source:
         - {title: "1963–64 European Cup Winners' Cup", revision: 1372218808}
     - label: 1964-65
       start_year: 1964
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1964/65", revision: 271152229, wiki: de}
       wikipedia_source:
         - {title: "1964–65 European Cup Winners' Cup", revision: 1372219415}
     - label: 1965-66
       start_year: 1965
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1965/66", revision: 269776298, wiki: de}
       wikipedia_source:
         - {title: "1965–66 European Cup Winners' Cup", revision: 1372220965}
     - label: 1966-67
       start_year: 1966
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1966/67", revision: 269776186, wiki: de}
       wikipedia_source:
         - {title: "1966–67 European Cup Winners' Cup", revision: 1372221338}
     - label: 1967-68
       start_year: 1967
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1967/68", revision: 269778968, wiki: de}
       wikipedia_source:
         - {title: "1967–68 European Cup Winners' Cup", revision: 1381638136}
     - label: 1968-69
@@ -10083,126 +10494,216 @@
         - {title: "1968–69 European Cup Winners' Cup", revision: 1381926914}
     - label: 1969-70
       start_year: 1969
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1969/70", revision: 269775812, wiki: de}
       wikipedia_source:
         - {title: "1969–70 European Cup Winners' Cup", revision: 1381787974}
     - label: 1970-71
       start_year: 1970
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1970/71", revision: 269806257, wiki: de}
       wikipedia_source:
         - {title: "1970–71 European Cup Winners' Cup", revision: 1384768607}
     - label: 1971-72
       start_year: 1971
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1971/72", revision: 269806446, wiki: de}
       wikipedia_source:
         - {title: "1971–72 European Cup Winners' Cup", revision: 1379552468}
     - label: 1972-73
       start_year: 1972
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1972/73", revision: 269806645, wiki: de}
       wikipedia_source:
         - {title: "1972–73 European Cup Winners' Cup", revision: 1372239958}
     - label: 1973-74
       start_year: 1973
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1973/74", revision: 269824272, wiki: de}
       wikipedia_source:
         - {title: "1973–74 European Cup Winners' Cup", revision: 1380083163}
     - label: 1974-75
       start_year: 1974
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1974/75", revision: 270843620, wiki: de}
       wikipedia_source:
         - {title: "1974–75 European Cup Winners' Cup", revision: 1380539050}
     - label: 1975-76
       start_year: 1975
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1975/76", revision: 269807085, wiki: de}
       wikipedia_source:
         - {title: "1975–76 European Cup Winners' Cup", revision: 1381804699}
     - label: 1976-77
       start_year: 1976
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1976/77", revision: 269807232, wiki: de}
       wikipedia_source:
         - {title: "1976–77 European Cup Winners' Cup", revision: 1372372997}
     - label: 1977-78
       start_year: 1977
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1977/78", revision: 269807334, wiki: de}
       wikipedia_source:
         - {title: "1977–78 European Cup Winners' Cup", revision: 1377716134}
     - label: 1978-79
       start_year: 1978
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1978/79", revision: 269824040, wiki: de}
       wikipedia_source:
         - {title: "1978–79 European Cup Winners' Cup", revision: 1377731299}
     - label: 1979-80
       start_year: 1979
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1979/80", revision: 269856013, wiki: de}
       wikipedia_source:
         - {title: "1979–80 European Cup Winners' Cup", revision: 1375824567}
     - label: 1980-81
       start_year: 1980
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1980/81", revision: 269853339, wiki: de}
       wikipedia_source:
         - {title: "1980–81 European Cup Winners' Cup", revision: 1372376099}
     - label: 1981-82
       start_year: 1981
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1981/82", revision: 269885624, wiki: de}
       wikipedia_source:
         - {title: "1981–82 European Cup Winners' Cup", revision: 1361088497}
     - label: 1982-83
       start_year: 1982
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1982/83", revision: 269968431, wiki: de}
       wikipedia_source:
         - {title: "1982–83 European Cup Winners' Cup", revision: 1372376569}
     - label: 1983-84
       start_year: 1983
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1983/84", revision: 271504656, wiki: de}
       wikipedia_source:
         - {title: "1983–84 European Cup Winners' Cup", revision: 1378604173}
     - label: 1984-85
       start_year: 1984
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1984/85", revision: 269968316, wiki: de}
       wikipedia_source:
         - {title: "1984–85 European Cup Winners' Cup", revision: 1365907073}
     - label: 1985-86
       start_year: 1985
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1985/86", revision: 269896756, wiki: de}
       wikipedia_source:
         - {title: "1985–86 European Cup Winners' Cup", revision: 1379346355}
     - label: 1986-87
       start_year: 1986
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1986/87", revision: 269896929, wiki: de}
       wikipedia_source:
         - {title: "1986–87 European Cup Winners' Cup", revision: 1321183586}
     - label: 1987-88
       start_year: 1987
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1987/88", revision: 270436892, wiki: de}
       wikipedia_source:
         - {title: "1987–88 European Cup Winners' Cup", revision: 1363704640}
     - label: 1988-89
       start_year: 1988
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1988/89", revision: 269897101, wiki: de}
       wikipedia_source:
         - {title: "1988–89 European Cup Winners' Cup", revision: 1362525158}
     - label: 1989-90
       start_year: 1989
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1989/90", revision: 269897231, wiki: de}
       wikipedia_source:
         - {title: "1989–90 European Cup Winners' Cup", revision: 1333905258}
     - label: 1990-91
       start_year: 1990
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1990/91", revision: 269905918, wiki: de}
       wikipedia_source:
         - {title: "1990–91 European Cup Winners' Cup", revision: 1329050242}
     - label: 1991-92
       start_year: 1991
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1991/92", revision: 269906054, wiki: de}
       wikipedia_source:
         - {title: "1991–92 European Cup Winners' Cup", revision: 1367508084}
     - label: 1992-93
       start_year: 1992
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1992/93", revision: 270472178, wiki: de}
       wikipedia_source:
         - {title: "1992–93 European Cup Winners' Cup", revision: 1368393205}
     - label: 1993-94
       start_year: 1993
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1993/94", revision: 269906543, wiki: de}
       wikipedia_source:
         - {title: "1993–94 European Cup Winners' Cup", revision: 1373736513}
     - label: 1994-95
       start_year: 1994
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1994/95", revision: 269910007, wiki: de}
       wikipedia_skip: ["Qualifying round"]
       wikipedia_source:
         - {title: "1994–95 UEFA Cup Winners' Cup", revision: 1357191639}
     - label: 1995-96
       start_year: 1995
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1995/96", revision: 269907613, wiki: de}
       wikipedia_skip: ["Qualifying round"]
       wikipedia_source:
         - {title: "1995–96 UEFA Cup Winners' Cup", revision: 1365281013}
     - label: 1996-97
       start_year: 1996
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1996/97", revision: 271350606, wiki: de}
       wikipedia_skip: ["Qualifying round"]
       wikipedia_source:
         - {title: "1996–97 UEFA Cup Winners' Cup", revision: 1365281039}
     - label: 1997-98
       start_year: 1997
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1997/98", revision: 269908671, wiki: de}
       wikipedia_skip: ["Qualifying round"]
       wikipedia_source:
         - {title: "1997–98 UEFA Cup Winners' Cup", revision: 1359328565}
     - label: 1998-99
       start_year: 1998
+      lineups_wikipedia:
+        pages:
+          - {title: "Europapokal der Pokalsieger 1998/99", revision: 269908925, wiki: de}
       wikipedia_skip: ["Qualifying round"]
       wikipedia_source:
         - {title: "1998–99 UEFA Cup Winners' Cup", revision: 1362379776}
@@ -10225,6 +10726,9 @@
   seasons:
     - label: 2021-22
       start_year: 2021
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa Conference League 2021/22", revision: 269070331, wiki: de}
       file: champions-league/2021-22/conf.txt
       tz: Europe/Berlin
       wikipedia: "2021–22 UEFA Europa Conference League"
@@ -10234,6 +10738,9 @@
         - {title: "2021–22 UEFA Europa Conference League knockout phase", revision: 1382291576}
     - label: 2022-23
       start_year: 2022
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa Conference League 2022/23", revision: 270196803, wiki: de}
       file: champions-league/2022-23/conf.txt
       tz: Europe/Berlin
       wikipedia: "2022–23 UEFA Europa Conference League"
@@ -10243,6 +10750,9 @@
         - {title: "2022–23 UEFA Europa Conference League knockout phase", revision: 1309030445}
     - label: 2023-24
       start_year: 2023
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Europa Conference League 2023/24", revision: 269070268, wiki: de}
       file: champions-league/2023-24/conf.txt
       tz: Europe/Berlin
       wikipedia: "2023–24 UEFA Europa Conference League"
@@ -10252,6 +10762,9 @@
         - {title: "2023–24 UEFA Europa Conference League knockout phase", revision: 1304428946}
     - label: 2024-25
       start_year: 2024
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Conference League 2024/25", revision: 269070223, wiki: de}
       file: champions-league/2024-25/conf.txt
       tz: Europe/Berlin
       wikipedia: "2024–25 UEFA Conference League"
@@ -10360,118 +10873,205 @@
         - {title: "1996 UEFA Super Cup", revision: 1349847848}
     - label: "1997"
       start_year: 1997
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "1997 UEFA Super Cup", revision: 1349847867}
     - label: "1998"
       start_year: 1998
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "1998 UEFA Super Cup", revision: 1374345571}
     - label: "1999"
       start_year: 1999
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "1999 UEFA Super Cup", revision: 1367743085}
     - label: "2000"
       start_year: 2000
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2000 UEFA Super Cup", revision: 1372817619}
     - label: "2001"
       start_year: 2001
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2001 UEFA Super Cup", revision: 1389560683}
     - label: "2002"
       start_year: 2002
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2002 UEFA Super Cup", revision: 1355124722}
     - label: "2003"
       start_year: 2003
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2003 UEFA Super Cup", revision: 1366316140}
     - label: "2004"
       start_year: 2004
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2004 UEFA Super Cup", revision: 1353459762}
     - label: "2005"
       start_year: 2005
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2005 UEFA Super Cup", revision: 1380191728}
     - label: "2006"
       start_year: 2006
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2006 UEFA Super Cup", revision: 1349847881}
     - label: "2007"
       start_year: 2007
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2007 UEFA Super Cup", revision: 1349847884}
     - label: "2008"
       start_year: 2008
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2008 UEFA Super Cup", revision: 1349847885}
     - label: "2009"
       start_year: 2009
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2009 UEFA Super Cup", revision: 1349847889}
     - label: "2010"
       start_year: 2010
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2010 UEFA Super Cup", revision: 1349847894}
     - label: "2011"
       start_year: 2011
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2011 UEFA Super Cup", revision: 1349847896}
     - label: "2012"
       start_year: 2012
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2012 UEFA Super Cup", revision: 1349847899}
     - label: "2013"
       start_year: 2013
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2013 UEFA Super Cup", revision: 1361893679}
     - label: "2014"
       start_year: 2014
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2014 UEFA Super Cup", revision: 1374732180}
     - label: "2015"
       start_year: 2015
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2015 UEFA Super Cup", revision: 1376277986}
     - label: "2016"
       start_year: 2016
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2016 UEFA Super Cup", revision: 1383808927}
     - label: "2017"
       start_year: 2017
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2017 UEFA Super Cup", revision: 1375035463}
     - label: "2018"
       start_year: 2018
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2018 UEFA Super Cup", revision: 1385348209}
     - label: "2019"
       start_year: 2019
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2019 UEFA Super Cup", revision: 1384575534}
     - label: "2020"
       start_year: 2020
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2020 UEFA Super Cup", revision: 1370722781}
     - label: "2021"
       start_year: 2021
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2021 UEFA Super Cup", revision: 1368164691}
     - label: "2022"
       start_year: 2022
+      lineups_wikipedia:
+        pages:
+          - {title: "Liste der UEFA-Super-Cup-Spiele", revision: 272675692, wiki: de}
       wikipedia_source:
         - {title: "2022 UEFA Super Cup", revision: 1376656459}
     - label: "2023"
       start_year: 2023
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Super Cup 2023", revision: 272675534, wiki: de}
       wikipedia_source:
         - {title: "2023 UEFA Super Cup", revision: 1377311372}
     - label: "2024"
       start_year: 2024
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Super Cup 2024", revision: 270327917, wiki: de}
       wikipedia_source:
         - {title: "2024 UEFA Super Cup", revision: 1387526236}
     - label: "2025"
       start_year: 2025
+      lineups_wikipedia:
+        pages:
+          - {title: "UEFA Super Cup 2025", revision: 269708166, wiki: de}
       wikipedia_source:
         - {title: "2025 UEFA Super Cup", revision: 1369177162}
 
@@ -10504,24 +11104,36 @@
   seasons:
     - label: "1960"
       start_year: 1960
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Campeones de América 1960", revision: 272499877, wiki: de}
       wikipedia_source:
         - {title: "1960 Copa Libertadores", revision: 1388585079}
         - {title: "1960 Copa Libertadores Finals", revision: 1383419197}
         - {title: "1960 Copa Libertadores finals", revision: 1383419197}
     - label: "1961"
       start_year: 1961
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Campeones de América 1961", revision: 272499880, wiki: de}
       wikipedia_source:
         - {title: "1961 Copa Libertadores", revision: 1388585849}
         - {title: "1961 Copa Libertadores Finals", revision: 1381513357}
         - {title: "1961 Copa Libertadores finals", revision: 1381513357}
     - label: "1962"
       start_year: 1962
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Campeones de América 1962", revision: 272499883, wiki: de}
       wikipedia_source:
         - {title: "1962 Copa Libertadores", revision: 1388585868}
         - {title: "1962 Copa Libertadores Finals", revision: 1376790646}
         - {title: "1962 Copa Libertadores finals", revision: 1376790646}
     - label: "1963"
       start_year: 1963
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Campeones de América 1963", revision: 270401311, wiki: de}
       rounds: {"Knockout stage": "Semifinals"}
       wikipedia_source:
         - {title: "1963 Copa Libertadores", revision: 1388585876}
@@ -10529,18 +11141,27 @@
         - {title: "1963 Copa Libertadores finals", revision: 1367692939}
     - label: "1964"
       start_year: 1964
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Campeones de América 1964", revision: 270978172, wiki: de}
       wikipedia_source:
         - {title: "1964 Copa Libertadores", revision: 1388585912}
         - {title: "1964 Copa Libertadores Finals", revision: 1373074120}
         - {title: "1964 Copa Libertadores finals", revision: 1373074120}
     - label: "1965"
       start_year: 1965
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 1965", revision: 272499891, wiki: de}
       wikipedia_source:
         - {title: "1965 Copa Libertadores", revision: 1388585978}
         - {title: "1965 Copa Libertadores Finals", revision: 1377900982}
         - {title: "1965 Copa Libertadores finals", revision: 1377900982}
     - label: "1966"
       start_year: 1966
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 1966", revision: 272499884, wiki: de}
       rounds: {"Semifinals": "Second group stage"}
       wikipedia_source:
         - {title: "1966 Copa Libertadores", revision: 1388596529}
@@ -10548,6 +11169,9 @@
         - {title: "1966 Copa Libertadores finals", revision: 1391159272}
     - label: "1968"
       start_year: 1968
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 1968", revision: 270392024, wiki: de}
       rounds: {"Second round": "Second group stage"}
       wikipedia_source:
         - {title: "1968 Copa Libertadores", revision: 1388596944}
@@ -10555,6 +11179,9 @@
         - {title: "1968 Copa Libertadores finals", revision: 1388770021}
     - label: "1995"
       start_year: 1995
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 1995", revision: 267460154, wiki: de}
       wikipedia_source:
         - {title: "1995 Copa Libertadores", revision: 1388586843}
         - {title: "1995 Copa Libertadores group stage", revision: 1358236114}
@@ -10563,6 +11190,9 @@
         - {title: "1995 Copa Libertadores finals", revision: 1379633977}
     - label: "1996"
       start_year: 1996
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 1996", revision: 257786431, wiki: de}
       wikipedia_source:
         - {title: "1996 Copa Libertadores", revision: 1388590653}
         - {title: "1996 Copa Libertadores group stage", revision: 1361377660}
@@ -10571,6 +11201,9 @@
         - {title: "1996 Copa Libertadores finals", revision: 1387733210}
     - label: "2007"
       start_year: 2007
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2007", revision: 260840542, wiki: de}
       rounds: {"First Stage": "Round 1"}
       wikipedia_source:
         - {title: "2007 Copa Libertadores", revision: 1388588256}
@@ -10581,6 +11214,9 @@
         - {title: "2007 Copa Libertadores finals", revision: 1384683657}
     - label: "2008"
       start_year: 2008
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2008", revision: 270392429, wiki: de}
       rounds: {"First Stage": "Round 1"}
       wikipedia_source:
         - {title: "2008 Copa Libertadores", revision: 1390998187}
@@ -10591,6 +11227,9 @@
         - {title: "2008 Copa Libertadores finals", revision: 1383593699}
     - label: "2009"
       start_year: 2009
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2009", revision: 270392423, wiki: de}
       rounds: {"First Stage": "Round 1"}
       wikipedia_source:
         - {title: "2009 Copa Libertadores", revision: 1388593321}
@@ -10601,6 +11240,9 @@
         - {title: "2009 Copa Libertadores finals", revision: 1381754018}
     - label: "2010"
       start_year: 2010
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2010", revision: 267245521, wiki: de}
       rounds: {"First Stage": "Round 1"}
       wikipedia_source:
         - {title: "2010 Copa Libertadores", revision: 1388598149}
@@ -10612,6 +11254,9 @@
         - {title: "2010 Copa Libertadores finals", revision: 1389087310}
     - label: "2011"
       start_year: 2011
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2011", revision: 272499896, wiki: de}
       rounds: {"First Stage": "Round 1"}
       wikipedia_source:
         - {title: "2011 Copa Libertadores", revision: 1389000665}
@@ -10623,6 +11268,9 @@
         - {title: "2011 Copa Libertadores knockout stage", revision: 1371421831}
     - label: "2012"
       start_year: 2012
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2012", revision: 270392366, wiki: de}
       file: south-america/copa-libertadores/2012_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2012 Copa Libertadores"
@@ -10634,6 +11282,9 @@
         - {title: "2012 Copa Libertadores knockout stages", revision: 1364454243}
     - label: "2013"
       start_year: 2013
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2013", revision: 270392367, wiki: de}
       file: south-america/copa-libertadores/2013_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2013 Copa Libertadores"
@@ -10645,6 +11296,9 @@
         - {title: "2013 Copa Libertadores knockout stage", revision: 1382315135}
     - label: "2014"
       start_year: 2014
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2014", revision: 270392368, wiki: de}
       file: south-america/copa-libertadores/2014_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2014 Copa Libertadores"
@@ -10656,6 +11310,9 @@
         - {title: "2014 Copa Libertadores knockout stages", revision: 1382314876}
     - label: "2015"
       start_year: 2015
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2015", revision: 270392370, wiki: de}
       file: south-america/copa-libertadores/2015_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2015 Copa Libertadores"
@@ -10667,6 +11324,9 @@
         - {title: "2015 Copa Libertadores final stages", revision: 1370976953}
     - label: "2016"
       start_year: 2016
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2016", revision: 262757960, wiki: de}
       file: south-america/copa-libertadores/2016_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2016 Copa Libertadores"
@@ -10679,6 +11339,9 @@
         - {title: "2016 Copa Libertadores de Beach Soccer", revision: 1388619421}
     - label: "2017"
       start_year: 2017
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2017", revision: 270675932, wiki: de}
       file: south-america/copa-libertadores/2017_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2017 Copa Libertadores"
@@ -10691,6 +11354,9 @@
         - {title: "2017 Copa Libertadores de Beach Soccer", revision: 1388619510}
     - label: "2018"
       start_year: 2018
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2018", revision: 271466096, wiki: de}
       file: south-america/copa-libertadores/2018_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2018 Copa Libertadores"
@@ -10703,6 +11369,9 @@
         - {title: "2018 Copa Libertadores de Beach Soccer", revision: 1388620793}
     - label: "2019"
       start_year: 2019
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2019", revision: 272561311, wiki: de}
       file: south-america/copa-libertadores/2019_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2019 Copa Libertadores"
@@ -10715,6 +11384,9 @@
         - {title: "2019 Copa Libertadores de Beach Soccer", revision: 1389430748}
     - label: "2020"
       start_year: 2020
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2020", revision: 270392377, wiki: de}
       file: south-america/copa-libertadores/2020_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2020 Copa Libertadores"
@@ -10726,6 +11398,9 @@
         - {title: "2020 Copa Libertadores final stages", revision: 1382316141}
     - label: "2021"
       start_year: 2021
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2021", revision: 271339510, wiki: de}
       file: south-america/copa-libertadores/2021_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2021 Copa Libertadores"
@@ -10737,6 +11412,9 @@
         - {title: "2021 Copa Libertadores final stages", revision: 1382316104}
     - label: "2022"
       start_year: 2022
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2022", revision: 271761401, wiki: de}
       file: south-america/copa-libertadores/2022_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2022 Copa Libertadores"
@@ -10770,6 +11448,9 @@
         - {title: "2024 Copa Libertadores final stages", revision: 1382293220}
     - label: "2025"
       start_year: 2025
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Libertadores 2025", revision: 271761456, wiki: de}
       file: south-america/copa-libertadores/2025_copal.txt
       tz: America/Sao_Paulo
       wikipedia: "2025 Copa Libertadores"
@@ -10809,6 +11490,9 @@
   seasons:
     - label: "2012"
       start_year: 2012
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Sudamericana 2012", revision: 263129785, wiki: de}
       file: south-america/copa-libertadores/2012_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2012 Copa Sudamericana"
@@ -10819,6 +11503,9 @@
         - {title: "2012 Copa Sudamericana final stages", revision: 1109810094}
     - label: "2013"
       start_year: 2013
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Sudamericana 2013", revision: 266440823, wiki: de}
       file: south-america/copa-libertadores/2013_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2013 Copa Sudamericana"
@@ -10829,6 +11516,9 @@
         - {title: "2013 Copa Sudamericana final stages", revision: 1382294462}
     - label: "2014"
       start_year: 2014
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Sudamericana 2014", revision: 259262949, wiki: de}
       file: south-america/copa-libertadores/2014_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2014 Copa Sudamericana"
@@ -10839,6 +11529,9 @@
         - {title: "2014 Copa Sudamericana final stages", revision: 1390847770}
     - label: "2015"
       start_year: 2015
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Sudamericana 2015", revision: 273006754, wiki: de}
       file: south-america/copa-libertadores/2015_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2015 Copa Sudamericana"
@@ -10859,6 +11552,9 @@
         - {title: "2016 Copa Sudamericana final stages", revision: 1352500303}
     - label: "2017"
       start_year: 2017
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Sudamericana 2017", revision: 271631257, wiki: de}
       file: south-america/copa-libertadores/2017_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2017 Copa Sudamericana"
@@ -10870,6 +11566,9 @@
         - {title: "2017 Copa Sudamericana Finals", revision: 1382001648}
     - label: "2018"
       start_year: 2018
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Sudamericana 2018", revision: 267916940, wiki: de}
       file: south-america/copa-libertadores/2018_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2018 Copa Sudamericana"
@@ -10881,6 +11580,9 @@
         - {title: "2018 Copa Sudamericana final stages", revision: 1338713137}
     - label: "2019"
       start_year: 2019
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Sudamericana 2019", revision: 263460780, wiki: de}
       file: south-america/copa-libertadores/2019_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2019 Copa Sudamericana"
@@ -10892,6 +11594,9 @@
         - {title: "2019 Copa Sudamericana final stages", revision: 1374680010}
     - label: "2020"
       start_year: 2020
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Sudamericana 2020", revision: 272666371, wiki: de}
       file: south-america/copa-libertadores/2020_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2020 Copa Sudamericana"
@@ -10903,6 +11608,9 @@
         - {title: "2020 Copa Sudamericana final stages", revision: 1375974491}
     - label: "2021"
       start_year: 2021
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Sudamericana 2021", revision: 272717963, wiki: de}
       file: south-america/copa-libertadores/2021_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2021 Copa Sudamericana"
@@ -10914,6 +11622,9 @@
         - {title: "2021 Copa Sudamericana final stages", revision: 1382290844}
     - label: "2022"
       start_year: 2022
+      lineups_wikipedia:
+        pages:
+          - {title: "Copa Sudamericana 2022", revision: 272697194, wiki: de}
       file: south-america/copa-libertadores/2022_copas.txt
       tz: America/Sao_Paulo
       wikipedia: "2022 Copa Sudamericana"
