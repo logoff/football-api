@@ -35,7 +35,7 @@
     <h2>Sources and licences</h2>
     <div class="grid2">
       <div class="card"><h3>openfootball</h3><p>Recent seasons of the big leagues and cups, World Cups, squads and line-ups, from the <a href="https://github.com/openfootball">openfootball</a> project. Public domain (CC0).</p></div>
-      <div class="card"><h3>Wikipedia</h3><p>Older seasons, from English Wikipedia, and from the home country's Wikipedia where it has more (Dutch for the Eredivisie, Portuguese for Portugal and Brazil, Spanish for Argentina, Italian for Serie A), each page pinned to a revision. CC BY-SA 4.0: credit Wikipedia when you reuse it.</p></div>
+      <div class="card"><h3>Wikipedia</h3><p>Older seasons, from English Wikipedia, and from the home country's Wikipedia where it has more (Dutch for the Eredivisie, Portuguese for Portugal and Brazil, Spanish for Argentina, Italian for Serie A), and the Euro and Copa América line-ups from German Wikipedia, each page pinned to a revision. CC BY-SA 4.0: credit Wikipedia when you reuse it.</p></div>
       <div class="card"><h3>Wikidata</h3><p>Identifiers for competitions, clubs, players and grounds, so the same club or person is one record across sources. CC0.</p></div>
     </div>
   </section>
@@ -47,10 +47,10 @@
       <table>
         <thead><tr><th>Field</th><th>Values</th><th>Meaning</th></tr></thead>
         <tbody>
-          <tr><td><code>scorers</code></td><td><code>full</code> · <code>none</code></td><td>Every goal's scorer is listed, or none are.</td></tr>
+          <tr><td><code>scorers</code></td><td><code>full</code> · <code>partial</code> · <code>none</code></td><td>Every goal's scorer is listed, only some matches', or none.</td></tr>
           <tr><td><code>players</code></td><td><code>full</code> · <code>none</code></td><td>Squads are known.</td></tr>
-          <tr><td><code>lineups</code>, <code>substitutions</code></td><td><code>full</code> · <code>none</code></td><td>Starting line-ups and changes.</td></tr>
-          <tr><td><code>cards</code></td><td><code>full</code> · <code>dismissals</code> · <code>none</code></td><td>Every card, only sendings-off, or none.</td></tr>
+          <tr><td><code>lineups</code>, <code>substitutions</code></td><td><code>full</code> · <code>partial</code> · <code>none</code></td><td>Starting line-ups and changes, for every match played, only some, or none.</td></tr>
+          <tr><td><code>cards</code></td><td><code>full</code> · <code>partial</code> · <code>dismissals</code> · <code>none</code></td><td>Every card, some, only sendings-off, or none.</td></tr>
         </tbody>
       </table>
     </div>

@@ -53,8 +53,9 @@ class CompetitionOut(_Out):
 
 
 _EVENTS_SOURCES = (
-    "Sources with events: every FIFA World Cup (1930–2026) and FIFA Club World Cup (2000–2025), and the 2025-26 "
-    "Premier League, La Liga, Bundesliga, Serie A and Ligue 1"
+    "Sources with events: every FIFA World Cup (1930–2026) and FIFA Club World Cup (2000–2025), the 2025-26 "
+    "Premier League, La Liga, Bundesliga, Serie A and Ligue 1, and, from German Wikipedia, every UEFA European "
+    "Championship (1960–2024) and the Copa América of 1916 to 1939, 1975 to 1991 and 1999 to 2024"
 )
 
 
@@ -65,15 +66,21 @@ class SeasonCoverage(BaseModel):
     players: PlayersCoverage = Field(
         description="`full` when the source publishes squad lists for this season; `appeared` when the squads are the players who appeared in its matches (the 2025-26 seasons of the Premier League, La Liga, Serie A, Bundesliga and Ligue 1)"
     )
-    lineups: Coverage = Field(description=f"`full` when the source lists the line-ups of this season's matches. {_EVENTS_SOURCES}")
+    lineups: Coverage = Field(
+        description=f"`full` when the source lists the line-ups of every match played this season, `partial` when "
+        f"only some. {_EVENTS_SOURCES}"
+    )
     substitutions: Coverage = Field(
-        description="`full` when the source lists substitutions. `none` for Club World Cup 2018 and 2019, whose "
-        "source lists starters only, and for World Cups before 1970, which allowed no substitutions"
+        description="`full` when the source lists substitutions. `partial` when some matches don't have them: a "
+        "German Wikipedia template that gives minutes without saying who replaced whom stores none for its match. "
+        "`none` for Club World Cup 2018 and 2019, whose source lists starters only, and for World Cups before 1970, "
+        "which allowed no substitutions"
     )
     cards: CardCoverage = Field(
         description="`full` when the source lists cards: a match without cards in a `full` season had none. "
-        "`dismissals` when it lists only sendings-off, each with the booking before a second yellow: a match "
-        "without cards in such a season had no player sent off (Eredivisie 2010-11 to 2017-18)"
+        "`partial` when some cards are missing (a German Wikipedia card without a minute, the Copa América of "
+        "1975 to 1991). `dismissals` when it lists only sendings-off, each with the booking before a second "
+        "yellow: a match without cards in such a season had no player sent off (Eredivisie 2010-11 to 2017-18)"
     )
 
 
@@ -245,7 +252,7 @@ class MatchCoverage(BaseModel):
     scorers: ScorersCoverage = Field(description="The season's `scorers` coverage: `full`, `partial` or `none`")
     lineups: Coverage = Field(description="The season's `lineups` coverage")
     substitutions: Coverage = Field(description="The season's `substitutions` coverage")
-    cards: CardCoverage = Field(description="The season's `cards` coverage: `full`, `dismissals` or `none`")
+    cards: CardCoverage = Field(description="The season's `cards` coverage: `full`, `partial`, `dismissals` or `none`")
 
 
 class MatchVerificationOut(BaseModel):
@@ -291,7 +298,7 @@ class MatchOut(BaseModel):
     attendance: int | None = Field(description="Spectators, when the source gives it", examples=[81118])
     coverage: MatchCoverage
     license: License = Field(
-        description=f"The license of the match's season, or `CC-BY-SA-4.0` when its goals came from Wikipedia match boxes. {_LICENSE}"
+        description=f"The license of the match's season, or `CC-BY-SA-4.0` when its goals came from Wikipedia match boxes or its events from German Wikipedia. {_LICENSE}"
     )
     verification: MatchVerificationOut | None = Field(
         description="Score check against an independent open reference; null when the match isn't verified. "
