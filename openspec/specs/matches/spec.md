@@ -14,7 +14,7 @@ The system SHALL store each match with:
 - a reference to its season
 - references to home and away teams
 - an optional reference to a venue
-- a kickoff timestamp in UTC, null when the source gives no date for the match, and an optional `original_kickoff_utc` set when the kickoff is first observed to change
+- a kickoff timestamp in UTC, null when the source gives no date for the match, and an optional `original_kickoff_utc` set when the kickoff of a match not yet played is first observed to change; a changed date of a `COMPLETED` match is a correction and leaves it as it is
 - a status: `SCHEDULED`, `COMPLETED`, `CANCELLED`, `POSTPONED`
 - home and away scores at the end of play, including extra time (nullable until `COMPLETED`); for an awarded match, the score the source records
 - the referee's name and the attendance, both nullable (see `match-events`)
@@ -54,10 +54,16 @@ The system SHALL store each match with:
 
 #### Scenario: Postponed match keeps a single row
 
-- **GIVEN** a match previously synced with kickoff `2025-01-11T15:00:00Z`
+- **GIVEN** a match not yet played, previously synced with kickoff `2025-01-11T15:00:00Z`
 - **WHEN** the source moves it to `2025-02-05T19:30:00Z` and sync runs
 - **THEN** the same match UUID now has `kickoff_utc` `2025-02-05T19:30:00Z` and `original_kickoff_utc` `2025-01-11T15:00:00Z`
 - **AND** no second row exists for that `(season, stage, home, away, occurrence)`
+
+#### Scenario: Corrected date of a played match
+
+- **GIVEN** a match synced as `COMPLETED` with kickoff `2000-04-20T00:00:00Z` and no `original_kickoff_utc`
+- **WHEN** the source gives it the date 21 April 2000 and sync runs
+- **THEN** the match has `kickoff_utc` `2000-04-21T00:00:00Z` and `original_kickoff_utc` null
 
 #### Scenario: Same pairing in two stages of one season
 
