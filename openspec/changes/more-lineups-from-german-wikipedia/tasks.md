@@ -2,9 +2,9 @@
 
 ## 1. Code
 
-- [ ] 1.1 Skip `/Qualifikation` sub-pages in `just lineup-pages` (D4). Verify with a test.
-- [ ] 1.2 Keep each template side's club article, and pair a template by its clubs before its starters (D2). Verify with tests: clubs as written, swapped, two fits, no item.
-- [ ] 1.3 Take a season's squads from its paired templates when it has no squads source, with `players` coverage `appeared` (D3). Verify with a db test of a club final.
+- [x] 1.1 Skip `/Qualifikation` sub-pages in `just lineup-pages` (D4). Verify with a test.
+- [x] 1.2 Keep each template side's club article, and pair a template by its clubs before its starters (D2). Verify with tests: clubs as written, swapped, two fits, no item.
+- [x] 1.3 Take a season's squads from its paired templates when it has no squads source, with `players` coverage `appeared` (D3). Verify with a db test of a club final.
 
 ## 2. Data and integration
 

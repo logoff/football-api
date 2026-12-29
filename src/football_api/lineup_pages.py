@@ -72,7 +72,9 @@ async def pins_of(wikis: Wikis, store: RevisionStore, src: SeasonSource) -> list
     if german is None:
         return []
     client = await wikis.client(WIKI)
-    pages = await client.pages([*await client.subpages(german), german])
+    # A qualification sub-page holds qualifiers, which the season doesn't hold (more-lineups-from-german-wikipedia D4).
+    subpages = [t for t in await client.subpages(german) if not qualification(t)]
+    pages = await client.pages([*subpages, german])
     pins: list[WikipediaPin] = []
     seen: set[int] = set()  # a redirect is the page it points to
     for page, revision in pages.values():
@@ -84,6 +86,11 @@ async def pins_of(wikis: Wikis, store: RevisionStore, src: SeasonSource) -> list
             pins.append(pin)
     main = [p for p in pins if p.title == german]
     return sorted((p for p in pins if p.title != german), key=lambda p: p.title) + main
+
+
+def qualification(title: str) -> bool:
+    """A page under a `/Qualifikation` segment: `Afrika-Cup 2022/Qualifikation/Erste Runde`."""
+    return any(part.strip().startswith("Qualifikation") for part in title.split("/")[1:])
 
 
 def wanted(comp: CompetitionSeed, src: SeasonSource) -> bool:
