@@ -2083,6 +2083,10 @@
   country: "GB-ENG"
   wikidata: Q4865958
 
+- name: "Basel XI"
+  kind: CLUB
+  country: "CH"
+  wikidata: Q17744607
 - name: "Bashley"
   kind: CLUB
   country: "GB-ENG"
@@ -2167,6 +2171,10 @@
   openfootball:
     - "Belgium"
 
+- name: "Belgrade XI"
+  kind: CLUB
+  country: "RS"
+  wikidata: Q20503895
 - name: "Belgrano de Córdoba"
   kind: CLUB
   country: "AR"
@@ -5337,6 +5345,10 @@
   country: "GB-NIR"
   wikidata: Q1108181
 
+- name: "Cologne XI"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q18022724
 - name: "Colombia"
   kind: NATIONAL
   country: "CO"
@@ -5396,6 +5408,10 @@
   country: "GB-ENG"
   wikidata: Q5163172
 
+- name: "Copenhagen XI"
+  kind: CLUB
+  country: "DK"
+  wikidata: Q1505496
 - name: "Coquimbo Unido"
   kind: CLUB
   country: "CL"
@@ -5903,6 +5919,10 @@
   openfootball:
     - "Danubio (URU)"
 
+- name: "Daring Club Bruxelles"
+  kind: CLUB
+  country: "BE"
+  wikidata: Q578104
 - name: "Darlington"
   kind: CLUB
   country: "GB-ENG"
@@ -7680,6 +7700,10 @@
   openfootball:
     - "FC København (DEN)"
 
+- name: "FC LeRK Brno"
+  kind: CLUB
+  country: "CZ"
+  wikidata: Q11985866
 - name: "FC Libourne-Saint-Seurin"
   kind: CLUB
   country: "FR"
@@ -8818,6 +8842,10 @@
   openfootball:
     - "France"
 
+- name: "Frankfurt XI"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q18020220
 - name: "Fredrikstad"
   kind: CLUB
   country: "NO"
@@ -8828,6 +8856,10 @@
   country: "GB-ENG"
   wikidata: Q18291
 
+- name: "Frigg Oslo FK"
+  kind: CLUB
+  country: "NO"
+  wikidata: Q1464858
 - name: "Frome Town"
   kind: CLUB
   country: "GB-ENG"
@@ -9418,6 +9450,10 @@
   openfootball:
     - "Greece"
 
+- name: "Greenock Morton"
+  kind: CLUB
+  country: "GB-SCT"
+  wikidata: Q867876
 - name: "Greifswalder"
   kind: CLUB
   country: "DE"
@@ -10294,6 +10330,10 @@
   country: "FI"
   wikidata: Q2608062
 
+- name: "Ilves-Kissat"
+  kind: CLUB
+  country: "FI"
+  wikidata: Q6001350
 - name: "Imolese Calcio 1919"
   kind: CLUB
   country: "IT"
@@ -11188,6 +11228,10 @@
   country: "GB-ENG"
   wikidata: Q2082915
 
+- name: "Leipzig XI"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q18023160
 - name: "Leiston"
   kind: CLUB
   country: "GB-ENG"
@@ -11436,6 +11480,10 @@
   country: "GB-ENG"
   wikidata: Q16844031
 
+- name: "London XI"
+  kind: CLUB
+  country: "GB-ENG"
+  wikidata: Q1781210
 - name: "Long Eaton Rangers"
   kind: CLUB
   country: "GB-ENG"
@@ -12417,6 +12465,10 @@
   country: "HR"
   wikidata: Q368909
 
+- name: "NK Trešnjevka"
+  kind: CLUB
+  country: "HR"
+  wikidata: Q1559305
 - name: "NK Varteks"
   kind: CLUB
   country: "HR"
@@ -12553,6 +12605,10 @@
   country: "IT"
   wikidata: Q16339
 
+- name: "Novi Sad XI"
+  kind: CLUB
+  country: "RS"
+  wikidata: Q18026433
 - name: "Nueva Chicago"
   kind: CLUB
   country: "AR"
@@ -12623,6 +12679,10 @@
   country: "DK"
   wikidata: Q211912
 
+- name: "Odense XI"
+  kind: CLUB
+  country: "DK"
+  wikidata: Q20503634
 - name: "ODIN '59"
   kind: CLUB
   country: "NL"
@@ -14759,6 +14819,10 @@
   country: "NO"
   wikidata: Q1151909
 
+- name: "Sarpsborg FK"
+  kind: CLUB
+  country: "NO"
+  wikidata: Q2115921
 - name: "Sarreguemines"
   kind: CLUB
   country: "FR"
@@ -18308,6 +18372,10 @@
   openfootball:
     - "Utebo FC"
 
+- name: "Utrecht XI"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2065399
 - name: "Utrera CD"
   kind: CLUB
   country: "ES"
@@ -19085,6 +19153,10 @@
   country: "GB-ENG"
   wikidata: Q7984345
 
+- name: "West Berlin XI"
+  kind: CLUB
+  country: "DE"
+  wikidata: Q18018714
 - name: "West Bromwich Albion"
   kind: CLUB
   country: "GB-ENG"
@@ -19447,6 +19519,10 @@
     # From 1993 the name means FR Yugoslavia, the later Serbia and Montenegro.
     - {name: "Yugoslavia", until: 1992}
 
+- name: "Zagreb XI"
+  kind: CLUB
+  country: "HR"
+  wikidata: Q18029941
 - name: "Zagłębie Lubin"
   kind: CLUB
   country: "PL"

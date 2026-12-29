@@ -10708,6 +10708,135 @@
       wikipedia_source:
         - {title: "1998–99 UEFA Cup Winners' Cup", revision: 1362379776}
 
+- name: Inter-Cities Fairs Cup
+  team_kind: CLUB
+  scope: CONTINENTAL
+  format: TOURNAMENT
+  wikidata: Q245375
+  # Every edition, 1955-58 to 1970-71, from the match boxes and results tables of English Wikipedia's season
+  # articles, pinned by revision. UEFA doesn't count it as one of its competitions, so it isn't part of the
+  # UEFA Cup's history.
+  standings:
+    # The first editions open with groups; the points are those of the time.
+    - from: 1955
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+  seasons:
+    - label: 1955-58
+      start_year: 1955
+      wikipedia_tables: true
+      wikipedia_qids:
+        "Barcelona": Q7156  # the Barcelona XI, later recognized as FC Barcelona
+        "Basel": Q17744607  # links the city
+        "Frankfurt": Q18020220  # links the city
+        "Leipzig": Q18023160  # links the city
+        "Zagreb": Q18029941  # links the city
+      wikipedia_source:
+        - {title: "1955–1958 Inter-Cities Fairs Cup", revision: 1388583834}
+    - label: 1958-60
+      start_year: 1958
+      wikipedia_tables: true
+      wikipedia_qids:
+        "Basel": Q17744607  # links the city
+        "Belgrade": Q20503895  # links the city
+        "Cologne": Q18022724  # links the city
+        "Leipzig": Q18023160  # links the city
+        "Zagreb": Q18029941  # links the city
+      wikipedia_source:
+        - {title: "1958–1960 Inter-Cities Fairs Cup", revision: 1388583850}
+    - label: 1960-61
+      start_year: 1960
+      wikipedia_tables: true
+      wikipedia_qids:
+        "Basel": Q17744607  # links the city
+        "Belgrade": Q20503895  # links the city
+        "Cologne": Q18022724  # links the city
+        "Leipzig": Q18023160  # links the city
+        "Zagreb": Q18029941  # links the city
+      wikipedia_source:
+        - {title: "1960–61 Inter-Cities Fairs Cup", revision: 1388583864}
+    - label: 1961-62
+      start_year: 1961
+      wikipedia_tables: true
+      wikipedia_qids:
+        "Basel": Q17744607  # links the city
+        "Leipzig": Q18023160  # links the city
+        "Novi Sad": Q18026433  # links the city
+        "West Berlin": Q18018714  # links the city
+      wikipedia_source:
+        - {title: "1961–62 Inter-Cities Fairs Cup", revision: 1388584026}
+    - label: 1962-63
+      start_year: 1962
+      wikipedia_tables: true
+      wikipedia_qids:
+        "Basel": Q17744607  # links the city
+        "Leipzig": Q18023160  # links the city
+        "Odense": Q20503634  # links the city
+        "Utrecht": Q2065399  # links the city
+        "Utrecht (city)": Q2065399  # links the city
+      wikipedia_source:
+        - {title: "1962–63 Inter-Cities Fairs Cup", revision: 1388585337}
+    - label: 1963-64
+      start_year: 1963
+      wikipedia_tables: true
+      wikipedia_qids:
+        "Ujpest Dozsa": Q244595  # a red link
+        "Arsenal": Q9617  # a loose link
+        "Iraklis Thessaloniki": Q592241  # a loose link
+        "Valencia": Q10333  # a loose link
+      wikipedia_source:
+        - {title: "1963–64 Inter-Cities Fairs Cup", revision: 1388586229}
+    - label: 1964-65
+      start_year: 1964
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1964–65 Inter-Cities Fairs Cup", revision: 1389907677}
+    - label: 1965-66
+      start_year: 1965
+      wikipedia_tables: true
+      wikipedia_qids:
+        "Heart Of Midlothian": Q202093  # a red link (miscapitalized)
+        "AIK Stockholm": Q221602  # a loose link
+        "Daring Brussels": Q578104  # links RWDM, its later merger
+      wikipedia_source:
+        - {title: "1965–66 Inter-Cities Fairs Cup", revision: 1388650987}
+    - label: 1966-67
+      start_year: 1966
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1966–67 Inter-Cities Fairs Cup", revision: 1388586433}
+    - label: 1967-68
+      start_year: 1967
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1967–68 Inter-Cities Fairs Cup", revision: 1388586442}
+    - label: 1968-69
+      start_year: 1968
+      wikipedia_tables: true
+      wikipedia_qids:
+        "AIK Stockholm": Q221602  # a loose link
+        "Aris Thessaloniki": Q219926  # a loose link
+        "Panathanaikos": Q4122219  # a loose link
+        "Panathinaikos": Q4122219  # a loose link
+        "Valencia": Q10333  # a loose link
+        "Vojvodina Novi Sad": Q207501  # a loose link
+        "Waregem": Q961309  # a loose link
+      wikipedia_source:
+        - {title: "1968–69 Inter-Cities Fairs Cup", revision: 1388586470}
+    - label: 1969-70
+      start_year: 1969
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1969–70 Inter-Cities Fairs Cup", revision: 1388586484}
+    - label: 1970-71
+      start_year: 1970
+      wikipedia_tables: true
+      wikipedia_qids:
+        "Anderlecht": Q187528  # a loose link
+        "Ferencvaros": Q208396  # a loose link
+        "Ilves": Q2608062  # a loose link
+      wikipedia_source:
+        - {title: "1970–71 Inter-Cities Fairs Cup", revision: 1392434072}
 - name: UEFA Conference League
   team_kind: CLUB
   scope: CONTINENTAL
