@@ -7,4 +7,4 @@
 
 ## 2. Integration
 
-- [ ] 2.1 Sync locally and check that only `[postponed]` listings and live moves keep an original kickoff. Verify that `just typecheck`, `just test` and `openspec validate kickoff-corrections-are-not-postponements --strict` pass.
+- [x] 2.1 Sync locally and check that only `[postponed]` listings and live moves keep an original kickoff. Verify that `just typecheck`, `just test` and `openspec validate kickoff-corrections-are-not-postponements --strict` pass.
