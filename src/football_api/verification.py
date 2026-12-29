@@ -63,7 +63,7 @@ from football_api.infra.models import (
     Substitution,
     Team,
 )
-from football_api.ingestion.seeds import CompetitionSeed, SeasonSource, load_teams
+from football_api.ingestion.seeds import CompetitionSeed, SeasonSource, WikipediaPin, load_teams
 from football_api.ingestion.title_qids import MissingTitlesError
 from football_api.ingestion.wikipedia import LineupRow, MatchBox, ResultsGrid, StandingsLine, StandingsTable, WikipediaUnavailable, merge_boxes, parse_match_boxes
 from football_api.ingestion.wikipedia_season import RevisionStore
@@ -204,14 +204,17 @@ Lineups = tuple[tuple[LineupRow, ...], tuple[LineupRow, ...]]
 async def _stored_events(session: AsyncSession, season_id: uuid.UUID) -> dict[uuid.UUID, tuple[StoredSide, StoredSide]]:
     """The season's stored events by match, for the matches that have line-ups, with each
     player's shirt number from the squad."""
-    numbers = {
-        (player, team): number
-        for player, team, number in await session.execute(
-            select(PlayerTeamSeason.player_id, PlayerTeamSeason.team_id, PlayerTeamSeason.shirt_number).where(
-                PlayerTeamSeason.season_id == season_id, PlayerTeamSeason.shirt_number.is_not(None)
-            )
+    numbers: dict[tuple[uuid.UUID, uuid.UUID], int] = {}
+    qids: dict[tuple[uuid.UUID, uuid.UUID], str] = {}
+    for player, team, number, qid in await session.execute(
+        select(PlayerTeamSeason.player_id, PlayerTeamSeason.team_id, PlayerTeamSeason.shirt_number, PlayerTeamSeason.wikidata_id).where(
+            PlayerTeamSeason.season_id == season_id
         )
-    }
+    ):
+        if number is not None:
+            numbers[(player, team)] = number
+        if qid is not None:
+            qids[(player, team)] = qid
     events: dict[uuid.UUID, tuple[StoredSide, StoredSide]] = {}
 
     def side(match_id: uuid.UUID, which: Side) -> StoredSide:
@@ -230,6 +233,8 @@ async def _stored_events(session: AsyncSession, season_id: uuid.UUID) -> dict[uu
         team = home if entry.side is Side.HOME else away
         if entry.player_id is not None and (number := numbers.get((entry.player_id, team))) is not None:
             stored.numbers[entry.player_name] = number
+        if entry.player_id is not None and (qid := qids.get((entry.player_id, team))) is not None:
+            stored.qids[entry.player_name] = qid
     subs = await session.scalars(
         select(Substitution).join(Match, Match.id == Substitution.match_id).where(Match.season_id == season_id).order_by(Substitution.ordinal)
     )
@@ -254,6 +259,7 @@ async def _record_events(
     lineups: Lineups | None,
     now: datetime,
     counts: Counter[VerificationStatus],
+    article_qids: dict[str, str] | None = None,
 ) -> None:
     """Compare one stored match's events with its line-up table (in the stored match's home/away
     order) and upsert, or remove, its events status (verify-match-events D2)."""
@@ -264,7 +270,7 @@ async def _record_events(
             log.warning("%s: SOURCE_BEHIND events %s v %s: stored none, wikipedia has line-ups", label, home, away)
     else:
         assert match.kickoff_utc is not None  # line-ups only come with seasons verified against boxes, which are dated
-        diffs = compare_match(*stored, lineups, year=match.kickoff_utc.year)
+        diffs = compare_match(*stored, lineups, year=match.kickoff_utc.year, article_qids=article_qids)
         found = [f"{team}: {d}" for team, side in ((home, diffs[0]), (away, diffs[1])) for d in side]
         status = VerificationStatus.MISMATCH if found else VerificationStatus.VERIFIED
         if found:
@@ -304,14 +310,14 @@ async def _stored_goals(session: AsyncSession, season_id: uuid.UUID) -> tuple[di
     return goals, penalties
 
 
-def _boxed_goals(box: MatchBox, scorer_qids: dict[str, str], flipped: bool = False) -> GoalSides | None:
+def _boxed_goals(box: MatchBox, article_qids: dict[str, str], flipped: bool = False) -> GoalSides | None:
     """A box's scorers by side, in the stored match's home/away order; None when it lists none."""
     if box.goals is None:
         return None
     sides: GoalSides = ([], [])
     for g in box.goals:
         minute = (g.minute, g.added_minute) if g.minute is not None else None
-        item = GoalItem(g.name, minute, g.penalty, g.own_goal, scorer_qids.get(g.article) if g.article else None)
+        item = GoalItem(g.name, minute, g.penalty, g.own_goal, article_qids.get(g.article) if g.article else None)
         sides[0 if g.home != flipped else 1].append(item)
     return sides
 
@@ -411,18 +417,18 @@ async def apply_boxes(
     boxes: list[MatchBox],
     title_qids: dict[str, str],
     now: datetime,
-    scorer_qids: dict[str, str] | None = None,
+    article_qids: dict[str, str] | None = None,
     *,
     events_only: bool = False,
 ) -> tuple[Counter[VerificationStatus], int, Counter[VerificationStatus], Counter[VerificationStatus]]:
     """Compare one cup season with its match boxes and upsert the statuses.
 
     Returns the count per status, the number of stored matches no box paired with, the count per
-    events status and the count per goals status. `scorer_qids` maps box scorers' articles to
-    their Wikidata items. With `events_only`, only events statuses are recorded: the boxes are the
+    events status and the count per goals status. `article_qids` maps the articles of box scorers
+    and line-up players to their Wikidata items. With `events_only`, only events statuses are recorded: the boxes are the
     season's own source (lineups-from-german-wikipedia D8).
     """
-    scorer_qids = scorer_qids or {}
+    article_qids = article_qids or {}
     team_of_title = await _teams_of_titles(session, label, sorted({t for b in boxes for t in (b.home, b.away)}), title_qids)
     by_pairing: dict[tuple[uuid.UUID, uuid.UUID], list[MatchBox]] = {}
     for box in boxes:
@@ -471,10 +477,10 @@ async def apply_boxes(
             if not events_only:
                 await _record(session, label, names, match, box.score, box.shootout, now, counts)
             if with_events:
-                await _record_events(session, label, names, match, events.get(match.id), box.lineups, now, events_counts)
+                await _record_events(session, label, names, match, events.get(match.id), box.lineups, now, events_counts, article_qids)
             if with_goals:
                 await _record_goals(
-                    session, label, names, match, goals.get(match.id), _boxed_goals(box, scorer_qids), box.score, penalties, now, goals_counts
+                    session, label, names, match, goals.get(match.id), _boxed_goals(box, article_qids), box.score, penalties, now, goals_counts
                 )
         done = {match.id for match, _ in pairs}
         left += [m for m in matches if m.id not in done]
@@ -495,10 +501,10 @@ async def apply_boxes(
                 await _record(session, label, names, match, _flip(box.score), _flip(box.shootout), now, counts)
             if with_events:
                 lineups = (box.lineups[1], box.lineups[0]) if box.lineups else None
-                await _record_events(session, label, names, match, events.get(match.id), lineups, now, events_counts)
+                await _record_events(session, label, names, match, events.get(match.id), lineups, now, events_counts, article_qids)
             if with_goals:
                 await _record_goals(
-                    session, label, names, match, goals.get(match.id), _boxed_goals(box, scorer_qids, flipped=True),
+                    session, label, names, match, goals.get(match.id), _boxed_goals(box, article_qids, flipped=True),
                     _flip(box.score), penalties, now, goals_counts,
                 )
     return counts, sum(len(m) for m in stored.values()) - paired, events_counts, goals_counts
@@ -576,18 +582,27 @@ async def verify_pinned_events(targets: list[tuple[CompetitionSeed, SeasonSource
         try:
             groups: list[list[MatchBox]] = []
             title_qids: dict[str, str] = {}
+            pinned: list[tuple[WikipediaPin, list[MatchBox]]] = []
             for pin in src.wikipedia_source:
                 boxes = parse_match_boxes(await store.html(pin))
                 groups.append(boxes)
+                pinned.append((pin, boxes))
                 title_qids |= await store.qids(pin, {t for b in boxes for t in (b.home, b.away)})
         except (WikipediaUnavailable, MissingTitlesError) as exc:
             log.warning("%s: pinned pages unavailable (%s); events statuses unchanged", label, exc)
             continue
+        article_qids: dict[str, str] = {}
+        try:
+            for pin, boxes in pinned:
+                article_qids |= await store.qids(pin, _box_articles(boxes))
+        except MissingTitlesError as exc:
+            log.warning("%s: player items unavailable (%s); line-ups are paired by name", label, exc)
+            article_qids = {}
         async with get_sessionmaker()() as session, session.begin():
             sid = await season_id(session, seed, src)
             if sid is None:
                 continue
-            _, _, events, _ = await apply_boxes(session, label, sid, merge_boxes(groups), title_qids, now, events_only=True)
+            _, _, events, _ = await apply_boxes(session, label, sid, merge_boxes(groups), title_qids, now, article_qids, events_only=True)
         if events:
             log.info("%s: events verified against its pinned pages: %s", label, " ".join(f"{s.value}={events[s]}" for s in VerificationStatus))
 
@@ -736,14 +751,14 @@ async def _verify_matches(
                 return False, None
             title_qids = _as_seeded(await reference.qids(sorted({t for b in boxes for t in (b.home, b.away)})))
             grid = None
-            scorer_qids = await _scorer_qids(reference, label, boxes)
+            article_qids = await _article_qids(reference, label, boxes)
         else:
             grid = await reference.results_grid(src.wikipedia)
             if grid is None:
                 log.warning("%s: no results grid in %r; statuses unchanged", label, src.wikipedia)
                 return False, None
             title_qids = _as_seeded(await reference.qids(grid.teams))
-            boxes, scorer_qids = [], {}
+            boxes, article_qids = [], {}
     except WikipediaUnavailable as exc:
         log.warning("%s: reference unavailable (%s); statuses unchanged", label, exc)
         return False, None
@@ -758,7 +773,7 @@ async def _verify_matches(
         if grid is not None:
             counts = await apply_grid(session, label, sid, grid, title_qids, now)
         else:
-            counts, unpaired, events, goals = await apply_boxes(session, label, sid, boxes, title_qids, now, scorer_qids)
+            counts, unpaired, events, goals = await apply_boxes(session, label, sid, boxes, title_qids, now, article_qids)
     log.info(
         "%s: verified against wikipedia: %s%s",
         label,
@@ -772,16 +787,23 @@ async def _verify_matches(
     return True, unpaired
 
 
-async def _scorer_qids(reference: ResultsReference, label: str, boxes: list[MatchBox]) -> dict[str, str]:
-    """The Wikidata item of each scorer article the boxes link; empty when the lookup fails, so
-    names decide (verify-match-goals D2)."""
-    articles = sorted({g.article for b in boxes for g in b.goals or () if g.article})
+def _box_articles(boxes: list[MatchBox]) -> set[str]:
+    """The scorer and line-up player articles the boxes link."""
+    return {g.article for b in boxes for g in b.goals or () if g.article} | {
+        r.article for b in boxes for side in b.lineups or () for r in side if r.article
+    }
+
+
+async def _article_qids(reference: ResultsReference, label: str, boxes: list[MatchBox]) -> dict[str, str]:
+    """The Wikidata item of each scorer and line-up player article the boxes link; empty when the
+    lookup fails, so names decide (verify-match-goals D2, events-check-by-item D2)."""
+    articles = sorted(_box_articles(boxes))
     if not articles:
         return {}
     try:
         return await reference.qids(articles)
     except WikipediaUnavailable as exc:
-        log.warning("%s: scorer items unavailable (%s); goals are paired by name", label, exc)
+        log.warning("%s: player items unavailable (%s); goals and line-ups are paired by name", label, exc)
         return {}
 
 

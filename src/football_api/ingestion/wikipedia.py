@@ -117,6 +117,7 @@ class LineupRow:
     on: Minute | None = None  # came on (`{{subon}}`); a substitute without it stayed on the bench
     off: Minute | None = None  # went off (`{{suboff}}`)
     cards: tuple[tuple[CardKind, Minute | None], ...] = ()
+    article: str | None = None  # the player's article, when the row links it (events-check-by-item D1)
 
     @property
     def played(self) -> bool:
@@ -438,6 +439,20 @@ def _text_outside(cell: Tag, abouts: set[str]) -> str:
     return " ".join(" ".join(parts).split())
 
 
+def _player_article(cell: Tag, abouts: set[str]) -> str | None:
+    """The article the player cell's name links, outside the cards' and substitutions' templates;
+    None for a red link or a cell without one."""
+    for link in cell.find_all("a"):
+        if any(isinstance(p.get("about"), str) and p.get("about") in abouts for p in link.parents if p is not cell):
+            continue
+        href = link.get("href")
+        if isinstance(href, str) and "redlink=1" in href:
+            return None
+        if (title := _title_of(link)) is not None:
+            return title
+    return None
+
+
 def _side_lineup(table: Tag) -> tuple[LineupRow, ...]:
     """A side table: `position | number | player | cards | substitution` rows (no number before
     1950), then a `Substitutions:` header and the substitutes, then `Manager:`."""
@@ -458,17 +473,19 @@ def _side_lineup(table: Tag) -> tuple[LineupRow, ...]:
         abouts = {a for n, _, a in templates if a and (n in _CARD_TEMPLATES or n in _SUB_TEMPLATES)}
         number: int | None = None
         name = ""
+        article: str | None = None
         for cell in cells[1:]:
             text = _text_outside(cell, abouts)
             if text.isdigit() and number is None and not name:
                 number = int(text)
             elif text:
                 name = _CAPTAIN.sub("", text).strip()
+                article = _player_article(cell, abouts)
                 break
         if not re.search(r"[^\W\d_]", name):  # `—`: a card for someone not on the pitch
             continue
         subs = {n: _minute(p.get("1")) for n, p, _ in templates if n in _SUB_TEMPLATES}
-        rows.append(LineupRow(name, number, starters, subs.get("subon"), subs.get("suboff"), tuple(_row_cards(templates))))
+        rows.append(LineupRow(name, number, starters, subs.get("subon"), subs.get("suboff"), tuple(_row_cards(templates)), article))
     return tuple(rows)
 
 

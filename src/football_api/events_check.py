@@ -1,11 +1,12 @@
 """Comparison of a match's stored events with a Wikipedia line-up table (verify-match-events).
 
-Players are paired within one side by name, then by shirt number (D3); line-ups, substitutions
+Players are paired within one side by Wikidata item (events-check-by-item D2), then by name,
+then by shirt number (D3); line-ups, substitutions
 and cards are then compared by paired player (D2). Only differences come out, as text for the
 log; nothing of the reference is kept.
 """
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 
 from football_api.domain.enums import CardKind
@@ -25,6 +26,7 @@ class StoredSide:
     substitutions: list[tuple[str, str, Minute]] = field(default_factory=lambda: list[tuple[str, str, Minute]]())  # off, on
     cards: list[tuple[str, CardKind, Minute]] = field(default_factory=lambda: list[tuple[str, CardKind, Minute]]())
     numbers: dict[str, int] = field(default_factory=lambda: dict[str, int]())  # shirt numbers from the squad
+    qids: dict[str, str] = field(default_factory=lambda: dict[str, str]())  # Wikidata items from the squad
     # False in a season whose cards are `partial`: only the cards stored are checked
     # (lineups-from-german-wikipedia D8).
     cards_complete: bool = True
@@ -52,15 +54,27 @@ def _unique_pairs(left: Sequence[str], right: Sequence[int], key_l: dict[str, se
     return pairs
 
 
-def pair_players(names: Sequence[str], rows: Sequence[LineupRow], numbers: dict[str, int]) -> dict[str, int]:
-    """Stored name → index of its row (D3): equal names (ignoring case, accents, punctuation and
-    spaces), then a single shared word, then the same shirt number, then a single close spelling."""
+def pair_players(
+    names: Sequence[str],
+    rows: Sequence[LineupRow],
+    numbers: dict[str, int],
+    qids: Mapping[str, str] | None = None,
+    article_qids: Mapping[str, str] | None = None,
+) -> dict[str, int]:
+    """Stored name → index of its row (D3): the same Wikidata item, the squad entry's and the
+    row's article's (events-check-by-item D2), then equal names (ignoring case, accents,
+    punctuation and spaces), then a single shared word, then the same shirt number, then a single
+    close spelling."""
     pairs: dict[str, int] = {}
+    qids, article_qids = qids or {}, article_qids or {}
 
     def left() -> tuple[list[str], list[int]]:
         used = set(pairs.values())
         return [n for n in names if n not in pairs], [i for i in range(len(rows)) if i not in used]
 
+    by_item = {n: {qids[n]} if n in qids else set[str]() for n in names}
+    by_item_r = {i: {q} if r.article and (q := article_qids.get(r.article)) else set[str]() for i, r in enumerate(rows)}
+    pairs |= _unique_pairs(*left(), by_item, by_item_r)
     full = {n: _spellings(n) for n in names}
     full_r = {i: _spellings(r.name) for i, r in enumerate(rows)}
     pairs |= _unique_pairs(*left(), full, full_r)
@@ -126,12 +140,14 @@ def _role(starter: bool, came_on: bool) -> str:
     return "starter" if starter else "substitute" if came_on else "not playing"
 
 
-def compare_side(stored: StoredSide, rows: Sequence[LineupRow], *, cards: bool, substitutions: bool) -> list[str]:
+def compare_side(
+    stored: StoredSide, rows: Sequence[LineupRow], *, cards: bool, substitutions: bool, article_qids: Mapping[str, str] | None = None
+) -> list[str]:
     """The differences between one side's stored events and its line-up table, one text each.
     Without `substitutions`, only the starters are compared; without `cards`, no cards."""
     substitutions = substitutions and stored.substitutions_known
     names = list(dict.fromkeys([*stored.starters, *stored.substitutes, *(s for o, i, _ in stored.substitutions for s in (o, i)), *(n for n, _, _ in stored.cards)]))
-    pairs = pair_players(names, rows, stored.numbers)
+    pairs = pair_players(names, rows, stored.numbers, stored.qids, article_qids)
     paired_rows = set(pairs.values())
     off = {o: m for o, _, m in stored.substitutions}
     on = {i: m for _, i, m in stored.substitutions}
@@ -172,7 +188,12 @@ def compare_side(stored: StoredSide, rows: Sequence[LineupRow], *, cards: bool, 
 
 
 def compare_match(
-    home: StoredSide, away: StoredSide, lineups: tuple[Sequence[LineupRow], Sequence[LineupRow]], *, year: int
+    home: StoredSide,
+    away: StoredSide,
+    lineups: tuple[Sequence[LineupRow], Sequence[LineupRow]],
+    *,
+    year: int,
+    article_qids: Mapping[str, str] | None = None,
 ) -> tuple[list[str], list[str]]:
     """Each side's differences (D2). Cards count from `CARDS_FROM_YEAR`, and only when the table
     records any; substitutions only when it records any: some tables list the players alone."""
@@ -180,6 +201,6 @@ def compare_match(
     cards = year >= CARDS_FROM_YEAR and any(r.cards for r in rows)
     substitutions = any(r.on is not None or r.off is not None for r in rows)
     return (
-        compare_side(home, lineups[0], cards=cards, substitutions=substitutions),
-        compare_side(away, lineups[1], cards=cards, substitutions=substitutions),
+        compare_side(home, lineups[0], cards=cards, substitutions=substitutions, article_qids=article_qids),
+        compare_side(away, lineups[1], cards=cards, substitutions=substitutions, article_qids=article_qids),
     )
