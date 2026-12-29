@@ -76,7 +76,7 @@ A match SHALL take only the first template that pairs with it, in pin order. A t
 
 ### Requirement: Squads from line-up templates
 
-A season with line-up pages and no squads source SHALL take its squads from its paired templates: those pairing by their teams, then those whose starters are players of the first ones, by their articles' Wikidata items or else by their names. Each paired side's starters and substitutes who came on SHALL be entries of that match's team, listed under the name the template writes, with the article's title (without a trailing disambiguation in brackets) as their Wikipedia name and the article's Wikidata item. Two players of one side with one written name SHALL be listed under their article titles. Card names SHALL add no entries.
+A season with line-up pages and no squads source SHALL take its squads from its paired templates: those pairing by their teams, then those whose starters are players of the first ones, by item or by name. Each paired side's starters and substitutes who came on SHALL be entries of that match's team, under the written name, with the article's title (without a trailing disambiguation) and Wikidata item. Two players of one side with one written name SHALL be listed under their article titles.
 
 #### Scenario: A final's players
 

@@ -30,7 +30,7 @@ None.
 
 ## Impact
 
-- **Seeds:** `lineups_wikipedia` pins on AFCON 2008–2025 and on the club competitions' seasons that have a template. The player and club articles they link are added to `seeds/wikipedia_qids.yaml`.
+- **Seeds:** `lineups_wikipedia` pins on 19 AFCON seasons and 233 club seasons. The player and team articles they link are added to `seeds/wikipedia_qids.yaml` (5,301 titles, with the team articles the Euro and Copa América pages already linked).
 - **Code:** club pairing in `template_events.py`, squads from templates in the season sync, the skip in `lineup_pages.py`.
 - **Database:** no migration.
 - **API:** additive. More seasons have `lineups`, `substitutions` and `cards` coverage `partial` or `full`, and club seasons with a paired final have `players` coverage `appeared`.
