@@ -493,6 +493,17 @@ def test_line_up_row_red_link_has_no_article() -> None:
     assert (box.lineups[0][0].name, box.lineups[0][0].article) == ("Nobody", None)
 
 
+def test_line_up_row_skips_the_flag_icon() -> None:
+    """A flag before the name links its country, not the player (events-check-by-item D1)."""
+    home = _xi("Home")
+    flag = '<span class="flagicon"><span typeof="mw:File"><a href="./Ukraine" title="Ukraine"><img alt="Ukraine"/></a></span></span>'
+    home[0] = f'<tr><td>GK</td><td><b>1</b></td><td>{flag} <a rel="mw:WikiLink" href="./Oleksiy_Gai" title="Oleksiy Gai">Oleksiy Gai</a></td></tr>'
+    html = _linked_fb("2031-07-01", "Alpha", "Beta", "1–0") + _lineups(_side(*home), _side(*_xi("Away")))
+    [box] = parse_match_boxes(html)
+    assert box.lineups is not None
+    assert (box.lineups[0][0].name, box.lineups[0][0].article) == ("Oleksiy Gai", "Oleksiy Gai")
+
+
 def test_line_up_table_without_numbers_and_wrapped() -> None:
     html = _linked_fb("1934-05-27", "Alpha", "Beta", "3–1") + _lineups(_side(*_xi("Home", number=False)), _side(*_xi("Away", number=False)), wrap=True)
     [box] = parse_match_boxes(html)

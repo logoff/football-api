@@ -445,10 +445,12 @@ def lineup_articles(boxes: Iterable[MatchBox]) -> set[str]:
 
 
 def _player_article(cell: Tag, abouts: set[str]) -> str | None:
-    """The article the player cell's name links, outside the cards' and substitutions' templates;
-    None for a red link or a cell without one."""
+    """The article the player cell's name links, outside the cards' and substitutions' templates
+    and the flag icons; None for a red link or a cell without one."""
     for link in cell.find_all("a"):
         if any(isinstance(p.get("about"), str) and p.get("about") in abouts for p in link.parents if p is not cell):
+            continue
+        if link.find("img") is not None:  # a flag icon links its country
             continue
         href = link.get("href")
         if isinstance(href, str) and "redlink=1" in href:
