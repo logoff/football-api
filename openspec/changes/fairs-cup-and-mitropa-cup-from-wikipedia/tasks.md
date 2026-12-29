@@ -2,7 +2,7 @@
 
 ## 1. Code
 
-- [ ] 1.1 Match a table row with a box of its round under a leg sub-heading (D3). Verify with a test, and by reading every seeded season with tables before and after.
+- [x] 1.1 Match a table row with a box of its round under a leg sub-heading (D3). Verify with a test, and by reading every seeded season with tables before and after.
 
 ## 2. Fairs Cup
 
