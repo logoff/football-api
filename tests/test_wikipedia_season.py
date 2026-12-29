@@ -1108,6 +1108,27 @@ async def test_tables_with_boxes(tmp_path: Path) -> None:
     ]
 
 
+async def test_a_leg_box_is_the_tables_row(tmp_path: Path) -> None:
+    """A box under `Finals / 1st leg` is the `Finals` table's first leg, not another match
+    (fairs-cup-and-mitropa-cup-from-wikipedia D3)."""
+    html = (
+        f"<html><head><title>{FA_CUP}</title></head><body>"
+        + section(
+            "Finals",
+            legs_table(("Alpha F.C.", "3–2", "Epsilon F.C.", "2–1", "1–1")),
+            section("1st leg", box("1959-05-02", "Alpha F.C.", "Epsilon F.C.", "2–1"), level=3),
+            section("2nd leg", box("1959-05-09", "Epsilon F.C.", "Alpha F.C.", "1–1"), level=3),
+        )
+        + "</body></html>"
+    )
+    store = store_of(tmp_path, FakeWikipedia({(FA_CUP, 100): html}, CUP_QIDS))
+    read = await read_season(cup_season(wikipedia_tables=True), store, {})
+    assert [(m.round_label, m.day, m.home, m.away) for m in read.matches] == [
+        ("Finals / 1st leg", date(1959, 5, 2), "Q1", "Q5"),
+        ("Finals / 2nd leg", date(1959, 5, 9), "Q5", "Q1"),
+    ]
+
+
 async def test_kept_rounds_and_a_complete_bracket(tmp_path: Path) -> None:
     store = store_of(tmp_path, FakeWikipedia({(FA_CUP, 100): CUP_HTML}, CUP_QIDS))
     kept = await read_season(cup_season(wikipedia_tables=True, wikipedia_from="Semi-finals"), store, {})

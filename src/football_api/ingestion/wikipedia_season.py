@@ -285,6 +285,15 @@ def seeded_qids(teams: list[TeamSeed]) -> dict[str, str]:
     return out | {t.wikidata: t.wikidata for t in teams if t.wikidata}
 
 
+
+_LEG = re.compile(r"\s*/\s*(?:1st|2nd|first|second)\s+(?:leg|match)$", re.I)
+
+
+def _tie(label: str) -> str:
+    """A round label without its leg sub-heading: a box under `Finals / 1st leg` is the table's `Finals` row
+    (fairs-cup-and-mitropa-cup-from-wikipedia D3)."""
+    return _LEG.sub("", label)
+
 async def read_season(
     src: SeasonSource, store: RevisionStore, seeded: dict[str, str], *, super_cup: bool = False
 ) -> WikipediaSeason:
@@ -384,7 +393,7 @@ async def read_season(
             sides.append(qid)
         home, away = sides
         if row:  # the same match as a box of the round: the box is kept (domestic-cup-history-from-wikipedia D3)
-            same = [matches[i] for i in from_boxes.get((label, home, away), [])]
+            same = [matches[i] for i in from_boxes.get((_tie(label), home, away), [])]
             if twin := next((m for m in same if box.day is None or m.day in (None, box.day)), None):
                 twin.day = twin.day or box.day  # a box whose date didn't parse takes the table's
                 continue
@@ -400,7 +409,7 @@ async def read_season(
                     first_box.goals, first_box.goals_listed = box_goals(box, scorers, swapped=first_box.home != home), True
                 continue
             seen_boxes[same] = len(matches)
-            from_boxes.setdefault((label, home, away), []).append(len(matches))
+            from_boxes.setdefault((_tie(label), home, away), []).append(len(matches))
         if (box.day, home, away) in abandoned:
             abandoned.discard((box.day, home, away))
             matches.append(ParsedMatch(line_no, label, box.day, None, None, home, away, None, status=MatchStatus.CANCELLED))
