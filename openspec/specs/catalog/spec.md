@@ -54,6 +54,8 @@ In-scope competitions are:
 | UEFA Europa League             | CLUB      | CONTINENTAL      | TOURNAMENT |
 | UEFA Conference League         | CLUB      | CONTINENTAL      | TOURNAMENT |
 | UEFA Cup Winners' Cup          | CLUB      | CONTINENTAL      | TOURNAMENT |
+| Inter-Cities Fairs Cup         | CLUB      | CONTINENTAL      | TOURNAMENT |
+| Mitropa Cup                    | CLUB      | CONTINENTAL      | TOURNAMENT |
 | CONMEBOL Copa Libertadores     | CLUB      | CONTINENTAL      | TOURNAMENT |
 | CONMEBOL Copa Sudamericana     | CLUB      | CONTINENTAL      | TOURNAMENT |
 | FIFA Club World Cup            | CLUB      | INTERCONTINENTAL | TOURNAMENT |
@@ -87,6 +89,12 @@ In-scope competitions are:
 
 - **WHEN** a client GETs `/v1/competitions?format=FRIENDLY`
 - **THEN** the API responds 422 with the standard error envelope
+
+#### Scenario: The Fairs Cup apart from the UEFA Cup
+
+- **GIVEN** the Inter-Cities Fairs Cup and the UEFA Europa League in the catalog
+- **WHEN** a client lists their seasons
+- **THEN** the Fairs Cup's run from 1955-58 to 1970-71 and the Europa League's start at 1971-72, the first UEFA Cup
 
 ### Requirement: Season catalog
 
