@@ -155,15 +155,18 @@ async def test_goal_list_shrinks_after_source_correction(
 async def test_postponed_match_keeps_a_single_row(
     fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
 ) -> None:
-    await sync(fixture_competitions, fixture_teams)
-    original = await match_by("Manchester United", "Fulham", Stage.LEAGUE)
-
     path = fresh_db / "england/2024-25/1-premierleague.txt"
-    path.write_text(path.read_text(encoding="utf-8").replace("    20:00  Manchester United FC", "    21:30  Manchester United FC"), encoding="utf-8")
+    played = "v Fulham FC                1-0 (0-0)"
+    path.write_text(path.read_text(encoding="utf-8").replace(played, "v Fulham FC"), encoding="utf-8")
     competitions = [
         c.model_copy(update={"seasons": [s.model_copy(update={"json_file": None}) for s in c.seasons]})
         for c in fixture_competitions
     ]
+    await sync(competitions, fixture_teams)
+    original = await match_by("Manchester United", "Fulham", Stage.LEAGUE)
+    assert original.status == MatchStatus.SCHEDULED
+
+    path.write_text(path.read_text(encoding="utf-8").replace("    20:00  Manchester United FC", "    21:30  Manchester United FC"), encoding="utf-8")
     await sync(competitions, fixture_teams)
 
     moved = await match_by("Manchester United", "Fulham", Stage.LEAGUE)
@@ -176,6 +179,28 @@ async def test_postponed_match_keeps_a_single_row(
     await sync(competitions, fixture_teams)
     again = await match_by("Manchester United", "Fulham", Stage.LEAGUE)
     assert again.original_kickoff_utc == original.kickoff_utc
+
+
+async def test_corrected_date_of_a_played_match_is_not_a_move(
+    fresh_db: Path, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    """A played match's date changing is a correction (kickoff-corrections-are-not-postponements D1)."""
+    path = fresh_db / "england/2024-25/1-premierleague.txt"
+    competitions = [
+        c.model_copy(update={"seasons": [s.model_copy(update={"json_file": None}) for s in c.seasons]})
+        for c in fixture_competitions
+        if c.name == "Premier League"
+    ]
+    await sync(competitions, fixture_teams)
+    played = await match_by("Manchester United", "Fulham", Stage.LEAGUE)
+    assert played.status == MatchStatus.COMPLETED
+
+    path.write_text(path.read_text(encoding="utf-8").replace("    20:00  Manchester United FC", "    21:30  Manchester United FC"), encoding="utf-8")
+    await sync(competitions, fixture_teams)
+    corrected = await match_by("Manchester United", "Fulham", Stage.LEAGUE)
+    assert corrected.id == played.id
+    assert corrected.kickoff_utc == datetime(2024, 8, 16, 20, 30, tzinfo=UTC)
+    assert corrected.original_kickoff_utc is None
 
 
 async def test_unknown_team_fails_without_partial_writes(
@@ -291,6 +316,12 @@ async def test_postponed_pairing_listed_twice_is_one_game(
     assert (game.occurrence, game.status, game.home_score, game.away_score) == (1, MatchStatus.COMPLETED, 2, 4)
     assert game.kickoff_utc == datetime(2023, 12, 12, 19, 45, tzinfo=UTC)
     assert game.original_kickoff_utc == datetime(2023, 11, 4, 15, 0, tzinfo=UTC)
+
+    # The next sync finds the game played and keeps its first date.
+    await sync([c for c in fixture_competitions if c.name == "FA Cup"], fixture_teams, full=True)
+    [again] = await scarborough_games()
+    assert (again.id, again.kickoff_utc) == (game.id, game.kickoff_utc)
+    assert again.original_kickoff_utc == datetime(2023, 11, 4, 15, 0, tzinfo=UTC)
 
 
 
