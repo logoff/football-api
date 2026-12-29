@@ -966,9 +966,11 @@ async def sync_match(session: AsyncSession, ctx: SeasonContext, m: ParsedMatch, 
         session.add(match)
     else:
         # A time appearing for a date-only fixture on the same day is not a move, and neither is a
-        # date appearing for a match that had none.
+        # date appearing for a match that had none, nor a played match's date corrected
+        # (kickoff-corrections-are-not-postponements D1).
         moved = (
             match.kickoff_utc is not None
+            and match.status != MatchStatus.COMPLETED
             and m.day is not None
             and match.kickoff_utc != kickoff
             and not is_date_only(match.kickoff_utc, m.day, ctx.src.tz)
