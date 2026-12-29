@@ -121,3 +121,25 @@ def test_partial_cards_check_only_the_cards_stored() -> None:
     rows = [row("A One", cards=((Y, (54, None)), (Y2, (74, None)))), row("B Two", cards=((Y, (10, None)),)), row("C Three", starter=False, cards=((Y, (5, None)),))]
     partial = _side(["A ONE", "B TWO"], cards=[("A ONE", Y, (54, None)), ("B TWO", R, (12, None))], cards_complete=False)
     assert compare_side(partial, rows, cards=True, substitutions=False) == ["B TWO: cards R 12' vs Y 10'"]
+
+
+def test_pairing_by_wikidata_item_comes_first() -> None:
+    """Spain's Gonzalvo brothers at the 1950 World Cup: the source's `GONZALVO II` and `GONZALVO III`
+    share no word with the articles' names, but their squad entries and the rows' articles have the
+    same items (events-check-by-item D2)."""
+    rows = [row("Josep Gonzalvo", article="Josep Gonzalvo"), row("Marià Gonzalvo", article="Marià Gonzalvo"), row("Rui", article="Rui (footballer)")]
+    names = ["GONZALVO II", "GONZALVO III", "RUY"]
+    qids = {"GONZALVO II": "Q974303", "GONZALVO III": "Q974304", "RUY": "Q1"}
+    articles = {"Josep Gonzalvo": "Q974303", "Marià Gonzalvo": "Q974304", "Rui (footballer)": "Q1"}
+    pairs = pair_players(names, rows, {}, qids, articles)
+    assert {n: rows[i].name for n, i in pairs.items()} == {"GONZALVO II": "Josep Gonzalvo", "GONZALVO III": "Marià Gonzalvo", "RUY": "Rui"}
+    # Without the items the brothers stay unpaired, and the comparison reports them.
+    assert "GONZALVO II" not in pair_players(names, rows, {})
+
+
+def test_compare_side_uses_the_items() -> None:
+    stored = StoredSide(starters=["GONZALVO II", "GONZALVO III"], qids={"GONZALVO II": "Q974303", "GONZALVO III": "Q974304"})
+    rows = [row("Josep Gonzalvo", article="Josep Gonzalvo"), row("Marià Gonzalvo", article="Marià Gonzalvo")]
+    articles = {"Josep Gonzalvo": "Q974303", "Marià Gonzalvo": "Q974304"}
+    assert compare_side(stored, rows, cards=False, substitutions=False, article_qids=articles) == []
+    assert compare_side(stored, rows, cards=False, substitutions=False) != []

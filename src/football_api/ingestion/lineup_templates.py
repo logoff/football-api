@@ -3,7 +3,7 @@
 
 `HEIM SPIELER` lists the starters by formation line (` – `), commas within a line, `{{Kapitän}}`
 for the captain and, in brackets after a starter, who replaced them: `Pogba (77. Martial)`, a
-chain `Valdez (74. Santa Cruz, 81. Martínez)`. Some pages give minutes only instead:
+chain `Valdez (74. Santa Cruz, 81. Martínez)`; the minute is also written `({{Einwechslung|74}} Santa Cruz)`. Some pages give minutes only instead:
 `{{Auswechslung|82}}` on the starter, `{{Einwechslung|82}}` on a player below `'''Reserve'''`.
 """
 
@@ -38,6 +38,7 @@ _TEMPLATE = re.compile(r"\{\{([^{}|]*)((?:\|[^{}]*)?)\}\}")
 # `77.`, `90.+4′`, `90+4`, `120.`: a minute and its added time.
 _MINUTE = re.compile(r"^\s*(\d+)\s*\.?\s*(?:\+\s*(\d+)\s*\.?)?\s*[′']?\s*")
 _DISAMBIGUATION = re.compile(r"\s*\([^)]*\)$")
+_ON_IN_BRACKET = re.compile(r"\{\{\s*einwechslung\s*\|\s*([^{}|]*?)\s*\}\}\s*", re.I)  # `(\{\{Einwechslung|119\}\} Kepa)` is `(119. Kepa)`
 
 
 @dataclass(frozen=True)
@@ -244,7 +245,7 @@ def _marks(text: str, side: _Side, player: TemplatePlayer) -> None:
 
 def _chain(content: str, off: TemplatePlayer, side: _Side) -> None:
     """A bracket's `minute. player` items: each replaced the player before it, the first `off`."""
-    for item in _split(content, (",", ";")):
+    for item in _split(_ON_IN_BRACKET.sub(r"\1. ", content), (",", ";")):
         m = _MINUTE.match(item)
         minute = _minute(item)
         rest, nested = _brackets(item[m.end() :] if m and minute else item)
@@ -276,6 +277,7 @@ def _side(wikitext: str) -> _Side:
             side.starters.append(TemplateStarter(player, line_no, captain))
             _marks(outside, side, player)
             for content in brackets:
+                content = _ON_IN_BRACKET.sub(r"\1. ", content)
                 if _MINUTE.match(content) and _minute(content):
                     _chain(content, player, side)
     if len(parts) > 1:

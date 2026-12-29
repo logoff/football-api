@@ -26,6 +26,10 @@ async def verify_qids(qids: list[str], *, endpoint: str, timeout: float = 30.0) 
             if resp.status_code >= 500 or resp.status_code == 429:
                 raise WikidataUnavailable(f"HTTP {resp.status_code}")
             resp.raise_for_status()
-            for row in resp.json()["results"]["bindings"]:
+            try:
+                bindings = resp.json()["results"]["bindings"]
+            except (ValueError, KeyError) as exc:  # a truncated or garbled answer, seen under load
+                raise WikidataUnavailable(f"unreadable answer ({type(exc).__name__})") from exc
+            for row in bindings:
                 found.add(str(row["item"]["value"]).rsplit("/", 1)[-1])
     return found
