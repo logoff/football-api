@@ -6,7 +6,7 @@
 
 ## 2. Fairs Cup
 
-- [ ] 2.1 Seed the competition and its 13 seasons, with the city XIs and loose links (D1, D2), the teams and the titles. Verify with a local sync.
+- [x] 2.1 Seed the competition and its 13 seasons, with the city XIs and loose links (D1, D2), the teams and the titles. Verify with a local sync.
 
 ## 3. Mitropa Cup
 
