@@ -439,6 +439,11 @@ def _text_outside(cell: Tag, abouts: set[str]) -> str:
     return " ".join(" ".join(parts).split())
 
 
+def lineup_articles(boxes: Iterable[MatchBox]) -> set[str]:
+    """The player articles the boxes' line-up tables link (events-check-by-item D1)."""
+    return {r.article for b in boxes for side in b.lineups or () for r in side if r.article}
+
+
 def _player_article(cell: Tag, abouts: set[str]) -> str | None:
     """The article the player cell's name links, outside the cards' and substitutions' templates;
     None for a red link or a cell without one."""

@@ -65,7 +65,7 @@ from football_api.infra.models import (
 )
 from football_api.ingestion.seeds import CompetitionSeed, SeasonSource, WikipediaPin, load_teams
 from football_api.ingestion.title_qids import MissingTitlesError
-from football_api.ingestion.wikipedia import LineupRow, MatchBox, ResultsGrid, StandingsLine, StandingsTable, WikipediaUnavailable, merge_boxes, parse_match_boxes
+from football_api.ingestion.wikipedia import LineupRow, MatchBox, ResultsGrid, StandingsLine, StandingsTable, WikipediaUnavailable, lineup_articles, merge_boxes, parse_match_boxes
 from football_api.ingestion.wikipedia_season import RevisionStore
 from football_api.season_check import SeasonKey, StoredCheck, record_verification, season_id, stored_checks
 from football_api.season_tables import season_tables, wikidata_ids
@@ -789,9 +789,7 @@ async def _verify_matches(
 
 def _box_articles(boxes: list[MatchBox]) -> set[str]:
     """The scorer and line-up player articles the boxes link."""
-    return {g.article for b in boxes for g in b.goals or () if g.article} | {
-        r.article for b in boxes for side in b.lineups or () for r in side if r.article
-    }
+    return {g.article for b in boxes for g in b.goals or () if g.article} | lineup_articles(boxes)
 
 
 async def _article_qids(reference: ResultsReference, label: str, boxes: list[MatchBox]) -> dict[str, str]:
