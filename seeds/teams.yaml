@@ -170,6 +170,10 @@
   country: "DE"
   wikidata: Q16525419
 
+- name: "1. SK Prostějov"
+  kind: CLUB
+  country: "CZ"
+  wikidata: Q1956025
 - name: "105th Regiment"
   kind: CLUB
   country: "GB-ENG"
@@ -1490,6 +1494,10 @@
   country: "AT"
   wikidata: Q297858
 
+- name: "ASKÖ SV Franckviertel Linz"
+  kind: CLUB
+  country: "AT"
+  wikidata: Q1531884
 - name: "ASM Belfort"
   kind: CLUB
   country: "FR"
@@ -2432,6 +2440,10 @@
     - "Boca Juniors (ARG)"
     - "Boca Juniors"
 
+- name: "Bocskai FC"
+  kind: CLUB
+  country: "HU"
+  wikidata: Q522901
 - name: "Bognor Regis Town"
   kind: CLUB
   country: "GB-ENG"
@@ -7312,6 +7324,10 @@
   country: "BY"
   wikidata: Q756110
 
+- name: "FC Bern"
+  kind: CLUB
+  country: "CH"
+  wikidata: Q690410
 - name: "FC Bourges"
   kind: CLUB
   country: "FR"
@@ -8635,6 +8651,10 @@
   country: "RS"
   wikidata: Q757098
 
+- name: "FK Radnički 1923"
+  kind: CLUB
+  country: "RS"
+  wikidata: Q421665
 - name: "FK Radnički Niš"
   kind: CLUB
   country: "RS"
@@ -8645,6 +8665,10 @@
   country: "MK"
   wikidata: Q933213
 
+- name: "FK Slavija Sarajevo"
+  kind: CLUB
+  country: "BA"
+  wikidata: Q1322637
 - name: "FK Sloboda Tuzla"
   kind: CLUB
   country: "BA"
@@ -8718,6 +8742,10 @@
   country: "MT"
   wikidata: Q728557
 
+- name: "Floridsdorfer AC"
+  kind: CLUB
+  country: "AT"
+  wikidata: Q696474
 - name: "Fluminense"
   kind: CLUB
   country: "BR"
@@ -9872,6 +9900,10 @@
   openfootball:
     - "Hayes & Yeading United"
 
+- name: "HAŠK"
+  kind: CLUB
+  country: "HR"
+  wikidata: Q2737143
 - name: "HBS Craeyenhout"
   kind: CLUB
   country: "NL"
@@ -10257,6 +10289,10 @@
   openfootball:
     - "Hércules CF"
 
+- name: "HŠK Građanski Zagreb"
+  kind: CLUB
+  country: "HR"
+  wikidata: Q1255013
 - name: "HŠK Zrinjski Mostar"
   kind: CLUB
   country: "BA"
@@ -12479,6 +12515,10 @@
   country: "HR"
   wikidata: Q462411
 
+- name: "NK Čelik Zenica"
+  kind: CLUB
+  country: "BA"
+  wikidata: Q39290
 - name: "NK Široki Brijeg"
   kind: CLUB
   country: "BA"
@@ -13269,6 +13309,10 @@
   country: "BG"
   wikidata: Q643434
 
+- name: "Phöbus FC"
+  kind: CLUB
+  country: "HU"
+  wikidata: Q3382148
 - name: "Piacenza Calcio"
   kind: CLUB
   country: "IT"
@@ -14187,6 +14231,10 @@
   openfootball:
     - "Rio Ave FC"
 
+- name: "Ripensia Timișoara"
+  kind: CLUB
+  country: "RO"
+  wikidata: Q186448
 - name: "River Plate Asunción"
   kind: CLUB
   country: "PY"
@@ -15093,6 +15141,10 @@
   country: "AT"
   wikidata: Q134073
 
+- name: "SC Young Fellows Juventus"
+  kind: CLUB
+  country: "CH"
+  wikidata: Q166107
 - name: "Scarborough"
   kind: CLUB
   country: "GB-ENG"
@@ -15567,6 +15619,10 @@
   country: "NO"
   wikidata: Q935298
 
+- name: "SK Kladno"
+  kind: CLUB
+  country: "CZ"
+  wikidata: Q1473789
 - name: "SK Sigma Olomouc"
   kind: CLUB
   country: "CZ"
@@ -16851,6 +16907,10 @@
   openfootball:
     - "Sydney (AUS)"
 
+- name: "Szegedi AK"
+  kind: CLUB
+  country: "HU"
+  wikidata: Q614358
 - name: "Szombathelyi Haladás"
   kind: CLUB
   country: "HU"
@@ -16971,6 +17031,10 @@
   country: "DE"
   wikidata: Q639560
 
+- name: "Teplitzer FK"
+  kind: CLUB
+  country: "CZ"
+  wikidata: Q877741
 - name: "Ter Leede"
   kind: CLUB
   country: "NL"
@@ -18518,6 +18582,10 @@
   openfootball:
     - "Venezuela"
 
+- name: "Venus București"
+  kind: CLUB
+  country: "RO"
+  wikidata: Q1635116
 - name: "Vesoul Haute-Saône"
   kind: CLUB
   country: "FR"
@@ -19238,6 +19306,10 @@
   country: "PL"
   wikidata: Q244981
 
+- name: "Wiener AC"
+  kind: CLUB
+  country: "AT"
+  wikidata: Q581990
 - name: "Wiener Sport-Club"
   kind: CLUB
   country: "AT"

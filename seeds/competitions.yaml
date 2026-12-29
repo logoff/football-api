@@ -10837,6 +10837,151 @@
         "Ilves": Q2608062  # a loose link
       wikipedia_source:
         - {title: "1970–71 Inter-Cities Fairs Cup", revision: 1392434072}
+- name: Mitropa Cup
+  team_kind: CLUB
+  scope: CONTINENTAL
+  format: TOURNAMENT
+  wikidata: Q330558
+  # The editions English Wikipedia has an article for, 1927 to 1992, from their pinned revisions: match
+  # boxes (mostly the finals, dated) and results tables (the other rounds, mostly undated). 1960, played
+  # for points by country with no knockout, has no round headings and is left out.
+  standings:
+    - from: 1927
+      points: {win: 2, draw: 1, loss: 0}
+      tiebreakers: [goal_difference, goals_for]
+  seasons:
+    - label: "1927"
+      start_year: 1927
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1927 Mitropa Cup", revision: 1388595363}
+    - label: "1928"
+      start_year: 1928
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1928 Mitropa Cup", revision: 1388595465}
+    - label: "1929"
+      start_year: 1929
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1929 Mitropa Cup", revision: 1388595708}
+    - label: "1930"
+      start_year: 1930
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1930 Mitropa Cup", revision: 1388595751}
+    - label: "1931"
+      start_year: 1931
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1931 Mitropa Cup", revision: 1388595906}
+    - label: "1932"
+      start_year: 1932
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1932 Mitropa Cup", revision: 1388595985}
+    - label: "1933"
+      start_year: 1933
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1933 Mitropa Cup", revision: 1388597050}
+    - label: "1934"
+      start_year: 1934
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1934 Mitropa Cup", revision: 1388611080}
+    - label: "1935"
+      start_year: 1935
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1935 Mitropa Cup", revision: 1388612222}
+    - label: "1936"
+      start_year: 1936
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1936 Mitropa Cup", revision: 1388616322}
+    - label: "1937"
+      start_year: 1937
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1937 Mitropa Cup", revision: 1388616349}
+    - label: "1938"
+      start_year: 1938
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1938 Mitropa Cup", revision: 1388616338}
+    - label: "1939"
+      start_year: 1939
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1939 Mitropa Cup", revision: 1388616345}
+    - label: "1940"
+      start_year: 1940
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1940 Mitropa Cup", revision: 1388610654}
+    - label: "1955"
+      start_year: 1955
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1955 Mitropa Cup", revision: 1388650954}
+    - label: "1956"
+      start_year: 1956
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1956 Mitropa Cup", revision: 1388650956}
+    - label: "1957"
+      start_year: 1957
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1957 Mitropa Cup", revision: 1388606572}
+    - label: "1959"
+      start_year: 1959
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1959 Mitropa Cup", revision: 1388616527}
+    - label: "1961"
+      start_year: 1961
+      wikipedia_tables: true
+      wikipedia_qids:
+        "ASKÖ SV Franckviertel Linz": Q1531884  # a red link
+      wikipedia_source:
+        - {title: "1961 Mitropa Cup", revision: 1388650970}
+    - label: "1964"
+      start_year: 1964
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1964 Mitropa Cup", revision: 1388650983}
+    - label: "1966-67"
+      start_year: 1966
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1966–67 Mitropa Cup", revision: 1388603530}
+    - label: "1967-68"
+      start_year: 1967
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1967–68 Mitropa Cup", revision: 1388650991}
+    - label: "1968-69"
+      start_year: 1968
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1968–69 Mitropa Cup", revision: 1388612840}
+    - label: "1969-70"
+      start_year: 1969
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1969–70 Mitropa Cup", revision: 1388620330}
+    - label: "1970-71"
+      start_year: 1970
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1970–71 Mitropa Cup", revision: 1388620408}
+    - label: "1992"
+      start_year: 1992
+      wikipedia_tables: true
+      wikipedia_source:
+        - {title: "1992 Mitropa Cup", revision: 1388620414}
 - name: UEFA Conference League
   team_kind: CLUB
   scope: CONTINENTAL

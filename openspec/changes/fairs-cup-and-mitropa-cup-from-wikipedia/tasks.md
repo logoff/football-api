@@ -10,8 +10,8 @@
 
 ## 3. Mitropa Cup
 
-- [ ] 3.1 Seed the competition and its 26 seasons, the teams and the titles. Verify with a local sync.
+- [x] 3.1 Seed the competition and its 26 seasons, the teams and the titles. Verify with a local sync.
 
 ## 4. Docs
 
-- [ ] 4.1 Update the README's coverage and sources and the `openspec/config.yaml` context. Verify that `just typecheck`, `just test` and `openspec validate fairs-cup-and-mitropa-cup-from-wikipedia --strict` pass.
+- [x] 4.1 Update the README's coverage and sources and the `openspec/config.yaml` context. Verify that `just typecheck`, `just test` and `openspec validate fairs-cup-and-mitropa-cup-from-wikipedia --strict` pass.
