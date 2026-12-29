@@ -71,6 +71,19 @@ def test_chain_each_item_replaces_the_one_before() -> None:
     ]
 
 
+def test_substitution_minute_written_as_a_template() -> None:
+    """`({{Einwechslung|119}} Kepa)` after a starter is `(119. Kepa)`; also in a chain."""
+    chain = eleven("P", " ({{Einwechslung|74}} [[Roque Santa Cruz]], {{Einwechslung|90+2}} [[Oswaldo Martínez]])")
+    home = "[[Édouard Mendy]] ({{Einwechslung|119}} [[Kepa (Fußballspieler)|Kepa]]) – " + chain.split(" – ", 1)[1]
+    [t] = parse_lineup_templates(template(DATUM="11. August 2021", HEIM_SPIELER=home, GAST_SPIELER=eleven("Q")))
+    assert [(s.minute, s.off.name, s.on.name) for s in t.home.substitutions] == [
+        ((74, None), "P 11", "Roque Santa Cruz"),
+        ((90, 2), "Roque Santa Cruz", "Oswaldo Martínez"),
+        ((119, None), "Édouard Mendy", "Kepa"),
+    ]
+    assert t.home.paired
+
+
 def test_link_text_names_the_player_and_its_target_the_article() -> None:
     side = eleven("X").replace("[[X 2]]", "[[Marquinhos (Fußballspieler, 1994)|Marquinhos]]").replace("[[X 3]]", "[[Rodri (Fußballspieler)]]")
     [t] = parse_lineup_templates(template(DATUM="1. Juli 2019", HEIM_SPIELER=side, GAST_SPIELER=eleven("Y")))
