@@ -112,6 +112,12 @@ The system SHALL store each substitution with its side, minute, the player going
 - **THEN** the match stores no substitutions
 - **AND** both reserves appear in its line-up as `SUBSTITUTE`
 
+#### Scenario: Minute written as a template in the bracket
+
+- **GIVEN** the template fragment `[[Édouard Mendy]] ({{Einwechslung|119}} [[Kepa (Fußballspieler)|Kepa]])`
+- **WHEN** the match is ingested
+- **THEN** there is a substitution at minute 119 with `Édouard Mendy` off and `Kepa` on
+
 ### Requirement: Cards
 
 The system SHALL store each card with its side, player, minute and kind: `YELLOW`, `SECOND_YELLOW` or `RED`, read from inline tags (`[Y m']`, `[Y/R m']`, `[R m']`) or from card lines after a side's lineup (`Yellow:`, `Yellow-Red:`, `Red:`); each notation lists the three kinds in that order. A sending-off for a second yellow is two cards, a `YELLOW` and a `SECOND_YELLOW`, as both notations list them.
