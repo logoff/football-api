@@ -2,9 +2,9 @@
 
 ## 1. Reader
 
-- [ ] 1.1 Read the year closing `Giornomese` and `Anno`'s leading year (D2)
-- [ ] 1.2 `wikipedia_readmitted` in the seed and the tie check (D1)
-- [ ] 1.3 Tests
+- [x] 1.1 Read the year closing `Giornomese` and `Anno`'s leading year (D2)
+- [x] 1.2 `wikipedia_readmitted` in the seed and the tie check (D1)
+- [x] 1.3 Tests
 
 ## 2. Seasons
 

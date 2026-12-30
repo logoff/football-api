@@ -236,13 +236,19 @@ def check_bracket(matches: list[ParsedMatch], where: str) -> None:
             raise WikipediaSourceError(f"{where}: {label} has {len(ties)} ties but {on} of its clubs play {rounds[after][0]}")
 
 
-def check_ties(matches: list[ParsedMatch], where: str, clubs: Mapping[str, str]) -> None:
+def check_ties(
+    matches: list[ParsedMatch], where: str, clubs: Mapping[str, str], readmitted: Mapping[str, str] | None = None
+) -> None:
     """After each knockout tie's last match, exactly one of its clubs plays again (coppa-italia-from-italian-wikipedia
     D3): clubs may join a cup in any round, and a qualifier or play-off may sit between rounds, so the
     check goes by date, not round. The final's and the third-place match's clubs don't play again, and
     a group's or a play-off's pairs aren't ties, though their matches count as playing again. A tie
     with an undated match isn't checked; a third-place match or a play-off, such as one for a European
-    place, isn't playing again. A club two items name fails here: its next match isn't the winner's."""
+    place, isn't playing again. A club two items name fails here: its next match isn't the winner's. A club
+    the seed lists as readmitted after losing doesn't count as playing again, and each must be one of a
+    tie's two clubs that play again (more-coppa-italia-seasons-from-italian-wikipedia D1)."""
+    readmitted = readmitted or {}
+    used: set[str] = set()
     stages = {m.round_label: normalize_stage(m.round_label)[0] for m in matches}
     ties: dict[tuple[str, frozenset[str]], list[ParsedMatch]] = {}
     for m in matches:
@@ -255,9 +261,15 @@ def check_ties(matches: list[ParsedMatch], where: str, clubs: Mapping[str, str])
         again = {
             c for m in matches if m.day is not None and m.day > last and stages[m.round_label] not in _NOT_AGAIN for c in (m.home, m.away)
         }
-        if len(pair & again) != 1:
+        playing = pair & again
+        if len(playing) == 2 and len(playing & readmitted.keys()) == 1:
+            used |= playing & readmitted.keys()
+            playing -= readmitted.keys()
+        if len(playing) != 1:
             named = " v ".join(f"{clubs.get(c, c)} ({c})" for c in sorted(pair))
-            raise WikipediaSourceError(f"{where}: {label}: {len(pair & again)} of {named} play again after {last}")
+            raise WikipediaSourceError(f"{where}: {label}: {len(playing)} of {named} play again after {last}")
+    if stale := sorted(readmitted.keys() - used):
+        raise WikipediaSourceError(f"{where}: `wikipedia_readmitted` lists {', '.join(stale)}, which lost no tie and played on")
 
 
 # A scorer's article → (QID, title-map key), for the articles that have an item (link-box-scorers-by-qid D1).
@@ -496,7 +508,7 @@ async def read_season(
             raise WikipediaSourceError(f"{main}: no matches from {src.wikipedia_from!r} on")
         check_bracket(matches, main)
     elif src.wikipedia_layout == "boxes":  # the knockout rounds (coppa-italia-from-italian-wikipedia D3)
-        check_ties(matches, main, clubs)
+        check_ties(matches, main, clubs, src.wikipedia_readmitted)
     return WikipediaSeason(matches, main, clubs)
 
 

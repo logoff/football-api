@@ -1461,7 +1461,8 @@ _IT_MONTHS = {
         ("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"), 1
     )
 }
-_IT_DAY = re.compile(r"^(\d{1,2})(?:º|°)?\s+([^\W\d]+)$")
+_IT_DAY = re.compile(r"^(\d{1,2})(?:º|°)?\s+([^\W\d]+)(?:\s+(\d{4}))?$")
+_IT_YEAR = re.compile(r"^(\d{4})\b")  # `Anno`, sometimes followed by a time zone's link
 _IT_NUMBER = re.compile(r"^\d+$")
 _IT_PENALTY = {"rig", "rig."}
 _IT_OWN_GOAL = {"aut", "aut."}
@@ -1536,15 +1537,19 @@ def italian_round_label(headings: tuple[str, ...]) -> str | None:
 
 
 def _it_day(params: dict[str, str], start_year: int) -> date | None:
-    """`Giornomese` and `Anno`; a box without its year is in the season's first year from July, else
-    the next (coppa-italia-from-italian-wikipedia D1)."""
+    """`Giornomese` and `Anno`; the year may also close `Giornomese` (`17 agosto 2000`). A box without its
+    year is in the season's first year from July, else the next (coppa-italia-from-italian-wikipedia D1)."""
     m = _IT_DAY.match(_unwrap(params.get("Giornomese", "")))
     if not m or m[2].lower() not in _IT_MONTHS:
         return None
-    month, year = _IT_MONTHS[m[2].lower()], _unwrap(params.get("Anno", ""))
-    if year and not year.isdigit():
+    month, anno = _IT_MONTHS[m[2].lower()], _unwrap(params.get("Anno", ""))
+    written = _IT_YEAR.match(anno)
+    if anno and not written:
         return None
-    return date(int(year) if year else start_year + (month < 7), month, int(m[1]))
+    years = {int(y) for y in (m[3], written and written[1]) if y}
+    if len(years) > 1:  # `Giornomese` with a year `Anno` contradicts
+        return None
+    return date(years.pop() if years else start_year + (month < 7), month, int(m[1]))
 
 
 def _it_goals(wikitext: str, home: bool) -> list[BoxGoal]:
