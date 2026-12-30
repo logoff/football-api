@@ -6646,11 +6646,11 @@
         - {title: "Coppa Italia 1942-1943", revision: 152927828, wiki: it}
     - label: 1958-59
       start_year: 1958
-      wikipedia_tables: true
-      wikipedia_from: "Third round"
-      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_layout: boxes
+      # Eliminated by FEDIT in round 3, readmitted to even out round 4 (the page's note)
+      wikipedia_readmitted: {Q16348: "readmitted after losing to FEDIT in round 3, to even out round 4"}
       wikipedia_source:
-        - {title: "1958–59 Coppa Italia", revision: 1351937603}
+        - {title: "Coppa Italia 1958-1959", revision: 153282099, wiki: it}
     - label: 1959-60
       start_year: 1959
       wikipedia_layout: boxes
@@ -6713,40 +6713,36 @@
         - {title: "Coppa Italia 1969-1970", revision: 153552680, wiki: it}
     - label: 1970-71
       start_year: 1970
-      wikipedia_tables: true
-      wikipedia_from: "Semi-finals"
+      wikipedia_layout: boxes
+      # Two of the nine group winners play for the last quarter-final place
+      rounds: {"Spareggio di qualificazione": "Qualifying"}
       wikipedia_source:
-        - {title: "1970–71 Coppa Italia", revision: 1364255901}
+        - {title: "Coppa Italia 1970-1971", revision: 153543883, wiki: it}
     - label: 1971-72
       start_year: 1971
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1971–72 Coppa Italia", revision: 1360432566}
+        - {title: "Coppa Italia 1971-1972", revision: 152647019, wiki: it}
     - label: 1972-73
       start_year: 1972
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1972–73 Coppa Italia", revision: 1352905303}
+        - {title: "Coppa Italia 1972-1973", revision: 153543884, wiki: it}
     - label: 1973-74
       start_year: 1973
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1973–74 Coppa Italia", revision: 1352908910}
+        - {title: "Coppa Italia 1973-1974", revision: 152646968, wiki: it}
     - label: 1974-75
       start_year: 1974
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1974–75 Coppa Italia", revision: 1352908233}
+        - {title: "Coppa Italia 1974-1975", revision: 153543844, wiki: it}
     - label: 1975-76
       start_year: 1975
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1975–76 Coppa Italia", revision: 1352906210}
+        - {title: "Coppa Italia 1975-1976", revision: 153543843, wiki: it}
     - label: 1976-77
       start_year: 1976
       wikipedia_layout: boxes
@@ -6819,10 +6815,9 @@
         - {title: "Coppa Italia 1985-1986", revision: 153252563, wiki: it}
     - label: 1986-87
       start_year: 1986
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1986–87 Coppa Italia", revision: 1352906817}
+        - {title: "Coppa Italia 1986-1987", revision: 153252645, wiki: it}
     - label: 1987-88
       start_year: 1987
       wikipedia_layout: boxes
@@ -6897,22 +6892,21 @@
         - {title: "Coppa Italia 1998-1999", revision: 153431419, wiki: it}
     - label: 1999-00
       start_year: 1999
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links AC Juve Stabia (1939-2001), which the other sources hold as SS Juve Stabia
+      wikipedia_qids: {"Associazione Calcio Juve Stabia": Q6748}
       wikipedia_source:
-        - {title: "1999–2000 Coppa Italia", revision: 1351947595}
+        - {title: "Coppa Italia 1999-2000", revision: 153990781, wiki: it}
     - label: 2000-01
       start_year: 2000
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "2000–01 Coppa Italia", revision: 1355733551}
+        - {title: "Coppa Italia 2000-2001", revision: 153547519, wiki: it}
     - label: 2001-02
       start_year: 2001
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "2001–02 Coppa Italia", revision: 1350536155}
+        - {title: "Coppa Italia 2001-2002", revision: 153855922, wiki: it}
     - label: 2002-03
       start_year: 2002
       wikipedia_tables: true
@@ -6921,22 +6915,22 @@
         - {title: "2002–03 Coppa Italia", revision: 1350541452}
     - label: 2003-04
       start_year: 2003
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "2003–04 Coppa Italia", revision: 1350544432}
+        - {title: "Coppa Italia 2003-2004", revision: 153495161, wiki: it}
     - label: 2004-05
       start_year: 2004
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      rounds: {"Primo turno eliminatorio": "Round 1"}
       wikipedia_source:
-        - {title: "2004–05 Coppa Italia", revision: 1351944377}
+        - {title: "Coppa Italia 2004-2005", revision: 153456049, wiki: it}
     - label: 2005-06
       start_year: 2005
-      wikipedia_tables: true
-      wikipedia_from: "Fourth round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Virtus Lanciano (2016) for Lanciano, the club of the time
+      wikipedia_qids: {"Società Sportiva Virtus Lanciano 1924": Q8648}
       wikipedia_source:
-        - {title: "2005–06 Coppa Italia", revision: 1294990865}
+        - {title: "Coppa Italia 2005-2006", revision: 153466650, wiki: it}
     - label: 2006-07
       start_year: 2006
       wikipedia_layout: boxes
