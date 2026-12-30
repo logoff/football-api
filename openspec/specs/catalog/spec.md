@@ -596,3 +596,13 @@ A season's `players` coverage SHALL be `full` when its squads come from squad fi
 - **WHEN** a client GETs `/v1/players?team_id={liverpool}&season_id={champions-league-2018-19}`
 - **THEN** the list has the players of Liverpool's line-up in the final
 - **AND** `coverage.players` is `appeared` and `coverage.lineups` is `partial`
+
+### Requirement: Players of goals alone
+
+`GET /v1/players/{id}` and GraphQL `player(id:)` SHALL answer for a person a goal references, also when no squad lists them, with empty `squads`. A person who neither played nor scored SHALL NOT be a player.
+
+#### Scenario: A scorer without squads
+
+- **GIVEN** a person referenced by goals only
+- **WHEN** a client GETs `/v1/players/{id}?expand=squads`
+- **THEN** the API responds 200 with the player and `squads` `[]`
