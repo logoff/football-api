@@ -311,6 +311,27 @@ def test_also_names_the_goal_pages_and_the_players_pages() -> None:
     assert also_sources(src, scorers=False) == [players]
 
 
+def test_wikipedia_season_takes_a_goals_file_and_credits_it() -> None:
+    """goals-files-for-wikipedia-seasons D1, D3: the file is credited once a match took its goals from it."""
+    src = SeasonSource.model_validate(
+        {
+            "label": "2009-10", "start_year": 2009, "goals": "deutschland/openliga/2009-10_de.1.txt",
+            "wikipedia_source": [{"title": "Fußball-Bundesliga 2009-2010", "revision": 5, "wiki": "it"}],
+        }
+    )
+    scorers = {
+        "part": "scorers", "publisher": "openfootball", "license": "CC0-1.0",
+        "pages": [
+            {
+                "title": "deutschland/openliga/2009-10_de.1.txt",
+                "url": "https://github.com/openfootball/deutschland/blob/master/openliga/2009-10_de.1.txt",
+            }
+        ],
+    }
+    assert also_sources(src, scorers=False, file_scorers=True) == [scorers]
+    assert also_sources(src, scorers=False) == []
+
+
 def test_source_links_the_revision_on_its_wiki() -> None:
     src = SeasonSource.model_validate(
         {"label": "1931", "start_year": 1931, "wikipedia_source": [{"title": "Campeonato 1931", "revision": 100, "wiki": "es"}]}

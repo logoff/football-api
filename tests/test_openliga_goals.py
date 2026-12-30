@@ -144,15 +144,27 @@ async def test_every_match_listed_makes_the_season_full(
 
 
 @pytest.mark.db
+async def test_played_match_dated_differently_pairs_by_its_teams(
+    fresh_db: Path, openliga_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    # goals-files-for-wikipedia-seasons D2: a league pairs two teams once each way.
+    path = fresh_db / "deutschland/openliga/2024-25_de.1.txt"
+    path.write_text(path.read_text(encoding="utf-8").replace("Fri Dec 13", "Fri Dec 6"), encoding="utf-8")
+    report = await run_sync(competitions=openliga_competitions, teams=fixture_teams, refresh_sources=False)
+    assert not report.failed, report.failed
+    assert [g.scorer_name for g in await goals_of("SC Freiburg", "VfL Wolfsburg")][:2] == ["L. Kübler", "L. Kübler"]
+
+
+@pytest.mark.db
 async def test_played_match_not_in_the_season_fails_it(
     fresh_db: Path, openliga_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
 ) -> None:
     path = fresh_db / "deutschland/openliga/2024-25_de.1.txt"
-    path.write_text(path.read_text(encoding="utf-8").replace("Fri Dec 13", "Fri Dec 6"), encoding="utf-8")
+    text = path.read_text(encoding="utf-8").replace("SC Freiburg              v VfL Wolfsburg", "VfL Wolfsburg            v SC Freiburg   ")
+    path.write_text(text.replace("Fri Dec 13", "Fri Dec 6"), encoding="utf-8")
     report = await run_sync(competitions=openliga_competitions, teams=fixture_teams, refresh_sources=False)
     assert [str(exc) for _, _, exc in report.failed] == [
-        "deutschland/openliga/2024-25_de.1.txt:9: SC Freiburg v VfL Wolfsburg on 2024-12-06 links to no match of "
-        "deutschland/2024-25/1-bundesliga.txt"
+        "deutschland/openliga/2024-25_de.1.txt:9: VfL Wolfsburg v SC Freiburg on 2024-12-06 links to no match of the season"
     ]
 
 
