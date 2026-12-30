@@ -144,6 +144,11 @@ class LineupPages(_Seed):
     substitutions and cards (lineups-from-german-wikipedia D1)."""
 
     pages: list[WikipediaPin] = Field(min_length=1, description="The pages, each pinned to a revision, in reading order")
+    tables: bool = Field(
+        default=False,
+        description="Also the line-up tables of the season's own English pages (`wikipedia_source`), for the matches no "
+        "template gives (lineups-from-english-tables D3)",
+    )
     cards: Literal["full", "partial"] = Field(
         default="full",
         description="`partial` when the templates plainly miss cards, which the season's coverage then says (D6)",

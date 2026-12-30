@@ -94,7 +94,8 @@ from football_api.ingestion.sources import ensure_sources, openfootball_source
 from football_api.ingestion.wikidata import WikidataUnavailable, verify_qids
 from football_api.ingestion.title_qids import TitleQids, load_title_qids
 from football_api.ingestion.item_names import load_item_names
-from football_api.ingestion.wikipedia import WikipediaClient
+from football_api.ingestion.table_lineups import table_templates, table_titles
+from football_api.ingestion.wikipedia import WikipediaClient, parse_match_boxes
 from football_api.ingestion.wikipedia_squads import (
     EntryFacts,
     match_rows,
@@ -332,6 +333,8 @@ class SeasonContext:
     officials: dict[uuid.UUID, tuple[str | None, int | None]] = field(
         default_factory=lambda: dict[uuid.UUID, tuple[str | None, int | None]]()
     )
+    # Matches whose events came from English line-up tables (lineups-from-english-tables D4)
+    table_matches: set[uuid.UUID] = field(default_factory=lambda: set[uuid.UUID]())
     # A team article's QID → the season's team (more-lineups-from-german-wikipedia D2)
     team_qids: dict[str, uuid.UUID] = field(default_factory=lambda: dict[str, uuid.UUID]())
     # match id → the sendings-off its Wikipedia box lists (eredivisie-venues-and-red-cards D4)
@@ -1134,10 +1137,22 @@ async def sync_events(session: AsyncSession, ctx: SeasonContext, synced: dict[Ma
         if ctx.revisions is None:
             raise SyncError(f"{ctx.seed.name} {ctx.src.label}: line-ups from Wikipedia, but no Wikipedia reader was given")
         read = await read_templates(ctx.revisions, ctx.src.lineups_wikipedia, ctx.src.start_year)
+        from_tables: set[int] = set()  # ids of the template sides read from English tables
+        if ctx.src.lineups_wikipedia.tables:  # after the templates, so a template pairs first (lineups-from-english-tables D3)
+            for pin in ctx.src.wikipedia_source or []:
+                boxes = parse_match_boxes(await ctx.revisions.html(pin))
+                qids = await ctx.revisions.qids(pin, table_titles(boxes))
+                for t in table_templates(boxes):
+                    from_tables |= {id(t.home), id(t.away)}
+                    read.append((t, qids))
         templates = pair_templates(
             read, matches, ctx.qids, f"{ctx.seed.name} {ctx.src.label}", ctx.squads, resolve_player, teams=ctx.team_qids
         )
-        log.info("%s %s: line-ups of %d match(es) from Wikipedia templates", ctx.seed.name, ctx.src.label, len(templates.by_match))
+        ctx.table_matches = {m for m, sides in templates.by_match.items() if id(sides[0].side) in from_tables}
+        log.info(
+            "%s %s: line-ups of %d match(es) from Wikipedia templates, %d of them from English tables",
+            ctx.seed.name, ctx.src.label, len(templates.by_match), len(ctx.table_matches),
+        )
 
     lineups: dict[tuple[uuid.UUID, Side], list[dict[str, object]]] = {}
     substitutions: dict[tuple[uuid.UUID, Side], list[dict[str, object]]] = {}
@@ -1269,7 +1284,9 @@ def template_coverage(
         CardCoverage.NONE if not any(cards.values()) else CardCoverage.FULL if complete else CardCoverage.PARTIAL
     )
     if with_lineups:
-        ctx.season.source = {**ctx.season.source, "also": [*ctx.season.source.get("also", []), lineups_also(ctx.src.lineups_wikipedia.pages)]}
+        # The English pages too when a match took its table (lineups-from-english-tables D4).
+        pages = ctx.src.lineups_wikipedia.pages + (list(ctx.src.wikipedia_source or []) if ctx.table_matches else [])
+        ctx.season.source = {**ctx.season.source, "also": [*ctx.season.source.get("also", []), lineups_also(pages)]}
     if templates.cards_left_out:
         log.info("%s %s: %d card(s) without a minute or a player left out", ctx.seed.name, ctx.src.label, templates.cards_left_out)
 

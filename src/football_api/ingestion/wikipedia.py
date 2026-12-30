@@ -109,7 +109,8 @@ Minute = tuple[int, int | None]  # minute, added minute
 
 @dataclass(frozen=True)
 class LineupRow:
-    """One player of a line-up table (verify-match-events D1). Compared, never stored."""
+    """One player of a line-up table (verify-match-events D1): compared, and stored where no German
+    template gives the match (lineups-from-english-tables D1)."""
 
     name: str
     number: int | None  # the shirt number; tables before 1950 have none
@@ -118,6 +119,7 @@ class LineupRow:
     off: Minute | None = None  # went off (`{{suboff}}`)
     cards: tuple[tuple[CardKind, Minute | None], ...] = ()
     article: str | None = None  # the player's article, when the row links it (events-check-by-item D1)
+    captain: bool = False  # marked `(c)` (lineups-from-english-tables D1)
 
     @property
     def played(self) -> bool:
@@ -481,18 +483,22 @@ def _side_lineup(table: Tag) -> tuple[LineupRow, ...]:
         number: int | None = None
         name = ""
         article: str | None = None
+        captain = False
         for cell in cells[1:]:
             text = _text_outside(cell, abouts)
             if text.isdigit() and number is None and not name:
                 number = int(text)
             elif text:
+                captain = _CAPTAIN.search(text) is not None
                 name = _CAPTAIN.sub("", text).strip()
                 article = _player_article(cell, abouts)
                 break
         if not re.search(r"[^\W\d_]", name):  # `—`: a card for someone not on the pitch
             continue
         subs = {n: _minute(p.get("1")) for n, p, _ in templates if n in _SUB_TEMPLATES}
-        rows.append(LineupRow(name, number, starters, subs.get("subon"), subs.get("suboff"), tuple(_row_cards(templates)), article))
+        rows.append(
+            LineupRow(name, number, starters, subs.get("subon"), subs.get("suboff"), tuple(_row_cards(templates)), article, captain)
+        )
     return tuple(rows)
 
 

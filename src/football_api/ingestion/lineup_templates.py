@@ -50,7 +50,7 @@ class TemplatePlayer:
 @dataclass(frozen=True)
 class TemplateStarter:
     player: TemplatePlayer
-    line: int  # 1-based formation line
+    line: int | None  # 1-based formation line; None from an English line-up table (lineups-from-english-tables D1)
     captain: bool
 
 
