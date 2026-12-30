@@ -20,7 +20,7 @@ import logging
 import sys
 import uuid
 from collections import Counter, defaultdict
-from collections.abc import AsyncGenerator, Callable, Mapping, Sequence
+from collections.abc import AsyncGenerator, Awaitable, Callable, Mapping, Sequence
 from contextlib import AsyncExitStack, asynccontextmanager
 from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, time, timedelta
@@ -1011,7 +1011,11 @@ async def sync_match(session: AsyncSession, ctx: SeasonContext, m: ParsedMatch, 
         ctx.officials[match.id] = (m.referee, m.attendance)
     if m.cards is not None:
         ctx.box_cards[match.id] = m.cards
-    match.goals_source = Publisher.WIKIPEDIA if m.goals_listed and m.goals_from_boxes else None
+    match.goals_source = (
+        Publisher.WIKIPEDIA if m.goals_listed and m.goals_from_boxes
+        else Publisher.OPENFOOTBALL if m.goals_listed and m.goals_from_file  # goals-files-for-wikipedia-seasons D3
+        else None
+    )
     if m.goals_listed:
         await sync_goals(session, ctx, match, m)
     else:  # the source no longer lists them, or the season keeps none (scorers-from-match-boxes D2)
@@ -1315,30 +1319,46 @@ def team_ids(session: AsyncSession, src: SeasonSource, path: str) -> TeamOf:
     return of
 
 
-async def add_openliga_goals(session: AsyncSession, src: SeasonSource, sources: Path, matches: list[ParsedMatch]) -> None:
+SideOf = Callable[[ParsedMatch, str], Awaitable[uuid.UUID]]
+
+
+async def add_openliga_goals(
+    session: AsyncSession, src: SeasonSource, sources: Path, matches: list[ParsedMatch], side_of: SideOf | None = None
+) -> None:
     """The goals of the season's `goals` file, each of its matches linked to the season's match of the same
-    day and teams; a match keeps them only when they add up to its score (league-goals-from-openliga D1, D2)."""
+    day and teams, or else of the same teams when only one match of the season has them; a match keeps them
+    only when they add up to its score (league-goals-from-openliga D1, D2). `side_of` resolves a side of the
+    season's matches (a Wikipedia season's, goals-files-for-wikipedia-seasons D2); by default its file's spelling."""
     assert src.goals
+    from_wikipedia = src.wikipedia_source is not None
+
+    async def default_side(m: ParsedMatch, name: str) -> uuid.UUID:
+        return await resolve_team(session, src.file or src.goals or "", m.line_no, name, src.start_year)
+
+    side = side_of or default_side
     key_of: dict[tuple[date | None, uuid.UUID, uuid.UUID], ParsedMatch] = {}
+    by_teams: dict[tuple[uuid.UUID, uuid.UUID], list[ParsedMatch]] = defaultdict(list)
     for m in matches:
-        home = await resolve_team(session, src.file or src.goals, m.line_no, m.home, src.start_year)
-        away = await resolve_team(session, src.file or src.goals, m.line_no, m.away, src.start_year)
+        home, away = await side(m, m.home), await side(m, m.away)
         key_of[(m.day, home, away)] = m
+        by_teams[(home, away)].append(m)
         if m.score is not None and not m.awarded and m.score.home == m.score.away == 0:
             m.goals, m.goals_listed = [], True
     for om, lines in parse_openliga_file(sources / src.goals, start_year=src.start_year, display_path=src.goals):
         home = await resolve_team(session, src.goals, om.line_no, om.home, src.start_year)
         away = await resolve_team(session, src.goals, om.line_no, om.away, src.start_year)
         m = key_of.get((om.day, home, away))
+        if m is None and len(pair := by_teams.get((home, away), [])) == 1:
+            m = pair[0]  # dated differently (a rescheduled match): a league pairs two teams once each way
         if m is None and om.score is None:
             continue  # a fixture not played yet, which the two files may date differently
         if m is None:
-            raise SyncError(f"{src.goals}:{om.line_no}: {om.home} v {om.away} on {om.day} links to no match of {src.file}")
+            raise SyncError(f"{src.goals}:{om.line_no}: {om.home} v {om.away} on {om.day} links to no match of the season")
         if m.score is None or m.awarded or lines is None:
             continue
         goals = adding_up(lines, m.score.home, m.score.away)
         if goals is not None:
-            m.goals, m.goals_listed = goals, True
+            m.goals, m.goals_listed, m.goals_from_file = goals, True, from_wikipedia
 
 
 def short_matches(matches: list[ParsedMatch]) -> list[ParsedMatch]:
@@ -1377,6 +1397,12 @@ async def sync_season(
         matches = flag_awarded(seed, src, matches, awarded or AwardedSeeds(), path)
         if missing := keep_scorers_if_complete(matches):
             log.debug("%s %s: %d played match(es) without their scorers, so none kept", seed.name, src.label, missing)
+        if src.goals:  # goals-files-for-wikipedia-seasons D2
+
+            async def wiki_side(m: ParsedMatch, name: str) -> uuid.UUID:
+                return await resolve_side(session, src, path, m.line_no, name, clubs)
+
+            await add_openliga_goals(session, src, sources, matches, wiki_side)
     else:
         matches, path = read_matches(seed, src, sources)
         if src.goals:
@@ -1414,7 +1440,11 @@ async def sync_season(
     )
     season.source = {
         **(source_of(src) if src.wikipedia_source else openfootball_source(src)),
-        "also": also_sources(src, scorers=any(m.goals_from_boxes and m.goals_listed for m in matches)),
+        "also": also_sources(
+            src,
+            scorers=any(m.goals_from_boxes and m.goals_listed for m in matches),
+            file_scorers=any(m.goals_from_file and m.goals_listed for m in matches),
+        ),
     }
     await session.flush()
     ref_source = WIKIPEDIA if src.wikipedia_source else OPENFOOTBALL

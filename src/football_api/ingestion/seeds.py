@@ -301,6 +301,8 @@ class SeasonSource(_Seed):
                 given.remove("tz")
             if self.squads is not None and self.squads.style == "wikipedia":  # euro-and-copa-america-squads D1
                 given.remove("squads")
+            if "goals" in given:  # a league's openliga goals file (goals-files-for-wikipedia-seasons D1)
+                given.remove("goals")
             if given:
                 raise ValueError(f"season {self.label}: `wikipedia_source` excludes {', '.join(given)}")
             titles = [p.title for p in self.wikipedia_source]

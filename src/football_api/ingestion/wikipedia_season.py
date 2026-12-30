@@ -121,14 +121,19 @@ def _pages(pins: Iterable[WikipediaPin]) -> list[dict[str, str]]:
     return [{"title": p.title, "url": revision_url(p.wiki, p.revision)} for p in pins]
 
 
-def also_sources(src: SeasonSource, *, scorers: bool) -> list[dict[str, Any]]:
+def also_sources(src: SeasonSource, *, scorers: bool, file_scorers: bool = False) -> list[dict[str, Any]]:
     """The other sources parts of the season come from (fill-goals-from-match-boxes D5): the goal
-    pages when `scorers` (a match took its goals from them), and the Wikipedia pages players' names
-    come from."""
+    pages when `scorers` (a match took its goals from them), a Wikipedia season's openfootball goals
+    file when `file_scorers` (goals-files-for-wikipedia-seasons D3), and the Wikipedia pages players'
+    names come from."""
     also: list[dict[str, Any]] = []
     wiki = {"publisher": Publisher.WIKIPEDIA.value, "license": License.CC_BY_SA.value}
     if scorers and src.goals_wikipedia:
         also.append({"part": "scorers", **wiki, "pages": _pages(src.goals_wikipedia)})
+    if file_scorers and src.goals and src.wikipedia_source:
+        repo, rest = src.goals.split("/", 1)
+        page = {"title": src.goals, "url": f"https://github.com/openfootball/{repo}/blob/master/{rest}"}
+        also.append({"part": "scorers", "publisher": Publisher.OPENFOOTBALL.value, "license": License.CC0.value, "pages": [page]})
     players = ([src.squads.wikipedia] if src.squads and src.squads.wikipedia else []) + (
         [src.squads.clubs[t] for t in sorted(src.squads.clubs)] if src.squads else []
     )
