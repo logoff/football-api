@@ -287,6 +287,11 @@ async def person(session: AsyncSession, id: uuid.UUID) -> Person | None:
     return found
 
 
+async def scored(session: AsyncSession, person_id: uuid.UUID) -> bool:
+    """Whether a goal names the person as its scorer."""
+    return await session.scalar(select(exists().where(Goal.scorer_player_id == person_id))) or False
+
+
 async def squad_coverage(session: AsyncSession, season_id: uuid.UUID) -> PlayersCoverage:
     """A team-season squad's coverage: the season's `players` coverage, `none` for an unknown season."""
     season = await session.get(Season, season_id)

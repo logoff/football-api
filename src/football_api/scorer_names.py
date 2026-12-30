@@ -7,23 +7,25 @@ a goal this pass links never makes its person a candidate (D3).
 """
 
 import logging
+import re
 import uuid
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
-from sqlalchemy import Integer, String, bindparam, case, cast, exists, extract, func, select, text
+from sqlalchemy import Integer, String, bindparam, case, cast, delete, exists, extract, func, select, text, update
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from football_api.domain.enums import PlayersCoverage, Side
-from football_api.infra.models import Goal, Match, Person, PlayerTeamSeason, Season
+from football_api.domain.enums import EntityType, PlayersCoverage, Side
+from football_api.infra.models import ExternalRef, Goal, Match, Person, PersonAlias, PlayerTeamSeason, Season
 from football_api.ingestion.openfootball.names import fold, short_name_matches
 
 log = logging.getLogger(__name__)
 
 NAME_WINDOW = 10  # years between a goal and a candidate spelling (link-scorers-by-name D4)
+CAREER = 20  # the most years one name's clubs may span to be one person (people-from-scorer-names D2)
 
 
 @dataclass(frozen=True)
@@ -102,6 +104,84 @@ class _Resolver:
         return None, g.listed
 
 
+@dataclass(frozen=True)
+class LeftGoal:
+    """A goal the name pass leaves unlinked, with the name it keeps (people-from-scorer-names D1)."""
+
+    id: uuid.UUID
+    name: str
+    team_id: uuid.UUID
+    year: int
+    person_id: uuid.UUID | None  # the person it points at now, if any
+    listed: str = ""  # its source's spelling, when the name kept is the club's full one
+
+
+def _span(goals: Sequence[LeftGoal]) -> tuple[int, int]:
+    years = [g.year for g in goals]
+    return min(years), max(years)
+
+
+_INITIAL = re.compile(r"(?<![^\s.-])([A-Z])\.(?=\w)")
+
+
+def spaced(name: str) -> str:
+    """The name with a space after each initial's dot (`A.Plea` → `A. Plea`, `J.-P.Mateta` → `J.-P. Mateta`)."""
+    return _INITIAL.sub(r"\1. ", name).replace(".  ", ". ").replace(". -", ".-")
+
+
+def by_club_goals(by_club: dict[tuple[uuid.UUID, str], list[LeftGoal]]) -> Iterable[LeftGoal]:
+    return (g for gs in by_club.values() for g in gs)
+
+
+def name_people(goals: Iterable[LeftGoal]) -> list[list[LeftGoal]]:
+    """The unlinked goals of two or more written name words, grouped into people (D2): one club and
+    one folded name, split where seasons are more than NAME_WINDOW years apart; an abbreviated name
+    joins the club's one full name it abbreviates. Full names of several clubs join when their years
+    follow one another, a player being at one club at a time, and only when an abbreviation somewhere
+    shows the name's first word is a given name (`F. Niederlechner`); namesakes in the same years never
+    join."""
+    by_club: dict[tuple[uuid.UUID, str], list[LeftGoal]] = defaultdict(list)
+    for g in goals:
+        name = spaced(g.name)
+        if len(name.split()) >= 2:
+            by_club[(g.team_id, fold(name))].append(g)
+    spellings: dict[tuple[uuid.UUID, str], str] = {k: spaced(v[0].name) for k, v in by_club.items()}
+    # Folded full names an abbreviation matched, here or when the club's full spelling replaced it.
+    given: set[str] = {fold(spaced(g.name)) for g in by_club_goals(by_club) if abbreviated(spaced(g.listed)) and not abbreviated(spaced(g.name))}
+    for key in sorted(k for k in by_club if abbreviated(spellings[k])):
+        team, _ = key
+        fulls = [k for k in by_club if k[0] == team and not abbreviated(spellings[k]) and short_name_matches(spellings[key], spellings[k])]
+        given |= {k[1] for k in fulls}
+        if len(fulls) == 1:
+            by_club[fulls[0]] += by_club.pop(key)
+    clusters: list[list[LeftGoal]] = []
+    for key in sorted(by_club, key=lambda k: (str(k[0]), k[1])):
+        run: list[LeftGoal] = []
+        for g in sorted(by_club[key], key=lambda g: (g.year, str(g.id))):
+            if run and g.year - run[-1].year > NAME_WINDOW:
+                clusters.append(run)
+                run = []
+            run.append(g)
+        clusters.append(run)
+    by_name: dict[str, list[list[LeftGoal]]] = defaultdict(list)
+    for c in clusters:
+        full = [g for g in c if not abbreviated(spaced(g.name))]
+        if full and fold(spaced(full[0].name)) in given:
+            by_name[fold(spaced(full[0].name))].append(c)
+    joined: set[int] = set()
+    out: list[list[LeftGoal]] = []
+    for same in by_name.values():
+        if len({c[0].team_id for c in same}) < 2:
+            continue
+        spans = sorted((_span(c), i) for i, c in enumerate(same))
+        disjoint = all(spans[i][0][1] < spans[i + 1][0][0] <= spans[i][0][1] + NAME_WINDOW for i in range(len(spans) - 1))
+        if disjoint and max(s[0][1] for s in spans) - spans[0][0][0] <= CAREER:
+            out.append([g for c in same for g in c])
+            joined |= {id(c) for c in same}
+    out += [c for c in clusters if id(c) not in joined]
+    return out
+
+
 def resolve_names(goals: Sequence[NamedGoal], known: Iterable[Known]) -> dict[uuid.UUID, Outcome]:
     """Each goal's person, or the name it keeps (ingestion: Scorers by name, Scorer name steps)."""
     resolver = _Resolver(goals, known)
@@ -113,6 +193,8 @@ class NameReport:
     goals: int = 0  # goals the pass decides
     linked: int = 0  # of them, referencing a person
     respelled: int = 0  # of them, keeping the club's full spelling
+    named_people: int = 0  # people of unlinked names alone (people-from-scorer-names)
+    named_goals: int = 0  # goals linked to them
     changed: int = 0  # goals written
 
 
@@ -158,20 +240,100 @@ async def _load(session: AsyncSession) -> tuple[list[NamedGoal], list[Known], di
 
 
 _UUIDS = ARRAY(PG_UUID(as_uuid=True))
+SCORER_NAME = "scorer_name"  # the external_ref source marking a person of unlinked names alone (D3)
+
+
+def keep_ids(people: Sequence[Sequence[LeftGoal]], marked: set[uuid.UUID]) -> list[uuid.UUID | None]:
+    """Each person keeps the marked person most of its goals point at, the larger person first; None:
+    a new person (D3)."""
+    order = sorted(range(len(people)), key=lambda i: (-len(people[i]), min(str(g.id) for g in people[i])))
+    taken: set[uuid.UUID] = set()
+    ids: list[uuid.UUID | None] = [None] * len(people)
+    for i in order:
+        counts = Counter(g.person_id for g in people[i] if g.person_id in marked)
+        for candidate, _ in sorted(counts.items(), key=lambda kv: (-kv[1], str(kv[0]))):
+            if candidate is not None and candidate not in taken:
+                ids[i] = candidate
+                taken.add(candidate)
+                break
+    return ids
+
+
+def _display(goals: Sequence[LeftGoal]) -> str:
+    """The most written full spelling, else the most written; the first in order on a tie."""
+    written = Counter(spaced(g.name) for g in goals)
+    full = [n for n in written if not abbreviated(n)] or list(written)
+    return min(full, key=lambda n: (-written[n], n))
+
+
+async def _name_people(
+    session: AsyncSession, goals: Sequence[NamedGoal], outcomes: dict[uuid.UUID, Outcome], current: dict[uuid.UUID, tuple[uuid.UUID | None, str | None]],
+    report: NameReport,
+) -> tuple[dict[uuid.UUID, Outcome], list[Person]]:
+    """Outcomes with the unlinked goals of two or more name words pointing at people of their own (D2,
+    D3), and the marked people no longer needed: each becomes an alias of whoever takes most of its
+    goals, and the caller deletes it once its goals have moved."""
+    marked = {
+        r.entity_id: r
+        for r in await session.scalars(select(ExternalRef).where(ExternalRef.entity_type == EntityType.PLAYER, ExternalRef.source == SCORER_NAME))
+    }
+    by_id = {g.id: g for g in goals}
+    left = [
+        LeftGoal(gid, name, by_id[gid].team_id, by_id[gid].year, current[gid][0], by_id[gid].listed)
+        for gid, (pid, name) in outcomes.items()
+        if pid is None
+    ]
+    people = name_people(left)
+    ids = keep_ids(people, set(marked))
+    persons = {p.id: p for p in await session.scalars(select(Person).where(Person.id.in_(set(marked))))} if marked else {}
+    out = dict(outcomes)
+    for group, pid in zip(people, ids, strict=True):
+        name = _display(group)
+        if pid is None:
+            person = Person(display_name=name)
+            session.add(person)
+            await session.flush()
+            session.add(ExternalRef(entity_type=EntityType.PLAYER, entity_id=person.id, source=SCORER_NAME, source_id=str(person.id)))
+            pid = person.id
+        elif persons[pid].display_name != name:
+            persons[pid].display_name = name
+        for g in group:
+            out[g.id] = (pid, name)
+        report.named_people += 1
+        report.named_goals += len(group)
+    used = {pid for pid in ids if pid is not None}
+    # A marked person no longer needed: an alias of the person most of its goals now point at.
+    went: dict[uuid.UUID, Counter[uuid.UUID]] = defaultdict(Counter)
+    for gid, (old, _) in current.items():
+        if old is not None and old in marked and old not in used and (new := out.get(gid, (None, ""))[0]) is not None:
+            went[old][new] += 1
+    retired: list[Person] = []
+    for old in sorted(set(marked) - used, key=str):
+        await session.delete(marked[old])
+        retired.append(persons[old])
+        if went.get(old):
+            target = min(went[old].items(), key=lambda kv: (-kv[1], str(kv[0])))[0]
+            await session.execute(update(PersonAlias).where(PersonAlias.person_id == old).values(person_id=target))
+            session.add(PersonAlias(alias_id=old, person_id=target))
+        else:
+            await session.execute(delete(PersonAlias).where(PersonAlias.person_id == old))
+    await session.flush()
+    return out, retired
 
 
 async def link_scorers_by_name(session: AsyncSession) -> NameReport:
     """Point each goal of a team-season without a squad at the person its scorer name resolves to,
     or keep a name; only the goals that differ are written (D1)."""
     goals, known, current = await _load(session)
-    outcomes = resolve_names(goals, known)
     report = NameReport(goals=len(goals))
+    resolved = resolve_names(goals, known)
+    for pid, _ in resolved.values():
+        report.linked += pid is not None
+    outcomes, retired = await _name_people(session, goals, resolved, current, report)
     listed = {g.id: g.listed for g in goals}
     changes: list[tuple[uuid.UUID, uuid.UUID | None, str | None]] = []
     for gid, (pid, name) in outcomes.items():
-        if pid is not None:
-            report.linked += 1
-        elif name != listed[gid]:
+        if pid is None and name != listed[gid]:
             report.respelled += 1
         wanted = (pid, None if pid is not None else name)
         if current[gid] != wanted:
@@ -189,6 +351,13 @@ async def link_scorers_by_name(session: AsyncSession) -> NameReport:
             ).bindparams(bindparam("ids", type_=_UUIDS), bindparam("pids", type_=_UUIDS), bindparam("names", type_=ARRAY(String))),
             {"ids": ids, "pids": pids, "names": names},
         )
+    # People of names alone no longer needed go; a goal another pass left on one keeps its name (D3).
+    for old in retired:
+        await session.execute(
+            update(Goal).where(Goal.scorer_player_id == old.id).values(scorer_player_id=None, scorer_name=old.display_name)
+        )
+        await session.delete(old)
+    await session.flush()
     return report
 
 

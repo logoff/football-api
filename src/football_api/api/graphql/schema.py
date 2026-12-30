@@ -97,8 +97,13 @@ class Query:
         if p is None:
             async with info.context.db() as s:
                 p = await queries.person(s, id)
-        if p is None or not await info.context.loaders.player_squads.load(p.id):  # a coach who never played
+        if p is None:
             return None
+        if not await info.context.loaders.player_squads.load(p.id):
+            # A coach who never played or scored isn't a player (people-from-scorer-names D4).
+            async with info.context.db() as s:
+                if not await queries.scored(s, p.id):
+                    return None
         return Player.of(p)
 
     @strawberry.field(description="A UUID merged into another person answers with that coach, under its own `id`")

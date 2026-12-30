@@ -4,6 +4,7 @@ import uuid
 from datetime import date
 from pathlib import Path
 
+import httpx
 import pytest
 from sqlalchemy import select
 
@@ -12,7 +13,19 @@ from football_api.infra.db import get_sessionmaker
 from football_api.infra.models import Goal, Person, PlayerTeamSeason, Season, Team
 from football_api.ingestion.seeds import CompetitionSeed, PlayerSeeds, TeamSeed, load_competitions
 from football_api.people import assign_people
-from football_api.scorer_names import Known, NamedGoal, link_scorers_by_name, resolve_names, spelling_matches
+from football_api.infra.models import ExternalRef
+from football_api.scorer_names import (
+    SCORER_NAME,
+    Known,
+    LeftGoal,
+    NamedGoal,
+    keep_ids,
+    link_scorers_by_name,
+    name_people,
+    spaced,
+    resolve_names,
+    spelling_matches,
+)
 from football_api.sync import run_sync
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -93,6 +106,66 @@ def test_accented_spellings_of_one_name_are_one_spelling() -> None:
 # --- the pass --------------------------------------------------------------------------------
 
 
+# --- people of names alone (people-from-scorer-names) ---------------------------------------
+
+
+def left(name: str, team: uuid.UUID, year: int = 2023, person: uuid.UUID | None = None) -> LeftGoal:
+    return LeftGoal(uuid.uuid4(), name, team, year, person)
+
+
+def names_of(people: list[list[LeftGoal]]) -> list[list[str]]:
+    return sorted(sorted(g.name for g in p) for p in people)
+
+
+def test_a_club_and_a_name_are_one_person_and_one_word_names_none() -> None:
+    goals = [left("Vincenzo Grifo", BAYERN), left("Vincenzo Grifo", BAYERN, 2024), left("Grifo", BAYERN), left("Nils Petersen", BAYERN)]
+    assert names_of(name_people(goals)) == [["Nils Petersen"], ["Vincenzo Grifo", "Vincenzo Grifo"]]
+
+
+def test_an_abbreviation_joins_the_clubs_one_full_name() -> None:
+    goals = [left("V. Grifo", BAYERN), left("Vincenzo Grifo", BAYERN, 2024), left("V. Grifo", DORTMUND)]
+    assert names_of(name_people(goals)) == [["V. Grifo"], ["V. Grifo", "Vincenzo Grifo"]]
+    # Two full names it could abbreviate: it stays apart.
+    goals = [left("J. Müller", BAYERN), left("Jonas Müller", BAYERN), left("Jan Müller", BAYERN)]
+    assert names_of(name_people(goals)) == [["J. Müller"], ["Jan Müller"], ["Jonas Müller"]]
+
+
+def test_clubs_join_when_their_years_follow_and_namesakes_dont() -> None:
+    # One career: Bayern 2010-2012, Dortmund 2014-2015; `M. Ducksch` shows Marvin is a given name.
+    career = [left("Marvin Ducksch", BAYERN, y) for y in (2010, 2012)] + [left("Marvin Ducksch", DORTMUND, y) for y in (2014, 2015)]
+    assert len(name_people(career)) == 2
+    career.append(left("M. Ducksch", DORTMUND, 2015))
+    assert names_of(name_people(career)) == [["M. Ducksch"] + ["Marvin Ducksch"] * 4]
+    # The same when the source's `M. Ducksch` was already respelled as the club's full name.
+    respelled = career[:-1] + [LeftGoal(uuid.uuid4(), "Marvin Ducksch", DORTMUND, 2015, None, "M. Ducksch")]
+    assert len(name_people(respelled)) == 1
+    # Surnames alone never join across clubs: nothing shows a given name.
+    assert len(name_people([left("De La Cruz", BAYERN, 2012), left("De La Cruz", DORTMUND, 2018)])) == 2
+    # Two clubs in the same years: two people.
+    both = [left("Thomas Müller", BAYERN, 2012), left("Thomas Müller", DORTMUND, 2012), left("T. Müller", BAYERN, 2012)]
+    assert len(name_people(both)) == 2
+    # Too far apart, at one club or across clubs: two people.
+    assert len(name_people([left("Ze Roberto", BAYERN, 1960), left("Ze Roberto", BAYERN, 1990)])) == 2
+    far = [left("Ze Roberto", BAYERN, 1960), left("Ze Roberto", DORTMUND, 1985), left("Z. Roberto", BAYERN, 1960)]
+    assert len(name_people(far)) == 2
+
+
+def test_initials_without_a_space_are_spaced() -> None:
+    assert spaced("A.Plea") == "A. Plea" and spaced("J.-P.Mateta") == "J.-P. Mateta" and spaced("H. Kane") == "H. Kane"
+    goals = [left("A.Plea", BAYERN), left("Alassane Plea", BAYERN, 2024), left("Choupo-Moting", BAYERN)]
+    assert names_of(name_people(goals)) == [["A.Plea", "Alassane Plea"]]
+
+
+def test_people_keep_their_marked_ids() -> None:
+    a, b = uuid.uuid4(), uuid.uuid4()
+    people = [[left("Vincenzo Grifo", BAYERN, person=a), left("V. Grifo", BAYERN, person=None)], [left("Nils Petersen", BAYERN, person=b)]]
+    assert keep_ids(people, {a, b}) == [a, b]
+    # A person not marked (a squad's) is never taken; one id two people want goes to the larger.
+    assert keep_ids(people, {a}) == [a, None]
+    split = [[left("X Y", BAYERN, person=a)] * 2, [left("X Y", DORTMUND, person=a)]]
+    assert keep_ids(split, {a}) == [a, None]
+
+
 @pytest.fixture
 def openliga_competitions() -> list[CompetitionSeed]:
     return load_competitions(FIXTURES / "seeds" / "openliga-competitions.yaml")
@@ -125,11 +198,24 @@ async def test_the_pass_links_respells_and_keeps_the_source_spelling(
     report = await run_sync(competitions=openliga_competitions, teams=fixture_teams, refresh_sources=False)
     assert not report.failed, report.failed
 
-    # The club's one full spelling, without a person.
+    # No squad knows him: both spellings are one person of names alone, named by the full one,
+    # marked as such, and kept by the next run.
     plea = await goals_by_listed("A. Plea") + await goals_by_listed("Alassane Plea")
-    assert sorted((g.scorer_listed_name, g.scorer_name, g.scorer_player_id) for g in plea) == [
-        ("A. Plea", "Alassane Plea", None), ("Alassane Plea", "Alassane Plea", None),
-    ]
+    assert len({g.scorer_player_id for g in plea}) == 1 and all(g.scorer_name is None for g in plea)
+    plea_id = plea[0].scorer_player_id
+    async with get_sessionmaker()() as session:
+        person = await session.get(Person, plea_id)
+        marks = list(await session.scalars(select(ExternalRef.source).where(ExternalRef.entity_id == plea_id)))
+    assert person is not None and person.display_name == "Alassane Plea" and marks == [SCORER_NAME]
+    # The API serves him as a player of his goals alone (D4).
+    from football_api.api.app import create_app
+
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=create_app()), base_url="http://test") as client:
+        found = await client.get(f"/v1/players/{plea_id}?expand=squads")
+        query = {"query": f'{{ player(id: "{plea_id}") {{ displayName squads {{ listedName }} }} }}'}
+        graph = await client.post("/graphql", json=query)
+    assert found.status_code == 200 and (found.json()["display_name"], found.json()["squads"]) == ("Alassane Plea", [])
+    assert graph.json() == {"data": {"player": {"displayName": "Alassane Plea", "squads": []}}}
 
     # A person known at another club in the season: Leverkusen's `F. Wirtz` links to Bayern's entry.
     wirtz = await add_entry("FC Bayern Munich", "Florian Wirtz")
@@ -140,7 +226,10 @@ async def test_the_pass_links_respells_and_keeps_the_source_spelling(
     # Bayern now has a squad: its goals are the squad's to resolve, and the pass leaves them.
     [sane] = await goals_by_listed("Leroy Sané")
     assert (sane.scorer_player_id, sane.scorer_name) == (None, "Leroy Sané")
-    assert first.changed == 1 and first.linked == 1
+    # Sané's and Wirtz's people of names alone go: neither has a goal left for the pass.
+    assert first.linked == 1
+    async with get_sessionmaker()() as session:
+        assert await session.scalar(select(Person.id).where(Person.display_name == "Leroy Sané")) is None
 
     async with get_sessionmaker()() as session, session.begin():
         again = await link_scorers_by_name(session)
@@ -151,6 +240,8 @@ async def test_the_pass_links_respells_and_keeps_the_source_spelling(
     assert not report.failed, report.failed
     [goal] = await goals_by_listed("F. Wirtz")
     assert goal.scorer_player_id is not None
+    plea = await goals_by_listed("A. Plea") + await goals_by_listed("Alassane Plea")
+    assert {g.scorer_player_id for g in plea} == {plea_id}
 
 
 async def entry_in(year: int, team: str, person_id: uuid.UUID) -> None:

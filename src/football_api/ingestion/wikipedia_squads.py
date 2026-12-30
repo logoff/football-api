@@ -165,16 +165,20 @@ def _copy(node: Tag) -> Tag:
 
 
 def shared_qids(sections: list[SquadSection], qids: Mapping[str, str]) -> set[str]:
-    """QIDs that rows of more than one section link: no player plays for two teams of one
-    tournament, so such a QID is no player's own (the 2000 Africa Cup of Nations article links
-    four players' redirects back to the squads article itself), and its rows count as unlinked
-    (afcon-squads D2)."""
+    """QIDs that rows of more than one section link, or rows of one section under different titles:
+    no player plays for two teams of one tournament, and two articles of one item are no player's
+    own (the 2000 Africa Cup of Nations article links four players' redirects back to the squads
+    article itself; the 2019 Club World Cup's links Hienghène's Geordy Gony and Brice Dahité, whose
+    articles are one item), so its rows count as unlinked (afcon-squads D2, people-from-scorer-names
+    D5). One title twice in a squad stays: the identity pass gives its QID to one person."""
     sections_of: dict[str, set[int]] = defaultdict(set)
+    titles_of: dict[tuple[str, int], set[str]] = defaultdict(set)
     for i, section in enumerate(sections):
         for row in section.rows:
             if row.title and (qid := qids.get(row.title)):
                 sections_of[qid].add(i)
-    return {q for q, found in sections_of.items() if len(found) > 1}
+                titles_of[(qid, i)].add(row.title)
+    return {q for q, found in sections_of.items() if len(found) > 1} | {q for (q, _), t in titles_of.items() if len(t) > 1}
 
 
 def row_item_names(

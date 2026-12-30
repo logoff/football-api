@@ -40,6 +40,7 @@ from football_api.ingestion.wikis import split_key
 log = logging.getLogger(__name__)
 
 WIKIDATA = "wikidata"
+SCORER_NAME = "scorer_name"  # people of unlinked scorer names alone (scorer_names.SCORER_NAME)
 
 type EntryKey = tuple[uuid.UUID, uuid.UUID, str]  # (team_id, season_id, listed_name)
 PLAYER, COACH = "player", "coach"
@@ -232,7 +233,42 @@ def group_people(entries: Iterable[Entry]) -> list[list[Entry]]:
             people += split
         else:
             people.append(group)
-    return join_yearless(people)
+    return join_wiki_names(join_yearless(people))
+
+
+def join_wiki_names(people: list[list[Entry]]) -> list[list[Entry]]:
+    """People of one team whose entries Wikipedia writes with one name and one date of birth are one
+    person, whatever the squad files call them (`Alfred` and `Alfie Rogers`, `Joseph` and `Joe Lee`),
+    unless they hold different QIDs or play in one season (people-from-scorer-names D6)."""
+    owner = {e.key: i for i, group in enumerate(people) for e in group}
+    parent = list(range(len(people)))
+    seasons = [_Group(group).seasons for group in people]
+    qids = [{e.qid for e in group if e.qid} for group in people]
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    written: dict[tuple[uuid.UUID, str, date], list[Entry]] = defaultdict(list)
+    for group in people:
+        for e in group:
+            if e.role == PLAYER and e.wiki_name and e.born is not None:
+                written[(e.key[0], fold(e.wiki_name), e.born)].append(e)
+    for key in sorted(written, key=lambda k: (str(k[0]), k[1], k[2])):
+        roots = sorted({find(owner[e.key]) for e in written[key]})
+        for other in roots[1:]:
+            mine, theirs = find(roots[0]), find(other)
+            if mine == theirs or not seasons[mine].isdisjoint(seasons[theirs]) or len(qids[mine] | qids[theirs]) > 1:
+                continue
+            parent[theirs] = mine
+            seasons[mine] |= seasons[theirs]
+            qids[mine] |= qids[theirs]
+    joined: dict[int, list[Entry]] = defaultdict(list)
+    for i, group in enumerate(people):
+        joined[find(i)].extend(group)
+    return list(joined.values())
 
 
 YEARLESS_WINDOW = 10  # years between two squads of a team that a year-less entry's name may join
@@ -633,6 +669,13 @@ async def assign_people(session: AsyncSession, seeds: PlayerSeeds) -> IdentityRe
         scorer_people[qid] = pid
     report.scorers = len(scorer_people)
     live |= set(scorer_people.values())
+    # People of unlinked scorer names alone are the name pass's to keep or retire
+    # (people-from-scorer-names D3).
+    live |= set(
+        await session.scalars(
+            select(ExternalRef.entity_id).where(ExternalRef.entity_type == EntityType.PLAYER, ExternalRef.source == SCORER_NAME)
+        )
+    )
 
     # Goals follow their QID's person; only the rows that differ change (D4).
     person_of = {qid: holders.get(qid) or scorer_people[qid] for qid in articles}
