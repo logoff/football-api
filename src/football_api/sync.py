@@ -1392,6 +1392,19 @@ def scorers_coverage(matches: list[ParsedMatch]) -> ScorersCoverage:
     return ScorersCoverage.PARTIAL if short_matches(matches) else ScorersCoverage.FULL
 
 
+def kept_scorers(seed: CompetitionSeed, src: SeasonSource, matches: list[ParsedMatch]) -> int:
+    """The scorers a Wikipedia season keeps, returning how many played matches go without. A season keeps
+    them only when every match lists them (scorers-from-match-boxes D2), but an Italian cup page's boxes
+    keep theirs match by match, `partial` when some don't list as many as the score
+    (coppa-italia-from-italian-wikipedia D4); an awarded or unplayed match has none to list."""
+    if seed.format is CompetitionFormat.LEAGUE or src.wikipedia_layout != "boxes":
+        return keep_scorers_if_complete(matches)
+    for m in matches:
+        if m.awarded or m.score is None:
+            m.goals, m.goals_listed = [], False
+    return 0
+
+
 async def sync_season(
     session: AsyncSession,
     seed: CompetitionSeed,
@@ -1412,7 +1425,8 @@ async def sync_season(
         )
         matches, path, clubs = read.matches, read.path, read.clubs
         matches = flag_awarded(seed, src, matches, awarded or AwardedSeeds(), path)
-        if missing := keep_scorers_if_complete(matches):
+        missing = kept_scorers(seed, src, matches)
+        if missing:
             log.debug("%s %s: %d played match(es) without their scorers, so none kept", seed.name, src.label, missing)
         if src.goals:  # goals-files-for-wikipedia-seasons D2
 

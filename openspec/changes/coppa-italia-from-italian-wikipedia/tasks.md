@@ -2,12 +2,12 @@
 
 ## 1. Reader
 
-- [ ] 1.1 Parse `{{Incontro di club}}`: date, clubs from the top row, score, extra time, shoot-out, award, scorers (D1)
-- [ ] 1.2 Read Italian headings as English rounds, with the box's `Turno` under a bare heading (D2)
-- [ ] 1.3 Read a cup season with `wikipedia_layout: boxes` from those boxes; unlinked clubs from `wikipedia_qids`; `wikipedia_redated` (D1)
-- [ ] 1.4 Check ties by date (D3)
-- [ ] 1.5 Keep these seasons' scorers match by match (D4)
-- [ ] 1.6 Tests
+- [x] 1.1 Parse `{{Incontro di club}}`: date, clubs from the top row, score, extra time, shoot-out, award, scorers (D1)
+- [x] 1.2 Read Italian headings as English rounds, with the box's `Turno` under a bare heading (D2)
+- [x] 1.3 Read a cup season with `wikipedia_layout: boxes` from those boxes; unlinked clubs from `wikipedia_qids`; `wikipedia_redated` (D1)
+- [x] 1.4 Check ties by date (D3)
+- [x] 1.5 Keep these seasons' scorers match by match (D4)
+- [x] 1.6 Tests
 
 ## 2. Seasons
 
