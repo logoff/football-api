@@ -11,10 +11,10 @@
 
 ## 2. Seasons
 
-- [ ] 2.1 Pin the 36 seasons on `it`, with their renamed heading, corrected dates and Cesena's title (D5)
-- [ ] 2.2 Add the 25 clubs and 4 `reference_wikidata` to `teams.yaml`; fill the title seed
-- [ ] 2.3 Sync the Coppa Italia locally and compare with English Wikipedia's matches
-- [ ] 2.4 README: coverage, sources, the Coppa Italia note; the API's coverage description
+- [x] 2.1 Pin the 36 seasons on `it`, with their renamed heading, corrected dates and Cesena's title (D5)
+- [x] 2.2 Add the 25 clubs and 4 `reference_wikidata` to `teams.yaml`; fill the title seed
+- [x] 2.3 Sync the Coppa Italia locally and compare with English Wikipedia's matches
+- [x] 2.4 README: coverage, sources, the Coppa Italia note; the API's coverage description
 
 ## 3. Archive
 
