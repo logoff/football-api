@@ -92,6 +92,17 @@ def test_season_fingerprint_follows_each_input(
     ]
 
 
+def test_item_names_change_only_the_seasons_linking_the_item() -> None:
+    # pair-squad-rows-by-wikidata-names D3
+    kashima = {"Léo Silva": "Q1530829", "Red link": None}
+    other = {"Someone": "Q7"}
+    before: dict[str, list[str]] = {}
+    after = {"Q1530829": ["Hugo Leonardo Silva Serejo"]}
+    assert season_check.with_titles("fp", kashima, before) == season_check.with_titles("fp", kashima)
+    assert season_check.with_titles("fp", kashima, after) != season_check.with_titles("fp", kashima, before)
+    assert season_check.with_titles("fp", other, after) == season_check.with_titles("fp", other, before)
+
+
 def test_missing_optional_file_is_part_of_the_fingerprint(
     fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed], sources_copy: Path
 ) -> None:

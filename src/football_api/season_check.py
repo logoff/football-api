@@ -83,10 +83,17 @@ def season_pins(src: SeasonSource) -> list[WikipediaPin]:
     return pins
 
 
-def with_titles(fingerprint: str, qids: Mapping[str, str | None]) -> str:
+def with_titles(
+    fingerprint: str, qids: Mapping[str, str | None], item_names: Mapping[str, Sequence[str]] | None = None
+) -> str:
     """The season's fingerprint with the QIDs the seed gives for the titles its pinned revisions link
-    (pinned-wikipedia-qids D3): a corrected entry re-syncs only the seasons that link its title."""
-    return _digest([fingerprint.encode(), _canonical(sorted(qids.items()))])
+    (pinned-wikipedia-qids D3): a corrected entry re-syncs only the seasons that link its title. With
+    `item_names`, also the seeded names of those items that have some (pair-squad-rows-by-wikidata-names D3)."""
+    parts = [fingerprint.encode(), _canonical(sorted(qids.items()))]
+    names = item_names or {}
+    if found := sorted((q, list(names[q])) for q in {q for q in qids.values() if q} if names.get(q)):
+        parts.append(_canonical(found))
+    return _digest(parts)
 
 
 def season_fingerprint(

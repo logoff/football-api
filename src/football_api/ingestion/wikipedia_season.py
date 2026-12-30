@@ -8,8 +8,8 @@ the QIDs of the titles it links come from a seed, so a season whose pins haven't
 """
 
 import re
-from collections.abc import Container, Iterable, Mapping
-from dataclasses import dataclass, replace
+from collections.abc import Container, Iterable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime, time
 from pathlib import Path
 from typing import Any, Protocol
@@ -979,10 +979,12 @@ async def _grid_season_boxes(
 
 @dataclass(frozen=True)
 class WikipediaSeasons:
-    """What sync needs to read Wikipedia seasons: the revision store and the seeded QIDs."""
+    """What sync needs to read Wikipedia seasons: the revision store, the seeded QIDs and the seeded
+    names of items (pair-squad-rows-by-wikidata-names D2)."""
 
     store: RevisionStore
     seeded: dict[str, str]
+    item_names: Mapping[str, Sequence[str]] = field(default_factory=lambda: dict[str, Sequence[str]]())
 
     async def read(self, src: SeasonSource, *, grids: bool = False, super_cup: bool = False) -> WikipediaSeason:
         """The season from its match boxes, or with `grids` (a league) from its results grids."""

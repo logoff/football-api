@@ -13,6 +13,7 @@ from football_api.ingestion.wikipedia_squads import (
     match_rows,
     match_strength,
     parse_squad_sections,
+    row_item_names,
     section_team,
     shared_qids,
 )
@@ -89,6 +90,36 @@ def test_rows_take_their_strongest_unique_entry() -> None:
 def test_ambiguous_row_annotates_nothing() -> None:
     entries = [("a", EntryFacts("Silva", 5, None)), ("b", EntryFacts("Silva", 6, None))]
     assert match_rows([row("Silva")], entries) == {}
+
+
+def linked(name: str, shirt: int, title: str) -> SquadRow:
+    return SquadRow(shirt, "MF", name, title, None, None)
+
+
+def test_shirt_and_a_name_of_the_rows_item() -> None:
+    # pair-squad-rows-by-wikidata-names D1: 2018 Club World Cup, Kashima Antlers' no. 4.
+    leo = linked("Léo Silva", 4, "Léo Silva")
+    hugo = EntryFacts("Hugo Leonardo", 4, None)
+    assert match_strength(leo, hugo) == 0
+    assert match_strength(leo, hugo, ["Hugo Leonardo Silva Serejo", "Leo Silva"]) == 1
+    assert match_strength(leo, EntryFacts("Hugo Leonardo", 5, None), ["Hugo Leonardo Silva Serejo"]) == 0
+    names = {"Léo Silva": ["Hugo Leonardo Silva Serejo", "Leo Silva"]}
+    assert match_rows([leo], [("hugo", hugo)], names) == {"hugo": leo}
+    assert match_rows([leo], [("hugo", hugo)]) == {}  # an item the seed lacks
+
+
+def test_swapped_shirts_stay_unmatched() -> None:
+    # 2000 Al-Nassr: each Sharifi has the other's number in the two sources.
+    rows = [linked("Hadi Sharify", 9, "Hadi Sharify"), linked("Mohammad Sharifi", 21, "Mohammad Sharifi")]
+    entries = [("hadi", EntryFacts("Hadi Sharify", 21, None)), ("mohammad", EntryFacts("Mohammad Sharifi", 9, None))]
+    names = {"Hadi Sharify": ["Hadi Sharify"], "Mohammad Sharifi": ["Mohammad Sharifi"]}
+    assert match_rows(rows, entries, names) == {}
+
+
+def test_row_item_names_skip_shared_items() -> None:
+    qids = {"Léo Silva": "Q1530829", "Squads article": "Q9", "No names": "Q5"}
+    names = {"Q1530829": ["Hugo Leonardo Silva Serejo"], "Q9": ["Squads"]}
+    assert row_item_names(qids, {"Q9"}, names) == {"Léo Silva": ["Hugo Leonardo Silva Serejo"]}
 
 
 def test_section_goes_to_the_team_matching_most_rows() -> None:

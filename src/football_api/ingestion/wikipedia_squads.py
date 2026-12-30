@@ -177,6 +177,14 @@ def shared_qids(sections: list[SquadSection], qids: Mapping[str, str]) -> set[st
     return {q for q, found in sections_of.items() if len(found) > 1}
 
 
+def row_item_names(
+    qids: Mapping[str, str], shared: set[str], names: Mapping[str, Sequence[str]]
+) -> dict[str, Sequence[str]]:
+    """Article title → the seeded names of its item, for titles whose item is a player's own (not
+    in `shared`) and has names (pair-squad-rows-by-wikidata-names D1, D2)."""
+    return {t: found for t, q in qids.items() if q not in shared and (found := names.get(q))}
+
+
 def squad_titles(sections: list[SquadSection]) -> set[str]:
     """The articles a squads article's rows and coach lines link."""
     return {r.title for s in sections for r in s.rows if r.title} | {c.title for s in sections for c in s.coaches if c.title}
@@ -230,29 +238,39 @@ def _words(name: str) -> set[str]:
     return set(fold(name).split())
 
 
-def match_strength(row: SquadRow, entry: EntryFacts) -> int:
+def match_strength(row: SquadRow, entry: EntryFacts, item_names: Sequence[str] = ()) -> int:
     """How strongly a row names an entry (design D3): 3 equal names, 2 equal dates of birth,
-    1 equal shirt numbers, each with a second fact that agrees; 0 for no match."""
+    1 equal shirt numbers, each with a second fact that agrees; 0 for no match. The second fact for
+    a shirt number may be a name word shared with `item_names`, the seeded names of the row's
+    Wikidata item (pair-squad-rows-by-wikidata-names D1)."""
     shirts_known = row.shirt is not None and entry.shirt is not None
     same_shirt = shirts_known and row.shirt == entry.shirt
     same_dob = row.dob is not None and row.dob == entry.dob
-    shared_word = bool(_words(row.name) & _words(entry.name))
+    entry_words = _words(entry.name)
+    shared_word = bool(_words(row.name) & entry_words)
     if fold(row.name) == fold(entry.name) and (same_shirt or same_dob or not shirts_known):
         return 3
     if same_dob and (same_shirt or shared_word):
         return 2
-    if same_shirt and shared_word:
+    if same_shirt and (shared_word or any(_words(name) & entry_words for name in item_names)):
         return 1
     return 0
 
 
-def match_rows[K: Hashable](rows: Sequence[SquadRow], entries: Sequence[tuple[K, EntryFacts]]) -> dict[K, SquadRow]:
+def match_rows[K: Hashable](
+    rows: Sequence[SquadRow],
+    entries: Sequence[tuple[K, EntryFacts]],
+    item_names: Mapping[str, Sequence[str]] | None = None,
+) -> dict[K, SquadRow]:
     """Each row annotates the entry it matches most strongly, if that entry is unique; rows go in
-    article order and an entry is taken once."""
+    article order and an entry is taken once. `item_names` gives the seeded names of the item a
+    row's article title links, if any."""
     free = dict(entries)
+    names = item_names or {}
     out: dict[K, SquadRow] = {}
     for row in rows:
-        scored = sorted(((match_strength(row, facts), key) for key, facts in free.items()), key=lambda s: -s[0])
+        known = names.get(row.title, ()) if row.title else ()
+        scored = sorted(((match_strength(row, facts, known), key) for key, facts in free.items()), key=lambda s: -s[0])
         if not scored or scored[0][0] == 0 or (len(scored) > 1 and scored[1][0] == scored[0][0]):
             continue
         key = scored[0][1]
