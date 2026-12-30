@@ -3455,6 +3455,11 @@
   openfootball:
     - "Caracas FC (VEN)"
 
+- name: "Carbonia"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3626839
+
 - name: "Carcavelinhos F.C."
   kind: CLUB
   country: "PT"
@@ -6388,6 +6393,11 @@
   openfootball:
     - "VV DOVO Veenendaal"
 
+- name: "Dopolavoro Cirio"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3714092
+
 - name: "Dorchester Town"
   kind: CLUB
   country: "GB-ENG"
@@ -8464,6 +8474,11 @@
   openfootball:
     - "FCSR Obernai"
 
+- name: "FEDIT Roma"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3967344
+
 - name: "Fenerbahçe"
   kind: CLUB
   country: "TR"
@@ -9366,6 +9381,11 @@
   openfootball:
     - "Girona FC"
     - "Girona FC (ESP)"
+
+- name: "Giugliano"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1058649
 
 - name: "Giulianova Calcio"
   kind: CLUB
@@ -10598,6 +10618,16 @@
   country: "IT"
   wikidata: Q1082282
 
+- name: "Manfredonia"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1100592
+
+- name: "Marsala"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2251415
+
 - name: "MATER Roma"
   kind: CLUB
   country: "IT"
@@ -10607,6 +10637,16 @@
   kind: CLUB
   country: "IT"
   wikidata: Q2314607
+
+- name: "Mestre"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1130870
+
+- name: "Pizzighettone"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2755428
 
 - name: "Popoli"
   kind: CLUB
@@ -10642,6 +10682,16 @@
   kind: CLUB
   country: "IT"
   wikidata: Q1082273
+
+- name: "Valenzana"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2304084
+
+- name: "Vigevano"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1628616
 
 - name: "Virescit Bergamo"
   kind: CLUB

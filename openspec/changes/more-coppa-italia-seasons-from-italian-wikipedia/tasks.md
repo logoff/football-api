@@ -8,10 +8,10 @@
 
 ## 2. Seasons
 
-- [ ] 2.1 Pin the 14 seasons on `it`, with their rounds, readmitted club and mapped clubs (D3)
-- [ ] 2.2 Add the 10 clubs to `teams.yaml`; fill the title seed
-- [ ] 2.3 Sync the Coppa Italia locally and compare with English Wikipedia's matches
-- [ ] 2.4 README and the API's coverage description
+- [x] 2.1 Pin the 14 seasons on `it`, with their rounds, readmitted club and mapped clubs (D3)
+- [x] 2.2 Add the 10 clubs to `teams.yaml`; fill the title seed
+- [x] 2.3 Sync the Coppa Italia locally and compare with English Wikipedia's matches
+- [x] 2.4 README and the API's coverage description
 
 ## 3. Archive
 
