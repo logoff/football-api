@@ -14241,6 +14241,7 @@
     - label: "2013"
       start_year: 2013
       lineups_wikipedia:
+        tables: true
         pages:
           - {title: "Afrika-Cup 2013/Gruppe A", revision: 266970803, wiki: de}
           - {title: "Afrika-Cup 2013/Gruppe B", revision: 267931992, wiki: de}
@@ -14259,6 +14260,7 @@
     - label: "2015"
       start_year: 2015
       lineups_wikipedia:
+        tables: true
         pages:
           - {title: "Afrika-Cup 2015", revision: 273340574, wiki: de}
       wikipedia_source:
@@ -14275,6 +14277,7 @@
     - label: "2017"
       start_year: 2017
       lineups_wikipedia:
+        tables: true
         pages:
           - {title: "Afrika-Cup 2017", revision: 273340575, wiki: de}
       wikipedia_source:
@@ -14291,6 +14294,7 @@
     - label: "2019"
       start_year: 2019
       lineups_wikipedia:
+        tables: true
         pages:
           - {title: "Afrika-Cup 2019", revision: 273292711, wiki: de}
       wikipedia_source:
@@ -14309,6 +14313,7 @@
     - label: "2021"
       start_year: 2022
       lineups_wikipedia:
+        tables: true
         pages:
           - {title: "Afrika-Cup 2022", revision: 273292730, wiki: de}
       wikipedia_source:
@@ -14327,6 +14332,7 @@
     - label: "2023"
       start_year: 2024
       lineups_wikipedia:
+        tables: true
         pages:
           - {title: "Afrika-Cup 2024/Finalrunde", revision: 273292854, wiki: de}
           - {title: "Afrika-Cup 2024/Gruppe A", revision: 266788672, wiki: de}
@@ -14352,6 +14358,7 @@
     - label: "2025"
       start_year: 2025
       lineups_wikipedia:
+        tables: true
         pages:
           - {title: "Afrika-Cup 2025", revision: 273292742, wiki: de}
       wikipedia_source:

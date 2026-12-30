@@ -56,7 +56,7 @@ _EVENTS_SOURCES = (
     "Sources with events: every FIFA World Cup (1930–2026) and FIFA Club World Cup (2000–2025), the 2025-26 "
     "Premier League, La Liga, Bundesliga, Serie A and Ligue 1, and, from German Wikipedia, every UEFA European "
     "Championship (1960–2024), the Copa América of 1916 to 1939, 1975 to 1991 and 1999 to 2024, Africa Cup of Nations "
-    "matches (most of 2006 to 2023, finals before), and the finals of the Champions League, Europa League, Cup "
+    "matches (most of 2006 to 2012, finals before; every match from 2013, the gaps filled from English line-up tables), and the finals of the Champions League, Europa League, Cup "
     "Winners' Cup, Conference League, UEFA Super Cup (1997–2025), Copa Libertadores and Copa Sudamericana"
 )
 
@@ -74,7 +74,8 @@ class SeasonCoverage(BaseModel):
     )
     substitutions: Coverage = Field(
         description="`full` when the source lists substitutions. `partial` when some matches don't have them: a "
-        "German Wikipedia template that gives minutes without saying who replaced whom stores none for its match. "
+        "German Wikipedia template that gives minutes without saying who replaced whom stores none for its match, nor "
+        "does an English line-up table where two changes of a side share a minute (Africa Cup of Nations 2013 to 2025). "
         "`none` for Club World Cup 2018 and 2019, whose source lists starters only, and for World Cups before 1970, "
         "which allowed no substitutions"
     )
