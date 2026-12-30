@@ -6606,60 +6606,44 @@
         - {title: "1926–27 Coppa Italia", revision: 1382313662}
     - label: 1935-36
       start_year: 1935
-      wikipedia_tables: true
-      wikipedia_from: "Fourth round"
-      wikipedia_skip: ["Serie C elimination rounds", "Serie B elimination round"]
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1935–36 Coppa Italia", revision: 1351787970}
+        - {title: "Coppa Italia 1935-1936", revision: 152091614, wiki: it}
     - label: 1936-37
       start_year: 1936
-      wikipedia_tables: true
-      wikipedia_from: "First round"
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1936–37 Coppa Italia", revision: 1351787984}
+        - {title: "Coppa Italia 1936-1937", revision: 151966126, wiki: it}
     - label: 1937-38
       start_year: 1937
-      wikipedia_tables: true
-      wikipedia_from: "Second round"
-      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1937–38 Coppa Italia", revision: 1351788007}
+        - {title: "Coppa Italia 1937-1938", revision: 152091766, wiki: it}
     - label: 1938-39
       start_year: 1938
-      wikipedia_tables: true
-      wikipedia_from: "Round of 16"
-      wikipedia_skip: ["Serie C elimination round", "Serie B elimination round"]
-      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1938–39 Coppa Italia", revision: 1351788218}
+        - {title: "Coppa Italia 1938-1939", revision: 153837042, wiki: it}
     - label: 1939-40
       start_year: 1939
-      wikipedia_tables: true
-      wikipedia_from: "Quarter-finals"
-      wikipedia_skip: ["Serie C elimination round", "Serie B elimination round"]
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1939–40 Coppa Italia", revision: 1351788227}
+        - {title: "Coppa Italia 1939-1940", revision: 152395896, wiki: it}
     - label: 1940-41
       start_year: 1940
-      wikipedia_tables: true
-      wikipedia_from: "Fourth round"
-      wikipedia_skip: ["Serie C elimination round", "Serie B elimination round"]
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1940–41 Coppa Italia", revision: 1351788298}
+        - {title: "Coppa Italia 1940-1941", revision: 151966150, wiki: it}
     - label: 1941-42
       start_year: 1941
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
-      wikipedia_skip: ["Serie B elimination round"]
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1941–42 Coppa Italia", revision: 1351788355}
+        - {title: "Coppa Italia 1941-1942", revision: 153952028, wiki: it}
     - label: 1942-43
       start_year: 1942
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
-      wikipedia_skip: ["Serie B elimination round"]
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1942–43 Coppa Italia", revision: 1371098804}
+        - {title: "Coppa Italia 1942-1943", revision: 152927828, wiki: it}
     - label: 1958-59
       start_year: 1958
       wikipedia_tables: true
@@ -6669,75 +6653,64 @@
         - {title: "1958–59 Coppa Italia", revision: 1351937603}
     - label: 1959-60
       start_year: 1959
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
-      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1959–60 Coppa Italia", revision: 1351937652}
+        - {title: "Coppa Italia 1959-1960", revision: 153552911, wiki: it}
     - label: 1960-61
       start_year: 1960
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
-      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1960–61 Coppa Italia", revision: 1351937679}
+        - {title: "Coppa Italia 1960-1961", revision: 151966207, wiki: it}
     - label: 1961-62
       start_year: 1961
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
-      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_layout: boxes
+      wikipedia_redated:
+        - {given: 1961-05-01, home: "Roma", away: "Napoli", date: 1962-05-01, reason: "the quarter-final of May 1962; the page gives 1961, before the season began"}
       wikipedia_source:
-        - {title: "1961–62 Coppa Italia", revision: 1351942511}
+        - {title: "Coppa Italia 1961-1962", revision: 152092139, wiki: it}
     - label: 1962-63
       start_year: 1962
-      wikipedia_tables: true
-      wikipedia_from: "Second round"
-      wikipedia_skip: ["Intermediate round"]
-      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1962–63 Coppa Italia", revision: 1351942583}
+        - {title: "Coppa Italia 1962-1963", revision: 152802352, wiki: it}
     - label: 1963-64
       start_year: 1963
-      wikipedia_tables: true
-      wikipedia_from: "Second round"
-      wikipedia_skip: ["Intermediate round"]
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1963–64 Coppa Italia", revision: 1351942619}
+        - {title: "Coppa Italia 1963-1964", revision: 152115709, wiki: it}
     - label: 1964-65
       start_year: 1964
-      wikipedia_tables: true
-      wikipedia_from: "Second round"
-      wikipedia_skip: ["Intermediate round"]
-      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_layout: boxes
+      wikipedia_redated:
+        - {given: 1965-09-06, home: "SPAL", away: "Fiorentina", date: 1964-09-06, reason: "the first round of September 1964; the page gives 1965, after the final"}
       wikipedia_source:
-        - {title: "1964–65 Coppa Italia", revision: 1351942671}
+        - {title: "Coppa Italia 1964-1965", revision: 153855905, wiki: it}
     - label: 1965-66
       start_year: 1965
-      wikipedia_tables: true
-      wikipedia_from: "Second round"
-      wikipedia_skip: ["Intermediate round"]
-      wikipedia_qids: {"Venezia Calcio a 5": Q501245}
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1965–66 Coppa Italia", revision: 1351942702}
+        - {title: "Coppa Italia 1965-1966", revision: 153003205, wiki: it}
     - label: 1966-67
       start_year: 1966
-      wikipedia_tables: true
-      wikipedia_from: "Second round"
-      wikipedia_skip: ["Intermediate round"]
+      wikipedia_layout: boxes
       wikipedia_source:
-        - {title: "1966–67 Coppa Italia", revision: 1351942728}
+        - {title: "Coppa Italia 1966-1967", revision: 153252976, wiki: it}
     - label: 1968-69
       start_year: 1968
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1968–69 Coppa Italia", revision: 1355528332}
+        - {title: "Coppa Italia 1968-1969", revision: 152802361, wiki: it}
     - label: 1969-70
       start_year: 1969
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
+      # A play-off between two clubs level in a first-round group
+      rounds: {"Spareggio": "Round 1 / Group play-off"}
       wikipedia_source:
-        - {title: "1969–70 Coppa Italia", revision: 1355528303}
+        - {title: "Coppa Italia 1969-1970", revision: 153552680, wiki: it}
     - label: 1970-71
       start_year: 1970
       wikipedia_tables: true
@@ -6776,64 +6749,74 @@
         - {title: "1975–76 Coppa Italia", revision: 1352906210}
     - label: 1976-77
       start_year: 1976
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1976–77 Coppa Italia", revision: 1357125364}
+        - {title: "Coppa Italia 1976-1977", revision: 151110673, wiki: it}
     - label: 1977-78
       start_year: 1977
-      wikipedia_tables: true
-      wikipedia_from: "Round of 32"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1977–78 Coppa Italia", revision: 1352907422}
+        - {title: "Coppa Italia 1977-1978", revision: 151304220, wiki: it}
     - label: 1978-79
       start_year: 1978
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1978–79 Coppa Italia", revision: 1356889459}
+        - {title: "Coppa Italia 1978-1979", revision: 148119725, wiki: it}
     - label: 1979-80
       start_year: 1979
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1979–80 Coppa Italia", revision: 1356890966}
+        - {title: "Coppa Italia 1979-1980", revision: 149541133, wiki: it}
     - label: 1980-81
       start_year: 1980
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1980–81 Coppa Italia", revision: 1351943339}
+        - {title: "Coppa Italia 1980-1981", revision: 153252753, wiki: it}
     - label: 1981-82
       start_year: 1981
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1981–82 Coppa Italia", revision: 1352904031}
+        - {title: "Coppa Italia 1981-1982", revision: 153551474, wiki: it}
     - label: 1982-83
       start_year: 1982
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1982–83 Coppa Italia", revision: 1351943426}
+        - {title: "Coppa Italia 1982-1983", revision: 153252677, wiki: it}
     - label: 1983-84
       start_year: 1983
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1983–84 Coppa Italia", revision: 1352905140}
+        - {title: "Coppa Italia 1983-1984", revision: 153551476, wiki: it}
     - label: 1984-85
       start_year: 1984
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1984–85 Coppa Italia", revision: 1352903647}
+        - {title: "Coppa Italia 1984-1985", revision: 153252660, wiki: it}
     - label: 1985-86
       start_year: 1985
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1985–86 Coppa Italia", revision: 1387933513}
+        - {title: "Coppa Italia 1985-1986", revision: 153252563, wiki: it}
     - label: 1986-87
       start_year: 1986
       wikipedia_tables: true
@@ -6842,22 +6825,25 @@
         - {title: "1986–87 Coppa Italia", revision: 1352906817}
     - label: 1987-88
       start_year: 1987
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1987–88 Coppa Italia", revision: 1352905784}
+        - {title: "Coppa Italia 1987-1988", revision: 153252583, wiki: it}
     - label: 1988-89
       start_year: 1988
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1988–89 Coppa Italia", revision: 1352906854}
+        - {title: "Coppa Italia 1988-1989", revision: 153536510, wiki: it}
     - label: 1989-90
       start_year: 1989
-      wikipedia_tables: true
-      wikipedia_from: "Round of 32"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1989–90 Coppa Italia", revision: 1351943692}
+        - {title: "Coppa Italia 1989-1990", revision: 153497744, wiki: it}
     - label: 1990-91
       start_year: 1990
       wikipedia_tables: true
@@ -6890,22 +6876,25 @@
         - {title: "1994–95 Coppa Italia", revision: 1352907035}
     - label: 1995-96
       start_year: 1995
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1995–96 Coppa Italia", revision: 1388253354}
+        - {title: "Coppa Italia 1995-1996", revision: 151226617, wiki: it}
     - label: 1997-98
       start_year: 1997
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1997–98 Coppa Italia", revision: 1352904667}
+        - {title: "Coppa Italia 1997-1998", revision: 151966129, wiki: it}
     - label: 1998-99
       start_year: 1998
-      wikipedia_tables: true
-      wikipedia_from: "Round of 32"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "1998–99 Coppa Italia", revision: 1382415492}
+        - {title: "Coppa Italia 1998-1999", revision: 153431419, wiki: it}
     - label: 1999-00
       start_year: 1999
       wikipedia_tables: true
@@ -6950,16 +6939,18 @@
         - {title: "2005–06 Coppa Italia", revision: 1294990865}
     - label: 2006-07
       start_year: 2006
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "2006–07 Coppa Italia", revision: 1343993153}
+        - {title: "Coppa Italia 2006-2007", revision: 153332431, wiki: it}
     - label: 2007-08
       start_year: 2007
-      wikipedia_tables: true
-      wikipedia_from: "Preliminary round"
+      wikipedia_layout: boxes
+      # Italian Wikipedia links today's Cesena FC (2018) for AC Cesena, the club of the time
+      wikipedia_qids: {"Cesena Football Club": Q6664}
       wikipedia_source:
-        - {title: "2007–08 Coppa Italia", revision: 1350550587}
+        - {title: "Coppa Italia 2007-2008", revision: 153456386, wiki: it}
     - label: 2008-09
       start_year: 2008
       wikipedia_tables: true

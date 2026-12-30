@@ -1057,7 +1057,8 @@
   country: "IT"
   wikidata: Q20706646
   # The club of 1905, dissolved 2010. Wikipedia's 1992-93 table links the later US Ancona 1905.
-  reference_wikidata: [Q108749828]
+  # Italian Wikipedia's article on the club, from 1905 to now, as the Coppa Italia pages link it.
+  reference_wikidata: [Q108749828, Q289029]
 
 - name: "Andorra CF"
   kind: CLUB
@@ -1688,6 +1689,11 @@
   wikidata: Q757170
   openfootball:
     - "Atlas Delmenhorst"
+
+- name: "Atletico Catania"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q4005112
 
 - name: "Atletico Roma"
   kind: CLUB
@@ -2727,6 +2733,11 @@
   country: "GB-ENG"
   wikidata: Q4961799
 
+- name: "Brescello"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1122596
+
 - name: "Brescia Calcio"
   kind: CLUB
   country: "IT"
@@ -2762,6 +2773,11 @@
     - "Brighton & Hove Albion FC"
     - "Brighton & Hove Albion"
     - "Brighton & Hove Albion (ENG)"
+
+- name: "Brindisi"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2247329
 
 - name: "Bristol City"
   kind: CLUB
@@ -3377,6 +3393,16 @@
   openfootball:
     - "Cameroon"
 
+- name: "Campania"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3963479
+
+- name: "Campobasso"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3394275
+
 - name: "Campodarsego"
   kind: CLUB
   country: "IT"
@@ -3454,6 +3480,11 @@
   wikidata: Q112657519
   openfootball:
     - "Carnoux FC"
+
+- name: "Carpenedolo"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2087976
 
 - name: "Carrarese Calcio"
   kind: CLUB
@@ -4409,6 +4440,11 @@
   openfootball:
     - "Celtic FC (SCO)"
 
+- name: "Centese"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1451177
+
 - name: "Central Córdoba"
   kind: CLUB
   country: "AR"
@@ -4442,6 +4478,11 @@
   wikidata: Q1055895
   openfootball:
     - "Cerro Largo (URU)"
+
+- name: "Cervia"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1972437
 
 - name: "Cesena"
   kind: CLUB
@@ -4893,6 +4934,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q2974876
+
+- name: "Civitavecchia"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3678801
 
 - name: "Clacton Town"
   kind: CLUB
@@ -8863,6 +8909,11 @@
   country: "IS"
   wikidata: Q752278
 
+- name: "Francavilla"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3626872
+
 - name: "France"
   kind: NATIONAL
   country: "FR"
@@ -9091,6 +9142,11 @@
   country: "FR"
   openfootball:
     - "Gallia Lucciana"
+
+- name: "Gallipoli"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q142183854
 
 - name: "Gallipoli Calcio"
   kind: CLUB
@@ -10375,6 +10431,11 @@
   country: "IT"
   wikidata: Q3149156
 
+- name: "Imperia"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q4647323
+
 - name: "Imperio"
   kind: CLUB
   country: "ES"
@@ -10526,6 +10587,71 @@
   wikidata: Q175145
   openfootball:
     - "Côte d'Ivoire"
+
+- name: "Ivrea"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2456343
+
+- name: "Licata"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1082282
+
+- name: "MATER Roma"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q954970
+
+- name: "Martina"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2314607
+
+- name: "Popoli"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q16529240
+
+- name: "Pro Vasto"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2249141
+
+- name: "Rovigo"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2255709
+
+- name: "Sangiovannese"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q289696
+
+- name: "Sansovino"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2087988
+
+- name: "Sestrese"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1088962
+
+- name: "Trani"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q1082273
+
+- name: "Virescit Bergamo"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q3664706
+
+- name: "Vis Pesaro"
+  kind: CLUB
+  country: "IT"
+  wikidata: Q2414604
 
 - name: "İstanbul Başakşehir"
   kind: CLUB
@@ -11844,6 +11970,8 @@
   kind: CLUB
   country: "IT"
   wikidata: Q16836858
+  # Italian Wikipedia's article, as the Coppa Italia pages link it.
+  reference_wikidata: [Q2253772]
 
 - name: "Massese"
   kind: CLUB
@@ -11933,6 +12061,8 @@
   kind: CLUB
   country: "IT"
   wikidata: Q29390
+  # Italian Wikipedia's articles on the clubs of 1947-1998 and 1928-1940, as the Coppa Italia pages link them.
+  reference_wikidata: [Q3626292, Q3626072]
 
 - name: "Metropolitan Police"
   kind: CLUB
@@ -15591,6 +15721,8 @@
   kind: CLUB
   country: "IT"
   wikidata: Q28195113
+  # Italian Wikipedia's article on the club of 1924, as the Coppa Italia pages link it.
+  reference_wikidata: [Q4647072]
 
 - name: "Siracusa Calcio (2013 club)"
   kind: CLUB
