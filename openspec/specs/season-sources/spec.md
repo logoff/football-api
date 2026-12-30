@@ -55,6 +55,12 @@ Every season SHALL name its source. The source gives the publisher (`openfootbal
 - **WHEN** a client GETs the season
 - **THEN** its source's `also` has part `lineups`, publisher `Wikipedia`, license `CC-BY-SA-4.0` and pages linking `https://de.wikipedia.org/w/index.php?oldid=<revision>`
 
+#### Scenario: Goals file on a Wikipedia season
+
+- **GIVEN** Bundesliga 2009-10, read from Italian Wikipedia, whose matches took goals from `deutschland/openliga/2009-10_de.1.txt`
+- **WHEN** a client GETs the season
+- **THEN** its source's `also` has part `scorers`, publisher `openfootball`, license `CC0-1.0` and a GitHub link to that file
+
 ### Requirement: License on matches
 
 Every match SHALL carry the license of its season's source, in REST and GraphQL, except a match whose goals came from Wikipedia match boxes or whose events came from Wikipedia templates, which SHALL carry `CC-BY-SA-4.0`. That way, a client listing matches across seasons knows the terms that apply to each one.
