@@ -133,6 +133,7 @@ _OPENFOOTBALL_FIELDS = ("file", "tz", "json_file", "events", "goals", "goals_wik
 # Options of a Wikipedia season.
 WIKIPEDIA_OPTIONS = (
     "wikipedia_grids", "wikipedia_boxes", "wikipedia_skip", "wikipedia_qids", "wikipedia_abandoned", "wikipedia_tables", "wikipedia_from",
+    "wikipedia_redated",
     "wikipedia_row_qids", "wikipedia_partial_grid", "wikipedia_layout", "wikipedia_dates",
 )
 # Season options left out of the season fingerprint while unset, so adding one doesn't change every season's.
@@ -168,6 +169,17 @@ class AbandonedMatch(_Seed):
     day: date = Field(alias="date")
     home: str = Field(description="Home team's QID")
     away: str = Field(description="Away team's QID")
+    reason: str
+
+
+class RedatedBox(_Seed):
+    """A match box whose date the page gets wrong, such as a year outside the season: read on `date`
+    instead (coppa-italia-from-italian-wikipedia D1)."""
+
+    given: date = Field(description="The date the box gives")
+    home: str = Field(description="The home club as the box shows it")
+    away: str = Field(description="The away club as the box shows it")
+    day: date = Field(alias="date", description="The date it was played")
     reason: str
 
 
@@ -271,6 +283,12 @@ class SeasonSource(_Seed):
         description="Matches of a Wikipedia season that were abandoned and replayed (euro-and-copa-america-from-wikipedia D4)",
     )
 
+    wikipedia_redated: list[RedatedBox] | None = Field(
+        default=None,
+        min_length=1,
+        description="Match boxes of an Italian cup page whose dates the page gets wrong (coppa-italia-from-italian-wikipedia D1)",
+    )
+
     wikipedia_layout: Literal["lists", "unlinked_grids", "paired_lists", "boxes"] | None = Field(
         default=None,
         description="How a league season's pages give its matches when not as linked results grids: `lists`, one "
@@ -344,13 +362,14 @@ class CompetitionSeed(_Seed):
         if len(labels) != len(set(labels)):
             raise ValueError(f"{self.name}: duplicate season label")
         if self.format is not CompetitionFormat.LEAGUE and any(
-            s.wikipedia_grids or s.wikipedia_boxes or s.wikipedia_row_qids or s.wikipedia_partial_grid or s.wikipedia_layout
-            or s.wikipedia_dates
+            s.wikipedia_grids or s.wikipedia_boxes or s.wikipedia_row_qids or s.wikipedia_partial_grid
+            or s.wikipedia_layout not in (None, "boxes") or s.wikipedia_dates
             for s in self.seasons
         ):
             raise ValueError(
                 f"{self.name}: `wikipedia_grids`, `wikipedia_boxes`, `wikipedia_row_qids`, `wikipedia_partial_grid`, "
-                "`wikipedia_layout` and `wikipedia_dates` are only for leagues, which are read from results grids or match lists"
+                "`wikipedia_dates` and a `wikipedia_layout` but `boxes` (coppa-italia-from-italian-wikipedia D1) are only "
+                "for leagues, which are read from results grids or match lists"
             )
         starts = [e.start for e in self.standings]
         if starts != sorted(set(starts)):

@@ -1449,3 +1449,185 @@ def _templates_of(el: Tag) -> list[tuple[str, dict[str, str], str | None]]:
 def templates_of(el: Tag) -> list[tuple[str, dict[str, str], str | None]]:
     """The templates one element's `data-mw` holds: (lowercased name, parameters as wikitext, `about` id)."""
     return _templates_of(el)
+
+
+# Italian Wikipedia's cup match boxes, `{{Incontro di club}}`, read from the template's parameters in
+# Parsoid's `data-mw` and the links it renders (coppa-italia-from-italian-wikipedia D1).
+
+_INCONTRO = "incontro di club"
+_IT_MONTHS = {
+    m: i
+    for i, m in enumerate(
+        ("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"), 1
+    )
+}
+_IT_DAY = re.compile(r"^(\d{1,2})(?:º|°)?\s+([^\W\d]+)$")
+_IT_NUMBER = re.compile(r"^\d+$")
+_IT_PENALTY = {"rig", "rig."}
+_IT_OWN_GOAL = {"aut", "aut."}
+_IT_EXTRA_TIME = {"x", "sì", "si"}
+_IT_AWARDED = re.compile(r"\{\{\s*tavolino\s*\}\}|\ba tavolino\b", re.I)  # awarded by the league's judge
+_IT_TURN_LEG = re.compile(r"\s*[-–]\s*(?:andata|ritorno|ripetizione|spareggio)$", re.I)
+
+# Section headings → English round labels (D2). A heading that only wraps the boxes reads as nothing.
+_IT_WRAPPERS = re.compile(
+    r"^(?:risultati|tabellini|calendario|incontri|partite|fase finale|fase a eliminazione.*|tabellone.*|"
+    r"preliminari|turni preliminari|fase a gironi|fase eliminatoria|eliminatorie)$",
+    re.I,
+)
+# A tie's legs and replays keep the tie's round, as English legs do.
+_IT_LEGS = {"andata", "ritorno", "ripetizione", "spareggio", "gara di spareggio"}
+_IT_ROUNDS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"^(?:girone|gruppo) finale$", re.I), "Group stage, last round"),
+    (re.compile(r"^(?:girone|gruppo)\s+([\w-]+)$", re.I), r"Group \1"),
+    (re.compile(r"^sedicesimi di finale$", re.I), "Round of 32"),
+    (re.compile(r"^ottavi di finale$", re.I), "Round of 16"),
+    (re.compile(r"^quarti di finale$", re.I), "Quarter-finals"),
+    (re.compile(r"^semifinali?$", re.I), "Semi-finals"),
+    (re.compile(r"^(?:finale|finali|finale 1º posto)$", re.I), "Final"),
+    (re.compile(r"^(?:finale per il terzo posto|finale 3º posto)$", re.I), "Third place"),
+    (re.compile(r"^qualificazion[ei]\b.*$", re.I), "Qualifying"),
+    (re.compile(r"^spareggio per l'accesso in coppa uefa$", re.I), "Play-off for the UEFA Cup"),
+]
+_IT_TURNS = {"primo": 1, "secondo": 2, "terzo": 3, "quarto": 4, "quinto": 5, "sesto": 6}
+_IT_TURN = re.compile(r"^(" + "|".join(_IT_TURNS) + r")\s+turno$", re.I)
+
+
+@dataclass(frozen=True)
+class ItalianBox:
+    """One `{{Incontro di club}}`: the match it gives, and the headings it sits under as written."""
+
+    box: MatchBox | None  # None when it names no date, a club it doesn't link, or no score
+    written: tuple[str, ...]  # the headings, outermost first, as the page writes them
+    names: tuple[str, str]  # the clubs as the box shows them
+    reason: str = ""  # why `box` is None
+    turn: str = ""  # `Turno`, the round the box names itself: `Quarti di finale - Andata`
+    # The names of the clubs the box doesn't link, which are its sides as shown, for `wikipedia_qids` to give.
+    unlinked: tuple[str, ...] = ()
+
+
+def italian_turn_label(turn: str) -> str | None:
+    """The English round label of a box's own `Turno`, without its leg: `Quarti di finale - Andata` →
+    `Quarter-finals`; None when it names none, such as a group's `1ª giornata`."""
+    turn = _IT_TURN_LEG.sub("", turn).strip()
+    return italian_round_label((turn,)) if turn else None
+
+
+def italian_round_label(headings: tuple[str, ...]) -> str | None:
+    """The English round label of a box's headings (D2): `Primo turno / Girone 7` → `Round 1 / Group 7`,
+    `Ottavi di finale / Andata` → `Round of 16 / 1st leg`. None when a heading doesn't translate."""
+    parts: list[str] = []
+    for h in headings:
+        h = " ".join(h.split())
+        if _IT_WRAPPERS.match(h):
+            continue
+        if h.lower() in _IT_LEGS:
+            continue
+        if m := _IT_TURN.match(h):
+            parts.append(f"Round {_IT_TURNS[m[1].lower()]}")
+            continue
+        for pattern, label in _IT_ROUNDS:
+            if pattern.match(h):
+                parts.append(pattern.sub(label, h))
+                break
+        else:
+            return None
+    return " / ".join(parts) if parts else None
+
+
+def _it_day(params: dict[str, str], start_year: int) -> date | None:
+    """`Giornomese` and `Anno`; a box without its year is in the season's first year from July, else
+    the next (coppa-italia-from-italian-wikipedia D1)."""
+    m = _IT_DAY.match(_unwrap(params.get("Giornomese", "")))
+    if not m or m[2].lower() not in _IT_MONTHS:
+        return None
+    month, year = _IT_MONTHS[m[2].lower()], _unwrap(params.get("Anno", ""))
+    if year and not year.isdigit():
+        return None
+    return date(int(year) if year else start_year + (month < 7), month, int(m[1]))
+
+
+def _it_goals(wikitext: str, home: bool) -> list[BoxGoal]:
+    """One side's `Marcatori`: a line per scorer (`<br>`), their name and `{{Goal|69|rig.}}`, minutes each
+    optionally followed by a note: `rig.` a penalty, `aut.` an own goal, listed under the side it counts for."""
+    out: list[BoxGoal] = []
+    for line in re.split(r"<br\s*/?>|\n", _REF.sub("", wikitext)):
+        templates = [m for m in _WIKI_TEMPLATE.finditer(line) if m[1].strip().lower() == "goal"]
+        if not templates:
+            continue
+        name, article = _line_player(line)
+        if name is None or _UNKNOWN_SCORER.match(name):
+            continue
+        for template in templates:
+            args = [a.strip() for a in template[2].split("|")[1:]] or [""]
+            for minute, note in zip(args[::2], [*args[1::2], ""], strict=False):
+                m = _MINUTE.match(minute)
+                out.append(BoxGoal(
+                    home, name, int(m[1]) if m else None, int(m[2]) if m and m[2] else None,
+                    note.lower() in _IT_PENALTY, note.lower() in _IT_OWN_GOAL, article,
+                ))
+    return out
+
+
+def _it_sides(rendered: list[Tag]) -> tuple[tuple[str | None, str], tuple[str | None, str]] | None:
+    """The clubs of the box's top row, home in its second cell and away in its fourth: each the article
+    it links (None when it links none) and the name it shows, the club's name that season (`Genova 1893`)."""
+    tables = [el for el in rendered if el.name == "table" and "idc-maintable" in el.get_attribute_list("class")]
+    tables += [t for el in rendered for t in el.find_all("table", class_="idc-maintable")]
+    row = tables[0].find("tr") if tables else None
+    cells = list(row.find_all("td", recursive=False)) if isinstance(row, Tag) else []
+    if len(cells) < 4:
+        return None
+    out: list[tuple[str | None, str]] = []
+    for cell in (cells[1], cells[3]):
+        # A red link names an article that doesn't exist: the club is as shown.
+        link = next((a for a in cell.find_all("a", rel="mw:WikiLink") if str(a.get("href", "")).startswith("./") and "redlink=1" not in str(a.get("href", ""))), None)
+        title = _link_target(unquote(str(link["href"])[2:])) if link else None
+        out.append((title, " ".join(cell.get_text(" ", strip=True).split())))
+    return out[0], out[1]
+
+
+def parse_italian_boxes(html: str, start_year: int) -> list[ItalianBox]:
+    """Every `{{Incontro di club}}` in the page, in page order."""
+    soup = BeautifulSoup(html, "html.parser")
+    out: list[ItalianBox] = []
+    for node in soup.select('[typeof~="mw:Transclusion"][data-mw]'):
+        for name, params, about in _templates_of(node):
+            if name != _INCONTRO:
+                continue
+            rendered = [node] + ([e for e in node.find_next_siblings() if e.get("about") == about] if about else [])
+            names = (_unwrap(params.get("Squadra 1", "")), _unwrap(params.get("Squadra 2", "")))
+            written = _heading(node)
+            day = _it_day(params, start_year)
+            sides = _it_sides(rendered)
+            scores = [_unwrap(params.get(f"Punteggio {i}", "")) for i in (1, 2)]
+            if day is None and _unwrap(params.get("Giornomese", "")):
+                out.append(ItalianBox(None, written, names, f"date {params.get('Giornomese', '')!r} {params.get('Anno', '')!r}"))
+                continue
+            if sides is None or not all(shown for _, shown in sides):
+                out.append(ItalianBox(None, written, names, "a side without a club"))
+                continue
+            names = (sides[0][1], sides[1][1])
+            # A club the box doesn't link is the name it shows, for `wikipedia_qids` to give.
+            home, away = (title or shown for title, shown in sides)
+            unlinked = tuple(shown for title, shown in sides if title is None)
+            if not all(_IT_NUMBER.match(s) for s in scores):
+                out.append(ItalianBox(None, written, names, f"score {scores[0]!r}–{scores[1]!r}"))
+                continue
+            score = (int(scores[0]), int(scores[1]))
+            shootout = None
+            if _unwrap(params.get("TiriExtra", "")).lower().startswith("rig"):
+                pens = [_unwrap(params.get(f"PuntiTiriExtra {i}", "")) for i in (1, 2)]
+                if all(_IT_NUMBER.match(p) for p in pens):
+                    shootout = (int(pens[0]), int(pens[1]))
+            goals: tuple[BoxGoal, ...] | None = ()
+            if score != (0, 0):
+                h, a = _it_goals(params.get("Marcatori 1", ""), True), _it_goals(params.get("Marcatori 2", ""), False)
+                goals = tuple(h + a) if (len(h), len(a)) == score else None
+            box = MatchBox(
+                day, home, away, score, shootout, awarded=bool(_IT_AWARDED.search(params.get("Note", ""))),
+                extra_time=_unwrap(params.get("Supplementari", "")).lower() in _IT_EXTRA_TIME or shootout is not None,
+                heading=written, goals=goals,
+            )
+            out.append(ItalianBox(box, written, names, turn=_unwrap(params.get("Turno", "")), unlinked=unlinked))
+    return out
