@@ -73,3 +73,7 @@ lineup-pages *args:
 # Add to seeds/wikipedia_qids.yaml the titles the pinned Wikipedia revisions link and it lacks, with their current QIDs
 wikipedia-qids:
     uv run python -m football_api.wikipedia_qids
+
+# Add to seeds/wikidata_names.yaml the names of items squad rows could match only by them (needs a local sync)
+wikidata-names:
+    uv run python -m football_api.wikidata_names

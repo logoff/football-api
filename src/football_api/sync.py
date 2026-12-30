@@ -93,8 +93,17 @@ from football_api.ingestion.seeds import (
 from football_api.ingestion.sources import ensure_sources, openfootball_source
 from football_api.ingestion.wikidata import WikidataUnavailable, verify_qids
 from football_api.ingestion.title_qids import TitleQids, load_title_qids
+from football_api.ingestion.item_names import load_item_names
 from football_api.ingestion.wikipedia import WikipediaClient
-from football_api.ingestion.wikipedia_squads import EntryFacts, match_rows, parse_squad_sections, section_team, shared_qids, squad_titles
+from football_api.ingestion.wikipedia_squads import (
+    EntryFacts,
+    match_rows,
+    parse_squad_sections,
+    row_item_names,
+    section_team,
+    shared_qids,
+    squad_titles,
+)
 from football_api.ingestion.wikis import Wikis
 from football_api.ingestion.wikipedia_season import (
     WIKIPEDIA,
@@ -311,6 +320,8 @@ class SeasonContext:
     # players.yaml `names`: team_id → folded source spelling → person id (resolve-player-names D4)
     names: dict[uuid.UUID, dict[str, uuid.UUID]] = field(default_factory=lambda: dict[uuid.UUID, dict[str, uuid.UUID]]())
     revisions: RevisionStore | None = None  # pinned Wikipedia revisions: a squads article (wikipedia-squads-and-coaches)
+    # seeds/wikidata_names.yaml: QID → labels and aliases (pair-squad-rows-by-wikidata-names D2)
+    item_names: Mapping[str, Sequence[str]] = field(default_factory=lambda: dict[str, Sequence[str]]())
     # team_id → its coaches' names, from the squads article: a template's card for one is no player's
     coach_names: dict[uuid.UUID, list[str]] = field(default_factory=lambda: dict[uuid.UUID, list[str]]())
     # team_id → QID → the person of the team's one squad entry with that QID (scorers-from-match-boxes D3)
@@ -733,6 +744,7 @@ async def annotate_squads(
     sections = parse_squad_sections(await ctx.revisions.html(pin))
     qids = await ctx.revisions.qids(pin, squad_titles(sections))
     shared = shared_qids(sections, qids)
+    item_names = row_item_names(qids, shared, ctx.item_names)
     by_team: dict[uuid.UUID, list[tuple[tuple[uuid.UUID, str], EntryFacts]]] = defaultdict(list)
     for key, entry in entries.items():
         by_team[entry.team_id].append((key, EntryFacts(entry.listed_name, entry.shirt_number, entry.dob)))
@@ -744,7 +756,7 @@ async def annotate_squads(
         if team is None:
             raise SyncError(f"{pin.title}: section {section.heading!r} matches no squad of the season")
         taken.add(team)
-        matched = match_rows(section.rows, by_team[team])
+        matched = match_rows(section.rows, by_team[team], item_names)
         left_rows += len(section.rows) - len(matched)
         for key, row in matched.items():
             annotated[key] = (row.name, row.dob, row_qid(row.title, qids, shared))
@@ -1434,6 +1446,7 @@ async def sync_season(
         ref_source=ref_source,
         clubs=clubs,
         revisions=wikipedia.store if wikipedia is not None else None,
+        item_names=wikipedia.item_names if wikipedia is not None else {},
         venues=venues if venues is not None else {},
     )
     if src.lineups_wikipedia:
@@ -1532,6 +1545,7 @@ async def run_sync(
     reference: ResultsReference | None = None,
     wikipedia: RevisionClient | None = None,
     wikipedia_qids: TitleQids | None = None,
+    wikidata_names: Mapping[str, Sequence[str]] | None = None,
 ) -> SyncReport:
     """Sync every season of `competitions`; a failing season is logged and reported, not raised.
 
@@ -1541,7 +1555,8 @@ async def run_sync(
     it depends on changed, unless `full`. Verification never fails the run.
     Seasons sourced from Wikipedia read their pinned revisions through `wikipedia` (default: English
     Wikipedia, opened only when a revision isn't cached yet), and the QIDs of the titles they link
-    from `wikipedia_qids` (default: `seeds/wikipedia_qids.yaml`).
+    from `wikipedia_qids` (default: `seeds/wikipedia_qids.yaml`), and their items' names from
+    `wikidata_names` (default: `seeds/wikidata_names.yaml`).
     """
     settings = get_settings()
     competitions = competitions if competitions is not None else load_competitions()
@@ -1550,13 +1565,16 @@ async def run_sync(
     players = players if players is not None else load_players()
     venues = venues if venues is not None else load_venues()
     title_qids = wikipedia_qids if wikipedia_qids is not None else load_title_qids()
+    item_names = wikidata_names if wikidata_names is not None else load_item_names()
     sources = settings.sources_dir
     await check_schema()
     report = SyncReport()
     async with run_lock(), AsyncExitStack() as stack:
         if wikipedia is None:
             wikipedia = Wikis(stack, settings.wikipedia_rest, settings.wikipedia_api)
-        wiki_seasons = WikipediaSeasons(RevisionStore(sources / "wikipedia", wikipedia, title_qids), seeded_qids(teams))
+        wiki_seasons = WikipediaSeasons(
+            RevisionStore(sources / "wikipedia", wikipedia, title_qids), seeded_qids(teams), item_names
+        )
         if refresh_sources:
             ensure_sources(sources, competitions)
 
@@ -1593,7 +1611,7 @@ async def run_sync(
                         not full
                         and last is not None
                         and last.linked_titles is not None
-                        and last.source_fingerprint == with_titles(fingerprint, title_qids.qids_of(last.linked_titles))
+                        and last.source_fingerprint == with_titles(fingerprint, title_qids.qids_of(last.linked_titles), item_names)
                     ):
                         log.info("%s %s: unchanged, %d matches", comp_seed.name, src.label, last.matches)
                         report.unchanged.append((comp_seed, src))
@@ -1604,7 +1622,7 @@ async def run_sync(
                         synced_id = await season_id(session, comp_seed, src)
                         assert synced_id is not None
                         linked = wiki_seasons.store.linked_titles(season_pins(src))
-                        synced_fp = with_titles(fingerprint, title_qids.qids_of(linked))
+                        synced_fp = with_titles(fingerprint, title_qids.qids_of(linked), item_names)
                         await record_sync(session, synced_id, synced_fp, datetime.now(UTC), linked)
                 except Exception as exc:  # noqa: BLE001 — one bad season must not block the rest
                     log.error("%s %s: FAILED: %s", comp_seed.name, src.label, exc)

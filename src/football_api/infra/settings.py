@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     wikipedia_enabled: bool = True
     wikipedia_rest: str = "https://en.wikipedia.org/api/rest_v1"
     wikipedia_api: str = "https://en.wikipedia.org/w/api.php"
+    wikidata_api: str = "https://www.wikidata.org/w/api.php"
 
 
 @lru_cache
