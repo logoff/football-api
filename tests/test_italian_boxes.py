@@ -114,6 +114,18 @@ def test_a_box_without_its_year_or_a_date() -> None:
     assert undated.box is not None and undated.box.day is None
 
 
+def test_the_year_closing_the_day_or_followed_by_a_link() -> None:
+    page = (
+        box(GENOA, ROMA, Giornomese="17 agosto 2000", Anno="2000")
+        + box(LAZIO, NAPOLI, Giornomese="12 settembre", Anno="1970 [[Central European Summer Time|CEST]]")
+        + box(GENOA, LAZIO, Giornomese="3 maggio 2001", Anno="2000")
+    )
+    august, september, contradicted = parse_italian_boxes(page, 2000)
+    assert august.box is not None and august.box.day == date(2000, 8, 17)
+    assert september.box is not None and september.box.day == date(1970, 9, 12)
+    assert contradicted.box is None
+
+
 def test_a_club_without_a_link_is_the_name_it_shows() -> None:
     red = '<td><a rel="mw:WikiLink" href="./Unione_Sportiva_Mantovana?action=edit&amp;redlink=1">US Mantovana</a></td>'
     page = box(None, ROMA, shown1="Audace Livorno") + box(LAZIO, NAPOLI).replace(side(LAZIO, "Lazio"), red)
@@ -209,6 +221,15 @@ def test_a_tie_whose_winner_plays_on_under_another_item_fails() -> None:
         check_ties([match("Round 1", 1, "A", "B"), match("Final", 9, "A2", "C")], TITLE, {"A": "Alpha", "B": "Beta"})
     with pytest.raises(WikipediaSourceError, match="2 of"):
         check_ties([match("Round 1", 1, "A", "B"), match("Final", 9, "A", "B")], TITLE, {})
+
+
+def test_a_club_readmitted_after_losing_plays_on() -> None:
+    lost = [match("Round 3", 1, "A", "B"), match("Round 4", 9, "A", "C"), match("Round 4", 9, "B", "D"), match("Final", 15, "A", "B")]
+    check_ties(lost, TITLE, {}, {"A": "readmitted to even out round 4"})
+    with pytest.raises(WikipediaSourceError, match="2 of"):
+        check_ties(lost, TITLE, {})
+    with pytest.raises(WikipediaSourceError, match="`wikipedia_readmitted` lists E"):
+        check_ties(lost, TITLE, {}, {"A": "readmitted", "E": "never lost"})
 
 
 def cup() -> CompetitionSeed:
