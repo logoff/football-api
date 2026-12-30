@@ -103,14 +103,14 @@ async def test_season_takes_its_goals_from_the_openliga_file(
     assert not report.failed, report.failed
 
     freiburg = await goals_of("SC Freiburg", "VfL Wolfsburg")
-    assert [(g.scorer_name, g.side, g.minute) for g in freiburg] == [
+    assert [(g.scorer_listed_name, g.side, g.minute) for g in freiburg] == [
         ("L. Kübler", Side.HOME, 42), ("L. Kübler", Side.HOME, 50), ("Michael Gregoritsch", Side.HOME, 61),
         ("J. Wind", Side.AWAY, 75), ("M. Svanberg", Side.AWAY, 83),
     ]  # the disallowed `0-0  J. Wind 10'` skipped
     [own_goal, _] = await goals_of("FC Augsburg", "Bayer 04 Leverkusen")
     assert (own_goal.side, own_goal.is_own_goal) == (Side.AWAY, True)
     [_, unknown, no_minute] = await goals_of("RB Leipzig", "Eintracht Frankfurt")
-    assert (unknown.scorer_name, unknown.minute, no_minute.scorer_name, no_minute.minute) == (None, None, "L. Openda", None)
+    assert (unknown.scorer_listed_name, unknown.minute, no_minute.scorer_listed_name, no_minute.minute) == (None, None, "L. Openda", None)
     assert await goals_of("1. FC Heidenheim 1846", "VfB Stuttgart") == []  # 1-1 then 1-3: doesn't add up
     assert await goals_of("1. FC Union Berlin", "VfL Bochum") == []  # awarded: openliga's goals aren't the score's
 
@@ -152,7 +152,7 @@ async def test_played_match_dated_differently_pairs_by_its_teams(
     path.write_text(path.read_text(encoding="utf-8").replace("Fri Dec 13", "Fri Dec 6"), encoding="utf-8")
     report = await run_sync(competitions=openliga_competitions, teams=fixture_teams, refresh_sources=False)
     assert not report.failed, report.failed
-    assert [g.scorer_name for g in await goals_of("SC Freiburg", "VfL Wolfsburg")][:2] == ["L. Kübler", "L. Kübler"]
+    assert [g.scorer_listed_name for g in await goals_of("SC Freiburg", "VfL Wolfsburg")][:2] == ["L. Kübler", "L. Kübler"]
 
 
 @pytest.mark.db

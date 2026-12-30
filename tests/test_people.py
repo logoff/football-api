@@ -917,3 +917,39 @@ def test_yearless_entries_of_other_teams_or_one_season_stay_apart() -> None:
     groups = people(entries)
     assert frozenset({"Juan Pérez@COPA 1921"}) in groups  # Chile's
     assert len(groups) == 3  # Uruguay's 1920 joins one of its two 1921 entries, never both
+
+
+# --- one Wikipedia name and date of birth (people-from-scorer-names D6) ----------------------
+
+
+def test_one_wikipedia_name_and_dob_at_a_team_is_one_person() -> None:
+    """Auckland City's Alfred Rogers (2015, England) and Alfie Rogers (2017, New Zealand), and its
+    Joseph Lee (2022) and Joe Lee (2025, with a QID)."""
+    born = date(1995, 2, 6)
+    rogers = [
+        entry("Alfred Rogers", "CWC 2015", year=1995, dob=born, nat="GB-ENG", wiki="Alfie Rogers"),
+        entry("Alfie Rogers", "CWC 2017", year=1995, dob=born, nat="NZ", wiki="Alfie Rogers"),
+    ]
+    lee = [
+        entry("Joseph Lee", "CWC 2022", year=2002, dob=date(2002, 7, 12), nat="NZ", wiki="Joseph Lee"),
+        entry("Joe Lee", "CWC 2025", year=2002, dob=date(2002, 7, 12), nat="NZ", wiki="Joseph Lee", qid="Q1"),
+    ]
+    assert len(people(rogers)) == 1 and len(people(lee)) == 1
+
+
+@pytest.mark.parametrize(
+    "other",
+    [
+        {"team": "Waitakere"},  # another team
+        {"qid": "Q2"},  # another QID than the first's
+        {"label": "CWC 2015"},  # the same season
+        {"wiki_dob": date(1996, 1, 1)},  # Wikipedia gives another date of birth
+    ],
+)
+def test_one_wikipedia_name_stays_apart(other: dict[str, object]) -> None:
+    born = date(1995, 2, 6)
+    first = entry("Alfred Rogers", "CWC 2015", year=1995, dob=born, wiki="Alfie Rogers", qid="Q1")
+    kw: dict[str, object] = {"year": 1995, "dob": born, "wiki": "Alfie Rogers"} | other
+    label = str(kw.pop("label", "CWC 2017"))
+    second = entry("Alfie Rogers", label, **kw)  # pyright: ignore[reportArgumentType]
+    assert len(people([first, second])) == 2

@@ -1694,8 +1694,8 @@ async def run_sync(
             identity.people, identity.created, identity.merged, identity.moved,
         )
         log.info(
-            "scorers by name: %d goals, %d linked, %d respelled, %d changed",
-            by_name.goals, by_name.linked, by_name.respelled, by_name.changed,
+            "scorers by name: %d goals, %d linked, %d respelled, %d to %d people of names alone, %d changed",
+            by_name.goals, by_name.linked, by_name.respelled, by_name.named_goals, by_name.named_people, by_name.changed,
         )
         async with maker() as session, session.begin():
             await refresh_search(session)

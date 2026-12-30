@@ -182,13 +182,16 @@ def test_coach_lines_naming_nobody() -> None:
     assert section.coaches == (Coach("Ana Bel", "Ana Bel", CoachRole.HEAD_COACH),)
 
 
-def test_qid_linked_from_two_teams_is_no_players() -> None:
+def test_qid_linked_from_two_rows_is_no_players() -> None:
     """The 2000 Africa Cup of Nations article links four players of three teams to redirects back to
-    itself; within one team a shared QID stays, as for Hienghène 2019 (afcon-squads D2)."""
+    itself (afcon-squads D2); the 2019 Club World Cup's links two Hienghène players, of one team, to
+    one item (people-from-scorer-names D5)."""
     def sec(heading: str, *titles: str) -> SquadSection:
         return SquadSection(heading, tuple(SquadRow(None, "FW", t, t, None, None) for t in titles), ())
 
     sections = [sec("Gabon", "Eric Ondo", "Yves Nza-Boutamba", "Kai"), sec("Morocco", "Abderrafie Gassi"), sec("Togo", "Lea", "Lia")]
     qids = {"Eric Ondo": "Q286309", "Yves Nza-Boutamba": "Q286309", "Abderrafie Gassi": "Q286309", "Kai": "Q1", "Lea": "Q2", "Lia": "Q2"}
-    assert shared_qids(sections, qids) == {"Q286309"}
+    assert shared_qids(sections, qids) == {"Q286309", "Q2"}
+    # One title twice in one squad stays: the identity pass gives it to one person.
+    assert shared_qids([sec("Togo", "Lea", "Lea")], qids) == set()
 

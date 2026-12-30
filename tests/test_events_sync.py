@@ -95,7 +95,7 @@ async def test_league_season_with_scorers_read_from_its_text_file(
     match = await match_of("Burnley", "Liverpool")
     async with get_sessionmaker()() as session:
         refs = list(await session.scalars(select(ExternalRef.source_id).where(ExternalRef.entity_id == match.id)))
-        scorers = list(await session.scalars(select(Goal.scorer_name).where(Goal.match_id == match.id)))
+        scorers = list(await session.scalars(select(Goal.scorer_listed_name).where(Goal.match_id == match.id)))
     assert refs and all(ref.startswith("england/2025-26/1-premierleague.txt#") for ref in refs)
     assert scorers == ["Mohamed Salah"]
     assert (match.referee_name, match.attendance) == ("Michael Oliver", 21678)  # events still attach

@@ -330,11 +330,13 @@ async def list_players(
 
 @router.get("/players/{id}", tags=["catalog"], summary="Get a player")
 async def get_player(session: Session, id: uuid.UUID, expand: Expand = None) -> PlayerOut:
-    """A UUID merged into another player answers with that player, under its own `id`."""
+    """A UUID merged into another player answers with that player, under its own `id`. A scorer known
+    from goals alone is a player with no squads (people-from-scorer-names D4)."""
     expands = parse_expand(expand, {"squads"})
     player = await queries.person(session, id)
     squads = (await _player_squads(session, [player.id])).get(player.id, []) if player else []
-    if player is None or not squads:  # a coach who never played isn't a player
+    # A coach who never played or scored isn't a player.
+    if player is None or (not squads and not await queries.scored(session, player.id)):
         raise not_found("player", id)
     [out] = await _with_qids(session, [PlayerOut.model_validate(player)])
     if "squads" in expands:
