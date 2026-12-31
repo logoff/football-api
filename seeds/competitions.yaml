@@ -8421,6 +8421,18 @@
       wikipedia_layout: boxes
       wikipedia_source:
         - {title: "KNVB Beker 1947/48", revision: 72438042, wiki: nl}
+    - label: 1948-49
+      start_year: 1948
+      wikipedia_layout: boxes
+      rounds: {"Tussenronde": "Round 3", "3e ronde": "Round 4", "4e ronde": "Round 5"}  # the intermediate round (Tussenronde) counted in order
+      wikipedia_source:
+        - {title: "KNVB Beker 1948/49", revision: 68433876, wiki: nl}
+    - label: 1949-50
+      start_year: 1949
+      wikipedia_layout: boxes
+      rounds: {"Tussenronde": "Round 6", "6e ronde": "Round 7", "7e ronde": "Round 8"}  # the intermediate round (Tussenronde) counted in order
+      wikipedia_source:
+        - {title: "KNVB Beker 1949/50", revision: 67984325, wiki: nl}
     - label: 1957-58
       start_year: 1957
       wikipedia_layout: boxes
@@ -8431,6 +8443,12 @@
       wikipedia_layout: boxes
       wikipedia_source:
         - {title: "KNVB Beker 1960/61", revision: 72400614, wiki: nl}
+    - label: 1962-63
+      start_year: 1962
+      wikipedia_layout: boxes
+      rounds: {"Tussenronde": "Round 4", "Vierde ronde": "Round 5"}  # the intermediate round (Tussenronde) counted in order
+      wikipedia_source:
+        - {title: "KNVB Beker 1962/63", revision: 69577986, wiki: nl}
     - label: 1963-64
       start_year: 1963
       wikipedia_layout: boxes
@@ -8608,9 +8626,12 @@
         - {title: "1988–89 KNVB Cup", revision: 1386236852}
     - label: 1989-90
       start_year: 1989
+      wikipedia_layout: boxes
+      rounds: {"Tussenronde": "Round 2", "Tweede ronde": "Round 3", "Derde ronde": "Round 4"}  # the intermediate round (Tussenronde) counted in order
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1989/90", revision: 72290862, wiki: nl}
         - {title: "1989–90 KNVB Cup", revision: 1386236862}
     - label: 1990-91
       start_year: 1990
@@ -8856,7 +8877,6 @@
       wikipedia: "2024–25 KNVB Cup"
       goals_wikipedia:
         - {title: "2024–25 KNVB Cup", revision: 1393111160}
-
 - name: Taça de Portugal
   country: "PT"
   team_kind: CLUB

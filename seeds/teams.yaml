@@ -3011,6 +3011,11 @@
   country: "FO"
   wikidata: Q516425
 
+- name: "Babberich"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2579355
+
 - name: "Bacoli Sibilla Flegrea"
   kind: CLUB
   country: "IT"
@@ -15774,6 +15779,11 @@
   wikipedia:
     - "SC Ebersheim"
 
+- name: "SC Emma"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q5867814
+
 - name: "SC Helmondia"
   kind: CLUB
   country: "NL"
@@ -17156,6 +17166,11 @@
   country: "NL"
   wikidata: Q2512413
 
+- name: "VV Bleijerheide"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q85311807
+
 - name: "VV BMT"
   kind: CLUB
   country: "NL"
@@ -17377,6 +17392,11 @@
   kind: CLUB
   country: "NL"
   wikidata: Q1886498
+
+- name: "VV Standaard"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2544514
 
 - name: "VV Steenbergen"
   kind: CLUB
