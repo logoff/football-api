@@ -1994,3 +1994,175 @@ def parse_french_boxes(html: str, years: tuple[int, int]) -> list[CupBox]:
             )
             out.append(CupBox(box, written, names, turn=turn, unlinked=unlinked))
     return out
+
+
+# Portuguese Wikipedia's cup match boxes, `{{Footballbox collapsible}}` with English parameters and
+# `{{Footballbox}}` with Portuguese ones, read from Parsoid's `data-mw`: the club is the first link in
+# `team1`/`time1` and `team2`/`time2`, beside its division in brackets (taca-de-portugal-from-portuguese-wikipedia D1).
+
+_PT_BOXES = {"footballbox collapsible", "footballbox", "futebolbox", "footballbox2"}
+_PT_MONTHS = {
+    m: i
+    for i, m in enumerate(
+        ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"), 1
+    )
+} | {
+    m: i
+    for i, m in enumerate(
+        ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"), 1
+    )
+}
+_PT_START_DATE = re.compile(r"\{\{\s*start date\s*\|\s*(\d{4})\s*\|\s*(\d{1,2})\s*\|\s*(\d{1,2})\s*[|}]", re.I)
+_PT_DAY_BEFORE_START_DATE = re.compile(r"(\d{1,2})\s*\{\{\s*start date\s*\|\s*(\d{4})\s*\|\s*(\d{1,2})\s*\|\s*[|}]", re.I)
+_PT_TEXT_DATE = re.compile(r"\b(\d{1,2})\s*(?:º|ª)?\s+(?:de\s+)?([^\W\d]+)(?:\s+(?:de\s+)?(\d{4}))?\b", re.I)
+_PT_SCORE = re.compile(r"^\s*(\d+)\s*[-–]\s*(\d+)")
+_PT_PENS = re.compile(r"\(\s*(\d+)\s*[-–]\s*(\d+)\s*(?:\[\[[^\]]*\]\]|g\.p\.|pen|a\.?\s*p|nos pen)", re.I)
+_PT_EXTRA_TIME = re.compile(r"prorroga|a\.\s*p\.|\bapós prolongamento|\bprol\.", re.I)
+_PT_WALKOVER = re.compile(r"walkover|\bw\s*/\s*o\b|falta de comparência", re.I)
+_PT_YES = {"y", "yes", "sim", "s", "x"}
+_PT_PENALTY = re.compile(r"^(?:pen\.?|p\.?|pênalti|penálti|g\.p\.)$", re.I)
+_PT_OWN_GOAL = re.compile(r"^(?:o\.?\s*g\.?|a\.?\s*g\.?|g\.c\.|gc|p\.b\.)$", re.I)
+_PT_LEGS = {"1.ª mão", "2.ª mão", "1ª mão", "2ª mão", "primeira mão", "segunda mão", "jogos", "resultados", "partidas", "jogo de repetição", "repetição"}
+_PT_WRAPPERS = re.compile(r"^(?:resultados|jogos|partidas|calendário|fase final|competição|eliminatórias|série [a-z0-9]+|grupo [a-z0-9]+)$", re.I)
+_ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5, "vi": 6, "vii": 7, "viii": 8}
+_PT_ORDINALS = {"primeira": 1, "segunda": 2, "terceira": 3, "quarta": 4, "quinta": 5, "sexta": 6, "sétima": 7}
+_PT_NUMBERED = re.compile(
+    r"^(?:(\d+)\s*\.?\s*[ªº]?|(" + "|".join(_ROMAN) + r")|(" + "|".join(_PT_ORDINALS) + r"))\s+eliminatória$", re.I
+)
+_PT_ROUNDS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"^(?:eliminatória|fase)\s+(?:preliminar|prévia)$", re.I), "Preliminary round"),
+    (re.compile(r"^dezasseis-avos[- ]de[- ]final$", re.I), "Round of 32"),
+    (re.compile(r"^oitavos[- ]de[- ]final$", re.I), "Round of 16"),
+    (re.compile(r"^quartos[- ]de[- ]final$", re.I), "Quarter-finals"),
+    (re.compile(r"^meias?[- ]finais$|^meia[- ]final$", re.I), "Semi-finals"),
+    (re.compile(r"^(?:a )?final$", re.I), "Final"),
+]
+
+
+def portuguese_round_label(headings: tuple[str, ...]) -> str | None:
+    """The English round label of a Portuguese box's headings, innermost first: `3.ª Eliminatória` and
+    `III Eliminatória` are `Round 3`, `Oitavos-de-Final` the `Round of 16`. Legs and wrappers say nothing;
+    None when no heading names a round."""
+    for heading in reversed(headings):
+        text = " ".join(re.sub(r"\[.*?\]", "", heading).split()).strip(" :")
+        if not text or text.lower() in _PT_LEGS or _PT_WRAPPERS.match(text):
+            continue
+        if m := _PT_NUMBERED.match(text):
+            return f"Round {int(m[1]) if m[1] else _ROMAN[m[2].lower()] if m[2] else _PT_ORDINALS[m[3].lower()]}"
+        for pattern, label in _PT_ROUNDS:
+            if pattern.match(text):
+                return label
+        return None
+    return None
+
+
+def portuguese_turn_label(turn: str) -> str | None:
+    """A Portuguese box's own `round`, when it names one: `Final` → `Final`; a series (`Serie A`) names none."""
+    text = _unwrap(turn).strip()
+    return portuguese_round_label((text,)) if text else None
+
+
+def _pt_day(value: str, years: tuple[int, int]) -> date | None:
+    """`date`/`data`: `{{Start date|2019|09|08}}`, `8 de setembro de 2019`, `8 Setembro 2019`, a day and month
+    alone (the season's first year from July, else its last); None when absent."""
+    if m := _PT_START_DATE.search(value):
+        return date(int(m[1]), int(m[2]), int(m[3]))
+    if m := _PT_DAY_BEFORE_START_DATE.search(value):  # `10 {{Start date|2021|2||df=y}}`: the day written before it
+        return date(int(m[2]), int(m[3]), int(m[1]))
+    for m in _PT_TEXT_DATE.finditer(_unwrap(value)):
+        month = _PT_MONTHS.get(m[2].lower())
+        if month:
+            return date(int(m[3]) if m[3] else (years[0] if month >= 7 else years[1]), month, int(m[1]))
+    return None
+
+
+def _pt_goals(wikitext: str, home: bool) -> list[BoxGoal]:
+    """One side's `goals1`/`gols1`: a line per scorer and `{{goal|53}}` (or `{{gol}}`), several minutes as
+    `{{goal|12||40}}`, each optionally noted `pen.` (a penalty) or `o.g.` (an own goal, under the side it counts for)."""
+    out: list[BoxGoal] = []
+    for line in re.split(r"<br\s*/?>|\n", _REF.sub("", wikitext)):
+        templates = [m for m in _WIKI_TEMPLATE.finditer(line) if m[1].strip().lower() in ("goal", "gol")]
+        if not templates:
+            continue
+        name, article = _line_player(line)
+        if name is None or _UNKNOWN_SCORER.match(name):
+            continue
+        for template in templates:
+            goals: list[tuple[str, list[str]]] = []
+            for a in (_unwrap(a).strip() for a in template[2].split("|")[1:]):
+                if _PT_PENALTY.match(a) or _PT_OWN_GOAL.match(a):
+                    if not goals:
+                        goals.append(("", []))
+                    goals[-1][1].append(a)
+                elif a:
+                    goals.append((a, []))
+            for minute, notes in goals or [("", [])]:
+                m = _MINUTE.match(minute.replace("'", ""))
+                out.append(BoxGoal(
+                    home, name, int(m[1]) if m else None, int(m[2]) if m and m[2] else None,
+                    any(_PT_PENALTY.match(n) for n in notes), any(_PT_OWN_GOAL.match(n) for n in notes), article,
+                ))
+    return out
+
+
+_PT_ILL = re.compile(r"\{\{\s*ill\s*\|([^{}]*)\}\}", re.I)
+_PT_DIVISION_FIRST = re.compile(r"^\s*\([^()]{1,4}\)\s*")
+
+
+def _pt_side(wikitext: str) -> tuple[str | None, str]:
+    """A side's (linked article, shown name). An interlanguage link (`{{ill|en|Title|…|Shown}}`) names an article of
+    another Wikipedia, so the club is shown without a link here, by its last name; a division before the name, as
+    in `(D) Penedo Gordo`, is dropped."""
+    if m := _PT_ILL.search(wikitext):
+        args = [a.strip() for a in m[1].split("|") if a.strip() and "=" not in a]
+        return None, _unwrap(args[-1]).strip(" '") if len(args) > 1 else ""
+    title, shown = _fr_side(wikitext)
+    return title, _PT_DIVISION_FIRST.sub("", shown).strip()
+
+
+def parse_portuguese_boxes(html: str, years: tuple[int, int]) -> list[CupBox]:
+    """Every `{{Footballbox collapsible}}` and `{{Footballbox}}` in the page, in page order; `years` the season's
+    first and last."""
+    soup = BeautifulSoup(html, "html.parser")
+    out: list[CupBox] = []
+    for node in soup.select('[typeof~="mw:Transclusion"][data-mw]'):
+        for name, params, _ in _templates_of(node):
+            if name not in _PT_BOXES:
+                continue
+            def get(*keys: str, params: dict[str, str] = params) -> str:
+                return next((params[k] for k in keys if params.get(k, "").strip()), "")
+
+            written = _heading(node)
+            sides = (_pt_side(get("team1", "time1", "equipa1")), _pt_side(get("team2", "time2", "equipa2")))
+            names = (sides[0][1], sides[1][1])
+            turn = get("round", "rodada", "fase")
+            raw_score = re.sub(r"&ndash;|&nbsp;|\u00a0", lambda m: "–" if "ndash" in m[0] else " ", get("score", "placar", "resultado"))
+            if _PT_WALKOVER.search(raw_score):
+                continue  # a walkover isn't a match
+            day = _pt_day(get("date", "data"), years)
+            if day is None and _unwrap(get("date", "data")).strip() not in ("", "?"):
+                out.append(CupBox(None, written, names, f"date {get('date', 'data')!r}", turn=turn))
+                continue
+            if not any(shown for _, shown in sides) and not _unwrap(raw_score).strip():
+                continue  # an empty box, a placeholder
+            if not all(shown for _, shown in sides):
+                out.append(CupBox(None, written, names, "a side without a club", turn=turn))
+                continue
+            home, away = (title or shown for title, shown in sides)
+            unlinked = tuple(shown for title, shown in sides if title is None)
+            m = _PT_SCORE.match(_unwrap(raw_score))
+            if not m:
+                reason = "no result" if not _unwrap(raw_score).strip(" ?") else f"score {raw_score!r}"
+                out.append(CupBox(None, written, names, reason, turn=turn, unlinked=unlinked))
+                continue
+            score = (int(m[1]), int(m[2]))
+            pens = _PT_SCORE.match(_unwrap(get("penaltyscore", "penaltis", "pênaltis", "penáltis"))) or _PT_PENS.search(raw_score)
+            shootout = (int(pens[1]), int(pens[2])) if pens else None
+            extra = _unwrap(get("aet", "prorrogação", "prolongamento")).lower() in _PT_YES or bool(_PT_EXTRA_TIME.search(raw_score))
+            goals: tuple[BoxGoal, ...] | None = ()
+            if score != (0, 0):
+                h, a = _pt_goals(get("goals1", "gols1"), True), _pt_goals(get("goals2", "gols2"), False)
+                goals = tuple(h + a) if (len(h), len(a)) == score else None
+            box = MatchBox(day, home, away, score, shootout, extra_time=extra or shootout is not None, heading=written, goals=goals)
+            out.append(CupBox(box, written, names, turn=turn, unlinked=unlinked))
+    return out

@@ -41,6 +41,9 @@ from football_api.ingestion.wikipedia import (
     parse_italian_boxes,
     parse_spanish_boxes,
     parse_french_boxes,
+    parse_portuguese_boxes,
+    portuguese_round_label,
+    portuguese_turn_label,
     french_round_label,
     french_turn_label,
     parse_template_boxes,
@@ -412,6 +415,8 @@ async def _italian_boxes(
     end = int(src.label[:4]) + 1 if "-" in src.label else src.start_year
     if pin.wiki == "es":  # Spanish Wikipedia's `{{Partidos}}` (copa-del-rey-from-spanish-wikipedia D1)
         found, label_of, turn_of = parse_spanish_boxes(html, (src.start_year, end)), spanish_round_label, _spanish_turn
+    elif pin.wiki == "pt":  # Portuguese Wikipedia's footballboxes (taca-de-portugal-from-portuguese-wikipedia D1)
+        found, label_of, turn_of = parse_portuguese_boxes(html, (src.start_year, end)), portuguese_round_label, portuguese_turn_label
     elif pin.wiki == "fr":  # French Wikipedia's `{{Feuille de match}}` (coupe-de-france-from-french-wikipedia D1)
         found, label_of, turn_of = parse_french_boxes(html, (src.start_year, end)), french_round_label, french_turn_label
     else:
@@ -477,7 +482,7 @@ async def read_season(
         # Italian Wikipedia's `{{Incontro di club}}` (coppa-italia-from-italian-wikipedia), Spanish Wikipedia's
         # `{{Partidos}}` (copa-del-rey-from-spanish-wikipedia); an English page only fills the rounds they lack.
         if src.wikipedia_layout == "boxes" and pin.wiki != "en":
-            found = await _italian_boxes(src, store, pin, html, skip, skipped, rounds, renamed, unknown if pin.wiki == "fr" else None)
+            found = await _italian_boxes(src, store, pin, html, skip, skipped, rounds, renamed, unknown if pin.wiki in ("fr", "pt") else None)
             labelled.append([(b, pin) for b in found])
             continue
         tables = parse_result_tables(html) if src.wikipedia_tables else []
