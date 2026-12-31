@@ -213,6 +213,12 @@
   openfootball:
     - "9 de Octubre (ECU)"
 
+- name: "A. Estudantes Africanos de Bragança"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] A. Estudantes Africanos de Bragança"
+
 - name: "A.C. Alcanenense"
   kind: CLUB
   country: "PT"
@@ -230,12 +236,31 @@
   openfootball:
     - "Atlético Marinhense"
 
+- name: "A.C.D. Pedrógão de São Pedro"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "A.C.D. Pedrógão de São Pedro"
+
+- name: "A.C.D. Penedo Gordo"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "A.C.D. Penedo Gordo"
+
 - name: "A.D. Camacha"
   kind: CLUB
   country: "PT"
   wikidata: Q82105
   openfootball:
     - "AD Camacha"
+
+- name: "A.D. Castro Daire"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q98348779
+  wikipedia:
+    - "[pt] AD Castro Daire"
 
 - name: "A.D. Fafe"
   kind: CLUB
@@ -278,6 +303,18 @@
   country: "PT"
   wikidata: Q290884
 
+- name: "A.D. Porto da Cruz"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "A.D. Porto da Cruz"
+
+- name: "A.D. Prais Milfontes"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "A.D. Prais Milfontes"
+
 - name: "A.D. Sanjoanense"
   kind: CLUB
   country: "PT"
@@ -285,10 +322,40 @@
   openfootball:
     - "AD Sanjoanense"
 
+- name: "A.D.C. Rebordelo"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "A.D.C. Rebordelo"
+
+- name: "A.D.C. Rebordelo (2)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] A.D.C. Rebordelo"
+
+- name: "A.D.R.C. Aguiar da Beira"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "A.D.R.C. Aguiar da Beira"
+
 - name: "A.F.C. Hornchurch"
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q4500008
+
+- name: "A.F.C. Santa Marta de Penaguião"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "A.F.C. Santa Marta de Penaguião"
+
+- name: "A.F.C. Santa Marta de Penaguião (2)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] A.F.C. Santa Marta de Penaguião"
 
 - name: "A.F.C. Telford United"
   kind: CLUB
@@ -502,6 +569,18 @@
   country: "GB-ENG"
   wikidata: Q3290087
 
+- name: "ACD Penedo Gordo"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] ACD Penedo Gordo"
+
+- name: "ACDR Coutada"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] ACDR Coutada"
+
 - name: "ACF Fiorentina"
   kind: CLUB
   country: "IT"
@@ -590,6 +669,12 @@
   country: "ES"
   wikidata: Q431453
 
+- name: "AD Porto da Cruz"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] AD Porto da Cruz"
+
 - name: "AD Sabiñánigo"
   kind: CLUB
   country: "ES"
@@ -637,6 +722,12 @@
   kind: CLUB
   country: "TR"
   wikidata: Q352270
+
+- name: "ADC Rebordelo"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] ADC Rebordelo"
 
 - name: "Addlestone & Weybridge Town"
   kind: CLUB
@@ -1318,6 +1409,17 @@
   wikidata: Q2076979
   openfootball:
     - "Antofagasta (CHI)"
+
+- name: "Ançã F.C."
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Ançã F.C."
+
+- name: "Ançã Futebol Clube"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q9623761
 
 - name: "AP Almansa"
   kind: CLUB
@@ -2260,10 +2362,77 @@
     - "Chapecoense"
     - "Chapecoense AF"
 
+- name: "Associação Desportiva Camacha"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Associação Desportiva Camacha"
+
+- name: "Associação Desportiva de Castro Daire"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Associação Desportiva de Castro Daire"
+
+- name: "Associação Desportiva de Ponte da Barca"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q16494892
+
+- name: "Associação Desportiva Portomosense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q2868237
+
+- name: "Associação Futebol Clube de Santa Marta de Penaguião"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Associação Futebol Clube de Santa Marta de Penaguião"
+
+- name: "Associação Lusitano de Évora"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Associação Lusitano de Évora"
+
 - name: "Associação Naval 1º de Maio"
   kind: CLUB
   country: "PT"
   wikidata: Q846008
+
+- name: "Associação Recreativa de São Martinho"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Associação Recreativa de São Martinho"
+
+- name: "Associação Recreativa de São Martinho (2)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] Associação Recreativa de São Martinho"
+
+- name: "Associação Recreativa e Cultural de Oleiros"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q56351620
+
+- name: "Associação Recreativa São Martinho"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q9634746
+  wikipedia:
+    - "A.R. São Martinho"
+    - "Associação Recreativa São Martinho"
+    - "[pt] A.R. São Martinho"
+    - "[pt] AR São Martinho"
+
+- name: "Assosiação Desportiva Castro Daire"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Assosiação Desportiva Castro Daire"
 
 - name: "Asteras Tripoli"
   kind: CLUB
@@ -3058,6 +3227,11 @@
   wikidata: Q119519237
   wikipedia:
     - "Berre SC"
+
+- name: "Berço SC"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q98349026
 
 - name: "Besançon"
   kind: CLUB
@@ -3904,6 +4078,36 @@
   country: "PT"
   wikidata: Q8459483
 
+- name: "C.C.D. Santa Eulália"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "C.C.D. Santa Eulália"
+
+- name: "C.C.D.R. Vila Cortez"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "C.C.D.R. Vila Cortez"
+
+- name: "C.C.D.R. Vila Cortez (2)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] C.C.D.R. Vila Cortez"
+
+- name: "C.C.R. Alqueidão da Serra"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "C.C.R. Alqueidão da Serra"
+
+- name: "C.D. 1º de Maio"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "C.D. 1º de Maio"
+
 - name: "C.D. Alcains"
   kind: CLUB
   country: "PT"
@@ -3976,6 +4180,12 @@
   country: "PT"
   wikidata: Q925147
 
+- name: "C.D. Olivais e Moscavide (2)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] C.D. Olivais e Moscavide"
+
 - name: "C.D. Pinhalnovense"
   kind: CLUB
   country: "PT"
@@ -3987,6 +4197,12 @@
   wikidata: Q5010128
   openfootball:
     - "Rabo Peixe"
+
+- name: "C.D. Ribeira Brava (Madeira)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "C.D. Ribeira Brava (Madeira)"
 
 - name: "C.D. Santa Clara"
   kind: CLUB
@@ -4014,6 +4230,18 @@
   country: "PT"
   wikidata: Q18483763
 
+- name: "C.D.R. Moimenta da Beira"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "C.D.R. Moimenta da Beira"
+
+- name: "C.D.R.C. Vila Velha de Ródão"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "C.D.R.C. Vila Velha de Ródão"
+
 - name: "C.F. Benfica"
   kind: CLUB
   country: "PT"
@@ -4030,6 +4258,12 @@
   kind: CLUB
   country: "PT"
   wikidata: Q108457563
+
+- name: "C.F. Os Gavionenses"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "C.F. Os Gavionenses"
 
 - name: "C.F. Os Marialvas"
   kind: CLUB
@@ -4059,6 +4293,30 @@
   wikidata: Q1601698
   openfootball:
     - "União Coimbra"
+
+- name: "C.F. Vasco da Gama de Vila Franca do Campo"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "C.F. Vasco da Gama de Vila Franca do Campo"
+
+- name: "C.R. Ferreira das Aves"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "C.R. Ferreira das Aves"
+
+- name: "C.U. Culatrense"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "C.U. Culatrense"
+
+- name: "C.U. Idanhense"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] C.U. Idanhense"
 
 - name: "CA Antoniano"
   kind: CLUB
@@ -4582,6 +4840,12 @@
   kind: CLUB
   country: "ES"
   wikidata: Q107395005
+
+- name: "CCDR Vila Cortês do Mondego"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] CCDR Vila Cortês do Mondego"
 
 - name: "CD Abarán"
   kind: CLUB
@@ -5481,6 +5745,12 @@
   openfootball:
     - "CD Pradejón"
 
+- name: "CD Praia de Milfontes"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] CD Praia de Milfontes"
+
 - name: "CD Praviano"
   kind: CLUB
   country: "ES"
@@ -5748,6 +6018,12 @@
   openfootball:
     - "CDA Navalcarnero"
 
+- name: "CDC Carção"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] CDC Carção"
+
 - name: "CDE Ursaria"
   kind: CLUB
   country: "ES"
@@ -5761,6 +6037,12 @@
   wikidata: Q1023125
   openfootball:
     - "CDP Curicó Unido (CHI)"
+
+- name: "CDRC Vila Velha de Ródão"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] CDRC Vila Velha de Ródão"
 
 - name: "CE Alaior"
   kind: CLUB
@@ -5860,6 +6142,11 @@
   kind: CLUB
   country: "EC"
   wikidata: Q276341
+
+- name: "Centro Social e Desportivo de Câmara de Lobos"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q18484063
 
 - name: "CEP Lorient"
   kind: CLUB
@@ -6071,6 +6358,12 @@
   openfootball:
     - "CF Monterrey (MEX)"
     - "Monterrey (MEX)"
+
+- name: "CF Os Armacenenses"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] CF Os Armacenenses"
 
 - name: "CF Os Belenenses"
   kind: CLUB
@@ -6894,6 +7187,11 @@
   country: "ES"
   wikidata: Q2782837
 
+- name: "Club Sintra Football"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q64821813
+
 - name: "Club Sport Emelec"
   kind: CLUB
   country: "EC"
@@ -6939,6 +7237,17 @@
     - "Club Universitario de Deportes (PER)"
     - "Universitario de Deportes (PER)"
 
+- name: "Clube Atlético de Macedo de Cavaleiros"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q2980324
+
+- name: "Clube Atlético dos Arcos - Associação Desportiva"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Clube Atlético dos Arcos - Associação Desportiva"
+
 - name: "Clube Atlético Mineiro"
   kind: CLUB
   country: "BR"
@@ -6949,10 +7258,46 @@
     - "Atlético Mineiro"
     - "CA Mineiro"
 
+- name: "Clube de Condeixa A.C.D."
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] Clube de Condeixa A.C.D."
+
+- name: "Clube de Condeixa ACD"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] Clube de Condeixa ACD"
+
 - name: "Clube de Futebol Esperança de Lagos"
   kind: CLUB
   country: "PT"
   wikidata: Q5136511
+
+- name: "Clube de Futebol Vasco da Gama"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q11680774
+  wikipedia:
+    - "C.F. Vasco da Gama"
+
+- name: "Clube Desportivo Carapinheirense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q106325419
+
+- name: "Clube Desportivo de Cerveira"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q5010058
+
+- name: "Clube Desportivo de Gouveia"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q2980327
+  wikipedia:
+    - "Clube Desportivo de Gouveia"
 
 - name: "Clube do Remo"
   kind: CLUB
@@ -6977,6 +7322,19 @@
   kind: CLUB
   country: "PT"
   wikidata: Q2749186
+
+- name: "Clube Recreativo de Ferreira de Aves"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q56351640
+  wikipedia:
+    - "[pt] C.R. Ferreira de Aves"
+    - "[pt] Clube Recreativo de Ferreira de Aves"
+
+- name: "Clube União Idanhense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q106543363
 
 - name: "Cluses-Scionzier"
   kind: CLUB
@@ -8065,6 +8423,13 @@
   country: "GB-ENG"
   wikidata: Q5263658
 
+- name: "Desportivo de Monção"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10265680
+  wikipedia:
+    - "Desportivo de Monção"
+
 - name: "DHSC"
   kind: CLUB
   country: "NL"
@@ -8262,6 +8627,18 @@
   wikidata: Q5313546
   openfootball:
     - "Dulwich Hamlet"
+
+- name: "Dumiense F.C."
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Dumiense F.C."
+
+- name: "Dumiense F.C. (2)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] Dumiense F.C."
 
 - name: "Dunaújváros"
   kind: CLUB
@@ -9145,6 +9522,8 @@
   wikidata: Q1133498
   openfootball:
     - "FC Alpendorada"
+  wikipedia:
+    - "[pt] F.C. Alpendorada"
 
 - name: "F.C. Alverca"
   kind: CLUB
@@ -9159,6 +9538,12 @@
   wikidata: Q1386869
   openfootball:
     - "FC Arouca"
+
+- name: "F.C. Crato"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "F.C. Crato"
 
 - name: "F.C. Famalicão"
   kind: CLUB
@@ -9185,6 +9570,15 @@
   wikidata: Q10286713
   openfootball:
     - "FC Ferreiras"
+  wikipedia:
+    - "[pt] F.C. Ferreiras"
+    - "[pt] Futebol Clube de Ferreiras"
+
+- name: "F.C. Foz"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "F.C. Foz"
 
 - name: "F.C. Infesta"
   kind: CLUB
@@ -9196,10 +9590,22 @@
   country: "PT"
   wikidata: Q3091243
 
+- name: "F.C. Madalena"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "F.C. Madalena"
+
 - name: "F.C. Maia"
   kind: CLUB
   country: "PT"
   wikidata: Q1387336
+
+- name: "F.C. Mosteirense"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "F.C. Mosteirense"
 
 - name: "F.C. Oliveira do Hospital"
   kind: CLUB
@@ -9207,6 +9613,12 @@
   wikidata: Q3091245
   openfootball:
     - "FC Oliveira do Hospital"
+
+- name: "F.C. Pedroso"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "F.C. Pedroso"
 
 - name: "F.C. Penafiel"
   kind: CLUB
@@ -9226,6 +9638,18 @@
   kind: CLUB
   country: "PT"
   wikidata: Q60775725
+
+- name: "F.C. Vinhais"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "F.C. Vinhais"
+
+- name: "F.C. Vinhais (2)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] F.C. Vinhais"
 
 - name: "F.C. Vizela"
   kind: CLUB
@@ -9290,6 +9714,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q18316
+
+- name: "Fayal Sport Club"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10280370
 
 - name: "FBC Melgar"
   kind: CLUB
@@ -11532,6 +11961,12 @@
   country: "GB-ENG"
   wikidata: Q21181136
 
+- name: "Forjães Sport Clube"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Forjães Sport Clube"
+
 - name: "Forlì"
   kind: CLUB
   country: "IT"
@@ -11715,6 +12150,21 @@
   country: "FR"
   wikidata: Q3076705
 
+- name: "Futebol Clube de Pedras Rubras"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q5423706
+
+- name: "Futebol Clube de Vilarinho"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10286718
+
+- name: "Futebol Clube do Crato"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10286721
+
 - name: "FV Engers 07"
   kind: CLUB
   country: "DE"
@@ -11756,10 +12206,30 @@
   country: "PT"
   wikidata: Q1164584
 
+- name: "G.D. Calvão"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "G.D. Calvão"
+
+- name: "G.D. Cerva"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "G.D. Cerva"
+
+- name: "G.D. Coruchense"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "G.D. Coruchense"
+
 - name: "G.D. Fontinhas"
   kind: CLUB
   country: "PT"
   wikidata: Q108195431
+  wikipedia:
+    - "[pt] GD Fontinhas"
 
 - name: "G.D. Gafanha da Nazaré"
   kind: CLUB
@@ -11772,6 +12242,12 @@
   wikidata: Q5512000
   openfootball:
     - "GD Lagoa"
+
+- name: "G.D. Monte do Trigo"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "G.D. Monte do Trigo"
 
 - name: "G.D. Peniche"
   kind: CLUB
@@ -11790,15 +12266,62 @@
   country: "PT"
   wikidata: Q1485052
 
+- name: "G.D. Santa Cruz de Alvarenga"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q104868698
+
+- name: "G.D. São Roque"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "G.D. São Roque"
+
+- name: "G.D. São Roque (2)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] G.D. São Roque"
+
+- name: "G.D. São Roque (Açores)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "G.D. São Roque (Açores)"
+
 - name: "G.D. Tourizense"
   kind: CLUB
   country: "PT"
   wikidata: Q1343596
 
+- name: "G.D. Trancoso"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "G.D. Trancoso"
+
+- name: "G.D. Vilar de Perdizes"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "G.D. Vilar de Perdizes"
+
+- name: "G.D. Vilar de Perdizes (2)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] G.D. Vilar de Perdizes"
+
 - name: "G.D. Vitória de Sernache"
   kind: CLUB
   country: "PT"
   wikidata: Q10291756
+
+- name: "G.D. Águias do Moradal"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "G.D. Águias do Moradal"
 
 - name: "G.D.R.C. Os Sandinenses"
   kind: CLUB
@@ -11951,6 +12474,12 @@
   openfootball:
     - "Fabril do Barreiro"
 
+- name: "GD Pampilhosense"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] GD Pampilhosense"
+
 - name: "Gela Calcio"
   kind: CLUB
   country: "IT"
@@ -12097,6 +12626,12 @@
   openfootball:
     - "Gimnástica Segoviana"
 
+- name: "Ginásio Figueirense (C.Rodrigo)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] Ginásio Figueirense (C.Rodrigo)"
+
 - name: "Girona"
   kind: CLUB
   country: "ES"
@@ -12225,11 +12760,23 @@
   country: "GB-ENG"
   wikidata: Q5587433
 
+- name: "GR Amigos da Paz"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] GR Amigos da Paz"
+
 - name: "Grace AS"
   kind: CLUB
   country: "FR"
   wikipedia:
     - "Grace AS"
+
+- name: "Graciosa F.C."
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] Graciosa F.C."
 
 - name: "Gran Peña FC"
   kind: CLUB
@@ -12367,6 +12914,78 @@
   country: "IT"
   wikidata: Q6721
 
+- name: "Grupo Desportivo Alcochetense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10291731
+  wikipedia:
+    - "[pt] GD Alcochetense"
+
+- name: "Grupo Desportivo de Sesimbra"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q2474559
+
+- name: "Grupo Desportivo O Coruchense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10291740
+
+- name: "Grupo Desportivo Prado"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10291743
+
+- name: "Grupo Desportivo Santa Cruz de Alvarenga"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] Grupo Desportivo Santa Cruz de Alvarenga"
+
+- name: "Grupo Desportivo São Roque"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10291752
+
+- name: "Grupo Desportivo Velense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10291757
+
+- name: "Grupo Desportivo Águias do Moradal"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10291777
+
+- name: "Grupo Recreativo Amigos da Paz"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Grupo Recreativo Amigos da Paz"
+
+- name: "Grupo Recreativo Amigos da Paz (2)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] Grupo Recreativo Amigos da Paz"
+
+- name: "Grupo Recreativo Vigor Mocidade"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10291913
+  wikipedia:
+    - "Grupo Recreativo Vigor Mocidade"
+
+- name: "Grupo Sportivo de Loures"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10291934
+
+- name: "Grupo União Sport de Montemor"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10291950
+
 - name: "Grêmio Barueri"
   kind: CLUB
   country: "BR"
@@ -12429,6 +13048,18 @@
   kind: CLUB
   country: "BR"
   wikidata: Q1133475
+
+- name: "Guarda Desportiva F.C."
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Guarda Desportiva F.C."
+
+- name: "Guarda Desportiva FC"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Guarda Desportiva FC"
 
 - name: "Guarda FC"
   kind: CLUB
@@ -13252,6 +13883,11 @@
   country: "IT"
   wikidata: Q3149156
 
+- name: "Imortal DC"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q3030204
+
 - name: "Imperia"
   kind: CLUB
   country: "IT"
@@ -13515,6 +14151,23 @@
   country: "ES"
   wikidata: Q51881495
 
+- name: "Juventude de Pedras Salgadas"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q17505255
+
+- name: "Juventude Desportiva Lajense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10313233
+  wikipedia:
+    - "J.D. Lajense"
+
+- name: "Juventude Sport Clube"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q1714697
+
 - name: "L'Etrat La Tour Sportif"
   kind: CLUB
   country: "FR"
@@ -13686,6 +14339,11 @@
   kind: CLUB
   country: "IT"
   wikidata: Q1100592
+
+- name: "Manteigas"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q986093
 
 - name: "Manzanares CF"
   kind: CLUB
@@ -13919,6 +14577,17 @@
   wikidata: Q109507574
   wikipedia:
     - "[fr] Onet-le-Château Football"
+
+- name: "Oriental Dragon F.C."
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] Oriental Dragon F.C."
+
+- name: "Oriental Dragon FC"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q98383485
 
 - name: "Orvault Sports Football"
   kind: CLUB
@@ -14200,6 +14869,18 @@
   wikipedia:
     - "Renaissance S Magny"
 
+- name: "Ribeirão 1968 F.C."
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] Ribeirão 1968 F.C."
+
+- name: "Rio Maior S.C."
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Rio Maior S.C."
+
 - name: "Roda de Bara cf. temporada 98"
   kind: CLUB
   country: "ES"
@@ -14244,6 +14925,36 @@
   wikidata: Q119519604
   wikipedia:
     - "RSG Courseulles"
+
+- name: "S.C. Courense"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "S.C. Courense"
+
+- name: "S.C. Guadalupe"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "S.C. Guadalupe"
+
+- name: "S.C. Paivense"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "S.C. Paivense"
+
+- name: "S.F. Damainense"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "S.F. Damainense"
+
+- name: "S.F. Damainense (2)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] S.F. Damainense"
 
 - name: "SA Sézanne"
   kind: CLUB
@@ -14375,6 +15086,12 @@
   wikipedia:
     - "SC Bocognano Gravona"
 
+- name: "SC Courense"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] SC Courense"
+
 - name: "SC Dinsheim"
   kind: CLUB
   country: "FR"
@@ -14409,6 +15126,12 @@
   kind: CLUB
   country: "FR"
   wikidata: Q672668
+
+- name: "SC Vila Pouca de Aguiar"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] SC Vila Pouca de Aguiar"
 
 - name: "SD Balmaseda FC"
   kind: CLUB
@@ -14521,10 +15244,45 @@
   country: "FR"
   wikidata: Q109507685
 
+- name: "Sport Abrantes e Benfica"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Sport Abrantes e Benfica"
+
+- name: "Sport Arronches e Benfica (2)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] Sport Arronches e Benfica"
+
 - name: "Sport athlétique Gazinet-Cestas"
   kind: CLUB
   country: "FR"
   wikidata: Q3494153
+
+- name: "Sport Clube da Régua"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q3493846
+  wikipedia:
+    - "S.C. Régua"
+
+- name: "Sport Clube de Mirandela"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q3493849
+
+- name: "Sport Clube Desportos Glória do Ribatejo"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Sport Clube Desportos Glória do Ribatejo"
+
+- name: "Sport Grupo Sacavenense"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10373894
 
 - name: "Sporting Celanova CF"
   kind: CLUB
@@ -14556,6 +15314,11 @@
   kind: CLUB
   country: "FR"
   wikidata: Q3494093
+
+- name: "Sporting Clube de Bustelo"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q7389374
 
 - name: "Sporting de Gijón B"
   kind: CLUB
@@ -14722,6 +15485,18 @@
   kind: CLUB
   country: "FR"
   wikidata: Q539756
+
+- name: "U.D.R.C. Matamourisquense"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "U.D.R.C. Matamourisquense"
+
+- name: "U.F.C. Moitense"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] U.F.C. Moitense"
 
 - name: "UF Belleville Saint-Jean d'Ardière"
   kind: CLUB
@@ -14916,6 +15691,16 @@
   kind: CLUB
   country: "FR"
   wikidata: Q16338138
+
+- name: "União Futebol Clube de Almeirim"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10388035
+
+- name: "União Futebol Comércio e Indústria"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10388036
 
 - name: "US Annecy-le-Vieux"
   kind: CLUB
@@ -15258,6 +16043,23 @@
   wikipedia:
     - "[fr] USSM Loos-en-Gohelle"
 
+- name: "Valadares Gaia FC"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Valadares Gaia FC"
+
+- name: "Valadares Gaia Futebol Clube"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q18469955
+
+- name: "Valadares Gaia Futebol Clube (2)"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Valadares Gaia Futebol Clube"
+
 - name: "Valenciennes Dutemple FC"
   kind: CLUB
   country: "FR"
@@ -15269,6 +16071,11 @@
   country: "FR"
   wikipedia:
     - "Vallée de la Gresse FC"
+
+- name: "Vasco da Gama Atlético Clube"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q10389354
 
 - name: "Velay Football Club"
   kind: CLUB
@@ -15282,6 +16089,12 @@
   country: "FR"
   wikipedia:
     - "[fr] Verton FC"
+
+- name: "Vidago F.C."
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "[pt] Vidago F.C."
 
 - name: "Vie au grand air du Médoc"
   kind: CLUB
@@ -15311,6 +16124,11 @@
   wikipedia:
     - "Vitry FC"
 
+- name: "Vitória Futebol Clube"
+  kind: CLUB
+  country: "PT"
+  wikidata: Q2528952
+
 - name: "Ytrac Football"
   kind: CLUB
   country: "FR"
@@ -15332,6 +16150,18 @@
   wikipedia:
     - "Yvetot AC"
     - "[fr] Yvetot Athletic Club"
+
+- name: "Águia Vimioso"
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Águia Vimioso"
+
+- name: "Âncora Praia F.C."
+  kind: CLUB
+  country: "PT"
+  wikipedia:
+    - "Âncora Praia F.C."
 
 - name: "Écureuils Itancourt Neuville"
   kind: CLUB
@@ -16072,6 +16902,8 @@
   wikidata: Q56351615
   openfootball:
     - "Moncarapachense"
+  wikipedia:
+    - "Lusitano Ginásio Clube Moncarapachense"
 
 - name: "La Chaux-de-Fonds"
   kind: CLUB
@@ -19663,6 +20495,8 @@
   wikidata: Q3030038
   openfootball:
     - "Vianense"
+  wikipedia:
+    - "[pt] SC Vianense"
 
 - name: "S.C.U. Torreense"
   kind: CLUB

@@ -8393,34 +8393,48 @@
         - {title: "2018–19 Taça de Portugal", revision: 1378836890}
     - label: 2019-20
       start_year: 2019
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Fifth round"
+      wikipedia_qids: {"FC Ferreiras": Q10286713, "Lusitano Vildemoinhos": Q10321025}
+      wikipedia_readmitted: {Q10291740: "a round 1 loser drawn back in (repescado) for round 2", Q10291743: "a round 1 loser drawn back in (repescado) for round 2", Q10291777: "a round 1 loser drawn back in (repescado) for round 2", Q10291934: "a round 1 loser drawn back in (repescado) for round 2", Q10373914: "a round 1 loser drawn back in (repescado) for round 2", Q10373917: "a round 1 loser drawn back in (repescado) for round 2", Q10389354: "a round 1 loser drawn back in (repescado) for round 2", Q108195431: "a round 1 loser drawn back in (repescado) for round 2", Q108581200: "a round 1 loser drawn back in (repescado) for round 2", Q1822470: "a round 1 loser drawn back in (repescado) for round 2", Q18469955: "a round 1 loser drawn back in (repescado) for round 2", Q2845081: "a round 1 loser drawn back in (repescado) for round 2", Q289367: "a round 1 loser drawn back in (repescado) for round 2", Q3267802: "a round 1 loser drawn back in (repescado) for round 2", Q5368649: "a round 1 loser drawn back in (repescado) for round 2", Q808788: "a round 1 loser drawn back in (repescado) for round 2", Q8459483: "a round 1 loser drawn back in (repescado) for round 2", Q953331: "a round 1 loser drawn back in (repescado) for round 2", Q9623761: "a round 1 loser drawn back in (repescado) for round 2", Q9781481: "a round 1 loser drawn back in (repescado) for round 2", "[pt] SC Vila Pouca de Aguiar": "a round 1 loser drawn back in (repescado) for round 2"}
       wikipedia_source:
+        - {title: "Taça de Portugal de 2019–20", revision: 71945990, wiki: pt}
         - {title: "2019–20 Taça de Portugal", revision: 1385006139}
     - label: 2020-21
       start_year: 2020
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Fourth round"
+      wikipedia_qids: {"Lusitano Vildemoinhos": Q10321025, "CF Estrela da Amadora": Q838134}
+      wikipedia_skip: ["1ª Eliminatória"]
       wikipedia_source:
+        - {title: "Taça de Portugal de 2020–21", revision: 73231854, wiki: pt}
         - {title: "2020–21 Taça de Portugal", revision: 1391526702}
     - label: 2021-22
       start_year: 2021
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Fifth round"
       wikipedia_source:
+        - {title: "Taça de Portugal de 2021–22", revision: 72309182, wiki: pt}
         - {title: "2021–22 Taça de Portugal", revision: 1351945302}
     - label: 2022-23
       start_year: 2022
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Fifth round"
-      wikipedia_qids: {"S.C Pombal": Q3494103}
+      wikipedia_skip: ["2.ª Eliminatória"]
       wikipedia_source:
+        - {title: "Taça de Portugal de 2022–23", revision: 72309194, wiki: pt}
         - {title: "2022–23 Taça de Portugal", revision: 1384555788}
     - label: 2023-24
       start_year: 2023
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Fourth round"
       wikipedia_source:
+        - {title: "Taça de Portugal de 2023–24", revision: 70086311, wiki: pt}
         - {title: "2023–24 Taça de Portugal", revision: 1384555924}
     - label: 2024-25
       start_year: 2024
