@@ -7754,6 +7754,86 @@
       wikipedia_qids: {"Vitesse Arnheim": Q219233}
       wikipedia_source:
         - {title: "1902–03 KNVB Cup", revision: 1391486170}
+    - label: 1904-05
+      start_year: 1904
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1904/05", revision: 67983732, wiki: nl}
+    - label: 1912-13
+      start_year: 1912
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1912/13", revision: 71379088, wiki: nl}
+    - label: 1933-34
+      start_year: 1933
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1933/34", revision: 69631986, wiki: nl}
+    - label: 1935-36
+      start_year: 1935
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1935/36", revision: 70808153, wiki: nl}
+    - label: 1936-37
+      start_year: 1936
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1936/37", revision: 67983979, wiki: nl}
+    - label: 1937-38
+      start_year: 1937
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1937/38", revision: 67983998, wiki: nl}
+    - label: 1938-39
+      start_year: 1938
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1938/39", revision: 67984027, wiki: nl}
+    - label: 1943-44
+      start_year: 1943
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1943/44", revision: 67984060, wiki: nl}
+    - label: 1947-48
+      start_year: 1947
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1947/48", revision: 72438042, wiki: nl}
+    - label: 1957-58
+      start_year: 1957
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1957/58", revision: 72400595, wiki: nl}
+    - label: 1960-61
+      start_year: 1960
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1960/61", revision: 72400614, wiki: nl}
+    - label: 1963-64
+      start_year: 1963
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1963/64", revision: 71742246, wiki: nl}
+    - label: 1964-65
+      start_year: 1964
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1964/65", revision: 72091849, wiki: nl}
+    - label: 1965-66
+      start_year: 1965
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1965/66", revision: 72409900, wiki: nl}
+    - label: 1966-67
+      start_year: 1966
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1966/67", revision: 69962838, wiki: nl}
+    - label: 1967-68
+      start_year: 1967
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "KNVB Beker 1967/68", revision: 71055889, wiki: nl}
     - label: 1969-70
       start_year: 1969
       wikipedia_tables: true
@@ -7762,51 +7842,67 @@
         - {title: "1969–70 KNVB Cup", revision: 1370173043}
     - label: 1970-71
       start_year: 1970
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1970/71", revision: 72176151, wiki: nl}
         - {title: "1970–71 KNVB Cup", revision: 1386236693}
     - label: 1971-72
       start_year: 1971
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1971/72", revision: 72254014, wiki: nl}
         - {title: "1971–72 KNVB Cup", revision: 1386236703}
     - label: 1972-73
       start_year: 1972
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "From quarterfinals to final / Details of the final"
       wikipedia_source:
+        - {title: "KNVB Beker 1972/73", revision: 72254021, wiki: nl}
         - {title: "1972–73 KNVB Cup", revision: 1337920081}
     - label: 1973-74
       start_year: 1973
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "From quarterfinals to final / Details of the final"
       wikipedia_source:
+        - {title: "KNVB Beker 1973/74", revision: 72324939, wiki: nl}
         - {title: "1973–74 KNVB Cup", revision: 1337920186}
     - label: 1974-75
       start_year: 1974
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1974/75", revision: 72324959, wiki: nl}
         - {title: "1974–75 KNVB Cup", revision: 1386236721}
     - label: 1975-76
       start_year: 1975
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1975/76", revision: 71484517, wiki: nl}
         - {title: "1975–76 KNVB Cup", revision: 1386236728}
     - label: 1976-77
       start_year: 1976
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1976/77", revision: 72406795, wiki: nl}
         - {title: "1976–77 KNVB Cup", revision: 1386236736}
     - label: 1977-78
       start_year: 1977
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1977/78", revision: 71866447, wiki: nl}
         - {title: "1977–78 KNVB Cup", revision: 1386236744}
     - label: 1978-79
       start_year: 1978
@@ -7822,39 +7918,51 @@
         - {title: "1979–80 KNVB Cup", revision: 1386236758}
     - label: 1980-81
       start_year: 1980
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1980/81", revision: 70635998, wiki: nl}
         - {title: "1980–81 KNVB Cup", revision: 1386236763}
     - label: 1981-82
       start_year: 1981
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1981/82", revision: 72450603, wiki: nl}
         - {title: "1981–82 KNVB Cup", revision: 1386236779}
     - label: 1982-83
       start_year: 1982
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1982/83", revision: 72287565, wiki: nl}
         - {title: "1982–83 KNVB Cup", revision: 1386236789}
     - label: 1983-84
       start_year: 1983
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1983/84", revision: 71092473, wiki: nl}
         - {title: "1983–84 KNVB Cup", revision: 1386236799}
     - label: 1984-85
       start_year: 1984
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1984/85", revision: 72111680, wiki: nl}
         - {title: "1984–85 KNVB Cup", revision: 1386236808}
     - label: 1985-86
       start_year: 1985
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1985/86", revision: 71424208, wiki: nl}
         - {title: "1985–86 KNVB Cup", revision: 1386236822}
     - label: 1986-87
       start_year: 1986
@@ -7870,9 +7978,11 @@
         - {title: "1987–88 KNVB Cup", revision: 1386236836}
     - label: 1988-89
       start_year: 1988
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1988/89", revision: 72290866, wiki: nl}
         - {title: "1988–89 KNVB Cup", revision: 1386236852}
     - label: 1989-90
       start_year: 1989
@@ -7894,9 +8004,11 @@
         - {title: "1991–92 KNVB Cup", revision: 1386237085}
     - label: 1992-93
       start_year: 1992
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1992/93", revision: 71880944, wiki: nl}
         - {title: "1992–93 KNVB Cup", revision: 1386237091}
     - label: 1993-94
       start_year: 1993
@@ -7930,15 +8042,19 @@
         - {title: "1997–98 KNVB Cup", revision: 1386237771}
     - label: 1998-99
       start_year: 1998
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1998/99", revision: 72053851, wiki: nl}
         - {title: "1998–99 KNVB Cup", revision: 1386238028}
     - label: 1999-00
       start_year: 1999
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Final"
       wikipedia_source:
+        - {title: "KNVB Beker 1999/00", revision: 71845956, wiki: nl}
         - {title: "1999–2000 KNVB Cup", revision: 1386238178}
     - label: 2000-01
       start_year: 2000
@@ -8002,39 +8118,51 @@
         - {title: "2009–10 KNVB Cup", revision: 1376308756}
     - label: 2010-11
       start_year: 2010
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Fourth round"
       wikipedia_source:
+        - {title: "KNVB Beker 2010/11 (mannen)", revision: 69464327, wiki: nl}
         - {title: "2010–11 KNVB Cup", revision: 1386241387}
     - label: 2011-12
       start_year: 2011
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Second round"
       wikipedia_source:
+        - {title: "KNVB Beker 2011/12 (mannen)", revision: 70149001, wiki: nl}
         - {title: "2011–12 KNVB Cup", revision: 1386241787}
     - label: 2012-13
       start_year: 2012
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Second round"
       wikipedia_source:
+        - {title: "KNVB Beker 2012/13 (mannen)", revision: 72115873, wiki: nl}
         - {title: "2012–13 KNVB Cup", revision: 1386241861}
     - label: 2013-14
       start_year: 2013
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Fourth round"
       wikipedia_source:
+        - {title: "KNVB Beker 2013/14 (mannen)", revision: 72115875, wiki: nl}
         - {title: "2013–14 KNVB Cup", revision: 1389096458}
     - label: 2014-15
       start_year: 2014
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Fourth round"
       wikipedia_source:
+        - {title: "KNVB Beker 2014/15 (mannen)", revision: 72115877, wiki: nl}
         - {title: "2014–15 KNVB Cup", revision: 1386242266}
     - label: 2015-16
       start_year: 2015
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Second round"
       wikipedia_source:
+        - {title: "KNVB Beker 2015/16 (mannen)", revision: 72115885, wiki: nl}
         - {title: "2015–16 KNVB Cup", revision: 1386242681}
     - label: 2016-17
       start_year: 2016
@@ -8044,45 +8172,59 @@
         - {title: "2016–17 KNVB Cup", revision: 1386243344}
     - label: 2017-18
       start_year: 2017
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "First round"
       wikipedia_source:
+        - {title: "KNVB Beker 2017/18 (mannen)", revision: 70498529, wiki: nl}
         - {title: "2017–18 KNVB Cup", revision: 1386243492}
     - label: 2018-19
       start_year: 2018
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "First round"
       wikipedia_source:
+        - {title: "KNVB Beker 2018/19 (mannen)", revision: 72115914, wiki: nl}
         - {title: "2018–19 KNVB Cup", revision: 1386243614}
     - label: 2019-20
       start_year: 2019
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Second round"
       wikipedia_source:
+        - {title: "KNVB Beker 2019/20 (mannen)", revision: 72115918, wiki: nl}
         - {title: "2019–20 KNVB Cup", revision: 1386243855}
     - label: 2020-21
       start_year: 2020
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Second round"
       wikipedia_source:
+        - {title: "KNVB Beker 2020/21 (mannen)", revision: 72115923, wiki: nl}
         - {title: "2020–21 KNVB Cup", revision: 1386244041}
     - label: 2021-22
       start_year: 2021
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "First round"
       wikipedia_source:
+        - {title: "KNVB Beker 2021/22 (mannen)", revision: 72115961, wiki: nl}
         - {title: "2021–22 KNVB Cup", revision: 1386244849}
     - label: 2022-23
       start_year: 2022
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "First round"
       wikipedia_source:
+        - {title: "KNVB Beker 2022/23 (mannen)", revision: 72115928, wiki: nl}
         - {title: "2022–23 KNVB Cup", revision: 1386245652}
     - label: 2023-24
       start_year: 2023
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "First round"
       wikipedia_source:
+        - {title: "KNVB Beker 2023/24 (mannen)", revision: 72219105, wiki: nl}
         - {title: "2023–24 KNVB Cup", revision: 1386246101}
     - label: 2024-25
       start_year: 2024
