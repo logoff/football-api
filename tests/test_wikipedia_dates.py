@@ -148,3 +148,24 @@ async def test_a_dated_grid_dates_only_the_matches_whose_score_agrees(tmp_path: 
     assert got[("Q3", "Q2")][0] is None  # the page gives it no date
     assert sum(1 for d, _ in got.values() if d) == 4
     assert "Beta CF v Gamma CF is 2–3 there but 3–2 in the grid; left undated" in caplog.text
+
+
+def corrections(was: str, score: str = "1–2") -> dict[str, object]:
+    return {"source": {"title": RU_TITLE, "revision": 3, "wiki": "ru"}, "evidence": "RSSSF, https://www.rsssf.org/x.html",
+            "matches": [{"home": "Q1", "away": "Q2", "was": was, "score": score}]}  # fmt: skip
+
+
+async def test_a_correction_replaces_the_grid_score(tmp_path: Path) -> None:
+    read = await read_grid_season(season(wikipedia_dates=None, wikipedia_corrections=corrections("2–1")), store_of(tmp_path), {})
+    got = {(m.home, m.away): m.score and (m.score.home, m.score.away) for m in read.matches}
+    assert got[("Q1", "Q2")] == (1, 2) and got[("Q2", "Q1")] == (0, 0)
+
+
+async def test_a_correction_whose_score_has_moved_fails(tmp_path: Path) -> None:
+    with pytest.raises(WikipediaSourceError, match="Alpha CF v Beta CF is 2–1 on the season's pages, not 3–1"):
+        await read_grid_season(season(wikipedia_dates=None, wikipedia_corrections=corrections("3–1")), store_of(tmp_path), {})
+
+
+def test_the_corrections_page_is_one_of_the_season_pins() -> None:
+    pins = season_pins(season(wikipedia_dates=None, wikipedia_corrections=corrections("2–1")))
+    assert [(p.title, p.wiki) for p in pins] == [(GRID_TITLE, "en"), (RU_TITLE, "ru")]

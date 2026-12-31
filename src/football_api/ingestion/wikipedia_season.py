@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 from football_api.domain.enums import DecidedBy, License, MatchStatus, Publisher, Side, Stage
 from football_api.ingestion.openfootball.text_parser import ParsedBoxCard, ParsedGoal, ParsedMatch, ParsedScore, normalize_stage
 
-from football_api.ingestion.seeds import SeasonSource, TeamSeed, WikipediaPin
+from football_api.ingestion.seeds import Corrections, SeasonSource, TeamSeed, WikipediaPin
 from football_api.ingestion.wikis import revision_url, title_key
 from football_api.ingestion.title_qids import TitleQids
 from football_api.ingestion.wikipedia import (
@@ -681,9 +681,35 @@ async def read_grid_season(src: SeasonSource, store: RevisionStore, seeded: dict
     """A league season from its pinned revisions, by its layout, dated by `wikipedia_dates` if it names
     another page (eredivisie-dates-from-other-wikis D1)."""
     read = await _read_league(src, store, seeded)
+    if src.wikipedia_corrections is not None:  # first, so a corrected score agrees with a dating page that gives it
+        read = corrected(read, src.wikipedia_corrections, seeded)
     if src.wikipedia_dates is not None:
         read = await dated_by_fixture(read, src, store, seeded)
     return read
+
+
+def corrected(read: WikipediaSeason, corrections: Corrections, seeded: dict[str, str]) -> WikipediaSeason:
+    """The season with each correction's score in place of the one its pages give (settle-wikipedia-differences
+    D1). A correction must find exactly one match of its clubs, scored as it says the pages score it."""
+    pin = corrections.source
+    where = f"corrections from {pin.title} ({pin.wiki} revision {pin.revision})"
+    by_fixture: dict[tuple[str, str], list[int]] = {}
+    for i, m in enumerate(read.matches):
+        by_fixture.setdefault((m.home, m.away), []).append(i)
+    matches = list(read.matches)
+    for c in corrections.matches:
+        home, away = seeded.get(c.home, c.home), seeded.get(c.away, c.away)
+        found = by_fixture.get((home, away), [])
+        fixture = f"{read.clubs.get(home, home)} v {read.clubs.get(away, away)}"
+        if len(found) != 1:
+            raise WikipediaSourceError(f"{where}: {len(found) or 'no'} match{'es' if found else ''} for {fixture}")
+        m = matches[found[0]]
+        given = (m.score.home, m.score.away) if m.score else None
+        if given != c.goals(c.was):
+            raise WikipediaSourceError(f"{where}: {fixture} is {_score_text(m.score)} on the season's pages, not {c.was}")
+        assert m.score is not None
+        matches[found[0]] = replace(m, score=replace(m.score, home=c.goals(c.score)[0], away=c.goals(c.score)[1]))
+    return WikipediaSeason(matches, read.path, read.clubs)
 
 
 async def dated_by_fixture(read: WikipediaSeason, src: SeasonSource, store: RevisionStore, seeded: dict[str, str]) -> WikipediaSeason:

@@ -74,6 +74,8 @@ def season_pins(src: SeasonSource) -> list[WikipediaPin]:
     pins = list(src.wikipedia_source or [])
     if src.wikipedia_dates:  # eredivisie-dates-from-other-wikis D1
         pins += src.wikipedia_dates.source
+    if src.wikipedia_corrections:  # settle-wikipedia-differences D2
+        pins.append(src.wikipedia_corrections.source)
     if src.squads and src.squads.wikipedia:
         pins.append(src.squads.wikipedia)
     if src.squads:  # club season articles (club-squads-from-lineups D2)
