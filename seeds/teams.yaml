@@ -367,6 +367,11 @@
   country: "GB-ENG"
   wikidata: Q4390395
 
+- name: "A.S.V. D.W.V."
+  kind: CLUB
+  country: "NL"
+  wikidata: Q4654423
+
 - name: "AaB"
   kind: CLUB
   country: "DK"
@@ -594,6 +599,11 @@
   kind: CLUB
   country: "NL"
   wikidata: Q2426022
+
+- name: "Achilles 1894"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2796357
 
 - name: "Achilles Veen"
   kind: CLUB
@@ -833,6 +843,11 @@
   wikipedia:
     - "[fr] Afa Football Association"
 
+- name: "AFC '34"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q13427600
+
 - name: "AFC Ajax"
   kind: CLUB
   country: "NL"
@@ -903,6 +918,11 @@
     - "AG Plouvorn"
     - "[fr] Avant Garde de Plouvorn"
     - "[fr] Avant-Garde de Plouvorn"
+
+- name: "AGB"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q16828149
 
 - name: "AgD Ceuta"
   kind: CLUB
@@ -1146,6 +1166,11 @@
   openfootball:
     - "Algeciras CF"
 
+- name: "Algemene sportvereniging UVV"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q868594
+
 - name: "Algemesí CF"
   kind: CLUB
   country: "ES"
@@ -1208,6 +1233,11 @@
   wikidata: Q653119
   openfootball:
     - "Almere City FC"
+
+- name: "Alphense Boys"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3324578
 
 - name: "Altay"
   kind: CLUB
@@ -1534,6 +1564,11 @@
   openfootball:
     - "Arminia Bielefeld"
     - "DSC Arminia Bielefeld"
+
+- name: "Arnhemse Boys"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1949658
 
 - name: "Arnold"
   kind: CLUB
@@ -2838,6 +2873,11 @@
   openfootball:
     - "Austria"
 
+- name: "AV Cranevelt"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1998286
+
 - name: "Avant-Garde caennaise"
   kind: CLUB
   country: "FR"
@@ -2847,6 +2887,11 @@
   kind: CLUB
   country: "FR"
   wikidata: Q107463608
+
+- name: "Avanti '31"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q13432365
 
 - name: "Avaí"
   kind: CLUB
@@ -2913,6 +2958,12 @@
   openfootball:
     - "AVS"
 
+- name: "AVV OVVO"
+  kind: CLUB
+  country: "NL"
+  wikipedia:
+    - "[nl] AVV OVVO"
+
 - name: "AVV RAP"
   kind: CLUB
   country: "NL"
@@ -2922,6 +2973,11 @@
   kind: CLUB
   country: "NL"
   wikidata: Q2621671
+
+- name: "AVW '66"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2024130
 
 - name: "Ayacucho"
   kind: CLUB
@@ -3116,6 +3172,11 @@
   country: "DE"
   wikidata: Q16536906
 
+- name: "Be Quick '28"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1840621
+
 - name: "Be Quick 1887"
   kind: CLUB
   country: "NL"
@@ -3206,6 +3267,11 @@
   country: "FR"
   wikidata: Q2897087
 
+- name: "Berghem Sport"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2114688
+
 - name: "Berliner AK 07"
   kind: CLUB
   country: "DE"
@@ -3262,6 +3328,11 @@
   wikidata: Q172567
   openfootball:
     - "Beşiktaş (TUR)"
+
+- name: "BFC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q4309727
 
 - name: "BFC Dynamo"
   kind: CLUB
@@ -4041,12 +4112,32 @@
   country: "NL"
   wikidata: Q648382
 
+- name: "BVC Amsterdam"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2393888
+
+- name: "BVV"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1941678
+
 - name: "BVV Barendrecht"
   kind: CLUB
   country: "NL"
   wikidata: Q1770402
   openfootball:
     - "BVV Barendrecht"
+
+- name: "BVV Borne"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2859341
+
+- name: "BVV De Kennemers"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2534442
 
 - name: "Békéscsaba 1912 Előre"
   kind: CLUB
@@ -6546,6 +6637,11 @@
   country: "FR"
   wikidata: Q13394
 
+- name: "Charloisse Voetbalvereniging"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q22920054
+
 - name: "Charlton Athletic"
   kind: CLUB
   country: "GB-ENG"
@@ -7991,6 +8087,11 @@
   country: "NL"
   wikidata: Q2140396
 
+- name: "CSV BOL"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2291832
+
 - name: "Cuban"
   kind: NATIONAL
   country: "CU"
@@ -7998,10 +8099,25 @@
   openfootball:
     - "Cuba"
 
+- name: "CVV Blauw Wit '34"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1925469
+
 - name: "CVV de Jodan Boys"
   kind: CLUB
   country: "NL"
   wikidata: Q5014802
+
+- name: "CVV Germanicus"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1851665
+
+- name: "CVV Mercurius"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1908180
 
 - name: "Côte Chaude Sportif"
   kind: CLUB
@@ -8093,6 +8209,11 @@
   openfootball:
     - "Córdoba CF"
 
+- name: "D.F.C."
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2610041
+
 - name: "Dagenham"
   kind: CLUB
   country: "GB-ENG"
@@ -8175,6 +8296,11 @@
   kind: CLUB
   country: "NL"
   wikidata: Q15874169
+
+- name: "De Volewijckers (2)"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1765897
 
 - name: "Debreceni VSC"
   kind: CLUB
@@ -8430,6 +8556,16 @@
   wikipedia:
     - "Desportivo de Monção"
 
+- name: "DETO Twenterand"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2778229
+
+- name: "DHC Delft"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1153560
+
 - name: "DHSC"
   kind: CLUB
   country: "NL"
@@ -8525,6 +8661,11 @@
   wikipedia:
     - "Dinsheim SC"
 
+- name: "DIO '30"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2587485
+
 - name: "Diósgyőri VTK"
   kind: CLUB
   country: "HU"
@@ -8571,6 +8712,16 @@
   country: "GB-ENG"
   wikidata: Q5298044
 
+- name: "DOS '37"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q13510003
+
+- name: "DOS Kampen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2233740
+
 - name: "Dover"
   kind: CLUB
   country: "GB-ENG"
@@ -8590,6 +8741,11 @@
   openfootball:
     - "Congo DR"
     - "Zaire"
+
+- name: "Drachtster Boys"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q13135753
 
 - name: "Dragões Sandinenses"
   kind: CLUB
@@ -8615,6 +8771,11 @@
   kind: CLUB
   country: "IE"
   wikidata: Q288791
+
+- name: "DTS Ede"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1866197
 
 - name: "Dukla Prague"
   kind: CLUB
@@ -8692,12 +8853,32 @@
   openfootball:
     - "DUX Logroño"
 
+- name: "DVC'26"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q13510015
+
 - name: "DVS '33"
   kind: CLUB
   country: "NL"
   wikidata: Q13430365
   openfootball:
     - "DVS'33"
+
+- name: "DVV Delft"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q13510023
+
+- name: "DVV Labor"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q18922997
+
+- name: "DVV RDC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3054473
 
 - name: "DWS"
   kind: CLUB
@@ -8715,6 +8896,11 @@
   kind: CLUB
   country: "PL"
   wikidata: Q189932
+
+- name: "DZC '68"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q4394443
 
 - name: "Eagley (1875)"
   kind: CLUB
@@ -8763,6 +8949,11 @@
   wikidata: Q18511
   openfootball:
     - "Ebbsfleet United"
+
+- name: "EBOH"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q5467295
 
 - name: "EC Bahia"
   kind: CLUB
@@ -8990,6 +9181,11 @@
   country: "CY"
   wikidata: Q959341
 
+- name: "Enschedese Boys"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2935492
+
 - name: "Entente Boé-Bon Encontre"
   kind: CLUB
   country: "FR"
@@ -9054,6 +9250,11 @@
   country: "FR"
   wikipedia:
     - "[fr] Entente Sportive Heillecourt"
+
+- name: "Enter Vooruit"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2734922
 
 - name: "Envigado"
   kind: CLUB
@@ -9688,6 +9889,11 @@
   country: "LU"
   wikidata: Q2298234
 
+- name: "Faja Lobi KDS"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2179956
+
 - name: "Falmouth Town"
   kind: CLUB
   country: "GB-ENG"
@@ -9944,6 +10150,11 @@
   wikipedia:
     - "FC Besançon"
 
+- name: "FC Boshuizen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2311621
+
 - name: "FC Bourgoin-Jallieu"
   kind: CLUB
   country: "FR"
@@ -9957,6 +10168,11 @@
   kind: CLUB
   country: "RO"
   wikidata: Q593270
+
+- name: "FC Breukelen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2462816
 
 - name: "FC Caracal"
   kind: CLUB
@@ -9983,6 +10199,11 @@
   wikidata: Q10286698
   openfootball:
     - "FC Castrense"
+
+- name: "FC Chabab"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2490335
 
 - name: "FC Chamalières"
   kind: CLUB
@@ -10322,6 +10543,11 @@
   country: "FR"
   openfootball:
     - "FC Hettange Grande"
+
+- name: "FC Hilversum"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2339638
 
 - name: "FC Honka"
   kind: CLUB
@@ -10800,6 +11026,11 @@
   openfootball:
     - "FC Porto Portugais d'Amiens"
 
+- name: "FC Presikhaaf"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q130073
+
 - name: "FC PRJ"
   kind: CLUB
   country: "FR"
@@ -11263,6 +11494,11 @@
   country: "FR"
   wikidata: Q20724643
 
+- name: "FC Velsenoord"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2301336
+
 - name: "FC Verdun Belleville GV"
   kind: CLUB
   country: "FR"
@@ -11320,6 +11556,11 @@
   kind: CLUB
   country: "NL"
   wikidata: Q516795
+
+- name: "FC Weesp"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2023382
 
 - name: "FC Wegberg-Beeck"
   kind: CLUB
@@ -11772,6 +12013,11 @@
   openfootball:
     - "Fleetwood Town"
 
+- name: "Flevo Boys Emmeloord"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2403769
+
 - name: "Floriana"
   kind: CLUB
   country: "MT"
@@ -12011,6 +12257,11 @@
   openfootball:
     - "Fortuna Sittard"
 
+- name: "Fortuna Vlaardingen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2611378
+
 - name: "Forum Sport"
   kind: CLUB
   country: "NL"
@@ -12183,6 +12434,11 @@
   kind: CLUB
   country: "DE"
   wikidata: Q1389938
+
+- name: "FVC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2097947
 
 - name: "Fylkir"
   kind: CLUB
@@ -12533,6 +12789,11 @@
   wikidata: Q933676
   openfootball:
     - "SD Gernika"
+
+- name: "Geschiedenis van AZ"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q24046050
 
 - name: "Getafe"
   kind: CLUB
@@ -13425,6 +13686,11 @@
     - "SC Heerenveen"
     - "sc Heerenveen"
 
+- name: "Heerlen Sport"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2680515
+
 - name: "Heider SV 1925"
   kind: CLUB
   country: "DE"
@@ -13508,6 +13774,11 @@
   openfootball:
     - "Hermanos Colmenarez (VEN)"
 
+- name: "Hermes DVS"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2855775
+
 - name: "Hertfordshire Rangers"
   kind: CLUB
   country: "GB-ENG"
@@ -13529,6 +13800,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q4118930
+
+- name: "HFC EDO"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2881145
 
 - name: "HFC Haarlem"
   kind: CLUB
@@ -13625,6 +13901,11 @@
   country: "NL"
   wikidata: Q2549217
 
+- name: "Hollandia Victoria Combinatie"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2053239
+
 - name: "Holstein Kiel"
   kind: CLUB
   country: "DE"
@@ -13673,10 +13954,20 @@
   country: "GB-ENG"
   wikidata: Q5913291
 
+- name: "HOV/DJSCR"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2073888
+
 - name: "Hradec Králové"
   kind: CLUB
   country: "CZ"
   wikidata: Q581423
+
+- name: "HRC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q15917694
 
 - name: "HSC '21"
   kind: CLUB
@@ -13689,6 +13980,11 @@
   kind: CLUB
   country: "DE"
   wikidata: Q566169
+
+- name: "HSV De Zuidvogels"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2007246
 
 - name: "HSV Hoek"
   kind: CLUB
@@ -13740,6 +14036,11 @@
   country: "PL"
   wikidata: Q1056679
 
+- name: "HVCH"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1938539
+
 - name: "Hvidovre IF"
   kind: CLUB
   country: "DK"
@@ -13750,6 +14051,16 @@
   country: "NL"
   wikidata: Q138655
 
+- name: "HVV Helmond"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2490183
+
+- name: "HVV Hengelo"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q4418434
+
 - name: "HVV Hollandia"
   kind: CLUB
   country: "NL"
@@ -13757,10 +14068,20 @@
   openfootball:
     - "HVV Hollandia"
 
+- name: "HVV Laakkwartier"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1970991
+
 - name: "HVV Te Werve"
   kind: CLUB
   country: "NL"
   wikidata: Q1855455
+
+- name: "HVV Tubantia"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q4745669
 
 - name: "Hyde United"
   kind: CLUB
@@ -13830,12 +14151,22 @@
   country: "SE"
   wikidata: Q329607
 
+- name: "IJ.V.V. Stormvogels"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2708135
+
 - name: "IJsselmeervogels"
   kind: CLUB
   country: "NL"
   wikidata: Q1956680
   openfootball:
     - "IJsselmeervogels"
+
+- name: "IJVV De Zwervers"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2427795
 
 - name: "IK Brage"
   kind: CLUB
@@ -14050,6 +14381,11 @@
   country: "IT"
   wikidata: Q2456343
 
+- name: "IVV"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q4427054
+
 - name: "J3S Amilly"
   kind: CLUB
   country: "FR"
@@ -14096,6 +14432,11 @@
   country: "FR"
   wikipedia:
     - "[fr] Jeunesse Sportive Culturelle de Bellevue"
+
+- name: "JOS Watergraafsmeer"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2021247
 
 - name: "Joué-lès-Tours FCT"
   kind: CLUB
@@ -14146,6 +14487,11 @@
   wikipedia:
     - "[fr] Jeunesse Sportive et Culturelle de Bellevue"
 
+- name: "JSV Nieuwegein"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1830148
+
 - name: "Juventud Cambados"
   kind: CLUB
   country: "ES"
@@ -14167,6 +14513,11 @@
   kind: CLUB
   country: "PT"
   wikidata: Q1714697
+
+- name: "KFC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2679752
 
 - name: "L'Etrat La Tour Sportif"
   kind: CLUB
@@ -14303,10 +14654,20 @@
   wikipedia:
     - "[es] Llíria Club de Fútbol"
 
+- name: "Longa'30"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14942172
+
 - name: "Lorca CF"
   kind: CLUB
   country: "ES"
   wikidata: Q754372
+
+- name: "LSC 1890"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q651306
 
 - name: "Lunéville"
   kind: CLUB
@@ -14371,11 +14732,28 @@
     - "[fr] Marssac Rivieres Senouillac Rives du Tarn"
     - "Marssac SRDT"
 
+- name: "MASV"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2593874
+  wikipedia:
+    - "nl:MASV"
+
+- name: "Maurits"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q18286268
+
 - name: "Meaux Academy Football"
   kind: CLUB
   country: "FR"
   wikipedia:
     - "Meaux Academy Football"
+
+- name: "Meppeler Sport Club"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1919407
 
 - name: "Meymac CA"
   kind: CLUB
@@ -14457,11 +14835,22 @@
   country: "ES"
   wikidata: Q5010095
 
+- name: "Neptunus-Schiebroek"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q4329841
+
 - name: "Nivolet FC"
   kind: CLUB
   country: "FR"
   wikipedia:
     - "Nivolet FC"
+
+- name: "nl:S.V. Fortuna Wormerveer"
+  kind: CLUB
+  country: "NL"
+  wikipedia:
+    - "nl:S.V. Fortuna Wormerveer"
 
 - name: "Noisy-le-Grand FC"
   kind: CLUB
@@ -14482,6 +14871,21 @@
   wikipedia:
     - "[es] Noya Sociedad Deportiva"
 
+- name: "NSVV"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2678534
+
+- name: "NVC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2242609
+
+- name: "NWC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2082748
+
 - name: "OC Cesson Sévigné"
   kind: CLUB
   country: "FR"
@@ -14501,6 +14905,11 @@
   wikidata: Q109507643
   wikipedia:
     - "OFC Les Mureaux"
+
+- name: "Olympia '18"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14942283
 
 - name: "Olympique Adamois"
   kind: CLUB
@@ -14578,6 +14987,11 @@
   wikipedia:
     - "[fr] Onet-le-Château Football"
 
+- name: "Oranje Nassau Groningen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2303920
+
 - name: "Oriental Dragon F.C."
   kind: CLUB
   country: "PT"
@@ -14615,6 +15029,21 @@
   country: "ES"
   wikidata: Q2657829
 
+- name: "OVV"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2039882
+
+- name: "OVVO"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q13906772
+
+- name: "OWIOS"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2105516
+
 - name: "Pagny-sur-Moselle AS"
   kind: CLUB
   country: "FR"
@@ -14649,6 +15078,11 @@
   country: "ES"
   wikidata: Q21039269
 
+- name: "Pax Hengelo"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2689055
+
 - name: "PD Ergué-Gabéric"
   kind: CLUB
   country: "FR"
@@ -14671,6 +15105,11 @@
   kind: CLUB
   country: "IT"
   wikidata: Q2755428
+
+- name: "PKC '83"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3352676
 
 - name: "Plancoët-Arguenon FC"
   kind: CLUB
@@ -14746,6 +15185,11 @@
   country: "ES"
   wikidata: Q5195050
 
+- name: "Quick 1888"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1969376
+
 - name: "Quimperlé FC"
   kind: CLUB
   country: "FR"
@@ -14784,6 +15228,11 @@
   kind: CLUB
   country: "ES"
   wikidata: Q7279686
+
+- name: "Rapid JC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14252413
 
 - name: "Rayo Cantabria"
   kind: CLUB
@@ -14833,6 +15282,16 @@
   country: "ES"
   wikidata: Q260925
 
+- name: "RCH"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2039916
+
+- name: "RCL"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2047560
+
 - name: "RCS La Chapelle"
   kind: CLUB
   country: "FR"
@@ -14869,6 +15328,16 @@
   wikipedia:
     - "Renaissance S Magny"
 
+- name: "RES"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3121737
+
+- name: "RFC Roermond"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2257776
+
 - name: "Ribeirão 1968 F.C."
   kind: CLUB
   country: "PT"
@@ -14881,10 +15350,175 @@
   wikipedia:
     - "Rio Maior S.C."
 
+- name: "RIOS '31"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2434047
+
+- name: "RKBSV"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q18286570
+
+- name: "RKHVV"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3224591
+
+- name: "RKSV Bekkerveld"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2101281
+  wikipedia:
+    - "nl:RKSV Bekkerveld"
+
+- name: "RKSV Blauw-Zwart"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2683403
+
+- name: "RKSV Cluzona"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1821971
+  wikipedia:
+    - "nl:RKSV Cluzona"
+
+- name: "RKSV DCG"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1963535
+
+- name: "RKSV De Ster"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2414451
+
+- name: "RKSV Groen Wit"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2938069
+
+- name: "RKSV Halsteren"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2486075
+
+- name: "RKSV Heeze"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2000704
+  wikipedia:
+    - "nl:RKSV Heeze"
+
+- name: "RKSV Leonidas"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2397357
+
+- name: "RKSV Mierlo-Hout"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2118941
+  wikipedia:
+    - "nl:RKSV Mierlo-Hout"
+
+- name: "RKSV Minor"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2096420
+
+- name: "RKSV MULO"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2386210
+
+- name: "RKSV Nemelaer"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2643932
+
+- name: "RKSV Nuenen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2671601
+
+- name: "RKSV Rood-Wit Willebrord"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2327376
+
+- name: "RKSV Schijndel"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2292169
+
+- name: "RKSV Venlo"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q15910284
+
+- name: "RKSV Volkel"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2014968
+
+- name: "RKSV Wittenhorst"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2150209
+  wikipedia:
+    - "nl:RKSV Wittenhorst"
+
+- name: "RKVV Almania"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2448501
+
+- name: "RKVV Best Vooruit"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q5589499
+
+- name: "RKVV Erp"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2617062
+
+- name: "RKVV Voerendaal"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2541278
+
+- name: "RKVV Wilhelmina"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q770365
+
+- name: "RKVV Zwaagdijk"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q5349565
+
+- name: "RKVVL/Polaris"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2220831
+
+- name: "RODA '46"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2251004
+
 - name: "Roda de Bara cf. temporada 98"
   kind: CLUB
   country: "ES"
   wikidata: Q18046146
+
+- name: "Roda Sport"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2893827
 
 - name: "Rodéo FC"
   kind: CLUB
@@ -14926,6 +15560,11 @@
   wikipedia:
     - "RSG Courseulles"
 
+- name: "RSV HION"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q100969057
+
 - name: "S.C. Courense"
   kind: CLUB
   country: "PT"
@@ -14955,6 +15594,16 @@
   country: "PT"
   wikipedia:
     - "[pt] S.F. Damainense"
+
+- name: "S.v. de Valleivogels"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2064851
+
+- name: "S.V. Fortuna Wormerveer"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2630869
 
 - name: "SA Sézanne"
   kind: CLUB
@@ -15025,6 +15674,11 @@
   wikipedia:
     - "Sainte-Savine Rivière des Corps"
 
+- name: "Samenspel Doet Overwinnen Ulft Combinatie"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1855536
+
 - name: "Sangiovannese"
   kind: CLUB
   country: "IT"
@@ -15061,6 +15715,16 @@
   country: "FR"
   wikipedia:
     - "Saverne FC"
+
+- name: "SC 't Gooi"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14942410
+
+- name: "SC Amersfoort"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1819930
 
 - name: "SC Aubagne Air-Bel"
   kind: CLUB
@@ -15099,11 +15763,21 @@
   wikipedia:
     - "SC Dinsheim"
 
+- name: "SC Drente"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2185300
+
 - name: "SC Ebersheim"
   kind: CLUB
   country: "FR"
   wikipedia:
     - "SC Ebersheim"
+
+- name: "SC Helmondia"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2952213
 
 - name: "SC La Bastidienne"
   kind: CLUB
@@ -15122,6 +15796,26 @@
   wikipedia:
     - "SC Marly"
 
+- name: "SC Neptunus"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1938848
+
+- name: "SC Spirit '30"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2217959
+
+- name: "SC Stadskanaal"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2430980
+
+- name: "SC Susteren"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2641066
+
 - name: "SC Sélestat"
   kind: CLUB
   country: "FR"
@@ -15132,6 +15826,16 @@
   country: "PT"
   wikipedia:
     - "[pt] SC Vila Pouca de Aguiar"
+
+- name: "SC Woerden"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2339783
+
+- name: "SCH"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2073019
 
 - name: "SD Balmaseda FC"
   kind: CLUB
@@ -15202,6 +15906,11 @@
   country: "ES"
   wikidata: Q6130825
 
+- name: "SDO Bussum"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2110715
+
 - name: "Sestrese"
   kind: CLUB
   country: "IT"
@@ -15244,6 +15953,21 @@
   country: "FR"
   wikidata: Q109507685
 
+- name: "SP Silvolde"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3230210
+
+- name: "Sparta '25"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14942522
+
+- name: "Spartaan'20"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2545710
+
 - name: "Sport Abrantes e Benfica"
   kind: CLUB
   country: "PT"
@@ -15283,6 +16007,16 @@
   kind: CLUB
   country: "PT"
   wikidata: Q10373894
+
+- name: "Sport Vereniging Langbroek"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2222680
+
+- name: "Sportclub N.E.C."
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2575120
 
 - name: "Sporting Celanova CF"
   kind: CLUB
@@ -15400,10 +16134,172 @@
   wikipedia:
     - "[fr] Stella Maris Douarnenez"
 
+- name: "Stormvogels '28"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1924752
+
 - name: "Sud Nivernais Imphy Decize"
   kind: CLUB
   country: "FR"
   wikidata: Q427436
+
+- name: "SV AWC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2231444
+
+- name: "SV Baarn"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2264346
+
+- name: "SV Babberich"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2683478
+
+- name: "SV Blerick"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2867294
+
+- name: "SV Bon Boys"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3435445
+
+- name: "SV DEHMusschen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1926316
+
+- name: "SV Deltasport Vlaardingen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2696065
+
+- name: "SV Den Hoorn"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2118922
+
+- name: "SV DOSKO"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2262783
+
+- name: "SV Epe"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2547544
+
+- name: "SV Gouda"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2995790
+
+- name: "SV Hatert"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1976295
+
+- name: "SV Heerlen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2272896
+
+- name: "SV Hoofddorp"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2221930
+
+- name: "SV Kampong"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1981906
+
+- name: "SV Leones"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2289793
+
+- name: "SV Limburgia"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q4569904
+
+- name: "SV Marken"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2382949
+
+- name: "SV Marvilde"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2350913
+  wikipedia:
+    - "nl:SV Marvilde"
+
+- name: "SV Nieuwkoop"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2341531
+
+- name: "SV Panningen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2885872
+
+- name: "SV Someren"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14294743
+
+- name: "SV TOP"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14294770
+
+- name: "SV Venray"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2554814
+
+- name: "SV Zandvoort"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2207474
+
+- name: "SV Zeist"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2415332
+
+- name: "SVA Papendorp"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2601995
+
+- name: "SVC '08"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2601016
+
+- name: "SVC 2000"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2194139
+
+- name: "SVOD '22"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q114012474
+
+- name: "SVZW Wierden"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q927406
 
 - name: "Séméac Olympique"
   kind: CLUB
@@ -15485,6 +16381,21 @@
   kind: CLUB
   country: "FR"
   wikidata: Q539756
+
+- name: "TSC '04"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14942584
+
+- name: "TSV LONGA"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2496354
+
+- name: "Türkiyemspor"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1967856
 
 - name: "U.D.R.C. Matamourisquense"
   kind: CLUB
@@ -16043,6 +16954,16 @@
   wikipedia:
     - "[fr] USSM Loos-en-Gohelle"
 
+- name: "UVS"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2169976
+
+- name: "v.v. Montfoort"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2253114
+
 - name: "Valadares Gaia FC"
   kind: CLUB
   country: "PT"
@@ -16077,6 +16998,21 @@
   country: "PT"
   wikidata: Q10389354
 
+- name: "VC Vlissingen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3404946
+
+- name: "VCK"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2258879
+
+- name: "Veensche Boys"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2563565
+
 - name: "Velay Football Club"
   kind: CLUB
   country: "FR"
@@ -16084,11 +17020,33 @@
   wikipedia:
     - "[fr] Velay Football Club"
 
+- name: "Velocitas 1897"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3296681
+
+- name: "Velox"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2545181
+
 - name: "Verton FC"
   kind: CLUB
   country: "FR"
   wikipedia:
     - "[fr] Verton FC"
+
+- name: "VEV '67"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14942642
+  wikipedia:
+    - "nl:VEV '67"
+
+- name: "Victoria '03"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14942668
 
 - name: "Vidago F.C."
   kind: CLUB
@@ -16129,6 +17087,381 @@
   country: "PT"
   wikidata: Q2528952
 
+- name: "VOC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2266247
+
+- name: "Voorschoten '97"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q9207352
+
+- name: "VPV Purmersteijn"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2254901
+
+- name: "Vroomshoopse Boys"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3317378
+  wikipedia:
+    - "nl:Vroomshoopse Boys"
+
+- name: "VSV"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2370483
+
+- name: "VSV TONEGIDO"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2013223
+
+- name: "VUC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2395559
+
+- name: "VV Aalsmeer"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2558659
+
+- name: "VV Actief"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2061655
+
+- name: "VV Altius"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3197637
+  wikipedia:
+    - "VV Altius"
+
+- name: "VV Alverna"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2227574
+
+- name: "VV Appingedam"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2272142
+
+- name: "VV Arnemuiden"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2512413
+
+- name: "VV BMT"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2392369
+
+- name: "VV Breskens"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14512223
+
+- name: "VV Brielle"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2309720
+  wikipedia:
+    - "nl:VV Brielle"
+
+- name: "VV Buitenpost"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2732462
+
+- name: "VV Bunde"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2518039
+
+- name: "VV Caesar"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2008510
+
+- name: "VV Chevremont"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2780853
+
+- name: "Vv de Bataven"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2516598
+
+- name: "VV De Spechten"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q16912246
+
+- name: "VV De Valk"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1965120
+
+- name: "VV DESK"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2167659
+
+- name: "VV DOS"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q784572
+
+- name: "VV Drachten"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2608180
+
+- name: "VV Dubbeldam"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1958255
+
+- name: "VV DUNO"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2471339
+
+- name: "VV DWOW"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2239530
+
+- name: "VV Ede/Victoria"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q5135968
+
+- name: "VV Eijsden"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q5066828
+
+- name: "VV Emmen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2211686
+
+- name: "VV Gilze"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14512278
+
+- name: "VV Hoogezand"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q4334169
+
+- name: "VV Hoogland"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1985815
+
+- name: "VV Internos"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3454931
+
+- name: "VV Jubbega"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2572184
+
+- name: "VV Juliana"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2565489
+
+- name: "VV Leeuwarden"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q577652
+
+- name: "VV Meeden"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2443898
+
+- name: "VV Musselkanaal"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2466914
+
+- name: "VV Nieuw-Lekkerland"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2101602
+
+- name: "VV Oldenzaal"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2253064
+
+- name: "Vv ONA"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14517082
+
+- name: "VV Oostkapelle"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2446437
+
+- name: "VV Oude Maas"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2262086
+
+- name: "VV Papendrecht"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2181008
+
+- name: "VV Rheden"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1872603
+
+- name: "vv Rigtersbleek"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q10955649
+
+- name: "VV Schaesberg"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14512303
+
+- name: "VV Scherpenzeel"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2359851
+
+- name: "VV SCM"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14753764
+
+- name: "Vv SHO"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2674502
+
+- name: "VV Sittard"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2345431
+
+- name: "VV Sliedrecht"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2450811
+
+- name: "VV Spijkenisse"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3504592
+
+- name: "Vv SSS"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1886498
+
+- name: "VV Steenbergen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3164992
+
+- name: "VV Steenwijk"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2840701
+
+- name: "VV TSC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2219811
+
+- name: "VV Uno Animo"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2612643
+  wikipedia:
+    - "nl:VV Uno Animo"
+
+- name: "VV Weerdinge"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1814926
+
+- name: "VV Winsum"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q27070679
+  wikipedia:
+    - "nl:VV Winsum"
+
+- name: "VV Young Boys"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2420322
+
+- name: "VV Zwartemeer"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14512379
+
+- name: "VVA/Spartaan"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2735732
+
+- name: "VVO"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q4624836
+
+- name: "WAVV"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2118992
+
+- name: "West Frisia"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2244738
+
+- name: "Wilhelmina '08"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2062494
+
+- name: "WSC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2652469
+
+- name: "WSV '30"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14942681
+
+- name: "WVV Wageningen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q18655394
+
 - name: "Ytrac Football"
   kind: CLUB
   country: "FR"
@@ -16150,6 +17483,55 @@
   wikipedia:
     - "Yvetot AC"
     - "[fr] Yvetot Athletic Club"
+
+- name: "ZAC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1988225
+
+- name: "ZBC '97"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2207011
+
+- name: "ZFC"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q4281248
+
+- name: "ZSV"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q14524636
+  wikipedia:
+    - "ZSV"
+
+- name: "ZVV Pelikaan"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2779804
+
+- name: "ZVV Zaanlandia"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q1998281
+  wikipedia:
+    - "nl:ZVV Zaanlandia"
+
+- name: "ZVV Zilvermeeuwen"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2709067
+
+- name: "Zwart-Wit '28"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q2750447
+
+- name: "Zwolsche Boys"
+  kind: CLUB
+  country: "NL"
+  wikidata: Q3039024
 
 - name: "Águia Vimioso"
   kind: CLUB
