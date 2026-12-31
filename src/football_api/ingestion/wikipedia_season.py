@@ -72,8 +72,9 @@ class RevisionStore:
     they link, from `seeds/wikipedia_qids.yaml` (pinned-wikipedia-qids D1). `linked` keeps the titles
     each revision was asked for in this run, for the seasons' fingerprints (pinned-wikipedia-qids D3)."""
 
-    def __init__(self, cache: Path, client: RevisionClient, titles: TitleQids) -> None:
+    def __init__(self, cache: Path, client: RevisionClient, titles: TitleQids, named: Mapping[str, str] | None = None) -> None:
         self._cache, self._client, self.titles = cache, client, titles
+        self.named = dict(named or {})  # title-map key → team identity, for clubs without an item (team_keys)
         self.linked: dict[tuple[str, int], set[str]] = {}
 
     async def html(self, pin: WikipediaPin) -> str:
@@ -94,6 +95,13 @@ class RevisionStore:
         where = f"{pin.title} ({'' if pin.wiki == 'en' else pin.wiki + ' '}revision {pin.revision})"
         found = await self.titles.resolve(where, keys)
         return {keys[k]: qid for k, qid in found.items()}
+
+    async def clubs(self, pin: WikipediaPin, titles: set[str]) -> dict[str, str]:
+        """Club title → team identity: the QID of its item, else the title key a team entry lists
+        for an article without one (copa-del-rey-from-spanish-wikipedia D2)."""
+        found = await self.qids(pin, titles)
+        keys = {t: title_key(pin.wiki, t) for t in titles - found.keys()}
+        return found | {t: self.named[k] for t, k in keys.items() if k in self.named}
 
     def linked_titles(self, pins: Iterable[WikipediaPin]) -> list[str]:
         """Every title-map key these revisions were asked for in this run, sorted."""
@@ -331,10 +339,15 @@ def keep_scorers_if_complete(matches: list[ParsedMatch]) -> int:
     return missing
 
 
+def team_keys(teams: list[TeamSeed]) -> dict[str, str]:
+    """Every title-map key a team entry lists → the team's identity: its QID, else its first key."""
+    return {key: t.identity for t in teams for key in t.wikipedia}
+
+
 def seeded_qids(teams: list[TeamSeed]) -> dict[str, str]:
     """Every QID a box may link → the seeded team's QID: its own, or one of its `reference_wikidata`."""
     out = {ref: t.wikidata for t in teams if t.wikidata for ref in t.reference_wikidata}
-    return out | {t.wikidata: t.wikidata for t in teams if t.wikidata}
+    return out | {t.wikidata: t.wikidata for t in teams if t.wikidata} | {t.identity: t.identity for t in teams if not t.wikidata and t.wikipedia}
 
 
 
@@ -471,7 +484,7 @@ async def read_season(
     qid_of: dict[str, str] = dict(given)
     for pin in pins:
         if lookup := titles.get(pin.title, set()) - given.keys():
-            qid_of |= await store.qids(pin, lookup)
+            qid_of |= await store.clubs(pin, lookup)
 
     # Each scorer's article gives their QID: a season with squads finds their entry by it
     # (scorers-from-match-boxes D3), and any season their person (link-box-scorers-by-qid D1). The
@@ -689,7 +702,7 @@ async def _read_league(src: SeasonSource, store: RevisionStore, seeded: dict[str
             by_row = await resolve_names(pin, store, await store.html(pin), shown, by_name, seeded)
             named = {i: by_row[n] for i, n in enumerate(grid.row_names)}
         linked = {t for i, t in enumerate(grid.rows) if i not in named} | {t for i, t in enumerate(grid.columns) if i not in named}
-        qid_of = dict(given) | await store.qids(pin, linked - given.keys())
+        qid_of = dict(given) | await store.clubs(pin, linked - given.keys())
         for title in sorted(linked):
             if title not in qid_of:
                 raise WikipediaSourceError(f"{where}: club article {title!r} has no Wikidata QID")
@@ -820,7 +833,7 @@ async def resolve_names(
     candidates = {n: titles or links.get(n, set()) for n, titles in own.items() if n not in given}
     if unlinked := sorted(n for n, titles in candidates.items() if not titles):
         raise WikipediaSourceError(f"{where}: no link on the page names {', '.join(map(repr, unlinked))}; add them to `wikipedia_row_qids`")
-    qid_of = await store.qids(pin, {t for titles in candidates.values() for t in titles})
+    qid_of = await store.clubs(pin, {t for titles in candidates.values() for t in titles})
     out = {n: q for n, q in given.items() if n in own}
     for name, titles in sorted(candidates.items()):
         qids = {qid_of[t] for t in titles if t in qid_of}
@@ -1010,7 +1023,7 @@ async def read_box_league_season(src: SeasonSource, store: RevisionStore, seeded
             raise WikipediaSourceError(f"{where}: a box doesn't link its clubs (date {missing[0].date!r})")
         titles = {t for b in boxes for t in (b.home, b.away) if t}
         linked |= titles
-        qid_of = {t: q for t, q in given.items() if t in titles} | await store.qids(pin, titles - given.keys())
+        qid_of = {t: q for t, q in given.items() if t in titles} | await store.clubs(pin, titles - given.keys())
         for title in sorted(titles):
             if title not in qid_of:
                 raise WikipediaSourceError(f"{where}: club article {title!r} has no Wikidata QID")
@@ -1093,7 +1106,7 @@ async def _grid_season_boxes(
     for pin in src.wikipedia_source or []:
         where = f"{pin.title} (revision {pin.revision})"
         boxes = [b for b in parse_match_boxes(await store.html(pin)) if b.heading and b.heading[0].lower() in wanted]
-        qid_of = await store.qids(pin, {t for b in boxes for t in (b.home, b.away)}) if boxes else {}
+        qid_of = await store.clubs(pin, {t for b in boxes for t in (b.home, b.away)}) if boxes else {}
         for box in boxes:
             found.add(box.heading[0].lower())
             label = round_label("", box.heading)

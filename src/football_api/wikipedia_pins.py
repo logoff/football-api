@@ -20,11 +20,11 @@ from collections.abc import Sequence
 from football_api.infra.settings import get_settings
 from football_api.ingestion.openfootball.text_parser import ParsedMatch
 from football_api.domain.enums import CompetitionFormat
-from football_api.ingestion.seeds import SeasonSource, WikipediaPin, load_competitions
+from football_api.ingestion.seeds import SeasonSource, WikipediaPin, load_competitions, load_teams
 from football_api.ingestion.wikis import Wikis
 from football_api.ingestion.title_qids import TitleQids, load_title_qids
 from football_api.ingestion.wikipedia_squads import parse_squad_sections, squad_titles
-from football_api.ingestion.wikipedia_season import RevisionStore, WikipediaSeason, read_grid_season, read_season
+from football_api.ingestion.wikipedia_season import RevisionStore, WikipediaSeason, read_grid_season, read_season, team_keys
 
 Row = tuple[str, str, str, str, str]  # stage label, date, home, away, result
 
@@ -85,7 +85,7 @@ async def run(title: str, qid: str | None, label: str | None, wiki_code: str = "
             print(f"\n# {qid} {label} has no seeded pins to compare with", file=sys.stderr)
             return 0
         old, fmt = seeded
-        store = RevisionStore(settings.sources_dir / "wikipedia", wikis, load_title_qids(lookup=wikis))
+        store = RevisionStore(settings.sources_dir / "wikipedia", wikis, load_title_qids(lookup=wikis), team_keys(load_teams()))
         new = old.model_copy(update={"wikipedia_source": pins})
         diff = box_diff(rows(await read(old, store, fmt)), rows(await read(new, store, fmt)))
         grids = fmt is CompetitionFormat.LEAGUE

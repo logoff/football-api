@@ -5,16 +5,14 @@ import logging
 import uuid
 from collections.abc import Awaitable, Callable
 
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from football_api.box_pairing import near, pair_by_day
-from football_api.domain.enums import EntityType
-from football_api.infra.models import ExternalRef
 from football_api.ingestion.openfootball.text_parser import ParsedMatch
 from football_api.ingestion.wikipedia import MatchBox, merge_boxes, parse_match_boxes
 from football_api.ingestion.wikipedia_season import RevisionStore, ScorerRefs, box_goals, scorer_refs
 from football_api.ingestion.seeds import WikipediaPin
+from football_api.team_refs import teams_by_identity
 
 log = logging.getLogger(__name__)
 
@@ -44,18 +42,9 @@ async def _boxes(store: RevisionStore, pins: list[WikipediaPin]) -> tuple[list[M
     for pin in pins:
         boxes = parse_match_boxes(await store.html(pin))
         groups.append(boxes)
-        clubs |= await store.qids(pin, {t for b in boxes for t in (b.home, b.away)})
+        clubs |= await store.clubs(pin, {t for b in boxes for t in (b.home, b.away)})
         scorers |= await scorer_refs(store, pin, {g.article for b in boxes for g in b.goals or () if g.article})
     return merge_boxes(groups), clubs, scorers
-
-
-async def _teams_by_qid(session: AsyncSession, qids: set[str]) -> dict[str, uuid.UUID]:
-    rows = await session.execute(
-        select(ExternalRef.source_id, ExternalRef.entity_id).where(
-            ExternalRef.entity_type == EntityType.TEAM, ExternalRef.source == "wikidata", ExternalRef.source_id.in_(qids)
-        )
-    )
-    return {qid: team_id for qid, team_id in rows}
 
 
 def _fill(m: ParsedMatch, box: MatchBox, scorers: ScorerRefs, swapped: bool) -> bool:
@@ -74,7 +63,7 @@ async def fill_from_boxes(
 ) -> int:
     """Fill the matches whose goals don't add up from the boxes they pair with (D2, D3); returns how many."""
     boxes, clubs, scorers = await _boxes(store, pins)
-    team_of_qid = await _teams_by_qid(session, set(clubs.values()))
+    team_of_qid = await teams_by_identity(session, set(clubs.values()))
     team_of_title = {title: team_of_qid[qid] for title, qid in clubs.items() if qid in team_of_qid}
     by_pairing: dict[Pairing, list[MatchBox]] = {}
     for box in boxes:
