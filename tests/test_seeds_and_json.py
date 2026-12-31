@@ -34,7 +34,7 @@ def test_real_seed_files_are_valid() -> None:
     without_qid = [t for t in teams if not t.wikidata]
     assert all(t.kind is TeamKind.CLUB for t in without_qid)
     assert len([t for t in without_qid if not t.wikipedia]) <= 80
-    assert len([t for t in without_qid if t.wikipedia]) <= 320  # Copa del Rey and Coupe de France red links
+    assert len([t for t in without_qid if t.wikipedia]) <= 420  # Copa del Rey, Coupe de France and Taça de Portugal red links
     assert all(s.tz for c in competitions for s in c.seasons)
     assert len(teams) > 250
     assert not [t.name for t in teams if re.fullmatch(r"Q\d+", t.name)]  # a Wikidata ID is never a name
