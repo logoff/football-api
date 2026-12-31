@@ -232,6 +232,16 @@ def test_a_club_readmitted_after_losing_plays_on() -> None:
         check_ties(lost, TITLE, {}, {"A": "readmitted", "E": "never lost"})
 
 
+def test_a_club_thrown_out_after_winning_plays_no_later_round() -> None:
+    """coupe-de-france-from-french-wikipedia D2: A won round 8, then was thrown out; its round 9 match isn't one."""
+    out = [match("Round 8", 1, "A", "B"), match("Round 9", 9, "C", "D"), match("Final", 15, "C", "E")]
+    check_ties(out, TITLE, {}, None, {"A": "abandoned match, both clubs thrown out"})
+    with pytest.raises(WikipediaSourceError, match="0 of"):
+        check_ties(out, TITLE, {})
+    with pytest.raises(WikipediaSourceError, match="`wikipedia_eliminated` lists E"):
+        check_ties(out, TITLE, {}, None, {"A": "thrown out", "E": "never won"})
+
+
 def cup() -> CompetitionSeed:
     return CompetitionSeed.model_validate(
         {"name": "Coppa Italia", "country": "IT", "team_kind": "CLUB", "scope": "DOMESTIC", "format": "CUP", "wikidata": "Q169918",

@@ -1789,3 +1789,208 @@ def parse_spanish_boxes(html: str, years: tuple[int, int]) -> list[CupBox]:
             )
             out.append(CupBox(box, written, names, turn=turn, unlinked=unlinked))
     return out
+
+
+# French Wikipedia's cup match boxes, `{{Feuille de match}}`, read from the template's parameters in
+# Parsoid's `data-mw`: the club is the first link in `équipe 1` and `équipe 2`, after which a cell may
+# link the club's division (coupe-de-france-from-french-wikipedia D1).
+
+_FEUILLE = {"feuille de match", "feuille de match/début", "fdm"}
+_FR_MONTHS = {
+    m: i
+    for i, m in enumerate(
+        ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"), 1
+    )
+}
+_FR_DATE_SLASH = re.compile(r"\{\{\s*date\s*\|\s*(\d{1,2})/(\d{1,2})/(\d{4})\s*[|}]", re.I)
+_FR_DATE_NUMBERS = re.compile(r"\{\{\s*date\s*\|\s*(\d{1,2})(?:er)?\s*\|\s*(\d{1,2})\s*\|\s*(\d{4})\s*[|}]", re.I)
+_FR_DATE_PARTS = re.compile(r"\{\{\s*date\s*\|\s*(\d{1,2})(?:er)?\s*\|\s*([^\W\d]+)\s*(?:\|\s*(\d{4}))?\s*[|}]", re.I)
+_FR_TEXT_DATE = re.compile(r"\b(\d{1,2})\s*(?:er|re)?\s+([^\W\d]+)(?:\s+(\d{4}))?\b", re.I)
+_FR_SCORE = re.compile(r"^\s*(\d+)\s*[-–]\s*(\d+)")
+_FR_SHOOTOUT = re.compile(r"(\d+)\s*[-–]\s*(\d+)\s*(?:t\.?\s*a\.?\s*b\.?|tab|aux tirs au but)", re.I)
+_FR_EXTRA_TIME = re.compile(r"\{\{\s*a\.?p\.?(?:\s*\(football\))?\s*\}\}|\ba\.\s*p\.?|\(a\.p\.\)|prolongation", re.I)
+_FR_AWARDED = re.compile(r"forfait|tapis vert|disqualifi", re.I)
+_FR_NO_MATCH = re.compile(r"^\s*(?:annulé|non joué|exempt)", re.I)
+# A box without a result: the page doesn't know it (`?`, blank) or gives none (`Match nul`, `Arrêté`).
+_FR_NO_RESULT = re.compile(r"^\s*(?:\?+|x|match nul|arrêté|inconnu|n\.?c\.?)?\s*$", re.I)
+_FR_PENALTY = re.compile(r"^(?:pen|pén|p|sp|s\.p\.?|péno|penalty)$", re.I)
+_FR_OWN_GOAL = re.compile(r"^(?:csc|c\.s\.c\.?|contre son camp)$", re.I)
+_FR_DIVISION = re.compile(r"\s*\((?:[^()]|\([^()]*\))*\)\s*$")
+_FR_LEGS = {"aller", "retour", "match aller", "match retour", "match d'appui", "match rejoué", "rejoué", "replay", "matchs", "rencontres"}
+_FR_WRAPPERS = re.compile(
+    r"^(?:résultats?|compétition|phase finale|phase préliminaire|tours préliminaires|tours régionaux|tableau|"
+    r"déroulement|matchs|rencontres|participants|tirages?|tirage principal|tirage des clubs de l'outre-mer|"
+    r"zone (?:nord|sud|interdite|occupée|libre)|métropole|outre-mer|clubs? (?:de l'outre-mer|ultramarins?|métropolitains?)|"
+    r"tirage du club de l'outre-mer|finales régionales ultramarines|rencontres des clubs (?:ultramarins|métropolitains)|feuille de match)$",
+    re.I,
+)
+_FR_ORDINALS = {
+    "premier": 1, "deuxième": 2, "second": 2, "troisième": 3, "quatrième": 4, "cinquième": 5, "sixième": 6,
+    "septième": 7, "huitième": 8, "neuvième": 9, "dixième": 10,
+}
+_FR_NUMBERED = re.compile(r"^(?:(" + "|".join(_FR_ORDINALS) + r")|(\d+)\s*(?:er|re|e|ème|è)?)\s+tour\b", re.I)
+_FR_ROUNDS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"^(?:tour|phase)\s+(?:préliminaire|préalable)s?$", re.I), "Preliminary round"),
+    (re.compile(r"^(?:\d+\s*e\s+tour\s*)?\(?\s*soixante-quatrièmes? de finale\s*\)?$", re.I), "Round of 128"),
+    (re.compile(r"^trente-deuxièmes? de finale$", re.I), "Round of 64"),
+    (re.compile(r"^seizièmes? de finale$", re.I), "Round of 32"),
+    (re.compile(r"^huitièmes? de finale$", re.I), "Round of 16"),
+    (re.compile(r"^quarts? de finale$", re.I), "Quarter-finals"),
+    (re.compile(r"^demi-finales?$", re.I), "Semi-finals"),
+    (re.compile(r"^(?:la )?finale$", re.I), "Final"),
+]
+
+
+def french_round_label(headings: tuple[str, ...]) -> str | None:
+    """The English round label of a French box's headings, innermost first: `Septième tour` is `Round 7`,
+    `Trente-deuxièmes de finale` the `Round of 64`; a round named both ways (`6e tour (seizièmes de finale)`)
+    takes its name. Legs, replays and wrappers say nothing; None when no heading names a round."""
+    for heading in reversed(headings):
+        text = " ".join(re.sub(r"\[.*?\]", "", heading).split()).strip(" :")
+        if text.lower() in _FR_LEGS or _FR_WRAPPERS.match(text):
+            continue
+        named = re.search(r"\(([^()]*)\)", text)
+        for part in ([named[1].strip()] if named else []) + [_FR_DIVISION.sub("", text).strip()]:
+            part = re.sub(r"\s*\((?:rejoué|à rejouer|match d'appui)\)\s*$", "", part, flags=re.I)
+            for pattern, label in _FR_ROUNDS:
+                if pattern.match(part):
+                    return label
+            if m := _FR_NUMBERED.match(part):
+                return f"Round {_FR_ORDINALS[m[1].lower()] if m[1] else int(m[2])}"
+        return None
+    return None
+
+
+def french_turn_label(title: str) -> str | None:
+    """A French box's own `titre`, when it names its round: `1er tour (rejoué)` → `Round 1`."""
+    text = _unwrap(re.sub(r"\{\{\s*(\d+)\s*(er|re|e)\s*\}\}", r"\1\2", title, flags=re.I))
+    text = re.sub(r"<br\s*/?>.*$", "", text).strip()
+    return french_round_label((text,)) if text else None
+
+
+def _fr_text(wikitext: str) -> str:
+    """Wikitext as read, a template shown by its first argument (`{{date|3 mars}}`, `{{Rouge|Annulé}}`)
+    and struck text (`<s>0 - 0</s>`) dropped."""
+    text = re.sub(r"<s>.*?</s>|<del>.*?</del>", "", wikitext, flags=re.S)
+    text = re.sub(r"\{\{\s*(\d+)\s*(?:er|re)\s*\}\}|\{\{\s*er\s*\}\}", lambda t: (t[1] or "") + " ", text, flags=re.I)
+    for _ in range(3):
+        text = re.sub(r"\{\{\s*(?:date|rouge|vert|gris|nobr|nowrap|small|petit|abréviation|abbr)\s*\|([^{}|]*)(?:\|[^{}]*)?\}\}", r"\1", text, flags=re.I)
+    return _unwrap(text)
+
+
+def _fr_day(value: str, years: tuple[int, int]) -> date | None:
+    """`date`: `Dimanche 18 septembre 1921`, `{{date|3|janvier|2020}}`, `{{Date|03/01/2020}}` or a day and
+    month alone, whose year is the season's first from July, else its last; None when absent."""
+    if m := _FR_DATE_SLASH.search(value) or _FR_DATE_NUMBERS.search(value):
+        return date(int(m[3]), int(m[2]), int(m[1]))
+    text = re.sub(r"\{\{\s*(\d+)\s*(?:er|re)\s*\}\}|\{\{\s*er\s*\}\}", lambda t: t[1] or "", value, flags=re.I)
+    candidates: list[tuple[int, str, str | None]] = []
+    if m := _FR_DATE_PARTS.search(text):
+        candidates.append((int(m[1]), m[2], m[3]))
+    candidates += [(int(m[1]), m[2], m[3]) for m in _FR_TEXT_DATE.finditer(_fr_text(value))]
+    for day, month_name, year in candidates:
+        month = _FR_MONTHS.get(month_name.lower())
+        if month:
+            return date(int(year) if year else (years[0] if month >= 7 else years[1]), month, day)
+    return None
+
+
+def _fr_side(wikitext: str) -> tuple[str | None, str]:
+    """A side's club: the first article `équipe 1` or `équipe 2` links, None when it links none, and the
+    name it shows, without the division in brackets after it."""
+    text = _REF.sub("", wikitext)
+    text = re.sub(r"</?small>", "", re.sub(r"<small>.*?</small>", "", text, flags=re.S))
+    text = re.sub(r"\([^()]*\[\[[^\]]*\]\][^()]*\)", "", text)  # a division in brackets, before or after the club
+    for m in _WIKILINK.finditer(text):
+        target = m[1].strip()
+        if target and not re.match(r"^(?:fichier|file|image|catégorie|category)\s*:", target, re.I):
+            return target.replace("_", " "), _FR_DIVISION.sub("", _unwrap(m[0])).strip()
+    return None, _FR_DIVISION.sub("", _unwrap(text)).strip()
+
+
+def _fr_goals(wikitext: str, home: bool) -> list[BoxGoal]:
+    """One side's `buts 1` or `buts 2`: a line per scorer, their name and `{{but|53}}`, several minutes
+    as `{{but|12||40}}`, each optionally noted `pen`/`sp` (a penalty) or `csc` (an own goal, listed under
+    the side it counts for). A bare `{{but}}` is a goal without its minute."""
+    out: list[BoxGoal] = []
+    for line in re.split(r"<br\s*/?>|\n", _REF.sub("", wikitext)):
+        templates = [m for m in _WIKI_TEMPLATE.finditer(line) if m[1].strip().lower() in ("but", "goal")]
+        if not templates:
+            continue
+        name, article = _line_player(line)
+        if name is None or _UNKNOWN_SCORER.match(name):
+            continue
+        for template in templates:
+            args = [_unwrap(a).strip() for a in template[2].split("|")[1:]]
+            # `{{but|12||40}}`: minutes separated by empty arguments; a note follows the minute it qualifies.
+            goals: list[tuple[str, list[str]]] = []
+            for a in args:
+                if _FR_PENALTY.match(a) or _FR_OWN_GOAL.match(a):
+                    if goals:
+                        goals[-1][1].append(a)
+                    else:
+                        goals.append(("", [a]))
+                elif a and a != "?":
+                    goals.append((a, []))
+                elif a == "?":
+                    goals.append(("", []))
+            for minute, notes in goals or [("", [])]:
+                m = _MINUTE.match(minute.replace("'", ""))
+                out.append(BoxGoal(
+                    home, name, int(m[1]) if m else None, int(m[2]) if m and m[2] else None,
+                    any(_FR_PENALTY.match(n) for n in notes), any(_FR_OWN_GOAL.match(n) for n in notes), article,
+                ))
+    return out
+
+
+def parse_french_boxes(html: str, years: tuple[int, int]) -> list[CupBox]:
+    """Every `{{Feuille de match}}` in the page, in page order; `years` the season's first and last."""
+    soup = BeautifulSoup(html, "html.parser")
+    out: list[CupBox] = []
+    for node in soup.select('[typeof~="mw:Transclusion"][data-mw]'):
+        for name, params, _ in _templates_of(node):
+            if name not in _FEUILLE:
+                continue
+            raw_score = params.get("score", "")
+            if not params.get("équipe 1", "").strip() and not raw_score.strip():
+                continue  # an empty box: a title or a gallery
+            written = _heading(node)
+            sides = (_fr_side(params.get("équipe 1", "")), _fr_side(params.get("équipe 2", "")))
+            names = (sides[0][1], sides[1][1])
+            turn = params.get("titre", "")
+            if re.search(r"\bannulée?s?\b", _fr_text(turn), re.I) or _FR_NO_MATCH.match(_fr_text(raw_score)) or (raw_score.strip() and not _fr_text(raw_score)):
+                continue  # called off: no match was played
+            day = _fr_day(params.get("date", ""), years)
+            if day is None and _fr_text(params.get("date", "")).strip() not in ("", "?"):
+                out.append(CupBox(None, written, names, f"date {params.get('date', '')!r}", turn=turn))
+                continue
+            if not all(shown for _, shown in sides):
+                out.append(CupBox(None, written, names, "a side without a club", turn=turn))
+                continue
+            home, away = (title or shown for title, shown in sides)
+            unlinked = tuple(shown for title, shown in sides if title is None)
+            score_text = re.sub(r"&nbsp;|\u00a0", " ", re.sub(r"<s>.*?</s>|<del>.*?</del>", "", raw_score, flags=re.S))
+            awarded = bool(_FR_AWARDED.search(score_text))
+            # `Tapis vert (2 - 1)`: the score on the pitch, before the result was awarded.
+            m = _FR_SCORE.match(_unwrap(re.sub(r"^[^(\d]*\(", "", score_text) if awarded else score_text))
+            if not m:
+                if awarded:
+                    continue  # a walkover without a score: no match was played
+                if _FR_NO_RESULT.match(_fr_text(score_text)):
+                    out.append(CupBox(None, written, names, "no result", turn=turn, unlinked=unlinked))
+                    continue
+                out.append(CupBox(None, written, names, f"score {raw_score!r}", turn=turn))
+                continue
+            score = (int(m[1]), int(m[2]))
+            pens = _FR_SHOOTOUT.search(_unwrap(score_text)) or _FR_SCORE.match(_unwrap(params.get("score tab", "")))
+            shootout = (int(pens[1]), int(pens[2])) if pens else None
+            goals: tuple[BoxGoal, ...] | None = ()
+            if score != (0, 0):
+                h, a = _fr_goals(params.get("buts 1", ""), True), _fr_goals(params.get("buts 2", ""), False)
+                goals = tuple(h + a) if (len(h), len(a)) == score else None
+            box = MatchBox(
+                day, home, away, score, shootout, awarded=awarded,
+                extra_time=bool(_FR_EXTRA_TIME.search(score_text)) or shootout is not None, heading=written, goals=goals,
+            )
+            out.append(CupBox(box, written, names, turn=turn, unlinked=unlinked))
+    return out

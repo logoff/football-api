@@ -2,9 +2,9 @@
 
 ## 1. Reader
 
-- [ ] 1.1 `parse_french_boxes`, the French rounds and their dispatch in the box season (D1)
-- [ ] 1.2 A French round with a club without a link is left out with the rounds before it; a box without a result is left out (D2)
-- [ ] 1.3 Tests
+- [x] 1.1 `parse_french_boxes`, the French rounds and their dispatch in the box season (D1)
+- [x] 1.2 A French round with a club without a link is left out with the rounds before it; a box without a result is left out (D2)
+- [x] 1.3 Tests
 
 ## 2. Seasons
 
