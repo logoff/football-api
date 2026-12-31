@@ -1495,7 +1495,7 @@ _IT_TURN = re.compile(r"^(" + "|".join(_IT_TURNS) + r")\s+turno$", re.I)
 
 
 @dataclass(frozen=True)
-class ItalianBox:
+class CupBox:
     """One `{{Incontro di club}}`: the match it gives, and the headings it sits under as written."""
 
     box: MatchBox | None  # None when it names no date, a club it doesn't link, or no score
@@ -1592,10 +1592,10 @@ def _it_sides(rendered: list[Tag]) -> tuple[tuple[str | None, str], tuple[str | 
     return out[0], out[1]
 
 
-def parse_italian_boxes(html: str, start_year: int) -> list[ItalianBox]:
+def parse_italian_boxes(html: str, start_year: int) -> list[CupBox]:
     """Every `{{Incontro di club}}` in the page, in page order."""
     soup = BeautifulSoup(html, "html.parser")
-    out: list[ItalianBox] = []
+    out: list[CupBox] = []
     for node in soup.select('[typeof~="mw:Transclusion"][data-mw]'):
         for name, params, about in _templates_of(node):
             if name != _INCONTRO:
@@ -1607,17 +1607,17 @@ def parse_italian_boxes(html: str, start_year: int) -> list[ItalianBox]:
             sides = _it_sides(rendered)
             scores = [_unwrap(params.get(f"Punteggio {i}", "")) for i in (1, 2)]
             if day is None and _unwrap(params.get("Giornomese", "")):
-                out.append(ItalianBox(None, written, names, f"date {params.get('Giornomese', '')!r} {params.get('Anno', '')!r}"))
+                out.append(CupBox(None, written, names, f"date {params.get('Giornomese', '')!r} {params.get('Anno', '')!r}"))
                 continue
             if sides is None or not all(shown for _, shown in sides):
-                out.append(ItalianBox(None, written, names, "a side without a club"))
+                out.append(CupBox(None, written, names, "a side without a club"))
                 continue
             names = (sides[0][1], sides[1][1])
             # A club the box doesn't link is the name it shows, for `wikipedia_qids` to give.
             home, away = (title or shown for title, shown in sides)
             unlinked = tuple(shown for title, shown in sides if title is None)
             if not all(_IT_NUMBER.match(s) for s in scores):
-                out.append(ItalianBox(None, written, names, f"score {scores[0]!r}–{scores[1]!r}"))
+                out.append(CupBox(None, written, names, f"score {scores[0]!r}–{scores[1]!r}"))
                 continue
             score = (int(scores[0]), int(scores[1]))
             shootout = None
@@ -1634,5 +1634,158 @@ def parse_italian_boxes(html: str, start_year: int) -> list[ItalianBox]:
                 extra_time=_unwrap(params.get("Supplementari", "")).lower() in _IT_EXTRA_TIME or shootout is not None,
                 heading=written, goals=goals,
             )
-            out.append(ItalianBox(box, written, names, turn=_unwrap(params.get("Turno", "")), unlinked=unlinked))
+            out.append(CupBox(box, written, names, turn=_unwrap(params.get("Turno", "")), unlinked=unlinked))
+    return out
+
+
+# Spanish Wikipedia's cup match boxes, `{{Partidos}}`, read from the template's parameters in Parsoid's
+# `data-mw`: the clubs are links in `local` and `visita` (copa-del-rey-from-spanish-wikipedia D1).
+
+_PARTIDOS = {"partidos", "partido"}
+_ES_MONTHS = {
+    m: i
+    for i, m in enumerate(
+        ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"), 1
+    )
+}
+_ES_FECHA = re.compile(r"\{\{\s*fecha\s*\|\s*(\d{1,2})\s*\|\s*(\d{1,2})\s*\|\s*(\d{4})\s*[|}]", re.I)
+_ES_TEXT_DATE = re.compile(r"\b(\d{1,2})\s+de\s+([^\W\d]+)(?:\s+(?:de|del)\s+(\d{4}))?\b", re.I)
+_ES_SCORE = re.compile(r"^\s*(\d+)\s*[:\-–]\s*(\d+)\b")
+_ES_SHOOTOUT = re.compile(r"(\d+)\s*[:\-–]\s*(\d+)")
+_ES_YES = {"sí", "si", "yes", "x"}
+_ES_GOL = re.compile(r"\{\{\s*(?:gol|goal)\s*\|(?:[^{}\[\]]|\[\[[^\]]*\]\])*\}\}", re.I)
+_ES_PENALTY = re.compile(r"^(?:pen\.?|penal|penalti|p\.)$", re.I)
+_ES_OWN_GOAL = re.compile(r"^(?:a\.\s*g\.?|autogol|o\.\s*g\.?|p\.\s*p\.?|pp)$", re.I)
+_ES_LEGS = {"ida", "vuelta", "desempate", "partido único", "partido de ida", "partido de vuelta", "repetición", "partido de desempate"}
+_ES_WRAPPERS = re.compile(
+    r"^(?:partidos|cuadro|cuadro final|resultados|fase final|eliminatorias|fase eliminatoria|desarrollo|"
+    r"tabla|calendario|encuentros|cruces|eliminatoria|equipos clasificados)$",
+    re.I,
+)
+_ES_ORDINALS = {
+    "primera": 1, "segunda": 2, "tercera": 3, "cuarta": 4, "quinta": 5, "sexta": 6, "séptima": 7, "octava": 8, "novena": 9,
+}
+_ES_ROUNDS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"^(?:ronda|eliminatoria|fase)\s+(?:previa|preliminar)$", re.I), "Preliminary round"),
+    (re.compile(r"^(?:fase de )?grupos?\s+([\w-]+)$", re.I), r"Group \1"),
+    (re.compile(r"^dieciseisavos de final$", re.I), "Round of 32"),
+    (re.compile(r"^octavos de final$", re.I), "Round of 16"),
+    (re.compile(r"^cuartos de final$", re.I), "Quarter-finals"),
+    (re.compile(r"^semifinal(?:es)?$", re.I), "Semi-finals"),
+    (re.compile(r"^(?:la )?final$", re.I), "Final"),
+    (re.compile(r"^(?:tercer puesto|tercer lugar|partido por el tercer puesto)$", re.I), "Third place"),
+]
+_ES_NUMBERED = re.compile(
+    r"^(?:(" + "|".join(_ES_ORDINALS) + r")|(\d+)\s*\.?\s*[ªº]?)\s+(?:ronda|eliminatoria)$", re.I
+)
+
+
+def spanish_round_label(headings: tuple[str, ...]) -> str | None:
+    """The English round label of a Spanish box's headings, innermost first; legs, wrappers and a tie's
+    own heading (`Valencia - Sevilla`) say nothing; None when no heading names a round."""
+    for heading in reversed(headings):
+        text = heading.strip()
+        if text.lower() in _ES_LEGS or _ES_WRAPPERS.match(text) or re.search(r"\s[-–]\s", text):
+            continue
+        if m := _ES_NUMBERED.match(text):
+            return f"Round {_ES_ORDINALS[m[1].lower()] if m[1] else int(m[2])}"
+        for pattern, label in _ES_ROUNDS:
+            if m := pattern.match(text):
+                return m.expand(label)
+        return None
+    return None
+
+
+def _es_day(value: str, years: tuple[int, int]) -> date | None:
+    """`fecha`: `{{fecha|07|10|1969}}` or `5 de septiembre de 1990`, perhaps with a weekday, a time or a
+    matchday around it. Without its year, the season's first from July, else its last; None when absent."""
+    if m := _ES_FECHA.search(value):
+        return date(int(m[3]), int(m[2]), int(m[1]))
+    for m in _ES_TEXT_DATE.finditer(_unwrap(value)):
+        month = _ES_MONTHS.get(m[2].lower())
+        if month:
+            year = int(m[3]) if m[3] else (years[0] if month >= 7 else years[1])
+            return date(year, month, int(m[1]))
+    return None
+
+
+def _es_side(wikitext: str) -> tuple[str | None, str]:
+    """A side's club: the article `local` or `visita` links, None when it links none, and the name it shows."""
+    text = _REF.sub("", wikitext)
+    for m in _WIKILINK.finditer(text):
+        target = m[1].strip()
+        if target and not re.match(r"^(?:archivo|file|imagen|image|categoría|category)\s*:", target, re.I):
+            return target.replace("_", " "), _unwrap(m[0]).strip()
+    return None, _unwrap(text).strip()
+
+
+def _es_goals(wikitext: str, home: bool) -> list[BoxGoal]:
+    """One side's `goleslocal` or `golesvisita`: a line per scorer (`<br>`), their name and `{{gol|14}}`,
+    each minute optionally followed by a note: `pen.` a penalty, `a.g.` or `p. p.` an own goal, listed
+    under the side it counts for; `1T` and `2T` give only the half."""
+    out: list[BoxGoal] = []
+    # A note linked inside the template (`{{gol|55|[[Autogol|a.g.]]}}`) reads as its text.
+    text = _ES_GOL.sub(lambda t: _WIKILINK.sub(lambda m: m[2] or m[1], t[0]), _REF.sub("", wikitext))
+    for line in re.split(r"<br\s*/?>|\n", text):
+        templates = [m for m in _WIKI_TEMPLATE.finditer(line) if m[1].strip().lower() in ("gol", "goal")]
+        if not templates:
+            continue
+        name, article = _line_player(line)
+        if name is None or _UNKNOWN_SCORER.match(name):
+            continue
+        for template in templates:
+            args = [_unwrap(a).strip() for a in template[2].split("|")[1:]] or [""]
+            minutes = [a for a in args if not (_ES_PENALTY.match(a) or _ES_OWN_GOAL.match(a) or a.lower() in ("pro.", "pró", "pro", ""))]
+            notes = [a for a in args if _ES_PENALTY.match(a) or _ES_OWN_GOAL.match(a)]
+            for minute in minutes or [""]:
+                m = None if re.match(r"^\d+\s*T$", minute) else _MINUTE.match(minute.replace("'", ""))
+                out.append(BoxGoal(
+                    home, name, int(m[1]) if m else None, int(m[2]) if m and m[2] else None,
+                    any(_ES_PENALTY.match(n) for n in notes), any(_ES_OWN_GOAL.match(n) for n in notes), article,
+                ))
+    return out
+
+
+def parse_spanish_boxes(html: str, years: tuple[int, int]) -> list[CupBox]:
+    """Every `{{Partidos}}` in the page, in page order; `years` the season's first and last."""
+    soup = BeautifulSoup(html, "html.parser")
+    out: list[CupBox] = []
+    for node in soup.select('[typeof~="mw:Transclusion"][data-mw]'):
+        for name, params, _ in _templates_of(node):
+            if name not in _PARTIDOS:
+                continue
+            if re.search(r"exenci[oó]n|\bbye\b", params.get("resultado", ""), re.I):  # a bye isn't a match
+                continue
+            written = _heading(node)
+            sides = (_es_side(params.get("local", "")), _es_side(params.get("visita", "")))
+            names = (sides[0][1], sides[1][1])
+            turn = _unwrap(params.get("competición", ""))
+            fecha = params.get("fecha", "") or (turn_raw if _ES_FECHA.search(turn_raw := params.get("competición", "")) else "")
+            day = _es_day(fecha, years)
+            if day is None and _unwrap(fecha).strip().lower() not in ("", "sin fecha", "desconocida", "?"):
+                out.append(CupBox(None, written, names, f"date {fecha!r}", turn=turn))
+                continue
+            if not all(shown for _, shown in sides):
+                out.append(CupBox(None, written, names, "a side without a club", turn=turn))
+                continue
+            home, away = (title or shown for title, shown in sides)
+            unlinked = tuple(shown for title, shown in sides if title is None)
+            result = _unwrap(params.get("resultado", ""))
+            m = _ES_SCORE.match(result)
+            if not m:
+                out.append(CupBox(None, written, names, f"result {result!r}", turn=turn))
+                continue
+            score = (int(m[1]), int(m[2]))
+            prorroga = _unwrap(params.get("prórroga", "")).lower()
+            pens = _ES_SHOOTOUT.search(_unwrap(params.get("resultado penalti", "") or params.get("penalesresultado", "")))
+            shootout = (int(pens[1]), int(pens[2])) if pens else None
+            goals: tuple[BoxGoal, ...] | None = ()
+            if score != (0, 0):
+                h, a = _es_goals(params.get("goleslocal", ""), True), _es_goals(params.get("golesvisita", ""), False)
+                goals = tuple(h + a) if (len(h), len(a)) == score else None
+            box = MatchBox(
+                day, home, away, score, shootout,
+                extra_time=prorroga in _ES_YES or shootout is not None, heading=written, goals=goals,
+            )
+            out.append(CupBox(box, written, names, turn=turn, unlinked=unlinked))
     return out

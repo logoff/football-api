@@ -258,3 +258,13 @@ def test_box_cup_seasons_keep_their_scorers_match_by_match() -> None:
     assert kept_scorers(cup(), season(), matches) == 0
     assert [len(m.goals) for m in matches] == [1, 0, 0]  # the awarded match lists none
     assert scorers_coverage(matches) is ScorersCoverage.PARTIAL
+
+
+def test_an_undated_match_of_a_later_round_plays_again() -> None:
+    """copa-del-rey-from-spanish-wikipedia D3: a later round from an English table without dates."""
+    from football_api.ingestion.openfootball.text_parser import ParsedMatch as M
+
+    def m(label: str, day: date | None, home: str, away: str) -> M:
+        return M(line_no=1, round_label=label, day=day, kickoff=None, utc_offset=None, home=home, away=away, score=ParsedScore(1, 0, DecidedBy.REGULAR))
+
+    check_ties([m("Round 5", date(1973, 2, 7), "A", "B"), m("Round of 16", None, "A", "C"), m("Round of 16", None, "D", "E")], "t", {})
