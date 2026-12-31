@@ -2,9 +2,9 @@
 
 ## 1. Reader
 
-- [ ] 1.1 `parse_spanish_boxes` and the Spanish rounds; `ItalianBox` becomes `CupBox` (D1)
-- [ ] 1.2 English pins give only the rounds the local pages lack (D3)
-- [ ] 1.3 Tests
+- [x] 1.1 `parse_spanish_boxes` and the Spanish rounds; `ItalianBox` becomes `CupBox` (D1)
+- [x] 1.2 English pins give only the rounds the local pages lack (D3)
+- [x] 1.3 Tests
 
 ## 2. Teams named by a Wikipedia title
 
