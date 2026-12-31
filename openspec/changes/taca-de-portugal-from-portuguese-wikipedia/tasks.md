@@ -2,9 +2,9 @@
 
 ## 1. Reader
 
-- [ ] 1.1 `parse_portuguese_boxes`, the Portuguese rounds and their dispatch in the box season (D1)
-- [ ] 1.2 Rounds with a club without a link left out in Portuguese pages; interlanguage links as clubs without a link (D2)
-- [ ] 1.3 Tests
+- [x] 1.1 `parse_portuguese_boxes`, the Portuguese rounds and their dispatch in the box season (D1)
+- [x] 1.2 Rounds with a club without a link left out in Portuguese pages; interlanguage links as clubs without a link (D2)
+- [x] 1.3 Tests
 
 ## 2. Seasons
 
