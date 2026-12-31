@@ -10,8 +10,8 @@
 
 ## 2. Checks
 
-- [ ] 2.1 Pin the second Wikipedia's pages: English for Serie A and the Bundesliga, Russian for Ligue 1 (French where Russian gives another format), Ukrainian for the First Division
-- [ ] 2.2 Run it, keep the report in `docs/cross-check.md`, and describe it in the README
+- [x] 2.1 Pin the second Wikipedia's pages: English for Serie A and the Bundesliga, Russian for Ligue 1 (French where Russian gives another format), Ukrainian for the First Division
+- [x] 2.2 Run it, keep the report in `docs/cross-check.md`, and describe it in the README
 
 ## 3. Archive
 
