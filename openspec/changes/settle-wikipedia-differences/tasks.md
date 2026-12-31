@@ -8,9 +8,9 @@
 
 ## 2. Seasons
 
-- [ ] 2.1 Look up every difference in RSSSF; correct those it settles for the other page (D3)
-- [ ] 2.2 Sync Ligue 1, Serie A and La Liga locally; rerun the cross-check
-- [ ] 2.3 README and docs
+- [x] 2.1 Look up every difference in RSSSF; correct those it settles for the other page (D3)
+- [x] 2.2 Sync Ligue 1, Serie A and La Liga locally; rerun the cross-check
+- [x] 2.3 README and docs
 
 ## 3. Archive
 
