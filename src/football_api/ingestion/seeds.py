@@ -427,12 +427,22 @@ class TeamSeed(_Seed):
         description="Other Wikidata items that verification references use for this same side "
         "(the Dutch East Indies of 1938 as Indonesia); never used for identity",
     )
+    wikipedia: list[str] = Field(
+        default_factory=list[str],
+        description="Title-map keys of articles without a Wikidata item that name this team "
+        "(`[es] Club Deportivo Larramendi`); without a QID, the first is its identity",
+    )
 
     @model_validator(mode="after")
     def _identified(self) -> "TeamSeed":
-        if not self.openfootball and not self.wikidata:
-            raise ValueError(f"team {self.name}: needs an openfootball spelling or a Wikidata QID")
+        if not self.openfootball and not self.wikidata and not self.wikipedia:
+            raise ValueError(f"team {self.name}: needs an openfootball spelling, a Wikidata QID or a Wikipedia title")
         return self
+
+    @property
+    def identity(self) -> str:
+        """What a Wikipedia season names the team by: its QID, else its first title key."""
+        return self.wikidata or (self.wikipedia[0] if self.wikipedia else "")
 
     @property
     def spelling_keys(self) -> list[str]:
@@ -660,7 +670,12 @@ def load_teams(path: Path | None = None) -> list[TeamSeed]:
     teams = TypeAdapter(list[TeamSeed]).validate_python(data)
     seen_qids: dict[str, str] = {}
     seen_aliases: dict[str, str] = {}
+    seen_keys: dict[str, str] = {}
     for team in teams:
+        for key in team.wikipedia:
+            if key in seen_keys:
+                raise ValueError(f"Wikipedia title {key!r} listed under both {seen_keys[key]} and {team.name}")
+            seen_keys[key] = team.name
         if team.wikidata:
             if team.wikidata in seen_qids:
                 raise ValueError(f"Wikidata {team.wikidata} listed under both {seen_qids[team.wikidata]} and {team.name}")

@@ -393,7 +393,7 @@ def test_season_needs_a_source() -> None:
 
 def test_team_needs_a_spelling_or_a_qid() -> None:
     assert TeamSeed(name="Djurgårdens IF", kind=TeamKind.CLUB, country="SE", wikidata="Q207548").openfootball == []
-    with pytest.raises(ValueError, match="spelling or a Wikidata QID"):
+    with pytest.raises(ValueError, match="spelling, a Wikidata QID or a Wikipedia title"):
         TeamSeed(name="Nobody", kind=TeamKind.CLUB, country=None)
 
 

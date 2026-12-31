@@ -93,6 +93,7 @@ from football_api.ingestion.seeds import (
 from football_api.ingestion.sources import ensure_sources, openfootball_source
 from football_api.ingestion.wikidata import WikidataUnavailable, verify_qids
 from football_api.ingestion.title_qids import TitleQids, load_title_qids
+from football_api.team_refs import WIKIPEDIA as TITLE_KEY, ref_source
 from football_api.ingestion.item_names import load_item_names
 from football_api.ingestion.table_lineups import table_templates, table_titles
 from football_api.ingestion.wikipedia import WikipediaClient, parse_match_boxes
@@ -115,6 +116,7 @@ from football_api.ingestion.wikipedia_season import (
     keep_scorers_if_complete,
     seeded_qids,
     source_of,
+    team_keys,
     also_sources,
 )
 from football_api.season_check import (
@@ -224,6 +226,7 @@ async def find_team(session: AsyncSession, seed: TeamSeed) -> Team | None:
     refs = [(OPENFOOTBALL, alias) for alias in seed.spelling_keys]
     if seed.wikidata:
         refs.append((WIKIDATA, seed.wikidata))
+    refs += [(TITLE_KEY, key) for key in seed.wikipedia]
     known = {team_id for source, source_id in refs if (team_id := await lookup_ref(session, EntityType.TEAM, source, source_id))}
     if len(known) > 1:
         raise SyncError(f"teams.yaml entry {seed.name!r} matches {len(known)} existing teams; merge them by hand")
@@ -251,6 +254,17 @@ async def release_moved_aliases(session: AsyncSession, seeds: list[TeamSeed]) ->
                         ExternalRef.source_id == alias,
                     )
                 )
+
+
+def check_team_keys(teams: list[TeamSeed], title_qids: TitleQids) -> None:
+    """Each title key a team entry lists names an article the title seed has without an item: a club
+    with an item is named by its QID (copa-del-rey-from-spanish-wikipedia D2)."""
+    for team in teams:
+        for key, qid in title_qids.qids_of(team.wikipedia).items():
+            if key not in title_qids:
+                raise SyncError(f"teams.yaml entry {team.name!r}: Wikipedia title {key!r} is not in seeds/wikipedia_qids.yaml; run `just wikipedia-qids`")
+            if qid is not None:
+                raise SyncError(f"teams.yaml entry {team.name!r}: Wikipedia title {key!r} has the item {qid}; name the team by it")
 
 
 async def sync_teams(session: AsyncSession, seeds: list[TeamSeed]) -> None:
@@ -284,6 +298,17 @@ async def sync_teams(session: AsyncSession, seeds: list[TeamSeed]) -> None:
                 )
             )
             await ensure_ref(session, EntityType.TEAM, team.id, WIKIDATA, seed.wikidata)
+        # Articles without an item that name the team (copa-del-rey-from-spanish-wikipedia D2).
+        for key in seed.wikipedia:
+            await ensure_ref(session, EntityType.TEAM, team.id, TITLE_KEY, key)
+        await session.execute(
+            delete(ExternalRef).where(
+                ExternalRef.entity_type == EntityType.TEAM,
+                ExternalRef.entity_id == team.id,
+                ExternalRef.source == TITLE_KEY,
+                ExternalRef.source_id.not_in(seed.wikipedia),
+            )
+        )
 
 
 async def verify_wikidata(competitions: list[CompetitionSeed], teams: list[TeamSeed]) -> None:
@@ -365,10 +390,11 @@ async def resolve_side(
     session: AsyncSession, src: SeasonSource, path: str, line_no: int, name: str, clubs: dict[str, str]
 ) -> uuid.UUID:
     """The team a match side names: an openfootball spelling, or for a Wikipedia season the QID of
-    the club article its box links (design D5)."""
+    the club article its box links (design D5), or the title
+    key of one without an item (copa-del-rey-from-spanish-wikipedia D2)."""
     if src.wikipedia_source is None:
         return await resolve_team(session, path, line_no, name, src.start_year)
-    team_id = await lookup_ref(session, EntityType.TEAM, WIKIDATA, name)
+    team_id = await lookup_ref(session, EntityType.TEAM, ref_source(name), name)
     if team_id is None:
         raise UnknownTeamError(path, line_no, f"{clubs.get(name, '?')} ({name})")
     return team_id
@@ -1628,13 +1654,14 @@ async def run_sync(
     title_qids = wikipedia_qids if wikipedia_qids is not None else load_title_qids()
     item_names = wikidata_names if wikidata_names is not None else load_item_names()
     sources = settings.sources_dir
+    check_team_keys(teams, title_qids)
     await check_schema()
     report = SyncReport()
     async with run_lock(), AsyncExitStack() as stack:
         if wikipedia is None:
             wikipedia = Wikis(stack, settings.wikipedia_rest, settings.wikipedia_api)
         wiki_seasons = WikipediaSeasons(
-            RevisionStore(sources / "wikipedia", wikipedia, title_qids), seeded_qids(teams), item_names
+            RevisionStore(sources / "wikipedia", wikipedia, title_qids, team_keys(teams)), seeded_qids(teams), item_names
         )
         if refresh_sources:
             ensure_sources(sources, competitions)

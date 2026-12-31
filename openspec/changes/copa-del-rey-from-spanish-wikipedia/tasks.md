@@ -8,10 +8,10 @@
 
 ## 2. Teams named by a Wikipedia title
 
-- [ ] 2.1 `wikipedia` keys in `TeamSeed`, checked against the title seed at load (D2)
-- [ ] 2.2 The sync stores the keys as `wikipedia` refs and matches entries by them; `resolve_side` reads non-QID identities as keys
-- [ ] 2.3 The box reader and the verification resolve a title without an item through the keys
-- [ ] 2.4 Tests
+- [x] 2.1 `wikipedia` keys in `TeamSeed`, checked against the title seed at load (D2)
+- [x] 2.2 The sync stores the keys as `wikipedia` refs and matches entries by them; `resolve_side` reads non-QID identities as keys
+- [x] 2.3 The box reader and the verification resolve a title without an item through the keys
+- [x] 2.4 Tests
 
 ## 3. Seasons
 

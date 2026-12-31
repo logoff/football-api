@@ -15,7 +15,7 @@ from football_api.ingestion.club_articles import candidates
 from football_api.ingestion.seeds import load_competitions, load_teams
 from football_api.ingestion.title_qids import load_title_qids, write_title_qids
 from football_api.ingestion.wikis import Wikis
-from football_api.ingestion.wikipedia_season import RevisionStore, seeded_qids
+from football_api.ingestion.wikipedia_season import RevisionStore, seeded_qids, team_keys
 from football_api.ingestion.wikipedia_squads import parse_squad_sections, squad_titles
 from football_api.ingestion.lineup_templates import linked_titles, parse_lineup_templates
 from football_api.ingestion.wikipedia import lineup_articles, parse_match_boxes
@@ -25,11 +25,12 @@ from football_api.wikipedia_pins import read
 
 async def run() -> int:
     settings = get_settings()
-    competitions, seeded = load_competitions(), seeded_qids(load_teams())
+    competitions, teams = load_competitions(), load_teams()
+    seeded = seeded_qids(teams)
     async with AsyncExitStack() as stack:
         wiki = Wikis(stack, settings.wikipedia_rest, settings.wikipedia_api)
         titles = load_title_qids(lookup=wiki)
-        store = RevisionStore(settings.sources_dir / "wikipedia", wiki, titles)
+        store = RevisionStore(settings.sources_dir / "wikipedia", wiki, titles, team_keys(teams))
         failed = 0
         for comp in competitions:
             for src in comp.seasons:

@@ -69,6 +69,7 @@ from football_api.ingestion.wikipedia import LineupRow, MatchBox, ResultsGrid, S
 from football_api.ingestion.wikipedia_season import RevisionStore
 from football_api.season_check import SeasonKey, StoredCheck, record_verification, season_id, stored_checks
 from football_api.season_tables import season_tables, wikidata_ids
+from football_api.team_refs import teams_by_identity
 
 log = logging.getLogger("football_api.verification")
 
@@ -111,21 +112,10 @@ def _fmt(score: Score | None, shootout: Score | None = None) -> str:
     return f"{score[0]}–{score[1]}" + (f" ({shootout[0]}–{shootout[1]} p)" if shootout else "")
 
 
-async def _teams_by_qid(session: AsyncSession, qids: set[str]) -> dict[str, uuid.UUID]:
-    rows = await session.execute(
-        select(ExternalRef.source_id, ExternalRef.entity_id).where(
-            ExternalRef.entity_type == EntityType.TEAM,
-            ExternalRef.source == WIKIDATA,
-            ExternalRef.source_id.in_(qids),
-        )
-    )
-    return {qid: team_id for qid, team_id in rows}
-
-
 async def _teams_of_titles(
     session: AsyncSession, label: str, titles: list[str], title_qids: dict[str, str]
 ) -> dict[str, uuid.UUID]:
-    team_of_qid = await _teams_by_qid(session, set(title_qids.values()))
+    team_of_qid = await teams_by_identity(session, set(title_qids.values()))
     team_of_title: dict[str, uuid.UUID] = {}
     for title in titles:
         team_id = team_of_qid.get(title_qids.get(title, ""))
@@ -587,7 +577,7 @@ async def verify_pinned_events(targets: list[tuple[CompetitionSeed, SeasonSource
                 boxes = parse_match_boxes(await store.html(pin))
                 groups.append(boxes)
                 pinned.append((pin, boxes))
-                title_qids |= await store.qids(pin, {t for b in boxes for t in (b.home, b.away)})
+                title_qids |= await store.clubs(pin, {t for b in boxes for t in (b.home, b.away)})
         except (WikipediaUnavailable, MissingTitlesError) as exc:
             log.warning("%s: pinned pages unavailable (%s); events statuses unchanged", label, exc)
             continue
