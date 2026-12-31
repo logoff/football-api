@@ -7,6 +7,7 @@ CC BY-SA 4.0 (season-sources). Each revision is fetched once and kept under the 
 the QIDs of the titles it links come from a seed, so a season whose pins haven't moved needs no network.
 """
 
+import logging
 import re
 from collections.abc import Container, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
@@ -39,6 +40,9 @@ from football_api.ingestion.wikipedia import (
     parse_season_grids,
     parse_italian_boxes,
     parse_spanish_boxes,
+    parse_french_boxes,
+    french_round_label,
+    french_turn_label,
     parse_template_boxes,
 )
 
@@ -57,6 +61,8 @@ _NOT_A_STAGE = {
 # A heading naming one tie of its round, as CONMEBOL numbers them: `Match A`, `Match G1`, `Match S4`
 # (libertadores-history-from-wikipedia D3).
 _TIE = re.compile(r"^match [a-z]{1,2}\d{0,2}$", re.I)
+
+log = logging.getLogger(__name__)
 
 
 class WikipediaSourceError(Exception):
@@ -247,7 +253,8 @@ def check_bracket(matches: list[ParsedMatch], where: str) -> None:
 
 
 def check_ties(
-    matches: list[ParsedMatch], where: str, clubs: Mapping[str, str], readmitted: Mapping[str, str] | None = None
+    matches: list[ParsedMatch], where: str, clubs: Mapping[str, str], readmitted: Mapping[str, str] | None = None,
+    eliminated: Mapping[str, str] | None = None,
 ) -> None:
     """After each knockout tie's last match, exactly one of its clubs plays again (coppa-italia-from-italian-wikipedia
     D3): clubs may join a cup in any round, and a qualifier or play-off may sit between rounds, so the
@@ -256,8 +263,10 @@ def check_ties(
     with an undated match isn't checked, and an undated match of a later round counts as playing again; a third-place match or a play-off, such as one for a European
     place, isn't playing again. A club two items name fails here: its next match isn't the winner's. A club
     the seed lists as readmitted after losing doesn't count as playing again, and each must be one of a
-    tie's two clubs that play again (more-coppa-italia-seasons-from-italian-wikipedia D1)."""
-    readmitted = readmitted or {}
+    tie's two clubs that play again (more-coppa-italia-seasons-from-italian-wikipedia D1). A club the seed lists as
+    thrown out after winning plays again in no later match: its tie passes when neither club plays again
+    (coupe-de-france-from-french-wikipedia D2)."""
+    readmitted, eliminated = readmitted or {}, eliminated or {}
     used: set[str] = set()
     stages = {m.round_label: normalize_stage(m.round_label)[0] for m in matches}
     ties: dict[tuple[str, frozenset[str]], list[ParsedMatch]] = {}
@@ -280,11 +289,16 @@ def check_ties(
         if len(playing) == 2 and len(playing & readmitted.keys()) == 1:
             used |= playing & readmitted.keys()
             playing -= readmitted.keys()
+        if not playing and len(pair & eliminated.keys()) == 1:
+            used |= pair & eliminated.keys()
+            continue
         if len(playing) != 1:
             named = " v ".join(f"{clubs.get(c, c)} ({c})" for c in sorted(pair))
             raise WikipediaSourceError(f"{where}: {label}: {len(playing)} of {named} play again after {last}")
     if stale := sorted(readmitted.keys() - used):
         raise WikipediaSourceError(f"{where}: `wikipedia_readmitted` lists {', '.join(stale)}, which lost no tie and played on")
+    if stale := sorted(eliminated.keys() - used):
+        raise WikipediaSourceError(f"{where}: `wikipedia_eliminated` lists {', '.join(stale)}, which won no tie it played on from")
 
 
 # A scorer's article → (QID, title-map key), for the articles that have an item (link-box-scorers-by-qid D1).
@@ -367,6 +381,12 @@ def _round_of(label: str) -> tuple[int, int] | str:
         return label
 
 
+def _before(label: str, last: tuple[int, int]) -> bool:
+    """Whether a round comes no later than `last`; a label that isn't a round doesn't."""
+    key = _round_of(label)
+    return not isinstance(key, str) and key <= last
+
+
 def _spanish_turn(turn: str) -> str | None:
     """A Spanish box's own `competición`, when it names its round: `1ª Semifinal (Ida)` → `Semi-finals`."""
     text = re.sub(r"\(.*?\)|\d+\s*\.?\s*[ªº]|\{\{.*?\}\}|,.*$", "", turn).strip()
@@ -377,19 +397,23 @@ def _spanish_turn(turn: str) -> str | None:
 
 async def _italian_boxes(
     src: SeasonSource, store: RevisionStore, pin: WikipediaPin, html: str,
-    skip: set[str], skipped: set[str], rounds: dict[str, str], renamed: set[str],
+    skip: set[str], skipped: set[str], rounds: dict[str, str], renamed: set[str], unknown: set[str] | None = None,
 ) -> list[MatchBox]:
     """A cup season's `{{Incontro di club}}` boxes of one Italian page, each labelled with its round in
     English (coppa-italia-from-italian-wikipedia D1, D2). A heading in `rounds` gives the label instead.
     A box that doesn't link both clubs has the names it shows as its sides, each of which
-    `wikipedia_qids` must give; a box without a date or a score fails the season."""
+    `wikipedia_qids` must give, else, when `unknown` collects them, its round goes in `unknown` and the box is
+    left out (coupe-de-france-from-french-wikipedia D2). A box without a date or a score fails the season, but
+    one the page gives no result for is left out."""
     where = f"{pin.title} ({pin.wiki} revision {pin.revision})"
     given = src.wikipedia_qids or {}
     redate: dict[tuple[date | None, tuple[str, str]], date] = {(r.given, (r.home, r.away)): r.day for r in src.wikipedia_redated or []}
     out: list[MatchBox] = []
+    end = int(src.label[:4]) + 1 if "-" in src.label else src.start_year
     if pin.wiki == "es":  # Spanish Wikipedia's `{{Partidos}}` (copa-del-rey-from-spanish-wikipedia D1)
-        end = int(src.label[:4]) + 1 if "-" in src.label else src.start_year
         found, label_of, turn_of = parse_spanish_boxes(html, (src.start_year, end)), spanish_round_label, _spanish_turn
+    elif pin.wiki == "fr":  # French Wikipedia's `{{Feuille de match}}` (coupe-de-france-from-french-wikipedia D1)
+        found, label_of, turn_of = parse_french_boxes(html, (src.start_year, end)), french_round_label, french_turn_label
     else:
         found, label_of, turn_of = parse_italian_boxes(html, src.start_year), italian_round_label, italian_turn_label
     for it in found:
@@ -403,9 +427,15 @@ async def _italian_boxes(
         fixture = f"{it.names[0]} v {it.names[1]}"
         if label is None:
             raise WikipediaSourceError(f"{where}: {fixture}: heading {' / '.join(it.written)!r} names no round; name it in `rounds`")
+        if it.box is None and it.reason == "no result" and unknown is not None:
+            log.warning("%s: %s (%s) has no result; left out", where, fixture, label)
+            continue
         if it.box is None:
             raise WikipediaSourceError(f"{where}: {fixture} ({label}): {it.reason}")
-        if missing := [n for n in it.unlinked if n not in given]:
+        if (missing := [n for n in it.unlinked if n not in given]) and unknown is not None:
+            unknown.add(label)
+            continue
+        if missing:
             raise WikipediaSourceError(f"{where}: {fixture} ({label}) doesn't link {', '.join(map(repr, missing))}; give its QID in `wikipedia_qids`")
         box = it.box
         if fix := redate.pop((box.day, it.names), None):  # a date the page gets wrong (D1)
@@ -435,6 +465,7 @@ async def read_season(
     rounds = {h.lower(): label for h, label in (src.rounds or {}).items()}
     renamed: set[str] = set()
     labelled: list[list[tuple[MatchBox, WikipediaPin]]] = []
+    unknown: set[str] = set()  # local rounds with a club shown without a link (coupe-de-france-from-french-wikipedia D2)
     rows: list[tuple[MatchBox, WikipediaPin]] = []  # results table rows (domestic-cup-history-from-wikipedia D1)
     for pin in pins:
         base = next(p.title for p in pins if p.wiki == pin.wiki)  # a sub-article's suffix is after its own wiki's page
@@ -446,7 +477,8 @@ async def read_season(
         # Italian Wikipedia's `{{Incontro di club}}` (coppa-italia-from-italian-wikipedia), Spanish Wikipedia's
         # `{{Partidos}}` (copa-del-rey-from-spanish-wikipedia); an English page only fills the rounds they lack.
         if src.wikipedia_layout == "boxes" and pin.wiki != "en":
-            labelled.append([(b, pin) for b in await _italian_boxes(src, store, pin, html, skip, skipped, rounds, renamed)])
+            found = await _italian_boxes(src, store, pin, html, skip, skipped, rounds, renamed, unknown if pin.wiki == "fr" else None)
+            labelled.append([(b, pin) for b in found])
             continue
         tables = parse_result_tables(html) if src.wikipedia_tables else []
         kept: list[list[MatchBox]] = [[], []]  # boxes, then table rows
@@ -460,6 +492,14 @@ async def read_season(
                 out.append(replace(b, heading=(round_label(suffix, heading),)))
         labelled.append([(b, pin) for b in kept[0]])
         rows += [(r, pin) for r in kept[1]]
+    if unknown:  # a round some club of can't be told: it and the rounds before it are left out (D2)
+        keys = [k for k in map(_round_of, unknown) if not isinstance(k, str)]
+        if not keys:
+            raise WikipediaSourceError(f"{main}: a club without a link in {', '.join(sorted(unknown))}, which aren't knockout rounds")
+        last = max(keys)
+        dropped = sorted({b.heading[0] for page in labelled for b, pin in page if pin.wiki != "en" and _before(b.heading[0], last)} | unknown)
+        log.info("%s %s: local rounds %s left out (a club without a link)", src.label, main, ", ".join(dropped))
+        labelled = [[(b, pin) for b, pin in page if pin.wiki == "en" or not _before(b.heading[0], last)] for page in labelled]
     if src.wikipedia_layout == "boxes":  # English boxes only for the rounds the local pages lack (copa-del-rey-from-spanish-wikipedia D3)
         local = {_round_of(b.heading[0]) for page in labelled for b, pin in page if pin.wiki != "en"}
         labelled = [[(b, pin) for b, pin in page if pin.wiki != "en" or _round_of(b.heading[0]) not in local] for page in labelled]
@@ -567,7 +607,7 @@ async def read_season(
             raise WikipediaSourceError(f"{main}: no matches from {src.wikipedia_from!r} on")
         check_bracket(matches, main)
     elif src.wikipedia_layout == "boxes":  # the knockout rounds (coppa-italia-from-italian-wikipedia D3)
-        check_ties(matches, main, clubs, src.wikipedia_readmitted)
+        check_ties(matches, main, clubs, src.wikipedia_readmitted, src.wikipedia_eliminated)
     return WikipediaSeason(matches, main, clubs)
 
 

@@ -135,6 +135,7 @@ WIKIPEDIA_OPTIONS = (
     "wikipedia_grids", "wikipedia_boxes", "wikipedia_skip", "wikipedia_qids", "wikipedia_abandoned", "wikipedia_tables", "wikipedia_from",
     "wikipedia_redated",
     "wikipedia_readmitted",
+    "wikipedia_eliminated",
     "wikipedia_row_qids", "wikipedia_partial_grid", "wikipedia_layout", "wikipedia_dates",
 )
 # Season options left out of the season fingerprint while unset, so adding one doesn't change every season's.
@@ -295,6 +296,13 @@ class SeasonSource(_Seed):
         min_length=1,
         description="Clubs of an Italian cup season, by QID, that lost a tie and still played the next round, "
         "with the page's reason (more-coppa-italia-seasons-from-italian-wikipedia D1)",
+    )
+
+    wikipedia_eliminated: dict[str, str] | None = Field(
+        default=None,
+        min_length=1,
+        description="Clubs of a cup season, by QID, that won a tie and were then thrown out of the cup, so played no "
+        "later round, with the page's reason (coupe-de-france-from-french-wikipedia D2)",
     )
 
     wikipedia_layout: Literal["lists", "unlinked_grids", "paired_lists", "boxes"] | None = Field(
