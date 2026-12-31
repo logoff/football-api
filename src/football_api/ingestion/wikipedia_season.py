@@ -26,6 +26,7 @@ from football_api.ingestion.wikipedia import (
     ListMatch,
     MatchBox,
     SeasonGrid,
+    parse_dated_grids,
     TemplateBox,
     italian_round_label,
     italian_turn_label,
@@ -696,7 +697,8 @@ async def dated_by_fixture(read: WikipediaSeason, src: SeasonSource, store: Revi
         "wikipedia_grids": None, "wikipedia_partial_grid": None, "wikipedia_dates": None, "wikipedia_abandoned": None,
         "rounds": None, "tz": d.tz,
     })  # fmt: skip
-    dated = await _read_league(other, store, seeded)
+    agreeing = d.layout == "dated_grids"  # a page that gives scores of its own: they must agree (la-liga-dates-from-russian-wikipedia D2)
+    dated = await read_dated_grids(other, store, seeded) if agreeing else await _read_league(other, store, seeded)
     pin = d.source[0]
     where = f"{pin.title} ({'' if pin.wiki == 'en' else pin.wiki + ' '}revision {pin.revision})"
     by_fixture: dict[tuple[str, str], list[ParsedMatch]] = {}
@@ -711,12 +713,60 @@ async def dated_by_fixture(read: WikipediaSeason, src: SeasonSource, store: Revi
             fixture = f"{read.clubs.get(m.home, m.home)} v {read.clubs.get(m.away, m.away)}"
             raise WikipediaSourceError(f"{where}: {len(found) or 'no'} match{'es' if found else ''} for {fixture}, to date it")
         f = found[0]
+        if agreeing and (f.day is None or f.score is None or m.score is None or (f.score.home, f.score.away) != (m.score.home, m.score.away)):
+            if f.day is not None:  # the page dates it but scores it otherwise: which is right isn't known, so it stays undated
+                log.warning("%s: %s v %s is %s there but %s in the grid; left undated", where, read.clubs.get(m.home, m.home),
+                            read.clubs.get(m.away, m.away), _score_text(f.score), _score_text(m.score))
+            matches.append(m)
+            continue
         offset = zone.utcoffset(datetime.combine(f.day, f.kickoff)) if f.day and f.kickoff else None
-        matches.append(replace(m, day=f.day, kickoff=f.kickoff, utc_offset=offset, round_label=f.round_label))
+        matches.append(replace(m, day=f.day, kickoff=f.kickoff, utc_offset=offset, round_label=f.round_label or m.round_label))
     if by_fixture:
         extra = ", ".join(f"{dated.clubs.get(h, h)} v {dated.clubs.get(a, a)}" for h, a in sorted(by_fixture))
         raise WikipediaSourceError(f"{where}: gives {extra}, which the season's grid doesn't")
     return WikipediaSeason(matches, read.path, read.clubs)
+
+
+def _score_text(score: ParsedScore | None) -> str:
+    return "no score" if score is None else f"{score.home}–{score.away}"
+
+
+async def read_dated_grids(src: SeasonSource, store: RevisionStore, seeded: dict[str, str]) -> WikipediaSeason:
+    """A league season from results grids whose columns are numbered and whose cells' tooltips give
+    each match's matchday and date (la-liga-dates-from-russian-wikipedia D1). Column N is row N's club."""
+    pins = src.wikipedia_source
+    assert pins, f"{src.label} has no Wikipedia pins"
+    given = src.wikipedia_qids or {}
+    matches: list[ParsedMatch] = []
+    clubs: dict[str, str] = {}
+    linked: set[str] = set()
+    for pin in pins:
+        where = f"{pin.title} ({'' if pin.wiki == 'en' else pin.wiki + ' '}revision {pin.revision})"
+        try:
+            grids = parse_dated_grids(await store.html(pin))
+        except ValueError as exc:
+            raise WikipediaSourceError(f"{where}: {exc}") from exc
+        if len(grids) != 1:
+            raise WikipediaSourceError(f"{where}: {len(grids)} numbered results grids, not one")
+        (grid,) = grids
+        linked |= set(grid.rows)
+        qid_of = dict(given) | await store.clubs(pin, set(grid.rows) - given.keys())
+        sides: list[str] = []
+        for title, name in zip(grid.rows, grid.row_names, strict=True):
+            if title not in qid_of:
+                raise WikipediaSourceError(f"{where}: club article {title!r} has no Wikidata QID")
+            side = seeded.get(qid_of[title], qid_of[title])
+            if side in sides:
+                raise WikipediaSourceError(f"{where}: two rows are {side} ({title!r})")
+            sides.append(side)
+            clubs.setdefault(side, name)
+        for c in grid.cells:
+            score = ParsedScore(*c.score, DecidedBy.REGULAR) if c.score else None
+            label = f"Matchday {c.matchday}" if c.matchday else ""  # no matchday: the grid's round stays
+            matches.append(ParsedMatch(len(matches) + 1, label, c.day, None, None, sides[c.row], sides[c.column], score))
+    if stale := sorted(set(given) - linked):
+        raise WikipediaSourceError(f"{pins[0].title}: `qids` names {', '.join(map(repr, stale))}, which no grid row links")
+    return WikipediaSeason(matches, pins[0].title, clubs)
 
 
 async def _read_league(src: SeasonSource, store: RevisionStore, seeded: dict[str, str]) -> WikipediaSeason:

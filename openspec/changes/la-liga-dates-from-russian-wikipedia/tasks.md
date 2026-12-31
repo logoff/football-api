@@ -2,9 +2,9 @@
 
 ## 1. Reader
 
-- [ ] 1.1 `parse_dated_grids` and the `dated_grids` layout of `wikipedia_dates` (D1)
-- [ ] 1.2 Date only the matches whose score agrees, log the others (D2)
-- [ ] 1.3 Tests
+- [x] 1.1 `parse_dated_grids` and the `dated_grids` layout of `wikipedia_dates` (D1)
+- [x] 1.2 Date only the matches whose score agrees, log the others (D2)
+- [x] 1.3 Tests
 
 ## 2. Seasons
 

@@ -107,3 +107,44 @@ def test_dates_are_only_for_seasons_read_from_grids() -> None:
 
 def test_the_dating_page_is_one_of_the_season_pins() -> None:
     assert season_pins(season()) == [WikipediaPin(title=GRID_TITLE, revision=1), WikipediaPin(title=BOX_TITLE, revision=2, wiki="nl")]
+
+
+RU_TITLE = "Чемпионат Нидерландов по футболу 1979/1980"
+
+
+def ru_grid(cells: list[list[str]]) -> str:
+    """A grid with numbered columns, each cell's tooltip its matchday and date (la-liga-dates-from-russian-wikipedia D1)."""
+    head = "<tr><th></th>" + "".join(f"<th>{i + 1}</th>" for i in range(len(CLUBS))) + "</tr>"
+    body = "".join(
+        f"<tr><td>{i + 1}. {club('[ru] ' + r)}</td>" + "".join("<td></td>" if i == j else f"<td>{c}</td>" for j, c in enumerate(row)) + "</tr>"
+        for i, (r, row) in enumerate(zip(CLUBS, cells, strict=True))
+    )
+    return f"<html><body><table>{head}{body}</table></body></html>"
+
+
+def tip(score: str, text: str) -> str:
+    return f'<span title="{text}">{score}</span>'
+
+
+RU = [
+    ["", tip("2:1", "1-й тур, 2 сентября 1979"), tip("1:1", "3-й тур, 16 сентября 1979")],
+    [tip("0:0", "2-й тур, 9 сентября 1979"), "", tip("2:3", "4-й тур, 23 сентября 1979")],  # the grid has 3–2
+    [tip("1:0", "5-й тур, 30 сентября 1979"), "0:2", ""],  # no tooltip: no date
+]
+
+
+def ru_season() -> SeasonSource:
+    titles = {f"[ru] {c}": c for c in CLUBS}
+    return season(wikipedia_dates={"layout": "dated_grids", "tz": "Europe/Madrid", "qids": {t: QIDS[c] for t, c in titles.items()},
+                                   "source": [{"title": RU_TITLE, "revision": 3, "wiki": "ru"}]})  # fmt: skip
+
+
+async def test_a_dated_grid_dates_only_the_matches_whose_score_agrees(tmp_path: Path, caplog: pytest.LogCaptureFixture) -> None:
+    pages = {GRID_TITLE: grid(SCORES), RU_TITLE: ru_grid(RU)}
+    read = await read_grid_season(ru_season(), RevisionStore(tmp_path, FakeWikis(pages), TitleQids(QIDS)), {})
+    got = {(m.home, m.away): (m.day, m.round_label) for m in read.matches}
+    assert got[("Q1", "Q2")] == (date(1979, 9, 2), "Matchday 1")
+    assert got[("Q2", "Q3")][0] is None  # 2:3 there, 3–2 in the grid: left undated
+    assert got[("Q3", "Q2")][0] is None  # the page gives it no date
+    assert sum(1 for d, _ in got.values() if d) == 4
+    assert "Beta CF v Gamma CF is 2–3 there but 3–2 in the grid; left undated" in caplog.text

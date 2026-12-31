@@ -189,7 +189,11 @@ class DatesSource(_Seed):
     """Another Wikipedia page that dates a league season read from results grids, matched to the grid's
     matches by home and away club; the grid keeps the scores (eredivisie-dates-from-other-wikis D1)."""
 
-    layout: Literal["boxes", "paired_lists"] = Field(description="How the page gives its matches, as `wikipedia_layout`")
+    layout: Literal["boxes", "paired_lists", "dated_grids"] = Field(
+        description="How the page gives its matches, as `wikipedia_layout`; `dated_grids`, results grids with numbered "
+        "columns whose cells' tooltips give each match's matchday and date, dating only the matches whose score the "
+        "grid's agrees with (la-liga-dates-from-russian-wikipedia D1, D2)"
+    )
     source: list[WikipediaPin] = Field(min_length=1, description="The pages, each pinned to a revision")
     qids: dict[str, str] | None = Field(
         default=None, min_length=1, description="As the season's `wikipedia_qids`, for the titles this page links"
