@@ -7171,11 +7171,47 @@
   seasons:
     - label: 1917-18
       start_year: 1917
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Fourth round"
       rounds: {"Second round first replays": "Second round"}
       wikipedia_source:
+        - {title: "Coupe de France de football 1917-1918", revision: 242742008, wiki: fr}
         - {title: "1917–18 Coupe de France", revision: 1306315150}
+    - label: 1918-19
+      start_year: 1918
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "Coupe de France de football 1918-1919", revision: 238900931, wiki: fr}
+    - label: 1919-20
+      start_year: 1919
+      wikipedia_layout: boxes
+      rounds: {"Trente-deuxièmes de finale": "Round 1"}
+      wikipedia_source:
+        - {title: "Coupe de France de football 1919-1920", revision: 242371402, wiki: fr}
+    - label: 1920-21
+      start_year: 1920
+      wikipedia_layout: boxes
+      rounds: {"Trente-deuxièmes de finale": "Round 3"}
+      wikipedia_source:
+        - {title: "Coupe de France de football 1920-1921", revision: 242629015, wiki: fr}
+    - label: 1921-22
+      start_year: 1921
+      wikipedia_layout: boxes
+      rounds: {"Trente-deuxièmes de finale": "Round 4"}
+      wikipedia_source:
+        - {title: "Coupe de France de football 1921-1922", revision: 240662726, wiki: fr}
+    - label: 1928-29
+      start_year: 1928
+      wikipedia_layout: boxes
+      rounds: {"Trente-deuxièmes de finale": "Round 5"}
+      wikipedia_source:
+        - {title: "Coupe de France de football 1928-1929", revision: 239767423, wiki: fr}
+    - label: 1929-30
+      start_year: 1929
+      wikipedia_layout: boxes
+      wikipedia_source:
+        - {title: "Coupe de France de football 1929-1930", revision: 238444055, wiki: fr}
     - label: 1949-50
       start_year: 1949
       wikipedia_tables: true
@@ -7454,10 +7490,12 @@
         - {title: "1999–2000 Coupe de France", revision: 1351946460}
     - label: 2000-01
       start_year: 2000
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Round of 16"
       rounds: {"Round of 64": "Ninth round"}
       wikipedia_source:
+        - {title: "Coupe de France de football 2000-2001", revision: 240457503, wiki: fr}
         - {title: "2000–01 Coupe de France", revision: 1337728217}
     - label: 2001-02
       start_year: 2001
@@ -7532,89 +7570,141 @@
         - {title: "2010–11 Coupe de France", revision: 1376368380}
     - label: 2011-12
       start_year: 2011
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Round of 32"
       rounds: {"Round of 64": "Ninth round"}
       wikipedia_source:
+        - {title: "Coupe de France de football 2011-2012", revision: 238824671, wiki: fr}
         - {title: "2011–12 Coupe de France", revision: 1374945907}
     - label: 2012-13
       start_year: 2012
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Round of 16"
       rounds: {"Round of 64": "Ninth round"}
       wikipedia_source:
+        - {title: "Coupe de France de football 2012-2013", revision: 238825062, wiki: fr}
         - {title: "2012–13 Coupe de France", revision: 1351947241}
     - label: 2013-14
       start_year: 2013
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Round of 32"
       rounds: {"Round of 64": "Ninth round"}
+      wikipedia_skip: ["Cinquième tour", "Sixième tour"]
       wikipedia_source:
+        - {title: "Coupe de France de football 2013-2014", revision: 242567312, wiki: fr}
         - {title: "2013–14 Coupe de France", revision: 1385343055}
     - label: 2014-15
       start_year: 2014
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Round of 16"
-      rounds: {"Round of 64": "Ninth round"}
+      rounds: {"Round of 64": "Ninth round", "Trente-deuxièmes de finale": "Round 9"}
+      wikipedia_qids: {"FC Bressuire": Q60847864}
+      wikipedia_skip: ["Cinquième tour", "Sixième tour"]
       wikipedia_source:
+        - {title: "Coupe de France de football 2014-2015", revision: 241781138, wiki: fr}
         - {title: "2014–15 Coupe de France", revision: 1351947485}
     - label: 2015-16
       start_year: 2015
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Round of 32"
-      rounds: {"Round of 64": "Ninth round"}
+      rounds: {"Round of 64": "Ninth round", "Trente-deuxièmes de finale": "Round 9"}
+      wikipedia_qids: {"CS Volvic": Q109507551}
+      wikipedia_skip: ["Cinquième tour", "Sixième tour"]
       wikipedia_source:
+        - {title: "Coupe de France de football 2015-2016", revision: 242567327, wiki: fr}
         - {title: "2015–16 Coupe de France", revision: 1343959850}
         - {title: "2015–16 Coupe de France Preliminary Rounds", revision: 1378549496}
         - {title: "2015–16 Coupe de France preliminary rounds", revision: 1378549496}
     - label: 2016-17
       start_year: 2016
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Round of 32"
+      rounds: {"Trente-deuxièmes de finale": "Round 9"}
+      wikipedia_skip: ["Cinquième tour", "Sixième tour"]
       wikipedia_source:
+        - {title: "Coupe de France de football 2016-2017", revision: 242445647, wiki: fr}
         - {title: "2016–17 Coupe de France", revision: 1384887027}
         - {title: "2016–17 Coupe de France Preliminary Rounds", revision: 1368166042}
         - {title: "2016–17 Coupe de France preliminary rounds", revision: 1368166042}
     - label: 2017-18
       start_year: 2017
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Round of 32"
+      rounds: {"Trente-deuxièmes de finale": "Round 9"}
+      wikipedia_skip: ["Cinquième tour", "Sixième tour"]
       wikipedia_source:
+        - {title: "Coupe de France de football 2017-2018", revision: 241440134, wiki: fr}
         - {title: "2017–18 Coupe de France", revision: 1358375872}
         - {title: "2017–18 Coupe de France preliminary rounds", revision: 1373967512}
     - label: 2018-19
       start_year: 2018
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Round of 32"
+      rounds: {"Trente-deuxièmes de finale": "Round 9"}
+      wikipedia_qids: {"FC Riom": Q3076596, "USSA Vertou": Q16682015}
+      wikipedia_skip: ["Cinquième tour", "Sixième tour"]
       wikipedia_source:
+        - {title: "Coupe de France de football 2018-2019", revision: 242430199, wiki: fr}
         - {title: "2018–19 Coupe de France", revision: 1384887913}
         - {title: "2018–19 Coupe de France preliminary rounds", revision: 1374470201}
     - label: 2019-20
       start_year: 2019
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Round of 32"
+      rounds: {"Trente-deuxièmes de finale": "Round 9"}
+      wikipedia_skip: ["Cinquième tour", "Sixième tour"]
       wikipedia_source:
+        - {title: "Coupe de France de football 2019-2020", revision: 242200432, wiki: fr}
         - {title: "2019–20 Coupe de France", revision: 1385005914}
         - {title: "2019–20 Coupe de France preliminary rounds", revision: 1358376181}
+    - label: 2020-21
+      start_year: 2020
+      wikipedia_layout: boxes
+      rounds: {"Trente-deuxièmes de finale": "Round 9"}
+      wikipedia_skip: ["Cinquième tour", "Sixième tour"]
+      wikipedia_source:
+        - {title: "Coupe de France de football 2020-2021", revision: 241768404, wiki: fr}
     - label: 2021-22
       start_year: 2021
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Round of 32"
+      rounds: {"Trente-deuxièmes de finale": "Round 9"}
+      wikipedia_skip: ["Cinquième tour", "Sixième tour"]
+      wikipedia_eliminated: {Q1051013: "its round of 64 match against Lyon was abandoned and both clubs thrown out"}
       wikipedia_source:
+        - {title: "Coupe de France de football 2021-2022", revision: 242430242, wiki: fr}
         - {title: "2021–22 Coupe de France", revision: 1385541090}
         - {title: "2021–22 Coupe de France preliminary rounds", revision: 1358391471}
     - label: 2022-23
       start_year: 2022
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Round of 32"
+      rounds: {"Trente-deuxièmes de finale": "Round 9"}
+      wikipedia_qids: {"GC Lucciana": Q109507628, "SC Marnaval": Q3494068}
+      wikipedia_skip: ["Septième tour"]
       wikipedia_source:
+        - {title: "Coupe de France de football 2022-2023", revision: 242408321, wiki: fr}
         - {title: "2022–23 Coupe de France", revision: 1384889701}
         - {title: "2022–23 Coupe de France preliminary rounds", revision: 1358391876}
     - label: 2023-24
       start_year: 2023
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Round of 32"
+      rounds: {"Trente-deuxièmes de finale": "Round 9"}
       wikipedia_source:
+        - {title: "Coupe de France de football 2023-2024", revision: 241984000, wiki: fr}
         - {title: "2023–24 Coupe de France", revision: 1358392203}
         - {title: "2023–24 Coupe de France preliminary rounds", revision: 1358392257}
     - label: 2024-25
