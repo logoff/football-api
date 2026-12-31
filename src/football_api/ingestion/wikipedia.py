@@ -2366,3 +2366,78 @@ def parse_dutch_cup(html: str) -> list[CupBox]:
                 if box is not None:
                     out.append(box)
     return out
+
+
+# Russian Wikipedia's results grids (la-liga-dates-from-russian-wikipedia D1): rows link the clubs in
+# table order, columns are numbered in the same order, and each cell's `{{comment}}` tooltip gives the
+# match's matchday and date, `15-й тур, 17 декабря 1950`.
+_RU_MONTHS = {
+    m: i + 1
+    for i, m in enumerate("января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split())
+}
+_RU_TIP = re.compile(r"^(?:(\d+)-й\s+тур\s*,\s*)?(\d{1,2})\s+([а-я]+)\s+(\d{4})(?:\s+года?)?$")
+_RU_SCORE = re.compile(r"^(\d+)\s*[:–−-]\s*(\d+)$")
+
+
+@dataclass(frozen=True)
+class DatedGridCell:
+    row: int
+    column: int
+    score: tuple[int, int] | None
+    matchday: int | None
+    day: date | None
+    text: str
+
+
+@dataclass(frozen=True)
+class DatedGrid:
+    rows: list[str]  # club article titles, in row order; the Nth column is the Nth row's club
+    row_names: list[str]
+    cells: list[DatedGridCell]  # every cell off the diagonal, row by row
+
+
+def russian_tip(tip: str) -> tuple[int | None, date]:
+    """A cell's tooltip read as its matchday and date: `15-й тур, 17 декабря 1950` → (15, 1950-12-17)."""
+    m = _RU_TIP.match(" ".join(tip.split()).lower())
+    if not m or m[3] not in _RU_MONTHS:
+        raise ValueError(f"tooltip {tip!r} doesn't read as a matchday and date")
+    return (int(m[1]) if m[1] else None), date(int(m[4]), _RU_MONTHS[m[3]], int(m[2]))
+
+
+def parse_dated_grids(html: str) -> list[DatedGrid]:
+    """Every square results grid whose columns are numbered 1 to N, in any order, and whose rows link
+    their club, in page order. The Nth column is the Nth row's club."""
+    soup = BeautifulSoup(html, "html.parser")
+    out: list[DatedGrid] = []
+    for table in soup.find_all("table"):
+        rows = list(table.find_all("tr"))
+        if len(rows) < 3:
+            continue
+        head = [_text(c) for c in _cells(rows[0])[1:]]
+        if len(head) < 2 or sorted(head, key=lambda h: int(h) if h.isdigit() else 0) != [str(i + 1) for i in range(len(head))]:
+            continue
+        body = [cells for cells in (_cells(r) for r in rows[1:]) if cells]
+        if len(body) != len(head):  # not square: a table of positions by matchday, numbered 1 to the last
+            continue
+        if any(len(cells) != len(head) + 1 for cells in body):
+            raise ValueError(f"a grid numbered 1 to {len(head)} has rows of another length")
+        titles = [_link_title(r[0]) for r in body]
+        if any(t is None for t in titles):
+            raise ValueError("a row of a numbered grid links no club")
+        # Columns pair with rows by position, whatever their numbers say: some grids number them by
+        # another order, yet their cells are the row clubs' in table order, as the diagonal shows.
+        if any(_text(row[i + 1]) for i, row in enumerate(body)):
+            raise ValueError("a numbered grid has a result on its diagonal")
+        cells: list[DatedGridCell] = []
+        for i, row in enumerate(body):
+            for j, cell in enumerate(row[1:]):
+                if i == j:
+                    continue
+                tip = cell.find("span", title=True)
+                text = " ".join((tip if isinstance(tip, Tag) else cell).get_text(" ").split())
+                m = _RU_SCORE.match(text)
+                score = (int(m[1]), int(m[2])) if m else None
+                matchday, day = russian_tip(str(tip["title"])) if isinstance(tip, Tag) else (None, None)
+                cells.append(DatedGridCell(i, j, score, matchday, day, text))
+        out.append(DatedGrid(cast(list[str], titles), [_row_name(r[0]) for r in body], cells))
+    return out
