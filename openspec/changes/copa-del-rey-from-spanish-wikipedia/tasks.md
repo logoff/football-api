@@ -15,10 +15,10 @@
 
 ## 3. Seasons
 
-- [ ] 3.1 Pin the editions whose ties check on `es` (35 of the 43), with their rounds and per-season fixes (D4); fill the title seed
-- [ ] 3.2 Look up each of the 87 titles without an item on Wikidata; put the ones with an item on its club's entry, give the rest entries of their own
-- [ ] 3.3 Sync the Copa del Rey locally and compare with English Wikipedia's matches
-- [ ] 3.4 README and the catalog docs
+- [x] 3.1 Pin the editions whose ties check on `es` (35 of the 43), with their rounds and per-season fixes (D4); fill the title seed
+- [x] 3.2 Look up each of the 87 titles without an item on Wikidata; put the ones with an item on its club's entry, give the rest entries of their own
+- [x] 3.3 Sync the Copa del Rey locally and compare with English Wikipedia's matches
+- [x] 3.4 README and the catalog docs
 
 ## 4. Archive
 

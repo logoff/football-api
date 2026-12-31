@@ -5420,9 +5420,11 @@
         - {title: "1919 Copa del Rey final", revision: 1375793249}
     - label: "1920"
       start_year: 1920
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1920", revision: 176523116, wiki: es}
         - {title: "1920 Copa del Rey", revision: 1366588343}
         - {title: "1920 Copa del Rey Final", revision: 1373203638}
         - {title: "1920 Copa del Rey final", revision: 1373203638}
@@ -5436,9 +5438,11 @@
         - {title: "1921 Copa del Rey final", revision: 1373276669}
     - label: "1922"
       start_year: 1922
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Semi-finals"
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1922", revision: 176653788, wiki: es}
         - {title: "1922 Copa del Rey", revision: 1366588759}
         - {title: "1922 Copa del Rey Final", revision: 1369981428}
         - {title: "1922 Copa del Rey final", revision: 1369981428}
@@ -5583,9 +5587,11 @@
         - {title: "1942 Copa del Generalísimo final", revision: 1375793141}
     - label: "1943"
       start_year: 1943
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
       wikipedia_source:
+        - {title: "Copa del Generalísimo de fútbol 1943", revision: 176666342, wiki: es}
         - {title: "1943 Copa del Generalísimo", revision: 1342869922}
         - {title: "1943 Copa del Generalísimo Final", revision: 1375793137}
         - {title: "1943 Copa del Generalísimo final", revision: 1375793137}
@@ -5726,45 +5732,69 @@
         - {title: "1961–62 Copa del Generalísimo", revision: 1351942521}
     - label: 1962-63
       start_year: 1962
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Second round"
+      wikipedia_qids: {"Burgos Club de Fútbol": Q4998669}
       wikipedia_source:
+        - {title: "Copa del Generalísimo de fútbol 1962-63", revision: 165800264, wiki: es}
         - {title: "1962–63 Copa del Generalísimo", revision: 1351942587}
     - label: 1963-64
       start_year: 1963
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Burgos Club de Fútbol": Q4998669}
       wikipedia_source:
+        - {title: "Copa del Generalísimo de fútbol 1963-64", revision: 165800410, wiki: es}
         - {title: "1963–64 Copa del Generalísimo", revision: 1351942630}
     - label: 1964-65
       start_year: 1964
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Burgos Club de Fútbol": Q4998669, "Burgos CF": Q4998669}
       wikipedia_source:
+        - {title: "Copa del Generalísimo de fútbol 1964-65", revision: 159641523, wiki: es}
         - {title: "1964–65 Copa del Generalísimo", revision: 1372672728}
     - label: 1965-66
       start_year: 1965
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      rounds: {"Match details": "Final"}
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Futbol Club Barcelona Atlètic": Q856083, "Burgos Club de Fútbol": Q4998669}
       wikipedia_source:
+        - {title: "Copa del Generalísimo de fútbol 1965-66", revision: 172182031, wiki: es}
         - {title: "1965–66 Copa del Generalísimo", revision: 1351942733}
+        - {title: "1966 Copa del Generalísimo final", revision: 1379424987}
     - label: 1966-67
       start_year: 1966
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      rounds: {"Match details": "Final"}
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Futbol Club Barcelona Atlètic": Q856083, "Burgos Club de Fútbol": Q4998669}
       wikipedia_source:
+        - {title: "Copa del Generalísimo de fútbol 1966-67", revision: 159414748, wiki: es}
         - {title: "1966–67 Copa del Generalísimo", revision: 1351942984}
+        - {title: "1967 Copa del Generalísimo final", revision: 1375793189}
     - label: 1967-68
       start_year: 1967
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Burgos Club de Fútbol": Q4998669}
       wikipedia_source:
+        - {title: "Copa del Generalísimo de fútbol 1967-68", revision: 159414749, wiki: es}
         - {title: "1967–68 Copa del Generalísimo", revision: 1351943731}
     - label: "1969"
       start_year: 1969
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
       wikipedia_source:
+        - {title: "Copa del Generalísimo de fútbol 1969", revision: 163701296, wiki: es}
         - {title: "1969 Copa del Generalísimo", revision: 1351943281}
         - {title: "1969 Copa del Generalísimo Final", revision: 1375793200}
         - {title: "1969 Copa del Generalísimo final", revision: 1375793200}
@@ -5776,9 +5806,12 @@
         - {title: "1969–70 Copa del Generalísimo", revision: 1372672756}
     - label: 1970-71
       start_year: 1970
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Fourth round"
+      wikipedia_qids: {"Real Avilés Industrial": Q756934, "Club Deportivo Badajoz (1905-2012)": Q853043, "Burgos Club de Fútbol": Q4998669}
       wikipedia_source:
+        - {title: "Copa del Generalísimo de fútbol 1970-71", revision: 165432590, wiki: es}
         - {title: "1970–71 Copa del Generalísimo", revision: 1354011314}
     - label: 1971-72
       start_year: 1971
@@ -5788,27 +5821,39 @@
         - {title: "1971–72 Copa del Generalísimo", revision: 1351942922}
     - label: 1972-73
       start_year: 1972
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Sociedad Deportiva Compostela (1962-2006)": Q929753}
       wikipedia_source:
+        - {title: "Copa del Generalísimo de fútbol 1972-73", revision: 166509149, wiki: es}
         - {title: "1972–73 Copa del Generalísimo", revision: 1351942949}
     - label: 1973-74
       start_year: 1973
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Fourth round"
+      wikipedia_qids: {"Real Avilés Industrial": Q756934, "Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Burgos Club de Fútbol": Q4998669}
       wikipedia_source:
+        - {title: "Copa del Generalísimo de fútbol 1973-74", revision: 174478131, wiki: es}
         - {title: "1973–74 Copa del Generalísimo", revision: 1351943481}
     - label: 1974-75
       start_year: 1974
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Fourth round"
+      wikipedia_qids: {"Club Deportivo Badajoz (1905-2012)": Q853043, "Burgos Club de Fútbol": Q4998669, "Burgos CF": Q4998669}
       wikipedia_source:
+        - {title: "Copa del Generalísimo de fútbol 1974-75", revision: 173017708, wiki: es}
         - {title: "1974–75 Copa del Generalísimo", revision: 1351944670}
     - label: 1975-76
       start_year: 1975
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Fifth round"
+      wikipedia_qids: {"Club Deportivo Badajoz (1905-2012)": Q853043, "Burgos Club de Fútbol": Q4998669, "Málaga CF": Q124518}
       wikipedia_source:
+        - {title: "Copa del Generalísimo de fútbol 1975-76", revision: 170887785, wiki: es}
         - {title: "1975–76 Copa del Generalísimo", revision: 1361388549}
     - label: 1976-77
       start_year: 1976
@@ -5818,9 +5863,12 @@
         - {title: "1976–77 Copa del Rey", revision: 1351943337}
     - label: 1977-78
       start_year: 1977
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Fourth round"
+      wikipedia_qids: {"Real Avilés Industrial": Q756934, "Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Sociedad Deportiva Compostela (1962-2006)": Q929753, "Unió Esportiva Miapuesta Vilajuïga": Q742953, "Burgos Club de Fútbol": Q4998669}
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1977-78", revision: 163862402, wiki: es}
         - {title: "1977–78 Copa del Rey", revision: 1351943121}
     - label: 1978-79
       start_year: 1978
@@ -5848,15 +5896,21 @@
         - {title: "1981–82 Copa del Rey", revision: 1351943392}
     - label: 1982-83
       start_year: 1982
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Unió Esportiva Miapuesta Vilajuïga": Q742953, "Burgos Club de Fútbol": Q4998669}
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1982-83", revision: 168723857, wiki: es}
         - {title: "1982–83 Copa del Rey", revision: 1359118918}
     - label: 1983-84
       start_year: 1983
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Sociedad Deportiva Compostela (1962-2006)": Q929753, "Unió Esportiva Miapuesta Vilajuïga": Q742953}
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1983-84", revision: 166509132, wiki: es}
         - {title: "1983–84 Copa del Rey", revision: 1374996827}
     - label: 1984-85
       start_year: 1984
@@ -5884,27 +5938,43 @@
         - {title: "1987–88 Copa del Rey", revision: 1359118903}
     - label: 1988-89
       start_year: 1988
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Third round"
+      rounds: {"Details": "Final"}
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Unió Esportiva Miapuesta Vilajuïga": Q742953}
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1988-89", revision: 162026832, wiki: es}
         - {title: "1988–89 Copa del Rey", revision: 1369463157}
+        - {title: "1989 Copa del Rey final", revision: 1375793270}
     - label: 1989-90
       start_year: 1989
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Second round"
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Unió Esportiva Miapuesta Vilajuïga": Q742953}
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1989-90", revision: 170878774, wiki: es}
         - {title: "1989–90 Copa del Rey", revision: 1371450959}
     - label: 1990-91
       start_year: 1990
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      rounds: {"Match details": "Final"}
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Sociedad Deportiva Compostela (1962-2006)": Q929753, "Unió Esportiva Miapuesta Vilajuïga": Q742953}
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1990-91", revision: 173772057, wiki: es}
         - {title: "1990–91 Copa del Rey", revision: 1293721570}
+        - {title: "1991 Copa del Rey final", revision: 1375793272}
     - label: 1991-92
       start_year: 1991
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Sociedad Deportiva Compostela (1962-2006)": Q929753, "Unió Esportiva Miapuesta Vilajuïga": Q742953}
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1991-92", revision: 174435827, wiki: es}
         - {title: "1991–92 Copa del Rey", revision: 1295832091}
     - label: 1992-93
       start_year: 1992
@@ -5914,39 +5984,57 @@
         - {title: "1992–93 Copa del Rey", revision: 1275546635}
     - label: 1993-94
       start_year: 1993
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Sociedad Deportiva Compostela (1962-2006)": Q929753, "Unió Esportiva Miapuesta Vilajuïga": Q742953}
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1993-94", revision: 163057929, wiki: es}
         - {title: "1993–94 Copa del Rey", revision: 1366602293}
     - label: 1994-95
       start_year: 1994
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Sociedad Deportiva Compostela (1962-2006)": Q929753, "Unió Esportiva Miapuesta Vilajuïga": Q742953}
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1994-95", revision: 171151947, wiki: es}
         - {title: "1994–95 Copa del Rey", revision: 1275546773}
     - label: 1995-96
       start_year: 1995
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Sociedad Deportiva Compostela (1962-2006)": Q929753}
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1995-96", revision: 162027175, wiki: es}
         - {title: "1995–96 Copa del Rey", revision: 1337922797}
     - label: 1996-97
       start_year: 1996
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Sociedad Deportiva Compostela (1962-2006)": Q929753, "Unió Esportiva Miapuesta Vilajuïga": Q742953}
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1996-97", revision: 166566175, wiki: es}
         - {title: "1996–97 Copa del Rey", revision: 1355650961}
     - label: 1997-98
       start_year: 1997
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Sociedad Deportiva Compostela (1962-2006)": Q929753, "Unió Esportiva Miapuesta Vilajuïga": Q742953}
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1997-98", revision: 166230801, wiki: es}
         - {title: "1997–98 Copa del Rey", revision: 1343142479}
     - label: 1998-99
       start_year: 1998
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
+      wikipedia_qids: {"Club Lleida Esportiu": Q837218, "Club Deportivo Badajoz (1905-2012)": Q853043, "Sociedad Deportiva Compostela (1962-2006)": Q929753}
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 1998-99", revision: 165963748, wiki: es}
         - {title: "1998–99 Copa del Rey", revision: 1373698907}
     - label: 1999-00
       start_year: 1999
@@ -5982,27 +6070,35 @@
         - {title: "2003–04 Copa del Rey", revision: 1372818422}
     - label: 2004-05
       start_year: 2004
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Second round"
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 2004-05", revision: 175530784, wiki: es}
         - {title: "2004–05 Copa del Rey", revision: 1320161765}
     - label: 2005-06
       start_year: 2005
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "First round"
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 2005-06", revision: 176035464, wiki: es}
         - {title: "2005–06 Copa del Rey", revision: 1324788620}
     - label: 2006-07
       start_year: 2006
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 2006-07", revision: 175655231, wiki: es}
         - {title: "2006–07 Copa del Rey", revision: 1333123482}
     - label: 2007-08
       start_year: 2007
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Preliminary round"
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 2007-08", revision: 175655212, wiki: es}
         - {title: "2007–08 Copa del Rey", revision: 1233434799}
     - label: 2008-09
       start_year: 2008
@@ -6042,21 +6138,27 @@
         - {title: "2013–14 Copa del Rey", revision: 1384430726}
     - label: 2014-15
       start_year: 2014
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Third round"
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 2014-15", revision: 171741203, wiki: es}
         - {title: "2014–15 Copa del Rey", revision: 1376277110}
     - label: 2015-16
       start_year: 2015
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Third round"
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 2015-16", revision: 174158909, wiki: es}
         - {title: "2015–16 Copa del Rey", revision: 1376278295}
     - label: 2016-17
       start_year: 2016
+      wikipedia_layout: boxes
       wikipedia_tables: true
       wikipedia_from: "Third round"
       wikipedia_source:
+        - {title: "Copa del Rey de fútbol 2016-17", revision: 174887526, wiki: es}
         - {title: "2016–17 Copa del Rey", revision: 1376278592}
     - label: 2017-18
       start_year: 2017
