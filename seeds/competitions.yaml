@@ -758,220 +758,495 @@
       start_year: 1930
       wikipedia_source:
         - {title: "1930–31 La Liga", revision: 1359430524}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1930/1931", revision: 156626361, wiki: ru}
     - label: 1931-32
       start_year: 1931
       wikipedia_source:
         - {title: "1931–32 La Liga", revision: 1350494645}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1931/1932", revision: 156626362, wiki: ru}
     - label: 1932-33
       start_year: 1932
       wikipedia_source:
         - {title: "1932–33 La Liga", revision: 1351839089}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1932/1933", revision: 156626364, wiki: ru}
     - label: 1933-34
       start_year: 1933
       wikipedia_source:
         - {title: "1933–34 La Liga", revision: 1350664928}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1933/1934", revision: 156626365, wiki: ru}
     - label: 1934-35
       start_year: 1934
       wikipedia_source:
         - {title: "1934–35 La Liga", revision: 1371857037}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1934/1935", revision: 156626366, wiki: ru}
     - label: 1935-36
       start_year: 1935
       wikipedia_source:
         - {title: "1935–36 La Liga", revision: 1350664848}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1935/1936", revision: 156626367, wiki: ru}
     - label: 1939-40
       start_year: 1939
       wikipedia_source:
         - {title: "1939–40 La Liga", revision: 1350664769}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1939/1940", revision: 156626368, wiki: ru}
     - label: 1940-41
       start_year: 1940
       wikipedia_source:
         - {title: "1940–41 La Liga", revision: 1350664994}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1940/1941", revision: 156626369, wiki: ru}
     - label: 1941-42
       start_year: 1941
       wikipedia_source:
         - {title: "1941–42 La Liga", revision: 1350667915}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1941/1942", revision: 156626370, wiki: ru}
     - label: 1942-43
       start_year: 1942
       wikipedia_source:
         - {title: "1942–43 La Liga", revision: 1350671024}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1942/1943", revision: 156626372, wiki: ru}
     - label: 1943-44
       start_year: 1943
       wikipedia_source:
         - {title: "1943–44 La Liga", revision: 1350676427}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1943/1944", revision: 156626373, wiki: ru}
     - label: 1944-45
       start_year: 1944
       wikipedia_source:
         - {title: "1944–45 La Liga", revision: 1350676455}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1944/1945", revision: 156626374, wiki: ru}
     - label: 1945-46
       start_year: 1945
       wikipedia_source:
         - {title: "1945–46 La Liga", revision: 1350676469}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1945/1946", revision: 156626375, wiki: ru}
     - label: 1946-47
       start_year: 1946
       wikipedia_source:
         - {title: "1946–47 La Liga", revision: 1350689347}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1946/1947", revision: 156626376, wiki: ru}
     - label: 1947-48
       start_year: 1947
       wikipedia_source:
         - {title: "1947–48 La Liga", revision: 1350689330}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1947/1948", revision: 156626377, wiki: ru}
     - label: 1948-49
       start_year: 1948
       wikipedia_source:
         - {title: "1948–49 La Liga", revision: 1367838205}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1948/1949", revision: 156626378, wiki: ru}
     - label: 1949-50
       start_year: 1949
       wikipedia_source:
         - {title: "1949–50 La Liga", revision: 1350689295}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1949/1950", revision: 156626379, wiki: ru}
     - label: 1950-51
       start_year: 1950
       wikipedia_grids: [Results]  # not the relegation group, which Segunda clubs played
       wikipedia_source:
         - {title: "1950–51 La Liga", revision: 1350689279}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1950/1951", revision: 156626381, wiki: ru}
     - label: 1951-52
       start_year: 1951
       wikipedia_grids: [Results]  # not the relegation group, which Segunda clubs played
       wikipedia_source:
         - {title: "1951–52 La Liga", revision: 1350689258}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        qids: {"Атлетик (футбольный клуб, Тетуан)": Q757467}
+        source:
+          - {title: "Чемпионат Испании по футболу 1951/1952", revision: 156626382, wiki: ru}
     - label: 1952-53
       start_year: 1952
       wikipedia_grids: [Results]  # not the relegation group, which Segunda clubs played
       wikipedia_source:
         - {title: "1952–53 La Liga", revision: 1350705700}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1952/1953", revision: 156626383, wiki: ru}
     - label: 1953-54
       start_year: 1953
       wikipedia_grids: [Results]  # not the relegation group, which Segunda clubs played
       wikipedia_source:
         - {title: "1953–54 La Liga", revision: 1367990003}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1953/1954", revision: 156626385, wiki: ru}
     - label: 1954-55
       start_year: 1954
       wikipedia_grids: [Results]  # not the relegation group, which Segunda clubs played
       wikipedia_source:
         - {title: "1954–55 La Liga", revision: 1348668807}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1954/1955", revision: 156626386, wiki: ru}
     - label: 1955-56
       start_year: 1955
       wikipedia_grids: [Results]  # not the relegation group, which Segunda clubs played
       wikipedia_source:
         - {title: "1955–56 La Liga", revision: 1337764010}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1955/1956", revision: 156626387, wiki: ru}
     - label: 1956-57
       start_year: 1956
       wikipedia_source:
         - {title: "1956–57 La Liga", revision: 1368049849}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1956/1957", revision: 156626388, wiki: ru}
     - label: 1957-58
       start_year: 1957
       wikipedia_source:
         - {title: "1957–58 La Liga", revision: 1344908152}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1957/1958", revision: 156626389, wiki: ru}
     - label: 1958-59
       start_year: 1958
       wikipedia_source:
         - {title: "1958–59 La Liga", revision: 1337764038}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1958/1959", revision: 156626390, wiki: ru}
     - label: 1959-60
       start_year: 1959
       wikipedia_source:
         - {title: "1959–60 La Liga", revision: 1350725437}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1959/1960", revision: 156626391, wiki: ru}
     - label: 1960-61
       start_year: 1960
       wikipedia_source:
         - {title: "1960–61 La Liga", revision: 1366672802}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1960/1961", revision: 156626392, wiki: ru}
     - label: 1961-62
       start_year: 1961
       wikipedia_source:
         - {title: "1961–62 La Liga", revision: 1370298180}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1961/1962", revision: 156626394, wiki: ru}
     - label: 1962-63
       start_year: 1962
       wikipedia_source:
         - {title: "1962–63 La Liga", revision: 1337764085}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1962/1963", revision: 156626396, wiki: ru}
     - label: 1963-64
       start_year: 1963
       wikipedia_source:
         - {title: "1963–64 La Liga", revision: 1337764092}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1963/1964", revision: 156626397, wiki: ru}
     - label: 1964-65
       start_year: 1964
+      # The grid links its Las Palmas row to CD Málaga, then in Segunda (la-liga-dates-from-russian-wikipedia D3).
+      wikipedia_qids: {"CD Málaga": Q11979}
       wikipedia_source:
         - {title: "1964–65 La Liga", revision: 1352034413}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1964/1965", revision: 156626398, wiki: ru}
     - label: 1965-66
       start_year: 1965
       wikipedia_source:
         - {title: "1965–66 La Liga", revision: 1337764113}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1965/1966", revision: 156626399, wiki: ru}
     - label: 1966-67
       start_year: 1966
       wikipedia_source:
         - {title: "1966–67 La Liga", revision: 1352304897}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1966/1967", revision: 156626400, wiki: ru}
     - label: 1967-68
       start_year: 1967
       wikipedia_source:
         - {title: "1967–68 La Liga", revision: 1344907513}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1967/1968", revision: 156626402, wiki: ru}
     - label: 1968-69
       start_year: 1968
       wikipedia_source:
         - {title: "1968–69 La Liga", revision: 1382034018}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1968/1969", revision: 156626403, wiki: ru}
     - label: 1969-70
       start_year: 1969
       wikipedia_source:
         - {title: "1969–70 La Liga", revision: 1344907566}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1969/1970", revision: 156626404, wiki: ru}
     - label: 1970-71
       start_year: 1970
       wikipedia_source:
         - {title: "1970–71 La Liga", revision: 1366338914}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1970/1971", revision: 156626406, wiki: ru}
     - label: 1971-72
       start_year: 1971
       wikipedia_source:
         - {title: "1971–72 La Liga", revision: 1356105296}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        qids: {"Бургос (футбольный клуб)": Q4998669}
+        source:
+          - {title: "Чемпионат Испании по футболу 1971/1972", revision: 156626408, wiki: ru}
     - label: 1972-73
       start_year: 1972
       wikipedia_source:
         - {title: "1972–73 La Liga", revision: 1344907910}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        qids: {"Бургос (футбольный клуб)": Q4998669}
+        source:
+          - {title: "Чемпионат Испании по футболу 1972/1973", revision: 156626410, wiki: ru}
     - label: 1973-74
       start_year: 1973
       wikipedia_source:
         - {title: "1973–74 La Liga", revision: 1366303796}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1973/1974", revision: 156626411, wiki: ru}
     - label: 1974-75
       start_year: 1974
       wikipedia_source:
         - {title: "1974–75 La Liga", revision: 1366303684}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1974/1975", revision: 156626412, wiki: ru}
     - label: 1975-76
       start_year: 1975
       wikipedia_source:
         - {title: "1975–76 La Liga", revision: 1366303664}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1975/1976", revision: 156626413, wiki: ru}
     - label: 1976-77
       start_year: 1976
       wikipedia_source:
         - {title: "1976–77 La Liga", revision: 1366303590}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        qids: {"Бургос (футбольный клуб)": Q4998669}
+        source:
+          - {title: "Чемпионат Испании по футболу 1976/1977", revision: 156626415, wiki: ru}
     - label: 1977-78
       start_year: 1977
       wikipedia_source:
         - {title: "1977–78 La Liga", revision: 1366303436}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        qids: {"Бургос (футбольный клуб)": Q4998669}
+        source:
+          - {title: "Чемпионат Испании по футболу 1977/1978", revision: 156626416, wiki: ru}
     - label: 1978-79
       start_year: 1978
       wikipedia_source:
         - {title: "1978–79 La Liga", revision: 1380544569}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        qids: {"Бургос (футбольный клуб)": Q4998669}
+        source:
+          - {title: "Чемпионат Испании по футболу 1978/1979", revision: 156626418, wiki: ru}
     - label: 1979-80
       start_year: 1979
       wikipedia_source:
         - {title: "1979–80 La Liga", revision: 1357420983}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        qids: {"Альмерия (футбольный клуб)": Q290781, "Бургос (футбольный клуб)": Q4998669}
+        source:
+          - {title: "Чемпионат Испании по футболу 1979/1980", revision: 156626419, wiki: ru}
     - label: 1980-81
       start_year: 1980
       wikipedia_source:
         - {title: "1980–81 La Liga", revision: 1357421036}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        qids: {"Альмерия (футбольный клуб)": Q290781}
+        source:
+          - {title: "Чемпионат Испании по футболу 1980/1981", revision: 156626420, wiki: ru}
     - label: 1981-82
       start_year: 1981
       wikipedia_source:
         - {title: "1981–82 La Liga", revision: 1364946461}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1981/1982", revision: 156626422, wiki: ru}
     - label: 1982-83
       start_year: 1982
       wikipedia_source:
         - {title: "1982–83 La Liga", revision: 1357421116}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1982/1983", revision: 156626424, wiki: ru}
     - label: 1983-84
       start_year: 1983
       wikipedia_source:
         - {title: "1983–84 La Liga", revision: 1357421165}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1983/1984", revision: 156626426, wiki: ru}
     - label: 1984-85
       start_year: 1984
       wikipedia_source:
         - {title: "1984–85 La Liga", revision: 1337764363}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1984/1985", revision: 156626427, wiki: ru}
     - label: 1985-86
       start_year: 1985
       wikipedia_source:
         - {title: "1985–86 La Liga", revision: 1337764383}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1985/1986", revision: 156626428, wiki: ru}
     - label: 1986-87
       start_year: 1986
       wikipedia_grids: ["Regular season", "Championship group", "Intermediate group", "Relegation group"]
@@ -981,54 +1256,121 @@
       start_year: 1987
       wikipedia_source:
         - {title: "1987–88 La Liga", revision: 1337764406}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1987/1988", revision: 156626430, wiki: ru}
     - label: 1988-89
       start_year: 1988
       wikipedia_source:
         - {title: "1988–89 La Liga", revision: 1337764510}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        qids: {"Депортиво Малага": Q8857}
+        source:
+          - {title: "Чемпионат Испании по футболу 1988/1989", revision: 156626431, wiki: ru}
     - label: 1989-90
       start_year: 1989
       wikipedia_source:
         - {title: "1989–90 La Liga", revision: 1337764526}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        qids: {"Депортиво Малага": Q8857}
+        source:
+          - {title: "Чемпионат Испании по футболу 1989/1990", revision: 156626432, wiki: ru}
     - label: 1990-91
       start_year: 1990
       wikipedia_source:
         - {title: "1990–91 La Liga", revision: 1352258053}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1990/1991", revision: 156626433, wiki: ru}
     - label: 1991-92
       start_year: 1991
       wikipedia_source:
         - {title: "1991–92 La Liga", revision: 1354674550}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1991/1992", revision: 156626435, wiki: ru}
     - label: 1992-93
       start_year: 1992
       wikipedia_source:
         - {title: "1992–93 La Liga", revision: 1366895755}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1992/1993", revision: 156626436, wiki: ru}
     - label: 1993-94
       start_year: 1993
       wikipedia_source:
         - {title: "1993–94 La Liga", revision: 1362421719}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1993/1994", revision: 156867274, wiki: ru}
     - label: 1994-95
       start_year: 1994
       wikipedia_source:
         - {title: "1994–95 La Liga", revision: 1362421643}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1994/1995", revision: 156626439, wiki: ru}
     - label: 1995-96
       start_year: 1995
       wikipedia_source:
         - {title: "1995–96 La Liga", revision: 1362421507}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1995/1996", revision: 156626441, wiki: ru}
     - label: 1996-97
       start_year: 1996
       wikipedia_source:
         - {title: "1996–97 La Liga", revision: 1374905017}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1996/1997", revision: 156626442, wiki: ru}
     - label: 1997-98
       start_year: 1997
       wikipedia_source:
         - {title: "1997–98 La Liga", revision: 1360178602}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1997/1998", revision: 156626443, wiki: ru}
     - label: 1998-99
       start_year: 1998
       wikipedia_source:
         - {title: "1998–99 La Liga", revision: 1366143675}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1998/1999", revision: 156626445, wiki: ru}
     - label: 1999-00
       start_year: 1999
       wikipedia_source:
         - {title: "1999–2000 La Liga", revision: 1377999080}
+      wikipedia_dates:
+        layout: dated_grids
+        tz: Europe/Madrid
+        source:
+          - {title: "Чемпионат Испании по футболу 1999/2000", revision: 156626446, wiki: ru}
     - label: 2000-01
       start_year: 2000
       wikipedia_source:
