@@ -315,6 +315,13 @@
   country: "DK"
   wikidata: Q301431
 
+- name: "AAS Sarcelles"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519739
+  wikipedia:
+    - "[fr] AAS Sarcelles"
+
 - name: "Aberdare Athletic"
   kind: CLUB
   country: "GB-WLS"
@@ -365,6 +372,13 @@
   openfootball:
     - "AC Cesena"
 
+- name: "AC Chapelain"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q108639773
+  wikipedia:
+    - "[fr] Athlétic Club Chapelain"
+
 - name: "AC Milan"
   kind: CLUB
   country: "IT"
@@ -374,6 +388,12 @@
     - "AC Milan (ITA)"
     - "Milan"
     - "Milan (ITA)"
+
+- name: "AC Mons-en-Barœul"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AC Mons-en-Barœul"
 
 - name: "AC Monza"
   kind: CLUB
@@ -415,6 +435,13 @@
   wikidata: Q289668
   openfootball:
     - "AC Renate"
+
+- name: "AC Seyssinet"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519538
+  wikipedia:
+    - "[fr] AC Seyssinet"
 
 - name: "AC Sparta Praha"
   kind: CLUB
@@ -683,6 +710,13 @@
   country: "CY"
   wikidata: Q291471
 
+- name: "AF Biars Bretenoux"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519200
+  wikipedia:
+    - "[fr] Avenir Football Biars Bretenoux"
+
 - name: "AF Bobigny"
   kind: CLUB
   country: "FR"
@@ -694,6 +728,19 @@
   kind: CLUB
   country: "FR"
   wikidata: Q6424323
+
+- name: "AF Saint-Nazaire"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AF Saint-Nazaire"
+
+- name: "Afa FA"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519555
+  wikipedia:
+    - "[fr] Afa Football Association"
 
 - name: "AFC Ajax"
   kind: CLUB
@@ -723,6 +770,19 @@
   country: "FR"
   wikidata: Q2867249
 
+- name: "AFC Creil"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2867528
+  wikipedia:
+    - "AFC Creil"
+
+- name: "AFC Dommartin Tour"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AFC Dommartin Tour"
+
 - name: "AFC Fylde"
   kind: CLUB
   country: "GB-ENG"
@@ -744,10 +804,31 @@
   openfootball:
     - "AFC Wimbledon"
 
+- name: "AG Plouvorn"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519712
+  wikipedia:
+    - "AG Plouvorn"
+    - "[fr] Avant Garde de Plouvorn"
+    - "[fr] Avant-Garde de Plouvorn"
+
 - name: "AgD Ceuta"
   kind: CLUB
   country: "ES"
   wikidata: Q514679
+
+- name: "AGL Fougère"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AGL Fougère"
+
+- name: "AGL Fougères"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AGL Fougères"
 
 - name: "AGOVV Apeldoorn"
   kind: CLUB
@@ -760,10 +841,26 @@
   openfootball:
     - "Aigles d'Or de Mana"
 
+- name: "Aiglon du Lamentin"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2827854
+
 - name: "AIK"
   kind: CLUB
   country: "SE"
   wikidata: Q221602
+
+- name: "Ailly sur Somme FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Ailly sur Somme FC"
+
+- name: "Ain Sud"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q19361199
 
 - name: "Airdrieonians"
   kind: CLUB
@@ -777,6 +874,19 @@
   openfootball:
     - "AJ Auxerre"
     - "Auxerre"
+
+- name: "AJ Biguglia"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519826
+  wikipedia:
+    - "AJ Biguglia"
+
+- name: "AJ Kani Keli"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AJ Kani Keli"
 
 - name: "Akademik Sofia"
   kind: CLUB
@@ -812,6 +922,13 @@
   openfootball:
     - "Al Ain FC (UAE)"
     - "Al Ain (UAE)"
+
+- name: "AL Deville-Maromme"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109500229
+  wikipedia:
+    - "AL Deville Maromme"
 
 - name: "Al Hilal"
   kind: CLUB
@@ -1040,6 +1157,13 @@
   country: "IT"
   wikidata: Q1153687
 
+- name: "AM Neiges Le Havre"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109500263
+  wikipedia:
+    - "AM Neiges Le Havre"
+
 - name: "Amarante FC"
   kind: CLUB
   country: "PT"
@@ -1051,6 +1175,18 @@
   kind: CLUB
   country: "PL"
   wikidata: Q470796
+
+- name: "Amicale Sportive Châtaigneraie"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Amicale Sportive Châtaigneraie"
+
+- name: "Amicale Sportive de Merpins"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Amicale Sportive de Merpins"
 
 - name: "Amiens SC"
   kind: CLUB
@@ -1100,6 +1236,13 @@
   wikidata: Q2845081
   openfootball:
     - "Anadia FC"
+
+- name: "Ancienne Château-Gontier"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507484
+  wikipedia:
+    - "[fr] Ancienne Château-Gontier"
 
 - name: "Ancona"
   kind: CLUB
@@ -1182,6 +1325,19 @@
   wikidata: Q123000171
   wikipedia:
     - "[es] Asociación Polideportiva Almansa"
+
+- name: "AP Calais"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119667911
+  wikipedia:
+    - "Amicale Pascal Calais"
+
+- name: "APM Metz FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "APM Metz FC"
 
 - name: "APOEL"
   kind: CLUB
@@ -1289,6 +1445,12 @@
   openfootball:
     - "Arosa SC"
 
+- name: "Arras FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Arras FC"
+
 - name: "Arras Football"
   kind: CLUB
   country: "FR"
@@ -1323,12 +1485,42 @@
   country: "FR"
   wikidata: Q298188
 
+- name: "AS Avrille"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AS Avrille"
+
+- name: "AS Beaune"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2893252
+
 - name: "AS Beauvais Oise"
   kind: CLUB
   country: "FR"
   wikidata: Q298235
   openfootball:
     - "AS Beauvais"
+
+- name: "AS Belfort Sud"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507489
+  wikipedia:
+    - "[fr] AS Belfort Sud"
+
+- name: "AS Berck"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q118412013
+  wikipedia:
+    - "AS Berck"
+
+- name: "AS Brest"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2868076
 
 - name: "AS Béziers"
   kind: CLUB
@@ -1342,10 +1534,37 @@
   openfootball:
     - "AS Cannes"
 
+- name: "AS Chatou"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q118468642
+  wikipedia:
+    - "[fr] Association Sportive Chatou Football"
+    - "[fr] AS Chatou"
+
 - name: "AS Cherbourg Football"
   kind: CLUB
   country: "FR"
   wikidata: Q298279
+
+- name: "AS Clouange"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AS Clouange"
+
+- name: "AS de la Cayolle"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AS de la Cayolle"
+
+- name: "AS Domérat"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507495
+  wikipedia:
+    - "AS Domerat"
 
 - name: "AS Dragon"
   kind: CLUB
@@ -1353,6 +1572,32 @@
   wikidata: Q4647369
   openfootball:
     - "AS Dragon"
+
+- name: "AS du Pays Neslois"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AS du Pays Neslois"
+
+- name: "AS Erstein"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507496
+  wikipedia:
+    - "[fr] AS Erstein"
+
+- name: "AS Excelsior"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2819504
+
+- name: "AS Fabrègues"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q55595598
+  wikipedia:
+    - "[fr] Association Sportive Fabrègues"
+    - "[fr] Association sportive Fabrègues"
 
 - name: "AS Gardanne"
   kind: CLUB
@@ -1365,6 +1610,14 @@
   wikidata: Q140602353
   openfootball:
     - "AS Ginglin Cesson"
+  wikipedia:
+    - "AS Ginglin-Cesson"
+
+- name: "AS Girancourt Dommartin"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AS Girancourt Dommartin"
 
 - name: "AS Guereins"
   kind: CLUB
@@ -1372,6 +1625,47 @@
   wikidata: Q140160755
   openfootball:
     - "AS Guereins"
+
+- name: "AS Gémenos"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507501
+  wikipedia:
+    - "AS Gémenos"
+
+- name: "AS Illzach Modenheim"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2819500
+
+- name: "AS La Châtaigneraie"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q4654459
+  wikipedia:
+    - "[fr] Amicale Sportive Châtaigneraie Vendée Football"
+
+- name: "AS Lattoise"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] AS Lattoise"
+
+- name: "AS Le Perreux - Francilienne 94"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2819499
+
+- name: "AS Magenta Nickel"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q298346
+
+- name: "AS Maximoise"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] AS Maximoise"
 
 - name: "AS Monaco"
   kind: CLUB
@@ -1383,12 +1677,30 @@
     - "AS Monaco"
     - "AS Monaco (FRA)"
 
+- name: "AS Montchat"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] AS Montchat"
+
 - name: "AS Montferrand"
   kind: CLUB
   country: "FR"
   wikidata: Q109507507
   openfootball:
     - "AS Montferrand"
+
+- name: "AS Montlouis-sur-Loire"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] AS Montlouis-sur-Loire"
+
+- name: "AS Morhange"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] AS Morhange"
 
 - name: "AS Moulins"
   kind: CLUB
@@ -1414,6 +1726,27 @@
   openfootball:
     - "AS Nancy Lorraine"
 
+- name: "AS Nord Vignoble"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] AS Nord Vignoble"
+
+- name: "AS Pagny-sur-Moselle"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q106703256
+  wikipedia:
+    - "AS Pagny-sur-Moselle"
+
+- name: "AS Panazol"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109975480
+  wikipedia:
+    - "[fr] AS Panazol"
+    - "[fr] Association Sportive de Panazol"
+
 - name: "AS Pirae"
   kind: CLUB
   country: "FR"
@@ -1421,15 +1754,51 @@
   openfootball:
     - "AS Pirae (TAH)"
 
+- name: "AS Plobannalec Lesconil"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519197
+  wikipedia:
+    - "AS Plobannalec Lesconil"
+    - "AS Plobannalec-Lesconil"
+
+- name: "AS Plouhinec"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AS Plouhinec"
+
 - name: "AS Poissy"
   kind: CLUB
   country: "FR"
   wikidata: Q2843267
 
+- name: "AS Portugais SF Thionville"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q141072625
+  wikipedia:
+    - "[fr] Association Sportive Portugais Saint-François Thionville"
+
 - name: "AS Prix-lès-Mézières"
   kind: CLUB
   country: "FR"
   wikidata: Q4654480
+  wikipedia:
+    - "[fr] Association Sportive de Prix-lès-Mézières"
+
+- name: "AS Quetigny"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507514
+  wikipedia:
+    - "AS Quetigny"
+
+- name: "AS Raismes Vicoigne"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AS Raismes Vicoigne"
 
 - name: "AS Reggina 1914"
   kind: CLUB
@@ -1437,6 +1806,12 @@
   wikidata: Q8476
   openfootball:
     - "Reggina 1914"
+
+- name: "AS Ribeauvillé"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] AS Ribeauvillé"
 
 - name: "AS Roanne"
   kind: CLUB
@@ -1451,6 +1826,25 @@
     - "AS Roma"
     - "AS Roma (ITA)"
 
+- name: "AS Réding"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AS Réding"
+
+- name: "AS Saint-Apollinaire"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] AS Saint-Apollinaire"
+
+- name: "AS Saint-Ouen-l'Aumône"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q16382614
+  wikipedia:
+    - "AS Saint-Ouen-l'Aumône"
+
 - name: "AS Saint-Priest"
   kind: CLUB
   country: "FR"
@@ -1463,10 +1857,54 @@
   openfootball:
     - "AS Saint-Étienne"
 
+- name: "AS Savigneux Montbrisson"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AS Savigneux Montbrisson"
+
+- name: "AS Steenvoorde"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519497
+  wikipedia:
+    - "[fr] AS Steenvoorde"
+
+- name: "AS Strasbourg"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q248923
+
+- name: "AS Strasbourg Elsau Portugais"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "AS Strasbourg Elsau Portugais"
+
+- name: "AS Sundhoffen"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507520
+  wikipedia:
+    - "[fr] AS Sundhoffen"
+
+- name: "AS Trouville-Deauville-Villers"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2868068
+  wikipedia:
+    - "AS Trouville Deauville"
+
 - name: "AS Troyes-Savinienne"
   kind: CLUB
   country: "FR"
   wikidata: Q2868069
+
+- name: "AS Ugine"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] AS Ugine"
 
 - name: "AS Valence"
   kind: CLUB
@@ -1475,6 +1913,18 @@
   openfootball:
     - "Olympique de Valence"
 
+- name: "AS Vignoc-Hédé-Guipel"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519528
+  wikipedia:
+    - "AS Vignoc Hédé Guipel"
+
+- name: "AS Villers Houlgate"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q118466933
+
 - name: "AS Vitré"
   kind: CLUB
   country: "FR"
@@ -1482,15 +1932,31 @@
   openfootball:
     - "AS Vitré"
 
+- name: "AS Vénus"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2819525
+
 - name: "AS Yzeure"
   kind: CLUB
   country: "FR"
   wikidata: Q298518
 
+- name: "AS Étaples"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q105821050
+
 - name: "ASA Târgu Mureș"
   kind: CLUB
   country: "RO"
   wikidata: Q298201
+
+- name: "ASC Abeilles Mtsamboro"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ASC Abeilles Mtsamboro"
 
 - name: "ASC Biesheim"
   kind: CLUB
@@ -1498,6 +1964,32 @@
   wikidata: Q2868123
   openfootball:
     - "ASC Biesheim"
+
+- name: "ASC Makes"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] ASC Makes"
+
+- name: "ASC Saint-Apollinaire"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507523
+  wikipedia:
+    - "[fr] Association Sportive et Culturelle Saint-Apollinaire"
+
+- name: "ASCJ Félix Pyat"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519673
+  wikipedia:
+    - "ASCJ Félix Pyat"
+
+- name: "ASCO Saint-Laurent"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] ASCO Saint-Laurent"
 
 - name: "Ascoli Calcio 1898"
   kind: CLUB
@@ -1540,6 +2032,19 @@
   country: "GB-ENG"
   wikidata: Q18283
 
+- name: "ASI Adamswiller"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ASI Adamswiller"
+
+- name: "ASI Mûrs-Érigné"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519687
+  wikipedia:
+    - "[fr] ASI Mûrs-Erigné"
+
 - name: "ASJR Football"
   kind: CLUB
   country: "FR"
@@ -1560,6 +2065,19 @@
   country: "FR"
   wikidata: Q2868152
 
+- name: "ASL Koetzingue"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ASL Koetzingue"
+
+- name: "ASL Kœtzingue"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519335
+  wikipedia:
+    - "[fr] ASL Kœtzingue"
+
 - name: "ASM Vénissieux"
   kind: CLUB
   country: "FR"
@@ -1577,6 +2095,12 @@
   openfootball:
     - "Mineros de Guayana (VEN)"
 
+- name: "ASPTT Cholet"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ASPTT Cholet"
+
 - name: "ASPV Strasbourg"
   kind: CLUB
   country: "FR"
@@ -1588,6 +2112,126 @@
   wikidata: Q3262828
   openfootball:
     - "ACV Assen"
+
+- name: "Association de jeunesse Saint-Georges"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q4652106
+
+- name: "Association des jeunes de Mzouazia"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109311659
+
+- name: "Association football virois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2867678
+
+- name: "Association Sport Union de Grand Santi"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Association Sport Union de Grand Santi"
+
+- name: "Association sportive aixoise (Aixe-sur-Vienne)"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2868071
+
+- name: "Association sportive amicale"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2868072
+
+- name: "Association sportive Aulnoye"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2868047
+  wikipedia:
+    - "AS Aulnoye"
+
+- name: "Association Sportive Carrières les Grésillons"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Association Sportive Carrières les Grésillons"
+
+- name: "Association sportive de Cannes"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q108410958
+
+- name: "Association sportive de Valentigney"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q298481
+
+- name: "Association Sportive des Cheminots de Hazebrouck"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Association Sportive des Cheminots de Hazebrouck"
+
+- name: "Association Sportive du Bourny"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Association Sportive du Bourny"
+
+- name: "Association sportive du Gosier"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q4654454
+
+- name: "Association Sportive du Pays Neslois"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Association Sportive du Pays Neslois"
+
+- name: "Association Sportive Frontignan Athlétic Club"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2867289
+
+- name: "Association sportive Furiani-Agliani"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q4654455
+
+- name: "Association sportive Marck football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q290406
+
+- name: "Association Sportive Mulsanne-Teloché"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Association Sportive Mulsanne-Teloché"
+
+- name: "Association Sportive Municipale de Chambourcy"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Association Sportive Municipale de Chambourcy"
+
+- name: "Association sportive Sainte-Suzanne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q111108568
+
+- name: "Association Sportive Savigneux Montbrison"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Association Sportive Savigneux Montbrison"
+
+- name: "Association sportive Étoile de Matoury"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q122609091
 
 - name: "Associazione Calcio Chioggia Sottomarina"
   kind: CLUB
@@ -1710,10 +2354,27 @@
   openfootball:
     - "Athletic Club B"
 
+- name: "Athletic Club de Basse-Goulaine"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Athletic Club de Basse-Goulaine"
+
+- name: "Athletic Club Paris 15"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Athletic Club Paris 15"
+
 - name: "Athlone Town"
   kind: CLUB
   country: "IE"
   wikidata: Q755656
+
+- name: "Athlétic Club Amiens Football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1933334
 
 - name: "Athlético Marseille"
   kind: CLUB
@@ -1946,6 +2607,13 @@
   openfootball:
     - "Atzeneta UE"
 
+- name: "Auch Football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507486
+  wikipedia:
+    - "[fr] Auch Football"
+
 - name: "Auckland City"
   kind: CLUB
   country: "NZ"
@@ -1966,6 +2634,14 @@
   wikidata: Q107394939
   openfootball:
     - "AUGC Deportiva Ceuta"
+
+- name: "Auray FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519226
+  wikipedia:
+    - "Auray FC"
+    - "[fr] Auray Football Club"
 
 - name: "Aurillac FCA"
   kind: CLUB
@@ -1993,6 +2669,16 @@
   openfootball:
     - "Austria"
 
+- name: "Avant-Garde caennaise"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2873279
+
+- name: "Avant-garde laïque de Fougères"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q107463608
+
 - name: "Avaí"
   kind: CLUB
   country: "BR"
@@ -2010,11 +2696,34 @@
   country: "LU"
   wikidata: Q1333583
 
+- name: "Avenir de Theix"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Avenir de Theix"
+
 - name: "Avenir Mourenxois"
   kind: CLUB
   country: "FR"
   openfootball:
     - "Avenir Mourenxois"
+
+- name: "Avenir sportif Béziers"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2619514
+
+- name: "Avenir Sportif de Gouzon"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Avenir Sportif de Gouzon"
+
+- name: "Avenir Sportif Vignoc-Hédé-Guipel"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Avenir Sportif Vignoc-Hédé-Guipel"
 
 - name: "Aviron Bayonnais"
   kind: CLUB
@@ -2022,6 +2731,11 @@
   wikidata: Q791128
   openfootball:
     - "Aviron Bayonnais"
+
+- name: "Avoine Olympique Chinon Cinais"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q7866396
 
 - name: "AVS"
   kind: CLUB
@@ -2108,6 +2822,13 @@
   kind: CLUB
   country: "CZ"
   wikidata: Q329471
+
+- name: "Bar-le-Duc FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507534
+  wikipedia:
+    - "Bar le Duc FC"
 
 - name: "Barakaldo CF"
   kind: CLUB
@@ -2331,6 +3052,31 @@
   country: "BG"
   wikidata: Q374254
 
+- name: "Berre SC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519237
+  wikipedia:
+    - "Berre SC"
+
+- name: "Besançon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q37776
+
+- name: "Besançon F.C."
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Besançon F.C."
+
+- name: "Besançon Football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q28406265
+  wikipedia:
+    - "[fr] Besançon Football"
+
 - name: "Bexley United"
   kind: CLUB
   country: "GB-ENG"
@@ -2392,6 +3138,11 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q4911929
+
+- name: "Billère"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q195193
 
 - name: "Bilston Town"
   kind: CLUB
@@ -2478,6 +3229,20 @@
   kind: CLUB
   country: "FR"
   wikidata: Q2905680
+
+- name: "Blanc-Mesnil SFB"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Blanc-Mesnil SFB"
+
+- name: "Blanc-Mesnil Sport Football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2905883
+  wikipedia:
+    - "Blanc Mesnil SF"
+    - "Blanc Mesnil Sport Football"
 
 - name: "Blau-Weiß 1890 Berlin"
   kind: CLUB
@@ -2721,6 +3486,28 @@
   country: "BW"
   wikidata: Q119322
 
+- name: "Boulogne ACBB"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Boulogne ACBB"
+
+- name: "Bourg de Péage FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Bourg de Péage FC"
+
+- name: "Bourges FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q107366003
+
+- name: "Bourges Foot"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q71287273
+
 - name: "Bowers & Pitsea"
   kind: CLUB
   country: "GB-ENG"
@@ -2845,6 +3632,19 @@
   wikidata: Q6651
   openfootball:
     - "Brescia Calcio"
+
+- name: "Bresse Jura Foot"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519585
+  wikipedia:
+    - "[fr] Bresse Jura Foot"
+
+- name: "Bressuire FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Bressuire FC"
 
 - name: "Bridgwater Town"
   kind: CLUB
@@ -3079,6 +3879,12 @@
   country: "HU"
   wikidata: Q570228
 
+- name: "Béthune ST"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Béthune ST"
+
 - name: "C' Chartres Football"
   kind: CLUB
   country: "FR"
@@ -3285,6 +4091,8 @@
   wikidata: Q119519580
   openfootball:
     - "CA Boulay"
+  wikipedia:
+    - "[fr] CA Boulay"
 
 - name: "CA Bucaramanga"
   kind: CLUB
@@ -3482,6 +4290,12 @@
   openfootball:
     - "Caldas SC"
 
+- name: "Calonne-Ricouart FC6"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Calonne-Ricouart FC6"
+
 - name: "Calpe CF"
   kind: CLUB
   country: "ES"
@@ -3492,6 +4306,12 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q5025044
+
+- name: "Cambrai FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Cambrai FC"
 
 - name: "Cambridge City"
   kind: CLUB
@@ -3673,6 +4493,11 @@
   country: "IT"
   wikidata: Q1886341
 
+- name: "CASG Paris"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q462677
+
 - name: "Castel di Sangro Calcio"
   kind: CLUB
   country: "IT"
@@ -3687,6 +4512,13 @@
   kind: CLUB
   country: "IT"
   wikidata: Q7116974
+
+- name: "Castelnau Le Crès FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2247835
+  wikipedia:
+    - "[fr] Castelnau-Le Crès FC"
 
 - name: "Castelsardo"
   kind: CLUB
@@ -5029,12 +5861,38 @@
   country: "EC"
   wikidata: Q276341
 
+- name: "CEP Lorient"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507542
+  wikipedia:
+    - "[fr] CEP Lorient"
+
+- name: "Cercle Athlétique et Sportif d'Escaudoeuvres"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Cercle Athlétique et Sportif d'Escaudoeuvres"
+
+- name: "Cercle athlétique éperlecquois"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Cercle athlétique éperlecquois"
+
 - name: "Cercle Brugge"
   kind: CLUB
   country: "BE"
   wikidata: Q364698
   openfootball:
     - "Cercle Brugge (BEL)"
+
+- name: "Cergy Pontoise FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507656
+  wikipedia:
+    - "[fr] Cergy-Pontoise FC"
 
 - name: "Cerro Largo"
   kind: CLUB
@@ -5371,12 +6229,29 @@
   country: "AR"
   wikidata: Q853053
 
+- name: "Chamalières FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Chamalières FC"
+
 - name: "Chamois Niortais"
   kind: CLUB
   country: "FR"
   wikidata: Q626917
   openfootball:
     - "Chamois Niortais"
+
+- name: "Champigny FC 94"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Champigny FC 94"
+
+- name: "championnat de France de football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q13394
 
 - name: "Charlton Athletic"
   kind: CLUB
@@ -5390,6 +6265,15 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q18470
+
+- name: "Chassieu Décines FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q118566767
+  wikipedia:
+    - "Chassieu Decines FC"
+    - "[fr] Chassieu Décines FC"
+    - "[fr] Chassieu Décines Football Club"
 
 - name: "Chatham"
   kind: CLUB
@@ -5618,6 +6502,13 @@
   country: "GB-ENG"
   wikidata: Q5130982
 
+- name: "Clemenceau Besançon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507544
+  wikipedia:
+    - "SC Clémenceau Besançon"
+
 - name: "Clermont Foot 63"
   kind: CLUB
   country: "FR"
@@ -5668,6 +6559,16 @@
     - "CA Paranaense (BRA)"
     - "Athletico Paranaense"
     - "CA Paranaense"
+
+- name: "Club athlétique de Pontarlier"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2980061
+
+- name: "Club athlétique de Vitry"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2980065
 
 - name: "Club Atlético Colón"
   kind: CLUB
@@ -5753,6 +6654,11 @@
   kind: CLUB
   country: "ES"
   wikidata: Q5136174
+
+- name: "Club Colonial de Fort-de-France"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2979839
 
 - name: "Club Deportivo Badajoz"
   kind: CLUB
@@ -5849,6 +6755,11 @@
   country: "ES"
   wikidata: Q2877539
 
+- name: "Club Franciscain"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1773558
+
 - name: "Club Français"
   kind: CLUB
   country: "FR"
@@ -5908,6 +6819,11 @@
   openfootball:
     - "Lleida Esportiu"
 
+- name: "Club municipal sportif d'Oissel"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2980226
+
 - name: "Club Nacional"
   kind: CLUB
   country: "PY"
@@ -5948,6 +6864,12 @@
   country: "ES"
   wikidata: Q5136339
 
+- name: "Club Omnisports de Villers"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Club Omnisports de Villers"
+
 - name: "Club Portugalete"
   kind: CLUB
   country: "ES"
@@ -5978,6 +6900,22 @@
   wikidata: Q249612
   openfootball:
     - "Emelec (ECU)"
+
+- name: "Club sportif et culturel de Cayenne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q661661
+
+- name: "Club Sportif Mainvilliers"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Club Sportif Mainvilliers"
+
+- name: "Club sportif multisport gennevillois rugby"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2980297
 
 - name: "Club Sportivo 2 de Mayo"
   kind: CLUB
@@ -6052,17 +6990,32 @@
   country: "GB-SCT"
   wikidata: Q737876
 
+- name: "CO Avallonnais"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "CO Avallonnais"
+
 - name: "CO Les Ulis"
   kind: CLUB
   country: "FR"
   wikidata: Q5013557
   openfootball:
     - "CO Les Ulis"
+  wikipedia:
+    - "[fr] CO Les Ulis"
+    - "[fr] Club Omnisports des Ulis"
 
 - name: "CO Roubaix-Tourcoing"
   kind: CLUB
   country: "FR"
   wikidata: Q1024190
+
+- name: "CO Saint-Saturnin Arche"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "CO Saint-Saturnin Arche"
 
 - name: "Coalville Town"
   kind: CLUB
@@ -6223,6 +7176,13 @@
   country: "IE"
   wikidata: Q659110
 
+- name: "Cormontreuil FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519272
+  wikipedia:
+    - "[fr] Cormontreuil FC"
+
 - name: "Coronel Bolognesi"
   kind: CLUB
   country: "PE"
@@ -6308,6 +7268,12 @@
   kind: CLUB
   country: "ES"
   wikidata: Q847206
+
+- name: "CPBB Rennes"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "CPBB Rennes"
 
 - name: "CR Flamengo"
   kind: CLUB
@@ -6431,6 +7397,12 @@
   country: "FR"
   wikidata: Q2979982
 
+- name: "CS Bettonnais"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] CS Bettonnais"
+
 - name: "CS Blénod"
   kind: CLUB
   country: "FR"
@@ -6438,12 +7410,33 @@
   openfootball:
     - "CS Blénod et Pont-á-Mousson"
 
+- name: "CS Brétigny Foot"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "CS Brétigny Foot"
+
 - name: "CS Brétigny Football"
   kind: CLUB
   country: "FR"
   wikidata: Q109507626
   openfootball:
     - "CS Brétigny"
+  wikipedia:
+    - "CS Brétigny Football"
+
+- name: "CS Bélimois"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "CS Bélimois"
+
+- name: "CS Chaumont"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519199
+  wikipedia:
+    - "[fr] Club Sportif Chaumontois"
 
 - name: "CS Cristal"
   kind: CLUB
@@ -6453,22 +7446,44 @@
     - "CS Cristal (PER)"
     - "Sporting Cristal (PER)"
 
+- name: "CS de Volvic"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "CS de Volvic"
+
 - name: "CS Feytiat"
   kind: CLUB
   country: "FR"
   wikidata: Q109507549
   openfootball:
     - "CS Feytiat"
+  wikipedia:
+    - "CS Feytiat"
+    - "[fr] Club Sportif de Feytiat"
 
 - name: "CS Fola Esch"
   kind: CLUB
   country: "LU"
   wikidata: Q1024468
 
+- name: "CS La Gorgue"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "CS La Gorgue"
+
 - name: "CS Louhans-Cuiseaux"
   kind: CLUB
   country: "FR"
   wikidata: Q747693
+
+- name: "CS Mainvilliers"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q118565506
+  wikipedia:
+    - "CS Mainvilliers"
 
 - name: "CS Marítimo"
   kind: CLUB
@@ -6476,6 +7491,11 @@
   wikidata: Q216503
   openfootball:
     - "CS Marítimo"
+
+- name: "CS Meaux Academy"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2932033
 
 - name: "CS Mindelense"
   kind: CLUB
@@ -6489,6 +7509,14 @@
   openfootball:
     - "CS Moulien"
 
+- name: "CS Neuvillois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119219699
+  wikipedia:
+    - "CS Neuville"
+    - "[fr] CS Neuville-sur-Saône"
+
 - name: "CS Pandurii Târgu Jiu"
   kind: CLUB
   country: "RO"
@@ -6500,6 +7528,12 @@
   wikidata: Q3063100
   openfootball:
     - "CS Petrocub (MDA)"
+
+- name: "CS Plédran"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] CS Plédran"
 
 - name: "CS Puertollano CF"
   kind: CLUB
@@ -6523,6 +7557,19 @@
   kind: CLUB
   country: "RO"
   wikidata: Q16838020
+
+- name: "CS Veymerange Elange"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "CS Veymerange Elange"
+
+- name: "CS Volvic"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507551
+  wikipedia:
+    - "[fr] Club Sportif de Volvic"
 
 - name: "CSA"
   kind: CLUB
@@ -6559,6 +7606,18 @@
   country: "HU"
   wikidata: Q871743
 
+- name: "CSF Brétigny"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "CSF Brétigny"
+
+- name: "CSL Aulnay"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "CSL Aulnay"
+
 - name: "CSM Flacăra Moreni"
   kind: CLUB
   country: "RO"
@@ -6585,6 +7644,13 @@
   kind: CLUB
   country: "NL"
   wikidata: Q5014802
+
+- name: "Côte Chaude Sportif"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519273
+  wikipedia:
+    - "[fr] Côte Chaude Sportif"
 
 - name: "Cúcuta Deportivo"
   kind: CLUB
@@ -7088,6 +8154,12 @@
   country: "GB-ENG"
   wikidata: Q16838351
 
+- name: "Dinsheim SC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Dinsheim SC"
+
 - name: "Diósgyőri VTK"
   kind: CLUB
   country: "HU"
@@ -7433,6 +8505,12 @@
   openfootball:
     - "El Tanque Sisley (URU)"
 
+- name: "Elan Boucalais"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Elan Boucalais"
+
 - name: "Elbasani"
   kind: CLUB
   country: "AL"
@@ -7488,6 +8566,26 @@
   openfootball:
     - "EA Guingamp"
 
+- name: "En Avant de Saint-Renan"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "En Avant de Saint-Renan"
+
+- name: "En Avant Saint-Renan"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] En Avant Saint-Renan"
+
+- name: "EN Saint-Avold"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507670
+  wikipedia:
+    - "Etoile Naborienne Saint-Avold"
+    - "[fr] Étoile Naborienne Saint-Avold"
+
 - name: "Enderby Town"
   kind: CLUB
   country: "GB-ENG"
@@ -7515,12 +8613,70 @@
   country: "CY"
   wikidata: Q959341
 
+- name: "Entente Boé-Bon Encontre"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519578
+  wikipedia:
+    - "[fr] Entente Boé/Bon-Encontre"
+
+- name: "Entente Crest-Aouste"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Entente Crest-Aouste"
+
 - name: "Entente Feignies Aulnoye"
   kind: CLUB
   country: "FR"
   wikidata: Q2948398
   openfootball:
     - "Entente Feignies Aulnoye"
+
+- name: "Entente Feyzin"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Entente Feyzin"
+
+- name: "Entente Nord Lozère"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3054987
+  wikipedia:
+    - "Entente Nord Lozère"
+
+- name: "Entente Roche-Novillars"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507559
+  wikipedia:
+    - "Entente Roche Novillars"
+
+- name: "Entente Saint-Clément Montferrier"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q118565862
+  wikipedia:
+    - "[fr] Entente Saint-Clément Montferrier"
+
+- name: "Entente Sportive de Gandrange"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Entente Sportive de Gandrange"
+
+- name: "Entente Sportive de Tarentaise"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Entente Sportive de Tarentaise"
+
+- name: "Entente Sportive Heillecourt"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Entente Sportive Heillecourt"
 
 - name: "Envigado"
   kind: CLUB
@@ -7549,11 +8705,28 @@
   country: "DE"
   wikidata: Q141882
 
+- name: "ES Anzin-Saint-Aubin"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] ES Anzin-Saint-Aubin"
+
 - name: "ES Beaumont Saint-Cyr"
   kind: CLUB
   country: "FR"
   openfootball:
     - "ES Beaumont Saint-Cyr"
+
+- name: "ES Bressane"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ES Bressane"
+
+- name: "ES Bully-les-Mines"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1276051
 
 - name: "ES Cannet Rocheville"
   kind: CLUB
@@ -7562,12 +8735,103 @@
   openfootball:
     - "Cannet Rocheville"
 
+- name: "ES Chilly"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] ES Chilly"
+
+- name: "ES Enquin Les Mines"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ES Enquin Les Mines"
+
 - name: "ES Grau-du-Roi"
   kind: CLUB
   country: "FR"
   wikidata: Q106829403
   openfootball:
     - "ES Grau-du-Roi"
+
+- name: "ES Guéret"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507571
+  wikipedia:
+    - "ES Guéret"
+    - "[fr] Entente Sportive Guérétoise"
+
+- name: "ES Guérétoise"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ES Guérétoise"
+
+- name: "ES Joeuf"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ES Joeuf"
+
+- name: "ES Lambres-lez-Douai"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q112657649
+  wikipedia:
+    - "[fr] ES Lambres-lez-Douai"
+
+- name: "ES Metz"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519680
+  wikipedia:
+    - "ES Metz"
+
+- name: "ES Molsheim Ernolsheim"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119727251
+  wikipedia:
+    - "[fr] ES Molsheim-Ernolsheim"
+
+- name: "ES Moncé"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ES Moncé"
+
+- name: "ES Nanterre"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] ES Nanterre"
+
+- name: "ES Nanterre football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q118468652
+  wikipedia:
+    - "[fr] Entente Sportive de Nanterre"
+
+- name: "ES Nouaillé"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519692
+  wikipedia:
+    - "ES Nouaille"
+
+- name: "ES Rachais la Tronche"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ES Rachais la Tronche"
+
+- name: "ES Reims Sainte-Anne"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ES Reims Sainte-Anne"
 
 - name: "ES Sétif"
   kind: CLUB
@@ -7591,6 +8855,32 @@
     - "ES Troyes AC"
     - "ESTAC Troyes"
 
+- name: "ES Vallières"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ES Vallières"
+
+- name: "ES Villers Outreaux"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ES Villers Outreaux"
+
+- name: "ES Villers-Outréaux"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ES Villers-Outréaux"
+
+- name: "ES Villerupt-Thil"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507553
+  wikipedia:
+    - "ES Villerupt Thil"
+    - "[fr] Entente Sportive Villerupt Thil"
+
 - name: "ES Viry-Châtillon"
   kind: CLUB
   country: "FR"
@@ -7600,6 +8890,12 @@
   kind: CLUB
   country: "FR"
   wikidata: Q2529430
+
+- name: "ES Zacharienne"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] ES Zacharienne"
 
 - name: "ESA Brive"
   kind: CLUB
@@ -7612,6 +8908,8 @@
   wikidata: Q104866334
   openfootball:
     - "ESA Linas-Montlhéry"
+  wikipedia:
+    - "[fr] Entente Sportive et Athlétique de Linas-Montlhéry"
 
 - name: "ESB Marboz"
   kind: CLUB
@@ -7625,12 +8923,27 @@
   country: "DK"
   wikidata: Q389879
 
+- name: "ESC Longueau"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q112657648
+  wikipedia:
+    - "[fr] ESC Longueau"
+    - "[fr] Étoile Sportive des Cheminots de Longueau"
+
 - name: "Escuela Municipal Deportivo Binacional"
   kind: CLUB
   country: "PE"
   wikidata: Q42899278
   openfootball:
     - "Deportivo Binacional (PER)"
+
+- name: "ESFC Falaise"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519617
+  wikipedia:
+    - "[fr] ESFC Falaise"
 
 - name: "Eskişehirspor"
   kind: CLUB
@@ -7641,6 +8954,12 @@
   kind: CLUB
   country: "FR"
   wikidata: Q5324184
+
+- name: "ESM Hamel"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] ESM Hamel"
 
 - name: "ESOF La Roche-sur-Yon"
   kind: CLUB
@@ -7660,6 +8979,20 @@
   country: "IT"
   wikidata: Q1380971
 
+- name: "Espérance aulnaysienne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q118468650
+  wikipedia:
+    - "[fr] Espérance Aulnaysienne"
+
+- name: "Espérance Chartres-de-Bretagne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519598
+  wikipedia:
+    - "[fr] Espérance Chartres-de-Bretagne"
+
 - name: "Espérance de Tunisie"
   kind: CLUB
   country: "TN"
@@ -7673,6 +9006,12 @@
   kind: CLUB
   country: "EC"
   wikidata: Q1023182
+
+- name: "Espérance Saint-Dizier"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Espérance Saint-Dizier"
 
 - name: "Este"
   kind: CLUB
@@ -7900,6 +9239,11 @@
   country: "LU"
   wikidata: Q221752
 
+- name: "FA Carcassonne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3076475
+
 - name: "FA Ile Rousse Monticello"
   kind: CLUB
   country: "FR"
@@ -7911,6 +9255,9 @@
   wikidata: Q109507585
   openfootball:
     - "FA Illkirch Graffenstaden"
+  wikipedia:
+    - "FA Illkirch Graffenstaden"
+    - "[fr] Football Association Illkirch-Graffenstaden"
 
 - name: "FA Red Boys Differdange"
   kind: CLUB
@@ -7977,6 +9324,19 @@
   openfootball:
     - "FC 08 Villingen"
 
+- name: "FC 4 Rivières 70"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507493
+  wikipedia:
+    - "[fr] Football Club 4 Rivières 70"
+
+- name: "FC Ailly-sur-Somme Samara"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Ailly-sur-Somme Samara"
+
 - name: "FC Akhmat Grozny"
   kind: CLUB
   country: "RU"
@@ -8012,6 +9372,12 @@
   openfootball:
     - "FC Annecy"
 
+- name: "FC Annecy-le-Vieux"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Annecy-le-Vieux"
+
 - name: "FC Antibes"
   kind: CLUB
   country: "FR"
@@ -8046,6 +9412,13 @@
   kind: CLUB
   country: "RO"
   wikidata: Q750322
+
+- name: "FC Atlantique Vilaine"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507666
+  wikipedia:
+    - "[fr] Football Club Atlantique Vilaine"
 
 - name: "FC Augsburg"
   kind: CLUB
@@ -8136,12 +9509,20 @@
   country: "FR"
   wikidata: Q889469
 
+- name: "FC Besançon"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Besançon"
+
 - name: "FC Bourgoin-Jallieu"
   kind: CLUB
   country: "FR"
   wikidata: Q98704377
   openfootball:
     - "FC Bourgoin-Jallieu"
+  wikipedia:
+    - "FC Bourgoin Jallieu"
 
 - name: "FC Brașov"
   kind: CLUB
@@ -8184,6 +9565,26 @@
   country: "FR"
   wikidata: Q3076567
 
+- name: "FC Charvieu-Chavagneux"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519260
+  wikipedia:
+    - "[fr] FC Charvieu-Chavagneux"
+
+- name: "FC Charvieux-Chavagneux"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Charvieux-Chavagneux"
+
+- name: "FC Chauray"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507591
+  wikipedia:
+    - "FC Chauray"
+
 - name: "FC Chernomorets Burgas"
   kind: CLUB
   country: "BG"
@@ -8198,6 +9599,12 @@
   kind: CLUB
   country: "UA"
   wikidata: Q44296
+
+- name: "FC Chusclan-Laudun"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] FC Chusclan-Laudun"
 
 - name: "FC Comtal"
   kind: CLUB
@@ -8234,6 +9641,8 @@
   wikidata: Q60847864
   openfootball:
     - "FC Bressuire"
+  wikipedia:
+    - "FC Bressuire"
 
 - name: "FC Den Bosch"
   kind: CLUB
@@ -8253,6 +9662,20 @@
   wikidata: Q3076587
   openfootball:
     - "FCE Mérignac Arlac"
+  wikipedia:
+    - "FCE Mérignac Arlac"
+
+- name: "FC Dieppe"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2722551
+
+- name: "FC Dijon Parc"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519283
+  wikipedia:
+    - "FC Dijon Parc"
 
 - name: "FC Dinamo Batumi"
   kind: CLUB
@@ -8347,6 +9770,8 @@
   wikidata: Q18214766
   openfootball:
     - "FC Fleury 91"
+  wikipedia:
+    - "US Fleury Mérogis"
 
 - name: "FC Flora Tallinn"
   kind: CLUB
@@ -8354,6 +9779,12 @@
   wikidata: Q222861
   openfootball:
     - "FC Flora (EST)"
+
+- name: "FC Foix"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Foix"
 
 - name: "FC Foron"
   kind: CLUB
@@ -8366,6 +9797,19 @@
   country: "FR"
   openfootball:
     - "FC Freyming"
+
+- name: "FC Geispolheim"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Geispolheim"
+
+- name: "FC Geispolsheim"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519305
+  wikipedia:
+    - "[fr] FC Geispolsheim 01"
 
 - name: "FC Girondins de Bordeaux"
   kind: CLUB
@@ -8399,6 +9843,19 @@
   wikidata: Q508322
   openfootball:
     - "FC Gueugnon"
+
+- name: "FC Guichen"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507595
+  wikipedia:
+    - "[fr] FC Guichen"
+
+- name: "FC Gémenos"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Gémenos"
 
 - name: "FC Gütersloh"
   kind: CLUB
@@ -8479,6 +9936,12 @@
   wikipedia:
     - "[es] Fútbol Club Jove Español San Vicente"
 
+- name: "FC Juventus Papus"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Juventus Papus"
+
 - name: "FC Kairat"
   kind: CLUB
   country: "KZ"
@@ -8525,6 +9988,38 @@
   openfootball:
     - "FC København (DEN)"
 
+- name: "FC La Cayolle"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC La Cayolle"
+
+- name: "FC La Chaize-le-Vicomte"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC La Chaize-le-Vicomte"
+
+- name: "FC La Chapelle-des-Marais"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q5425024
+  wikipedia:
+    - "[fr] Football Club de la Chapelle des Marais"
+
+- name: "FC La Chapelle-Montgermont"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119950566
+  wikipedia:
+    - "FC La Chapelle Montgermont"
+
+- name: "FC Langlade-Bernis"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] FC Langlade-Bernis"
+
 - name: "FC LeRK Brno"
   kind: CLUB
   country: "CZ"
@@ -8534,10 +10029,23 @@
   country: "FR"
   wikidata: Q1387311
 
+- name: "FC Liancourt Clermont"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119852369
+  wikipedia:
+    - "[fr] Football Club Liancourt Clermont"
+
 - name: "FC Lienden"
   kind: CLUB
   country: "NL"
   wikidata: Q1843430
+
+- name: "FC Lille Sud"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Lille Sud"
 
 - name: "FC Limonest Saint-Didier"
   kind: CLUB
@@ -8568,6 +10076,14 @@
   country: "SK"
   wikidata: Q750974
 
+- name: "FC Loon-Plage"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519354
+  wikipedia:
+    - "[fr] FC Loon-Plage"
+    - "[fr] Football Club de Loon Plage"
+
 - name: "FC Lorient"
   kind: CLUB
   country: "FR"
@@ -8587,10 +10103,23 @@
   openfootball:
     - "FC Lugano (SUI)"
 
+- name: "FC Lunéville"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507603
+  wikipedia:
+    - "[fr] FC Lunéville"
+
 - name: "FC Lyon"
   kind: CLUB
   country: "FR"
   wikidata: Q1387328
+
+- name: "FC Maintenon-Pierres"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Maintenon-Pierres"
 
 - name: "FC Mantois 78"
   kind: CLUB
@@ -8609,6 +10138,12 @@
   openfootball:
     - "FC Marmande 47"
 
+- name: "FC Marquette"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Marquette"
+
 - name: "FC Martigues"
   kind: CLUB
   country: "FR"
@@ -8625,6 +10160,11 @@
   kind: CLUB
   country: "DE"
   wikidata: Q693383
+
+- name: "FC Melun"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3547510
 
 - name: "FC Metalist Kharkiv"
   kind: CLUB
@@ -8660,6 +10200,18 @@
   country: "FR"
   wikidata: Q1387379
 
+- name: "FC Montlouis"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507508
+
+- name: "FC Morteau-Montlebon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507608
+  wikipedia:
+    - "[fr] FC Morteau-Montlebon"
+
 - name: "FC Moscow"
   kind: CLUB
   country: "RU"
@@ -8669,6 +10221,12 @@
   kind: CLUB
   country: "FR"
   wikidata: Q640726
+
+- name: "FC Mulsanne-Teloché"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Mulsanne-Teloché"
 
 - name: "FC Nancy"
   kind: CLUB
@@ -8700,12 +10258,32 @@
   openfootball:
     - "FC Noah (ARM)"
 
+- name: "FC Nogent"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119104706
+  wikipedia:
+    - "[fr] FC Nogentais"
+
+- name: "FC Nord 17"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Nord 17"
+
 - name: "FC Nordsjælland"
   kind: CLUB
   country: "DK"
   wikidata: Q210025
   openfootball:
     - "FC Nordsjælland (DEN)"
+
+- name: "FC Nueillaubiers"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519401
+  wikipedia:
+    - "[fr] FC Nueillaubiers"
 
 - name: "FC Nyva Vinnytsia"
   kind: CLUB
@@ -8716,6 +10294,13 @@
   kind: CLUB
   country: "DE"
   wikidata: Q464066
+
+- name: "FC Obermodern"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519403
+  wikipedia:
+    - "[fr] FC Obermodern"
 
 - name: "FC Oberneuland"
   kind: CLUB
@@ -8730,6 +10315,12 @@
   country: "UA"
   wikidata: Q128390
 
+- name: "FC Pacy-Menilles"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Pacy-Menilles"
+
 - name: "FC Palafrugell"
   kind: CLUB
   country: "ES"
@@ -8741,6 +10332,13 @@
   wikidata: Q371136
   openfootball:
     - "Paços de Ferreira"
+
+- name: "FC Petit Bard Montpellier"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519421
+  wikipedia:
+    - "FC Petit-Bard Montpellier"
 
 - name: "FC Pirin Blagoevgrad"
   kind: CLUB
@@ -8791,11 +10389,29 @@
   openfootball:
     - "Pyunik FC (ARM)"
 
+- name: "FC Périgny"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Périgny"
+
+- name: "FC Quimperlois 29"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Quimperlois 29"
+
 - name: "FC Raismes"
   kind: CLUB
   country: "FR"
   openfootball:
     - "FC Raismes"
+
+- name: "FC Raismes (2)"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] FC Raismes"
 
 - name: "FC Remscheid"
   kind: CLUB
@@ -8809,12 +10425,27 @@
   openfootball:
     - "FK RFS (LVA)"
 
+- name: "FC Rhône-Vallées"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507614
+  wikipedia:
+    - "[fr] FC Rhône Vallées"
+
 - name: "FC Rijnvogels"
   kind: CLUB
   country: "NL"
   wikidata: Q1928457
   openfootball:
     - "FC Rijnvogels"
+
+- name: "FC Roche-Saint-Genest"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507548
+  wikipedia:
+    - "FC Roche Saint-Genest"
+    - "[fr] Football Club Roche Saint Genest"
 
 - name: "FC Rostov"
   kind: CLUB
@@ -8845,11 +10476,52 @@
   country: "DE"
   wikidata: Q161074
 
+- name: "FC Saint Mihiel"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Saint Mihiel"
+
+- name: "FC Saint-Amand"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Saint-Amand"
+
+- name: "FC Saint-Brieuc"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Saint-Brieuc"
+
 - name: "FC Saint-Cyr Collonges"
   kind: CLUB
   country: "FR"
   openfootball:
     - "FC Saint-Cyr Collonges"
+
+- name: "FC Saint-Cyr-Collonges"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] FC Saint-Cyr-Collonges"
+
+- name: "FC Saint-Estève"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] FC Saint-Estève"
+
+- name: "FC Saint-Julien"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] FC Saint-Julien"
+
+- name: "FC Saint-Louis Neuweg"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2649744
 
 - name: "FC Saint-Lô Manche"
   kind: CLUB
@@ -8857,6 +10529,19 @@
   wikidata: Q3076534
   openfootball:
     - "FC Saint-Lô Manche"
+
+- name: "FC Saint-Méziéry"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519467
+  wikipedia:
+    - "[fr] FC Saint-Méziéry"
+
+- name: "FC Sainte-Marguerite"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Sainte-Marguerite"
 
 - name: "FC Salzburg"
   kind: CLUB
@@ -8866,6 +10551,13 @@
     - "FC Red Bull Salzburg (AUT)"
     - "FC Salzburg (AUT)"
     - "RB Salzburg (AUT)"
+
+- name: "FC Saverne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519484
+  wikipedia:
+    - "FC Saverne"
 
 - name: "FC Schönberg 95"
   kind: CLUB
@@ -8944,6 +10636,13 @@
   openfootball:
     - "FC Sochaux"
 
+- name: "FC Soleil Bischheim"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519493
+  wikipedia:
+    - "[fr] FC Soleil Bischheim"
+
 - name: "FC Spartak Trnava"
   kind: CLUB
   country: "SK"
@@ -8966,6 +10665,12 @@
   country: "RO"
   wikidata: Q842134
 
+- name: "FC St. Etienne Seltz"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC St. Etienne Seltz"
+
 - name: "FC St. Gallen"
   kind: CLUB
   country: "CH"
@@ -8987,6 +10692,13 @@
   country: "DE"
   wikidata: Q819480
 
+- name: "FC Still 1930"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519498
+  wikipedia:
+    - "[fr] Football Club Still 1930"
+
 - name: "FC Swift Hesperange"
   kind: CLUB
   country: "LU"
@@ -9003,6 +10715,13 @@
   wikidata: Q1387710
   openfootball:
     - "FC Südtirol"
+
+- name: "FC Tartas-Saint-Yaguen"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507617
+  wikipedia:
+    - "[fr] Football Club Tartas Saint-Yaguen"
 
 - name: "FC Tekstilshchik Kamyshin"
   kind: CLUB
@@ -9044,6 +10763,13 @@
   openfootball:
     - "Trapani Calcio"
 
+- name: "FC Trémery"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507620
+  wikipedia:
+    - "FC Trémery"
+
 - name: "FC TVMK Tallinn"
   kind: CLUB
   country: "EE"
@@ -9084,6 +10810,13 @@
   openfootball:
     - "FC Vaduz (LIE)"
 
+- name: "FC Val-de-Reuil"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519511
+  wikipedia:
+    - "[fr] FC Val-de-Reuil"
+
 - name: "FC Valdahon-Vercel"
   kind: CLUB
   country: "FR"
@@ -9101,12 +10834,26 @@
   country: "FR"
   wikidata: Q20724643
 
+- name: "FC Verdun Belleville GV"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519571
+  wikipedia:
+    - "SF Verdun Belleville"
+
 - name: "FC Versailles"
   kind: CLUB
   country: "FR"
   wikidata: Q3076595
   openfootball:
     - "FC Versailles"
+
+- name: "FC Veyle Saône"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109802754
+  wikipedia:
+    - "FC Veyle Saône"
 
 - name: "FC Viktoria 1889 Berlin"
   kind: CLUB
@@ -9121,6 +10868,12 @@
   wikidata: Q695008
   openfootball:
     - "Viktoria Köln"
+
+- name: "FC Villenave"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FC Villenave"
 
 - name: "FC Volendam"
   kind: CLUB
@@ -9181,6 +10934,19 @@
   openfootball:
     - "FC Zürich (SUI)"
 
+- name: "FC Éloyes"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519784
+  wikipedia:
+    - "[fr] FC Éloyes"
+
+- name: "FCE Schirrhein Schirrhoffen 1922"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "FCE Schirrhein Schirrhoffen 1922"
+
 - name: "FCI Levadia Tallinn"
   kind: CLUB
   country: "EE"
@@ -9202,6 +10968,21 @@
   kind: CLUB
   country: "RO"
   wikidata: Q1266355
+
+- name: "FCM Troyes"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507623
+  wikipedia:
+    - "[fr] Football Club de l'Agglomération Troyenne"
+
+- name: "FCO Avallon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507545
+  wikipedia:
+    - "CO Avallon"
+    - "[fr] Club Olympique Avallonnais"
 
 - name: "FCO Strasbourg Koenigshoffen 06"
   kind: CLUB
@@ -9608,12 +11389,131 @@
   country: "FR"
   wikidata: Q74030
 
+- name: "Football Club Albères Argelès"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Football Club Albères Argelès"
+
+- name: "Football Club Biars Bretenoux"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Football Club Biars Bretenoux"
+
+- name: "Football Club Bondues"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Football Club Bondues"
+
+- name: "Football Club Borgo"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q48755796
+
+- name: "Football Club Challans"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3076490
+
+- name: "Football Club Côte Bleue"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Football Club Côte Bleue"
+
+- name: "Football Club de Cournon-d'Auvergne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3076574
+
+- name: "Football Club de Geispolsheim 01"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Football Club de Geispolsheim 01"
+
+- name: "Football Club de Lyon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q16636629
+
+- name: "Football Club de Mtsapéré"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3076580
+
+- name: "Football Club de Rossfeld"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Football Club de Rossfeld"
+
+- name: "Football club de Saint-Médard-en-Jalles"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3076665
+
+- name: "Football Club du Foron"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Football Club du Foron"
+
+- name: "Football Club Lescarien"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Football Club Lescarien"
+
+- name: "Football Club Marcoussis - Nozay - La Ville du Bois"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Football Club Marcoussis - Nozay - La Ville du Bois"
+
+- name: "Football Club Morteau-Montlebon"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Football Club Morteau-Montlebon"
+
+- name: "Football Club riomois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3076596
+
+- name: "Football Club Saint-Doulchard"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Football Club Saint-Doulchard"
+
+- name: "Football Club Val'Lyonnais"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Football Club Val'Lyonnais"
+
 - name: "Football Club Villefranche Beaujolais"
   kind: CLUB
   country: "FR"
   wikidata: Q3076548
   openfootball:
     - "FC Villefranche Beaujolais"
+
+- name: "Football Club étoile Schirrhein-Schirrhoffen"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3076597
+  wikipedia:
+    - "FCE Schirrhein"
+
+- name: "Football étoile club de Levallois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q16636653
 
 - name: "Ford United"
   kind: CLUB
@@ -9683,6 +11583,13 @@
   openfootball:
     - "Forum Sport"
 
+- name: "FR Saint Marcel"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q5427096
+  wikipedia:
+    - "[fr] FR Saint-Marcel"
+
 - name: "Fram"
   kind: CLUB
   country: "IS"
@@ -9722,6 +11629,12 @@
   kind: CLUB
   country: "GB-ENG"
   wikidata: Q5505739
+
+- name: "Frontignan AC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Frontignan AC"
 
 - name: "Frosinone Calcio"
   kind: CLUB
@@ -9773,6 +11686,14 @@
   kind: CLUB
   country: "DE"
   wikidata: Q831907
+
+- name: "FU Narbonne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q23043006
+  wikipedia:
+    - "FU Narbonne"
+    - "[fr] Football Union Narbonne"
 
 - name: "Fuerza Amarilla"
   kind: CLUB
@@ -9908,6 +11829,17 @@
   country: "SE"
   wikidata: Q391789
 
+- name: "Gallia Club Paris"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2247732
+
+- name: "Gallia Lucciana (2)"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Gallia Lucciana"
+
 - name: "Galáctico Pegaso"
   kind: CLUB
   country: "ES"
@@ -9942,6 +11874,11 @@
   country: "IE"
   wikidata: Q945043
 
+- name: "Gamaches"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q157110
+
 - name: "Gamba Osaka"
   kind: CLUB
   country: "JP"
@@ -9953,6 +11890,13 @@
   kind: NATIONAL
   country: "GM"
   wikidata: Q270181
+
+- name: "Gars du Reun"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519444
+  wikipedia:
+    - "[fr] Gars Du Reun de Guipavas"
 
 - name: "Gateshead"
   kind: CLUB
@@ -9972,6 +11916,11 @@
   wikidata: Q627334
   openfootball:
     - "Gazélec FC Ajaccio"
+
+- name: "GC Lucciana"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507628
 
 - name: "GD Bragança"
   kind: CLUB
@@ -10239,6 +12188,16 @@
     - "Goiás GO"
     - "Goiás EC"
 
+- name: "Golden Lion Football Club"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q21070782
+
+- name: "Golden Star de Fort-de-France"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3110105
+
 - name: "Gondomar S.C."
   kind: CLUB
   country: "PT"
@@ -10266,6 +12225,12 @@
   country: "GB-ENG"
   wikidata: Q5587433
 
+- name: "Grace AS"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Grace AS"
+
 - name: "Gran Peña FC"
   kind: CLUB
   country: "ES"
@@ -10289,12 +12254,31 @@
     - "Granada CF"
     - "Granada CF (ESP)"
 
+- name: "Grand Calais Pascal FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519627
+  wikipedia:
+    - "[fr] Grand Calais Pascal Football Club"
+
 - name: "Grand Ouest Association Lyonnaise Football Club"
   kind: CLUB
   country: "FR"
   wikidata: Q3323135
   openfootball:
     - "GOAL FC"
+
+- name: "Grand-Quevilly FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507629
+  wikipedia:
+    - "[fr] Grand-Quevilly Football Club"
+
+- name: "Grand-Santi"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q948369
 
 - name: "Grantham Town"
   kind: CLUB
@@ -10735,6 +12719,14 @@
   wikidata: Q109138294
   openfootball:
     - "Hauts Lyonnais"
+  wikipedia:
+    - "[fr] Hauts Lyonnais"
+
+- name: "Hauts Lyonnais SC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Hauts Lyonnais SC"
 
 - name: "Havant & Waterlooville"
   kind: CLUB
@@ -10747,6 +12739,12 @@
   kind: CLUB
   country: "FO"
   wikidata: Q369420
+
+- name: "Havre Caucriauville Sportif"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Havre Caucriauville Sportif"
 
 - name: "Hayes"
   kind: CLUB
@@ -11033,6 +13031,12 @@
   openfootball:
     - "Houilles AC"
 
+- name: "Houilles Athletic Club"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Houilles Athletic Club"
+
 - name: "Hounslow"
   kind: CLUB
   country: "GB-ENG"
@@ -11148,6 +13152,12 @@
   wikidata: Q11963
   openfootball:
     - "Hércules CF"
+
+- name: "Hérouville SC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Hérouville SC"
 
 - name: "HŠK Građanski Zagreb"
   kind: CLUB
@@ -11404,25 +13414,234 @@
   country: "IT"
   wikidata: Q2456343
 
+- name: "J3S Amilly"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q6107575
+  wikipedia:
+    - "[fr] J3S Amilly"
+
+- name: "Jarnac Sports"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Jarnac Sports"
+
+- name: "Jeanne d'Arc de Biarritz"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109314563
+
 - name: "Jerez Industrial CF"
   kind: CLUB
   country: "ES"
   wikidata: Q847030
+
+- name: "Jeunes d'Argentré Football"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Jeunes d'Argentré Football"
+
+- name: "Jeunesse athlétique de Saint-Ouen"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1676535
+
+- name: "Jeunesse sportive cugnalaise"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3178163
+  wikipedia:
+    - "JS Cugnaux"
+
+- name: "Jeunesse Sportive Culturelle de Bellevue"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Jeunesse Sportive Culturelle de Bellevue"
+
+- name: "Joué-lès-Tours FCT"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q6296613
+
+- name: "JS Chemin Bas d'Avignon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109974227
+  wikipedia:
+    - "[fr] Jeunesse Sportive du Chemin Bas d'Avignon"
+
+- name: "JS Longuenesse"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "JS Longuenesse"
+
+- name: "JS Saint-Jean-Beaulieu"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q117795699
+  wikipedia:
+    - "JS Saint-Jean Beaulieu"
+
+- name: "JS Sireuil"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] JS Sireuil"
+
+- name: "JS Vieux-Habitants"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3156965
+
+- name: "JSC Bellevue Nantes"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "JSC Bellevue Nantes"
+
+- name: "JSC Nantes Bellevue"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519394
+  wikipedia:
+    - "[fr] Jeunesse Sportive et Culturelle de Bellevue"
 
 - name: "Juventud Cambados"
   kind: CLUB
   country: "ES"
   wikidata: Q51881495
 
+- name: "L'Etrat La Tour Sportif"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "L'Etrat La Tour Sportif"
+
+- name: "L'Étoile de Morne-à-l'Eau"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q290486
+
 - name: "La Bañeza FC"
   kind: CLUB
   country: "ES"
   wikidata: Q55640297
 
+- name: "La Brède FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519206
+  wikipedia:
+    - "[fr] La Brède Football Club"
+
+- name: "La Grand-Motte Pyramid"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "La Grand-Motte Pyramid"
+
+- name: "La Seyne-sur-Mer FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "La Seyne-sur-Mer FC"
+
+- name: "La Suze-Roëzé FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507635
+  wikipedia:
+    - "La Suze FC"
+
+- name: "La Suze-sur-Sarthe FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "La Suze-sur-Sarthe FC"
+
+- name: "La Tamponnaise"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109311677
+
+- name: "La Tour Saint Clair FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "La Tour Saint Clair FC"
+
+- name: "La Tour-Saint Clair FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "La Tour-Saint Clair FC"
+
+- name: "Labrède FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Labrède FC"
+
+- name: "Lannion Football Club"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q6487261
+
+- name: "LD St. Maur Lusi"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "LD St. Maur Lusi"
+
+- name: "Le Blanc-Mesnil SFB"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Le Blanc-Mesnil SFB"
+
+- name: "Le Grand-Quevilly FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Le Grand-Quevilly FC"
+
+- name: "Le Mée Sports"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507638
+  wikipedia:
+    - "[fr] Le Mée Sports"
+
+- name: "Le Touquet Athletic Club"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3227714
+
+- name: "Les Genêts d'Anglet"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3232975
+
+- name: "Les Jumeaux M'Zouasia AS"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Les Jumeaux M'Zouasia AS"
+
 - name: "Licata"
   kind: CLUB
   country: "IT"
   wikidata: Q1082282
+
+- name: "Lisle Mensignac et Jeunesse Sportive Astérienne"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Lisle Mensignac et Jeunesse Sportive Astérienne"
 
 - name: "Llíria CF"
   kind: CLUB
@@ -11436,6 +13655,33 @@
   country: "ES"
   wikidata: Q754372
 
+- name: "Lunéville"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q208794
+
+- name: "Lunéville FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Lunéville FC"
+
+- name: "Luzenac Ariège Pyrénées"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q799185
+
+- name: "Lyon olympique universitaire"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q51243017
+
+- name: "Magny Renaussance S"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Magny Renaussance S"
+
 - name: "Manfredonia"
   kind: CLUB
   country: "IT"
@@ -11446,12 +13692,60 @@
   country: "ES"
   wikidata: Q6753426
 
+- name: "Mareuil Sporting Club"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Mareuil Sporting Club"
+
 - name: "Marina de Cudeyo CF"
   kind: CLUB
   country: "ES"
   wikidata: Q139940210
   wikipedia:
     - "[es] Marina de Cudeyo Club de Fútbol"
+
+- name: "Marssac RSRT"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519674
+  wikipedia:
+    - "[fr] Marssac Rivieres Senouillac Rives du Tarn"
+    - "Marssac SRDT"
+
+- name: "Meaux Academy Football"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Meaux Academy Football"
+
+- name: "Meymac CA"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Meymac CA"
+
+- name: "Montauban Football Club Tarn-et-Garonne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3322453
+
+- name: "MOS-3 Rivières FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "MOS-3 Rivières FC"
+
+- name: "Mouilleron FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Mouilleron FC"
+
+- name: "Mtsapéré"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3327310
 
 - name: "Mármol Macael CD"
   kind: CLUB
@@ -11495,10 +13789,34 @@
   country: "ES"
   wikidata: Q3050286
 
+- name: "Mérignac"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q205551
+
 - name: "Nacional de Yvahai"
   kind: CLUB
   country: "ES"
   wikidata: Q5010095
+
+- name: "Nivolet FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Nivolet FC"
+
+- name: "Noisy-le-Grand FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507641
+  wikipedia:
+    - "[fr] Noisy-le-Grand Football Club"
+
+- name: "Notre Dame des Champs Angers"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Notre Dame des Champs Angers"
 
 - name: "Noya SD"
   kind: CLUB
@@ -11506,10 +13824,133 @@
   wikipedia:
     - "[es] Noya Sociedad Deportiva"
 
+- name: "OC Cesson Sévigné"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "OC Cesson Sévigné"
+
+- name: "OC Perpignan"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519708
+  wikipedia:
+    - "OC Perpignan"
+
+- name: "OFC Les Mureaux"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507643
+  wikipedia:
+    - "OFC Les Mureaux"
+
+- name: "Olympique Adamois"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Olympique Adamois"
+
+- name: "Olympique Aire"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Olympique Aire"
+
+- name: "Olympique Cesson"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Olympique Cesson"
+
+- name: "Olympique de Neuilly"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507728
+  wikipedia:
+    - "Olympique de Neuilly"
+
+- name: "Olympique Grande-Synthe"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3351683
+
+- name: "Olympique lillois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3351712
+
+- name: "Olympique lumbrois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519662
+  wikipedia:
+    - "[fr] Olympique Lumbrois"
+
+- name: "Olympique léodgarien"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3351719
+
+- name: "Olympique marcquois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507648
+  wikipedia:
+    - "Olympique Marcquois Football"
+    - "[fr] Olympique marcquois"
+
+- name: "Olympique Pavilly"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507649
+  wikipedia:
+    - "[fr] Olympique Pavillais"
+
+- name: "Olympique Saint-Marcellin"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519696
+  wikipedia:
+    - "Olympique Saint-Marcellin"
+
+- name: "Onet-le-Château Football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507574
+  wikipedia:
+    - "[fr] Onet-le-Château Football"
+
+- name: "Orvault Sports Football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q114368113
+  wikipedia:
+    - "Orvault SF"
+    - "[fr] Orvault Sports Football"
+
+- name: "OS Aire"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "OS Aire"
+
+- name: "OS Aire-sur-la-Lys"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519556
+  wikipedia:
+    - "[fr] OS Aire-sur-la-Lys"
+
 - name: "Osasuna B"
   kind: CLUB
   country: "ES"
   wikidata: Q2657829
+
+- name: "Pagny-sur-Moselle AS"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Pagny-sur-Moselle AS"
 
 - name: "Paiporta CF"
   kind: CLUB
@@ -11517,10 +13958,40 @@
   wikipedia:
     - "[es] Paiporta Club de Fútbol"
 
+- name: "Pamandzi"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1010634
+
+- name: "Paris 13 Atletico"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q65129848
+
+- name: "Paron FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507652
+  wikipedia:
+    - "Paron FC"
+
 - name: "Paterna CF"
   kind: CLUB
   country: "ES"
   wikidata: Q21039269
+
+- name: "PD Ergué-Gabéric"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507655
+  wikipedia:
+    - "[fr] PD Ergué-Gabéric"
+    - "[fr] Paotred Dispount Ergué-Gabéric"
+
+- name: "Petit-Canal"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q767111
 
 - name: "Pinoso CF"
   kind: CLUB
@@ -11532,10 +14003,64 @@
   country: "IT"
   wikidata: Q2755428
 
+- name: "Plancoët-Arguenon FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519426
+  wikipedia:
+    - "[fr] Plancoët Arguenon FC"
+
+- name: "Plessis Robinson 92"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Plessis Robinson 92"
+
+- name: "Plouzané"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q474768
+
+- name: "Plouzané ACF"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109500170
+  wikipedia:
+    - "Plouzané ACF"
+
+- name: "Podensac FC des Graves"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Podensac FC des Graves"
+
+- name: "Pomeys"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1470526
+
+- name: "Pontcharra Saint-Loup FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Pontcharra Saint-Loup FC"
+
 - name: "Popoli"
   kind: CLUB
   country: "IT"
   wikidata: Q16529240
+
+- name: "Pouzauges BFC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507657
+  wikipedia:
+    - "[fr] Pouzauges Bocage Football Club"
+
+- name: "Prix-lès-Mézières"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1419237
 
 - name: "Pro Vasto"
   kind: CLUB
@@ -11552,10 +14077,39 @@
   country: "ES"
   wikidata: Q5195050
 
+- name: "Quimperlé FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Quimperlé FC"
+
+- name: "Racing Club Fléchois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3416257
+  wikipedia:
+    - "RC La Flèche"
+
+- name: "Racing Club Lédonien"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q17637429
+
 - name: "Racing Club Portuense"
   kind: CLUB
   country: "ES"
   wikidata: Q3098282
+
+- name: "Racing Club Vichy football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3416265
+
+- name: "Racing Holtzwihr 96"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Racing Holtzwihr 96"
 
 - name: "Racing Lermeño"
   kind: CLUB
@@ -11567,15 +14121,53 @@
   country: "ES"
   wikidata: Q3019930
 
+- name: "RC Ancenis-Saint-Géréon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3416267
+  wikipedia:
+    - "RC Ancenis 44"
+
 - name: "RC Celta Fortuna"
   kind: CLUB
   country: "ES"
   wikidata: Q2311865
 
+- name: "RC Champigneulles"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q112657562
+  wikipedia:
+    - "[fr] RC Champigneulles"
+
+- name: "RC Clermont"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519265
+  wikipedia:
+    - "RC Clermont"
+
+- name: "RC La Guerche-Drouges"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "RC La Guerche-Drouges"
+
+- name: "RC Salouël-Saleux"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] RC Salouël-Saleux"
+
 - name: "RCD Carabanchel"
   kind: CLUB
   country: "ES"
   wikidata: Q260925
+
+- name: "RCS La Chapelle"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3415104
 
 - name: "Real Aranjuez CF"
   kind: CLUB
@@ -11597,15 +14189,130 @@
   country: "ES"
   wikidata: Q7301102
 
+- name: "Reims Sainte-Anne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q7310187
+
+- name: "Renaissance S Magny"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Renaissance S Magny"
+
 - name: "Roda de Bara cf. temporada 98"
   kind: CLUB
   country: "ES"
   wikidata: Q18046146
 
+- name: "Rodéo FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q7828892
+  wikipedia:
+    - "Rodéo FC"
+    - "[fr] Rodéo Football Club"
+
+- name: "Rostrenen FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Rostrenen FC"
+
+- name: "Rouen Sapins FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519480
+  wikipedia:
+    - "[fr] Rouen Sapins FC"
+
 - name: "Rovigo"
   kind: CLUB
   country: "IT"
   wikidata: Q2255709
+
+- name: "RS Magny"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519664
+  wikipedia:
+    - "[fr] RS Magny"
+
+- name: "RSG Courseulles"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519604
+  wikipedia:
+    - "RSG Courseulles"
+
+- name: "SA Sézanne"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "SA Sézanne"
+
+- name: "Saint-Amand FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507672
+  wikipedia:
+    - "Saint Amand FC"
+    - "[fr] Saint Amand Football Club"
+    - "Saint-Amand FC"
+
+- name: "Saint-Brice-sous-Forêt"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q535847
+
+- name: "Saint-Denis Football Club"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3462073
+
+- name: "Saint-Jean Beaulieu"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Saint-Jean Beaulieu"
+
+- name: "Saint-Nazaire Atlantique Football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3496200
+  wikipedia:
+    - "Saint-Nazaire AF"
+
+- name: "Saint-Orens FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519469
+  wikipedia:
+    - "[fr] Saint-Orens Football Club"
+
+- name: "Saint-Ouen l'Aumône US"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Saint-Ouen l'Aumône US"
+
+- name: "Saint-Sébastien-sur-Loire FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3118078
+  wikipedia:
+    - "[fr] Saint-Sébastien sur Loire FC"
+
+- name: "Sainte-Geneviève Football Club"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3464282
+
+- name: "Sainte-Savine Rivière des Corps"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Sainte-Savine Rivière des Corps"
 
 - name: "Sangiovannese"
   kind: CLUB
@@ -11626,6 +14333,82 @@
   kind: CLUB
   country: "ES"
   wikidata: Q2381267
+
+- name: "Sarlat Marcillac FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Sarlat Marcillac FC"
+
+- name: "Sarrebourg"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q22544
+
+- name: "Saverne FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Saverne FC"
+
+- name: "SC Aubagne Air-Bel"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q21007975
+
+- name: "SC Baie-Mahault"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "SC Baie-Mahault"
+
+- name: "SC Bailleul"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] SC Bailleul"
+
+- name: "SC Bocognano-Gravona"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519209
+  wikipedia:
+    - "SC Bocognano Gravona"
+
+- name: "SC Dinsheim"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519285
+  wikipedia:
+    - "SC Dinsheim"
+
+- name: "SC Ebersheim"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "SC Ebersheim"
+
+- name: "SC La Bastidienne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2638221
+
+- name: "SC Le Havre Frileuse"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "SC Le Havre Frileuse"
+
+- name: "SC Marly"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "SC Marly"
+
+- name: "SC Sélestat"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q672668
 
 - name: "SD Balmaseda FC"
   kind: CLUB
@@ -11701,10 +14484,47 @@
   country: "IT"
   wikidata: Q1088962
 
+- name: "SG SS Straßburg"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q652826
+
+- name: "Siroco Les Abymes"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Siroco Les Abymes"
+
 - name: "Societat Esportiva Sueca"
   kind: CLUB
   country: "ES"
   wikidata: Q2743116
+
+- name: "Société Sportive d'Education Physique de Hombourg-Haut"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Société Sportive d'Education Physique de Hombourg-Haut"
+
+- name: "Société sportive Jeanne d'Arc"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2578086
+
+- name: "Solidarité Scolaire"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q7558018
+
+- name: "SP Milizac"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507685
+
+- name: "Sport athlétique Gazinet-Cestas"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3494153
 
 - name: "Sporting Celanova CF"
   kind: CLUB
@@ -11712,10 +14532,128 @@
   wikipedia:
     - "[es] Sporting Celanova Club de Fútbol"
 
+- name: "Sporting Club de Feignies"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q126684280
+
+- name: "Sporting Club hazebrouckois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3494125
+
+- name: "Sporting Club Le Rheu football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3494066
+
+- name: "Sporting Club Marnaval"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3494068
+
+- name: "Sporting Club nîmois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3494093
+
 - name: "Sporting de Gijón B"
   kind: CLUB
   country: "ES"
   wikidata: Q2982210
+
+- name: "Sports athlétiques thiernois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3494171
+
+- name: "SSEP Hombourg-Haut"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] SSEP Hombourg-Haut"
+
+- name: "Stade Balarucois"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Stade Balarucois"
+
+- name: "Stade bordelais"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2145824
+
+- name: "Stade Béthunois (2)"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Stade Béthunois"
+
+- name: "Stade Le Portel"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Stade Le Portel"
+
+- name: "stade léonard Kreisker"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3496130
+  wikipedia:
+    - "Stade Léonard Kreisker"
+
+- name: "Stade Olonne-sur-Mer"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Stade Olonne-sur-Mer"
+
+- name: "Stade Pontivy"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507694
+  wikipedia:
+    - "Stade Pontivy"
+    - "[fr] Stade Pontivyen"
+    - "[fr] Stade pontivyen"
+
+- name: "Stade Portelois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507696
+  wikipedia:
+    - "[fr] Stade Portelois"
+
+- name: "Stade raphaëlois"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2325919
+
+- name: "Stella Maris Douarnenez"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519752
+  wikipedia:
+    - "[fr] Stella Maris Douarnenez"
+
+- name: "Sud Nivernais Imphy Decize"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q427436
+
+- name: "Séméac Olympique"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Séméac Olympique"
+
+- name: "Séné FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519488
+  wikipedia:
+    - "[fr] Séné Football Club"
 
 - name: "Torrent CF"
   kind: CLUB
@@ -11732,10 +14670,703 @@
   country: "ES"
   wikidata: Q6151044
 
+- name: "Toulouse (2)"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q7880
+
+- name: "Toulouse Croix-D'Aurade"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Toulouse Croix-D'Aurade"
+
+- name: "Toulouse Métropole FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119104376
+  wikipedia:
+    - "[fr] Toulouse Métropole FC"
+
+- name: "Toulouse Saint-Jo FSC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519841
+  wikipedia:
+    - "Toulouse Saint-Jo FSC"
+
+- name: "Tour d'Auvergne de Rennes (2)"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q117800929
+
+- name: "Tourlaville Foot"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Tourlaville Foot"
+
 - name: "Trani"
   kind: CLUB
   country: "IT"
   wikidata: Q1082273
+
+- name: "Tremblay Football Club"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q105536756
+  wikipedia:
+    - "Tremblay FC"
+
+- name: "Trois-Rivières"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q539756
+
+- name: "UF Belleville Saint-Jean d'Ardière"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "UF Belleville Saint-Jean d'Ardière"
+
+- name: "UF Touraine"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507609
+
+- name: "UGA Ardziv Marseille"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q12948707
+  wikipedia:
+    - "[fr] Entente UGA Ardziv"
+    - "UGA Ardziv"
+
+- name: "UL Plantières"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] UL Plantières"
+
+- name: "Union Générale Arménienne Lyon-Décines"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q108122659
+  wikipedia:
+    - "UGA Lyon Décines"
+
+- name: "Union montilienne sportive"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550327
+
+- name: "Union Saint Galmier Chamboeuf Sports"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Union Saint Galmier Chamboeuf Sports"
+
+- name: "Union Sportive Avize Grauves"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Union Sportive Avize Grauves"
+
+- name: "Union Sportive Chevrières Grandfresnoy"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Union Sportive Chevrières Grandfresnoy"
+
+- name: "Union sportive d'Ivry"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550530
+
+- name: "Union sportive de Breteuil"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550538
+  wikipedia:
+    - "US Breteuil"
+
+- name: "Union Sportive de Feurs"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Union Sportive de Feurs"
+
+- name: "Union sportive de Lesquin"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550553
+
+- name: "Union sportive de Lège-Cap-Ferret"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q19618820
+  wikipedia:
+    - "US Lège Cap Ferret"
+    - "US Lège-Cap-Ferret"
+
+- name: "Union sportive de Matoury"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3547516
+
+- name: "Union Sportive Escaudain Football"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Union Sportive Escaudain Football"
+
+- name: "Union sportive et amicale de Clichy"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q24930452
+
+- name: "Union Sportive et Cheminots Paray Foot"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Union Sportive et Cheminots Paray Foot"
+
+- name: "Union Sportive Feillens"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Union Sportive Feillens"
+
+- name: "Union Sportive Grégorienne"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Union Sportive Grégorienne"
+
+- name: "Union Sportive Le Pays du Valois"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Union Sportive Le Pays du Valois"
+
+- name: "Union Sportive Lège Cap-Ferret"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Union Sportive Lège Cap-Ferret"
+
+- name: "Union sportive Marseille Endoume Catalans"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550503
+
+- name: "Union sportive Maubeuge"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550491
+  wikipedia:
+    - "US Maubeuge"
+
+- name: "Union Sportive Moissy Cramayel - Sénart"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2408705
+
+- name: "Union sportive municipale senlisienne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550582
+
+- name: "Union Sportive Nogent-sur-Oise"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Union Sportive Nogent-sur-Oise"
+
+- name: "Union Sportive Pont-Ste-Maxence Football"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Union Sportive Pont-Ste-Maxence Football"
+
+- name: "Union sportive Reipertswiller"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q2947356
+
+- name: "Union sportive suisse de Paris"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q950636
+
+- name: "Union Sportive Téteghem"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Union Sportive Téteghem"
+
+- name: "Union étoile sportive montmorillonnaise"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550627
+  wikipedia:
+    - "UES Montmorillon"
+
+- name: "Unité sainte-rosienne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q16338138
+
+- name: "US Annecy-le-Vieux"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519218
+  wikipedia:
+    - "[fr] US Annecy-le-Vieux"
+    - "[fr] Union Sportive d'Annecy-le-Vieux"
+
+- name: "US Belfort"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q117741601
+  wikipedia:
+    - "[fr] Union sportive Belfortaine"
+
+- name: "US Blavozy"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519239
+  wikipedia:
+    - "[fr] US Blavozy"
+
+- name: "US Camon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519251
+  wikipedia:
+    - "US Camon"
+
+- name: "US Chauny"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507713
+  wikipedia:
+    - "US Chauny"
+
+- name: "US Compiègne"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US Compiègne"
+
+- name: "US Cosne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q112657397
+  wikipedia:
+    - "[fr] Union Cosnoise Sportive"
+
+- name: "US Esquelbecq"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] US Esquelbecq"
+
+- name: "US Feurs"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q7875880
+  wikipedia:
+    - "[fr] Union sportive forézienne"
+
+- name: "US Fougères"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109500190
+  wikipedia:
+    - "AGL Drapeau Fougères"
+
+- name: "US Gieres"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US Gieres"
+
+- name: "US Gieroise"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US Gieroise"
+
+- name: "US Gravelines Foot"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3550017
+
+- name: "US La Baule-Le Pouliguen"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] US La Baule-Le Pouliguen"
+
+- name: "US La Charité"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507721
+  wikipedia:
+    - "[fr] Union Sportive Charitoise"
+
+- name: "US La Charité-sur-Loire"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] US La Charité-sur-Loire"
+
+- name: "US La Gacilly"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US La Gacilly"
+
+- name: "US Lalevade-Prades"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US Lalevade-Prades"
+
+- name: "US Le Bouscat"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US Le Bouscat"
+
+- name: "US Liffré"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519349
+  wikipedia:
+    - "[fr] US Liffré"
+
+- name: "US Lillebonne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519350
+  wikipedia:
+    - "US Lillebonne"
+
+- name: "US Lormont"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q23708947
+  wikipedia:
+    - "US Lormont"
+
+- name: "US Lyre"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US Lyre"
+
+- name: "US Metare Saint-Etienne Sud-Est"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US Metare Saint-Etienne Sud-Est"
+
+- name: "US Millery Vourles"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519373
+  wikipedia:
+    - "US Millery Vourles"
+
+- name: "US Mozac"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519390
+  wikipedia:
+    - "[fr] US Mozac"
+
+- name: "US Municipal Saran"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US Municipal Saran"
+
+- name: "US Nœux-les-Mines"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1408655
+
+- name: "US Oberschaeffolsheim"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] US Oberschaeffolsheim"
+
+- name: "US Perros-Louannec"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507729
+  wikipedia:
+    - "[fr] US Perros-Louannec"
+
+- name: "US Pont-Sainte-Maxence"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519433
+  wikipedia:
+    - "[fr] US Pont-Sainte-Maxence"
+
+- name: "US Revel"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507735
+  wikipedia:
+    - "[fr] Union sportive revéloise"
+
+- name: "US Saint-Berthevin"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US Saint-Berthevin"
+
+- name: "US Saint-Flour"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507736
+  wikipedia:
+    - "[fr] US Saint-Flour"
+
+- name: "US Saint-Maximin"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519465
+  wikipedia:
+    - "[fr] US Saint-Maximin"
+
+- name: "US Saint-Sauveur"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US Saint-Sauveur"
+
+- name: "US Saint-Vit"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507740
+  wikipedia:
+    - "US Saint Vit"
+    - "US Saint-Vit"
+
+- name: "US Sainte-Marienne"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3547531
+
+- name: "US Salinières Aigues-Mortes"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q106866557
+  wikipedia:
+    - "[fr] Union Sportive Salinières Aigues-Mortes"
+
+- name: "US Sinnamary"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3296484
+
+- name: "US Thouaré"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US Thouaré"
+
+- name: "US Tourcoing FC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q455221
+
+- name: "US Trégunc"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507743
+  wikipedia:
+    - "US Tregunc"
+    - "[fr] Union Sportive Trégunc"
+
+- name: "US Val d'Izé"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US Val d'Izé"
+
+- name: "US Vandœuvre"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3547530
+
+- name: "US Vic-le-Comte"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US Vic-le-Comte"
+
+- name: "US Vimy"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507747
+  wikipedia:
+    - "[fr] Union Sportive de Vimy"
+
+- name: "US Wittemheim"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "US Wittemheim"
+
+- name: "USG Larmor"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519645
+  wikipedia:
+    - "US Goélands"
+
+- name: "USM Senlisienne"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "USM Senlisienne"
+
+- name: "USM Waziers"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519774
+  wikipedia:
+    - "[fr] USM Waziers"
+
+- name: "USSEE Perpignan MM"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q118566205
+  wikipedia:
+    - "[fr] Union Saint-Estève Espoir Perpignan Méditerranée Métropole"
+
+- name: "USSM Loos-en-Gohelle"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] USSM Loos-en-Gohelle"
+
+- name: "Valenciennes Dutemple FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Valenciennes Dutemple FC"
+
+- name: "Vallée de la Gresse FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Vallée de la Gresse FC"
+
+- name: "Velay Football Club"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507754
+  wikipedia:
+    - "[fr] Velay Football Club"
+
+- name: "Verton FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Verton FC"
+
+- name: "Vie au grand air du Médoc"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q936848
+
+- name: "Villemomble Sports"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q1785786
+
+- name: "Villeneuve-d'Ascq Métropole"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Villeneuve-d'Ascq Métropole"
+
+- name: "Vineuil Sports Football"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Vineuil Sports Football"
+
+- name: "Vitry FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Vitry FC"
+
+- name: "Ytrac Football"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q109507757
+  wikipedia:
+    - "Ytrac Foot"
+    - "Ytrac Football"
+
+- name: "Yutz FC"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "Yutz FC"
+
+- name: "Yvetot AC"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q119519539
+  wikipedia:
+    - "Yvetot AC"
+    - "[fr] Yvetot Athletic Club"
+
+- name: "Écureuils Itancourt Neuville"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Écureuils Itancourt Neuville"
+
+- name: "ÉF Reims Saint-Anne"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "ÉF Reims Saint-Anne"
+
+- name: "Élan de Gorges"
+  kind: CLUB
+  country: "FR"
+  wikipedia:
+    - "[fr] Élan de Gorges"
+
+- name: "Étoile filante d'Iracoubo"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q108252829
+  wikipedia:
+    - "EF Iracoubo"
+
+- name: "Étoile sportive ornaysienne de football Vendée La Roche-sur-Yon"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3592525
+
+- name: "Évreux Football Club 27"
+  kind: CLUB
+  country: "FR"
+  wikidata: Q3592915
 
 - name: "Úbeda CF"
   kind: CLUB
@@ -12432,6 +16063,8 @@
   wikidata: Q112657653
   openfootball:
     - "L'Union Saint-Jean FC"
+  wikipedia:
+    - "[fr] L'Union Saint-Jean Football Club"
 
 - name: "L.G.C. Moncarapachense"
   kind: CLUB
@@ -17777,6 +21410,9 @@
   wikidata: Q119519749
   openfootball:
     - "Stade Paimpolais"
+  wikipedia:
+    - "[fr] Stade Paimpolais"
+    - "Stade Paimpolais FC"
 
 - name: "Stade Plabennécois"
   kind: CLUB
@@ -18667,6 +22303,8 @@
   country: "FR"
   wikidata: Q3533245
   openfootball:
+    - "TA Rennes"
+  wikipedia:
     - "TA Rennes"
 
 - name: "Tours FC"
@@ -19743,6 +23381,8 @@
   wikidata: Q109507739
   openfootball:
     - "US Philibertine"
+  wikipedia:
+    - "[fr] US Saint-Philbert-de-Grand-Lieu"
 
 - name: "US Salernitana 1919"
   kind: CLUB
