@@ -12,7 +12,7 @@ from contextlib import AsyncExitStack
 
 from football_api.infra.settings import get_settings
 from football_api.ingestion.club_articles import candidates
-from football_api.ingestion.seeds import load_competitions, load_teams
+from football_api.ingestion.seeds import load_competitions, load_cross_checks, load_teams
 from football_api.ingestion.title_qids import load_title_qids, write_title_qids
 from football_api.ingestion.wikis import Wikis
 from football_api.ingestion.wikipedia_season import RevisionStore, seeded_qids, team_keys
@@ -21,6 +21,7 @@ from football_api.ingestion.lineup_templates import linked_titles, parse_lineup_
 from football_api.ingestion.wikipedia import lineup_articles, parse_match_boxes
 from football_api.box_goals import box_titles
 from football_api.wikipedia_pins import read
+from football_api.cross_check import check_titles
 
 
 async def run() -> int:
@@ -51,6 +52,15 @@ async def run() -> int:
                 except Exception as exc:  # noqa: BLE001 — report every season that can't be read
                     failed += 1
                     print(f"# {comp.name} {src.label}: {exc}", file=sys.stderr)
+        by_qid = {c.wikidata: c for c in competitions}
+        for check in load_cross_checks():  # cross-check-wikipedia-seasons D3: their grids' clubs too
+            comp = by_qid[check.competition]
+            for season in check.seasons:
+                try:
+                    await store.qids(check.pin(season), set(check_titles(await store.html(check.pin(season)), check.layout)))
+                except Exception as exc:  # noqa: BLE001
+                    failed += 1
+                    print(f"# cross-check {comp.name} {season.label}: {exc}", file=sys.stderr)
     if titles.added:
         write_title_qids(titles)
     without = sum(1 for q in titles.added.values() if q is None)
