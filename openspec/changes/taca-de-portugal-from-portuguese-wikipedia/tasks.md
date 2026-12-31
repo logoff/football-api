@@ -1,0 +1,18 @@
+# Tasks
+
+## 1. Reader
+
+- [ ] 1.1 `parse_portuguese_boxes`, the Portuguese rounds and their dispatch in the box season (D1)
+- [ ] 1.2 Rounds with a club without a link left out in Portuguese pages; interlanguage links as clubs without a link (D2)
+- [ ] 1.3 Tests
+
+## 2. Seasons
+
+- [ ] 2.1 Pin the Portuguese pages 2019-20 to 2023-24; fill the title seed; map unlinked clubs with an item
+- [ ] 2.2 Add the clubs; list the lucky losers; leave out the rounds with source errors
+- [ ] 2.3 Sync the Taça locally and compare with English Wikipedia's matches
+- [ ] 2.4 README and the catalog docs
+
+## 3. Archive
+
+- [ ] 3.1 Archive the change
