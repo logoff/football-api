@@ -2,9 +2,9 @@
 
 ## 1. Reader
 
-- [ ] 1.1 `parse_dutch_cup`: results tables and footballboxes, Dutch rounds, and their dispatch in the box season (D1)
-- [ ] 1.2 Rounds with a club without a link left out in Dutch pages too (D2)
-- [ ] 1.3 Tests
+- [x] 1.1 `parse_dutch_cup`: results tables and footballboxes, Dutch rounds, and their dispatch in the box season (D1)
+- [x] 1.2 Rounds with a club without a link left out in Dutch pages too (D2)
+- [x] 1.3 Tests
 
 ## 2. Seasons
 

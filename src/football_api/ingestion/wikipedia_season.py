@@ -40,6 +40,8 @@ from football_api.ingestion.wikipedia import (
     parse_season_grids,
     parse_italian_boxes,
     parse_spanish_boxes,
+    parse_dutch_cup,
+    dutch_round_label,
     parse_french_boxes,
     parse_portuguese_boxes,
     portuguese_round_label,
@@ -384,6 +386,11 @@ def _round_of(label: str) -> tuple[int, int] | str:
         return label
 
 
+def _no_turn(turn: str) -> str | None:
+    """Dutch rows and boxes name no round of their own."""
+    return None
+
+
 def _before(label: str, last: tuple[int, int]) -> bool:
     """Whether a round comes no later than `last`; a label that isn't a round doesn't."""
     key = _round_of(label)
@@ -417,6 +424,8 @@ async def _italian_boxes(
         found, label_of, turn_of = parse_spanish_boxes(html, (src.start_year, end)), spanish_round_label, _spanish_turn
     elif pin.wiki == "pt":  # Portuguese Wikipedia's footballboxes (taca-de-portugal-from-portuguese-wikipedia D1)
         found, label_of, turn_of = parse_portuguese_boxes(html, (src.start_year, end)), portuguese_round_label, portuguese_turn_label
+    elif pin.wiki == "nl":  # Dutch Wikipedia's results tables and footballboxes (knvb-cup-from-dutch-wikipedia D1)
+        found, label_of, turn_of = parse_dutch_cup(html), dutch_round_label, _no_turn
     elif pin.wiki == "fr":  # French Wikipedia's `{{Feuille de match}}` (coupe-de-france-from-french-wikipedia D1)
         found, label_of, turn_of = parse_french_boxes(html, (src.start_year, end)), french_round_label, french_turn_label
     else:
@@ -482,7 +491,7 @@ async def read_season(
         # Italian Wikipedia's `{{Incontro di club}}` (coppa-italia-from-italian-wikipedia), Spanish Wikipedia's
         # `{{Partidos}}` (copa-del-rey-from-spanish-wikipedia); an English page only fills the rounds they lack.
         if src.wikipedia_layout == "boxes" and pin.wiki != "en":
-            found = await _italian_boxes(src, store, pin, html, skip, skipped, rounds, renamed, unknown if pin.wiki in ("fr", "pt") else None)
+            found = await _italian_boxes(src, store, pin, html, skip, skipped, rounds, renamed, unknown if pin.wiki in ("fr", "pt", "nl") else None)
             labelled.append([(b, pin) for b in found])
             continue
         tables = parse_result_tables(html) if src.wikipedia_tables else []

@@ -2166,3 +2166,203 @@ def parse_portuguese_boxes(html: str, years: tuple[int, int]) -> list[CupBox]:
             box = MatchBox(day, home, away, score, shootout, extra_time=extra or shootout is not None, heading=written, goals=goals)
             out.append(CupBox(box, written, names, turn=turn, unlinked=unlinked))
     return out
+
+
+# Dutch Wikipedia's cup seasons: results tables (`Datum | Wedstrijd | Uitslag | Scoreverloop`), a row per match
+# with the clubs as `Home – Away` and each goal with its running score, and `{{Footballbox2}}` in later seasons
+# (knvb-cup-from-dutch-wikipedia D1).
+
+_NL_MONTHS = {
+    m: i
+    for i, m in enumerate(
+        ("januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"), 1
+    )
+}
+_NL_DATE = re.compile(r"\b(\d{1,2})\s+([^\W\d]+)\s+(\d{4})\b")
+_NL_TABLE = ["datum", "wedstrijd", "uitslag", "scoreverloop"]
+_NL_SCORE = re.compile(r"^\(?\s*(\d+)\s*[–−-]\s*(\d+)")
+_NL_EXTRA_TIME = re.compile(r"\bn\.?\s*v\.?(?:\W|$)|\bn\.s\.d\.|\bnv\b|verlenging|golden goal|sudden death", re.I)
+_NL_SHOOTOUT = re.compile(r"\(\s*(\d+)\s*[–−-]\s*(\d+)\s*(?:pen\.?|n\.?s\.?|strafschoppen)\s*\)", re.I)
+_NL_NO_MATCH = re.compile(r"vrijgeloot|trekt zich terug|teruggetrokken|afgelast|niet gespeeld|verboden|geannuleerd|gestaakt|walk[- ]?over|w\.o\.", re.I)
+_NL_AWARDED = re.compile(r"reglementair|toegewezen|groene tafel", re.I)
+_NL_GOAL = re.compile(r"(\d+)(?:\s*\+\s*(\d+))?\s*'\s*(.*?)\s+(\d+)\s*[–−-]\s*(\d+)(?=\s*(?:,|$|\(|\n))")
+_NL_PENALTY = re.compile(r"\((?:\x01[^\x02]*\x02)?\s*(?:pen\.?|p|strafschop)\s*(?:\x03)?\)", re.I)
+_NL_OWN_GOAL = re.compile(r"\((?:\x01[^\x02]*\x02)?\s*(?:e\.\s*d\.?|eigen doelpunt)\s*(?:\x03)?\)", re.I)
+_NL_LEGS = {"replay", "replays", "beslissingswedstrijd", "heenwedstrijd", "terugwedstrijd", "wedstrijden", "wedstrijd", "uitslagen"}
+_NL_WRAPPERS = re.compile(
+    r"^(?:wedstrijden|uitslagen|hoofdtoernooi|voorrondes|kwalificatierondes|programma|district .*|knock-?out ?fase|groepsfase|toernooi|eindtoernooi|finales)$",
+    re.I,
+)
+_NL_BOXES = _FOOTBALLBOX | {"footballbox", "footballbox collapsible"}
+_NL_ORDINALS = {"eerste": 1, "tweede": 2, "derde": 3, "vierde": 4, "vijfde": 5, "zesde": 6, "zevende": 7}
+_NL_ROUND = re.compile(r"^(?:(\d+)\s*e|(" + "|".join(_NL_ORDINALS) + r"))\s+ronde$", re.I)
+_NL_QUALIFYING = re.compile(r"^(?:(\d+)\s*e|(" + "|".join(_NL_ORDINALS) + r"))\s+(kwalificatieronde|voorronde)$", re.I)
+_NL_ROUNDS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"^voorronde$", re.I), "Preliminary round"),
+    (re.compile(r"^kwalificatieronde$", re.I), "Qualifying"),
+    (re.compile(r"^groep\s+([\w-]+)$", re.I), r"Group \1"),
+    (re.compile(r"^(?:achtste finales?|1/8 finales?)$", re.I), "Round of 16"),
+    (re.compile(r"^kwartfinales?$", re.I), "Quarter-finals"),
+    (re.compile(r"^halve finales?$", re.I), "Semi-finals"),
+    (re.compile(r"^finale$", re.I), "Final"),
+    (re.compile(r"^(?:verliezersfinale|troostfinale|wedstrijd om de derde plaats)$", re.I), "Third place"),
+]
+
+
+def dutch_round_label(headings: tuple[str, ...]) -> str | None:
+    """The English round label of a Dutch table's or box's headings, outermost first: `Eerste ronde / Groep 13` →
+    `Round 1 / Group 13`, `Tweede kwalificatieronde` → `Qualifying round 2`, `Kwartfinales / Replay` →
+    `Quarter-finals`. None when a heading doesn't translate."""
+    parts: list[str] = []
+    for h in headings:
+        h = " ".join(re.sub(r"\[.*?\]", "", h).split()).strip(" :")
+        if not h or h.lower() in _NL_LEGS or _NL_WRAPPERS.match(h):
+            continue
+        if m := _NL_ROUND.match(h):
+            parts.append(f"Round {int(m[1]) if m[1] else _NL_ORDINALS[m[2].lower()]}")
+            continue
+        if m := _NL_QUALIFYING.match(h):
+            n = int(m[1]) if m[1] else _NL_ORDINALS[m[2].lower()]
+            parts.append(f"Qualifying round {n}" if m[3].lower() == "kwalificatieronde" else f"Preliminary round {n}")
+            continue
+        for pattern, label in _NL_ROUNDS:
+            if pattern.match(h):
+                parts.append(pattern.sub(label, h))
+                break
+        else:
+            return None
+    return " / ".join(parts) or None
+
+
+def _nl_day(text: str) -> date | None:
+    """`9 oktober 1985`, with or without a weekday; None when absent or not a Dutch date."""
+    m = _NL_DATE.search(text)
+    month = _NL_MONTHS.get(m[2].lower()) if m else None
+    return date(int(m[3]), month, int(m[1])) if m and month else None
+
+
+def _nl_marked(cell: Tag) -> str:
+    """A cell's text with each link marked `\x01title\x02shown\x03`, files and categories dropped."""
+    out: list[str] = []
+    for el in cell.descendants:
+        if isinstance(el, Tag) and el.name == "a":
+            title = str(el.get("title") or "")
+            if title and not re.match(r"^(?:Bestand|File|Categorie):", title):
+                out.append(f"\x01{title}\x02{el.get_text(' ', strip=True)}\x03")
+        elif isinstance(el, NavigableString) and el.find_parent("a") is None:
+            out.append(str(el))
+    return " ".join("".join(out).split())
+
+
+def _nl_sides(cell: Tag) -> tuple[tuple[str | None, str], tuple[str | None, str]] | None:
+    """The match cell's (linked article, shown name) for each side of `Home – Away`; None when it doesn't split."""
+    text = _nl_marked(cell)
+    # A dash between the sides, `Ajax – Sparta` or one beside a link (`Roda JC- sc Heerenveen`), never one inside a link.
+    parts = re.split(r"\s*[–−]\s*(?![^\x01]*\x03)", text, maxsplit=1)
+    if len(parts) != 2:
+        parts = re.split(r"\s+-\s+(?![^\x01]*\x03)|(?<=\x03)\s*-\s*|\s*-\s*(?=\x01)", text, maxsplit=1)
+    if len(parts) != 2:
+        return None
+
+    def side(part: str) -> tuple[str | None, str]:
+        part = re.sub(r"\s*\((?:[^()\x01]|\x01[^\x03]*\x03)*\)\s*$", "", part.strip())  # a division or note after it
+        link = re.search(r"\x01([^\x02]*)\x02([^\x03]*)\x03", part)
+        shown = re.sub(r"\x01[^\x02]*\x02([^\x03]*)\x03", r"\1", part).strip(" '*")
+        return (link[1] if link else None), shown
+
+    return side(parts[0]), side(parts[1])
+
+
+def _nl_goals(cell: Tag, score: tuple[int, int]) -> tuple[BoxGoal, ...] | None:
+    """`54' Gerald Vanenburg 1-0, 74' Marco van Basten (pen) 2-0`: each goal goes to the side whose count its running
+    score raises, so an own goal (`e.d.`) counts for the side it benefits. None unless the running scores step one goal
+    at a time up to the score."""
+    if score == (0, 0):
+        return ()
+    text = _nl_marked(cell)
+    goals: list[BoxGoal] = []
+    count = (0, 0)
+    for m in _NL_GOAL.finditer(text):
+        after = (int(m[4]), int(m[5]))
+        if after == (count[0] + 1, count[1]):
+            home = True
+        elif after == (count[0], count[1] + 1):
+            home = False
+        else:
+            return None
+        who = m[3]
+        link = re.search(r"\x01([^\x02]*)\x02([^\x03]*)\x03", who)
+        shown = re.sub(r"\x01[^\x02]*\x02([^\x03]*)\x03", r"\1", re.sub(r"\([^()]*\)", "", who)).strip(" ,")
+        article = link[1] if link and not re.match(r"^(?:Strafschop|Eigen doelpunt)$", link[1]) else None
+        name = article or shown
+        if not name:
+            return None
+        goals.append(BoxGoal(home, _DISAMBIGUATION.sub("", name), int(m[1]), int(m[2]) if m[2] else None,
+                             bool(_NL_PENALTY.search(who)), bool(_NL_OWN_GOAL.search(who)), article))
+        count = after
+    return tuple(goals) if count == score else None
+
+
+def _nl_box(written: tuple[str, ...], sides: tuple[tuple[str | None, str], tuple[str | None, str]], day: date | None,
+            score_text: str, notes: str, goals: Callable[[tuple[int, int]], tuple[BoxGoal, ...] | None]) -> CupBox | None:
+    """A `CupBox` of one Dutch row or box; None when it is no match (a bye, a withdrawal, called off)."""
+    names = (sides[0][1], sides[1][1])
+    if _NL_NO_MATCH.search(score_text) or (not _NL_SCORE.match(score_text) and _NL_NO_MATCH.search(notes)):
+        return None
+    if not all(shown for _, shown in sides):
+        return CupBox(None, written, names, "a side without a club")
+    m = _NL_SCORE.match(score_text)
+    unlinked = tuple(shown for title, shown in sides if title is None)
+    if not m:
+        return CupBox(None, written, names, "no result" if not score_text.strip(" ?-–") else f"score {score_text!r}", unlinked=unlinked)
+    score = (int(m[1]), int(m[2]))
+    pens = _NL_SHOOTOUT.search(score_text) or _NL_SHOOTOUT.search(notes)
+    shootout = (int(pens[1]), int(pens[2])) if pens and score[0] == score[1] else None
+    extra = bool(_NL_EXTRA_TIME.search(score_text)) or shootout is not None or "strafschoppen" in notes.lower()
+    home, away = (title or shown for title, shown in sides)
+    awarded = bool(_NL_AWARDED.search(notes))
+    box = MatchBox(day, home, away, score, shootout, awarded=awarded, extra_time=extra, heading=written,
+                   goals=None if awarded else goals(score))
+    return CupBox(box, written, names, unlinked=unlinked)
+
+
+def parse_dutch_cup(html: str) -> list[CupBox]:
+    """Every match of a Dutch cup page, in page order: the rows of its `Datum | Wedstrijd | Uitslag | Scoreverloop`
+    tables and its `{{Footballbox2}}` boxes."""
+    soup = BeautifulSoup(html, "html.parser")
+    out: list[CupBox] = []
+    for node in soup.find_all(["table", "div"]):
+        if node.name == "table" and "mw:Transclusion" not in str(node.get("typeof") or ""):
+            head = [th.get_text(" ", strip=True).lower() for th in node.find_all("th")][:4]
+            if head != _NL_TABLE:
+                continue
+            written = _heading(node)
+            for tr in node.find_all("tr"):
+                tds: list[Tag] = list(tr.find_all("td", recursive=False))
+                if len(tds) != 4:
+                    continue
+                sides = _nl_sides(tds[1])
+                if sides is None:
+                    continue
+                score_text = tds[2].get_text(" ", strip=True)
+                notes = tds[3].get_text(" ", strip=True)
+                cell = tds[3]
+                box = _nl_box(written, sides, _nl_day(tds[0].get_text(" ", strip=True)), score_text, notes,
+                              lambda score, cell=cell: _nl_goals(cell, score))
+                if box is not None:
+                    out.append(box)
+        if "mw:Transclusion" in str(node.get("typeof") or "") and node.get("data-mw"):
+            for name, params, _ in _templates_of(node):
+                if name not in _NL_BOXES:
+                    continue
+                written = _heading(node)
+                sides = ((_first_link(params.get("team1", "")), _unwrap(params.get("team1", "")).strip()),
+                         (_first_link(params.get("team2", "")), _unwrap(params.get("team2", "")).strip()))
+                score_text = " ".join(BeautifulSoup(_unwrap(params.get("score", ""), italics=True), "html.parser").get_text(" ").split())
+                score_text = score_text.replace("\u00a0", " ")
+                box = _nl_box(written, sides,
+                              _nl_day(_unwrap(params.get("date", ""))), score_text, "",
+                              lambda score, params=params: _counted_goals(params, f"{score[0]} – {score[1]}"))
+                if box is not None:
+                    out.append(box)
+    return out
