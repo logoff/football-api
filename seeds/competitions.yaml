@@ -1925,30 +1925,35 @@
         - {title: "Fußball-Bundesliga 2008-2009", revision: 151903308, wiki: it}
     - label: 2009-10
       start_year: 2009
+      goals: deutschland/openliga/2009-10_de.1.txt
       wikipedia_layout: paired_lists
       wikipedia_row_qids: {"Amburgo": Q51974, "Bayer Leverkusen": Q104761, "Bayern Monaco": Q15789, "Bochum": Q105861, "Borussia Dortmund": Q41420, "Borussia M'gladbach": Q101959, "Colonia": Q104770, "E. Francoforte": Q38245, "Friburgo": Q106394, "Hannover 96": Q33748, "Hertha Berlino": Q102720, "Hoffenheim": Q22707, "Magonza": Q105254, "Norimberga": Q15786, "Schalke 04": Q32494, "Stoccarda": Q4512, "Werder Brema": Q51976, "Wolfsburg": Q101859}
       wikipedia_source:
         - {title: "Fußball-Bundesliga 2009-2010", revision: 146967895, wiki: it}
     - label: 2010-11
       start_year: 2010
+      goals: deutschland/openliga/2010-11_de.1.txt
       file: deutschland/2010-11/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2010-11/de.1.json
       wikipedia: "2010–11 Bundesliga"
     - label: 2011-12
       start_year: 2011
+      goals: deutschland/openliga/2011-12_de.1.txt
       file: deutschland/2011-12/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2011-12/de.1.json
       wikipedia: "2011–12 Bundesliga"
     - label: 2012-13
       start_year: 2012
+      goals: deutschland/openliga/2012-13_de.1.txt
       file: deutschland/2012-13/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2012-13/de.1.json
       wikipedia: "2012–13 Bundesliga"
     - label: 2013-14
       start_year: 2013
+      goals: deutschland/openliga/2013-14_de.1.txt
       file: deutschland/2013-14/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2013-14/de.1.json
@@ -1958,36 +1963,42 @@
       file: deutschland/2014-15/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2014-15/de.1.json
+      goals: deutschland/openliga/2014-15_de.1.txt
       wikipedia: "2014–15 Bundesliga"
     - label: 2015-16
       start_year: 2015
       file: deutschland/2015-16/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2015-16/de.1.json
+      goals: deutschland/openliga/2015-16_de.1.txt
       wikipedia: "2015–16 Bundesliga"
     - label: 2016-17
       start_year: 2016
       file: deutschland/2016-17/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2016-17/de.1.json
+      goals: deutschland/openliga/2016-17_de.1.txt
       wikipedia: "2016–17 Bundesliga"
     - label: 2017-18
       start_year: 2017
       file: deutschland/2017-18/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2017-18/de.1.json
+      goals: deutschland/openliga/2017-18_de.1.txt
       wikipedia: "2017–18 Bundesliga"
     - label: 2018-19
       start_year: 2018
       file: deutschland/2018-19/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2018-19/de.1.json
+      goals: deutschland/openliga/2018-19_de.1.txt
       wikipedia: "2018–19 Bundesliga"
     - label: 2019-20
       start_year: 2019
       file: deutschland/2019-20/1-bundesliga.txt
       tz: Europe/Berlin
       json: football.json/2019-20/de.1.json
+      goals: deutschland/openliga/2019-20_de.1.txt
       wikipedia: "2019–20 Bundesliga"
     - label: 2020-21
       start_year: 2020
