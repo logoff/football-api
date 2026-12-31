@@ -272,8 +272,8 @@ Source kickoff times are converted to UTC using, in order: an explicit offset on
 
 #### Scenario: Date range leaves out matches without a date
 
-- **GIVEN** La Liga 1950-51, whose matches have no date
-- **WHEN** a client GETs `/v1/matches?from=1950-09-01&to=1951-06-30`
+- **GIVEN** La Liga 2005-06, whose matches have no date
+- **WHEN** a client GETs `/v1/matches?from=2005-08-01&to=2006-06-30`
 - **THEN** none of those matches are listed
 
 #### Scenario: Matches without a date sort last
