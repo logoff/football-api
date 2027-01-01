@@ -168,7 +168,7 @@ Not compared, no table of the season's clubs: 1929-30, 1939-40, 1940-41, 1941-42
 
 ## Ligue 1
 
-73 of 76 seasons compared with their pages' tables, 58 agree.
+73 of 76 seasons compared with their pages' tables, 61 agree.
 
 Not compared, no table of the season's clubs: 1932-33, 1947-48, 1967-68.
 
@@ -259,15 +259,6 @@ Not compared, no table of the season's clubs: 1932-33, 1947-48, 1967-68.
 - One score explains it: Racing Club de France football Colombes 92 v FC Sochaux-Montbéliard 0–2 → 0–1; FC Sochaux-Montbéliard v Racing Club de France football Colombes 92 6–1 → 5–1.
 - The ru cross-check does not add up: no other score for these clubs.
 
-### 1990-91
-
-| Club                     | Stored                | Table                 |
-| ------------------------ | --------------------- | --------------------- |
-| Paris Saint-Germain F.C. | P38 W12 D13 L13 40–42 | P38 W13 D12 L13 40–42 |
-| Sporting Club Toulon     | P38 W9 D17 L12 31–41  | P38 W9 D16 L13 31–41  |
-
-- The ru cross-check does not add up: no other score for these clubs.
-
 ### 1991-92
 
 | Club    | Stored                | Table                 |
@@ -283,24 +274,6 @@ Not compared, no table of the season's clubs: 1932-33, 1947-48, 1967-68.
 | ---------------------- | -------------------- | -------------------- |
 | Olympique de Marseille | P37 W22 D9 L6 71–36  | P38 W22 D10 L6 71–36 |
 | Valenciennes FC        | P37 W9 D11 L17 42–56 | P38 W9 D12 L17 42–56 |
-
-- The ru cross-check does not add up: no other score for these clubs.
-
-### 2000-01
-
-| Club             | Stored               | Table                |
-| ---------------- | -------------------- | -------------------- |
-| AS Saint-Étienne | P34 W8 D11 L15 42–56 | P34 W8 D10 L16 42–56 |
-| Toulouse FC      | P34 W8 D11 L15 34–49 | P34 W9 D10 L15 34–49 |
-
-- The ru cross-check does not add up: no other score for these clubs.
-
-### 2006-07
-
-| Club        | Stored               | Table                |
-| ----------- | -------------------- | -------------------- |
-| FC Nantes   | P38 W7 D14 L17 29–49 | P38 W7 D13 L18 29–49 |
-| Toulouse FC | P38 W16 D8 L14 44–43 | P38 W17 D7 L14 44–43 |
 
 - The ru cross-check does not add up: no other score for these clubs.
 

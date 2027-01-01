@@ -531,6 +531,28 @@ awards:
     winner: away
     reason: "Abandoned at half-time at 0-0 after Bastia supporters attacked Lyon players; the LFP gave Lyon the win and kept the 0-0"
     source: https://ma-api.ligue1.fr/championship-standings/1/general?season=2016
+  # Found by `just table-check` (check-wikipedia-tables): Wikipedia's grids give the 0-0, its tables the win.
+  - competition: Q13394
+    season: "1990-91"
+    home: Q1056987 # Sporting Toulon Var
+    away: Q483020 # Paris Saint-Germain
+    winner: away
+    reason: "Drawn 0-0, then awarded to Paris Saint-Germain"
+    source: https://www.rsssf.org/tablesf/franfullhist.html
+  - competition: Q13394
+    season: "2000-01"
+    home: Q19521 # AS Saint-Étienne
+    away: Q19518 # Toulouse FC
+    winner: away
+    reason: "Saint-Étienne fielded Alex and Levitsky on false passports; after appeals and a civil court ruling the match was awarded to Toulouse as a 0-0 win, and Saint-Étienne's 7-point deduction revoked"
+    source: https://www.rsssf.org/tablesf/fran01.html
+  - competition: Q13394
+    season: "2006-07"
+    home: Q192071 # FC Nantes
+    away: Q19518 # Toulouse FC
+    winner: away
+    reason: "Abandoned at 0-0 in the 87th minute after a pitch invasion; awarded to Toulouse as a 0-0 win"
+    source: https://www.rsssf.org/tablesf/fran07.html
   # Copa América: RSSSF records these awarded matches with their score and no goals awarded.
   - competition: Q178750
     season: "1942"

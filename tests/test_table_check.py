@@ -81,3 +81,16 @@ async def test_one_club_linked_otherwise_is_the_seasons(tmp_path: Path) -> None:
     html = page(LINES).replace('title="Gamma CF">Gamma</a></td>', 'title="Delta CF">Delta</a></td>')  # today's club in the table only
     r = await check_season(comp(), season(), store(tmp_path, {GRID_TITLE: html}), {}, [])
     assert r.differing == []
+
+
+def test_an_awarded_level_score_counts_as_the_winners() -> None:
+    assert lines_of([("A", "B", (0, 0))], {("A", "B"): "B"}) == {"A": (1, 0, 0, 1, 0, 0), "B": (1, 1, 0, 0, 0, 0)}
+
+
+async def test_a_seeded_award_makes_the_table_agree(tmp_path: Path) -> None:
+    from football_api.ingestion.seeds import AwardedWinner
+
+    lines = LINES | {"Alpha CF": (4, 1, 1, 2, 3, 3), "Beta CF": (4, 3, 0, 1, 6, 4)}  # Beta v Alpha 0–0 awarded to Beta
+    award = AwardedWinner(competition="Q1", season="1979-80", home="Q2", away="Q1", winner="home", reason="x", source="x")
+    r = await check_season(comp(), season(), store(tmp_path, {GRID_TITLE: page(lines)}), {}, [], [award])
+    assert r.differing == []
