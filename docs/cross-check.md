@@ -58,12 +58,11 @@ one served. Fixtures only one page gives aren't listed.
 
 ## Ligue 1
 
-68 seasons against Russian Wikipedia, 23,380 matches paired, 2 scores differ.
+68 seasons against Russian Wikipedia, 23,380 matches paired, 1 scores differ.
 
 | Season  | Fixture                                     | Stored | There |
 | ------- | ------------------------------------------- | ------ | ----- |
 | 1958-59 | FC Sochaux-Montbéliard v Stade Rennais F.C. | 2–1    | 4–3   |
-| 1982-83 | AS Nancy v FC Sochaux-Montbéliard           | 1–2    | 1–3   |
 
 - 1954-55: Q501693 on ru is AS Troyes-Savinienne
 - 1955-56: Q501693 on ru is AS Troyes-Savinienne
@@ -73,11 +72,10 @@ one served. Fixtures only one page gives aren't listed.
 
 ## Football League First Division
 
-68 seasons against Ukrainian Wikipedia, 28,270 matches paired, 3 scores differ.
+68 seasons against Ukrainian Wikipedia, 28,270 matches paired, 2 scores differ.
 
 | Season  | Fixture                              | Stored | There |
 | ------- | ------------------------------------ | ------ | ----- |
-| 1926-27 | Arsenal F.C. v West Ham United F.C.  | 8–2    | 2–2   |
 | 1959-60 | Arsenal F.C. v Birmingham City F.C.  | 3–0    | 3–5   |
 | 1984-85 | Watford F.C. v Newcastle United F.C. | 3–3    | 5–3   |
 

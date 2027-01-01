@@ -8,8 +8,8 @@
 
 ## 2. Corrections
 
-- [ ] 2.1 Look up each difference a second page adds up to in RSSSF; correct those it settles (D4)
-- [ ] 2.2 Rerun the table check and the cross-check; README and docs
+- [x] 2.1 Look up each difference a second page adds up to in RSSSF; correct those it settles (D4)
+- [x] 2.2 Rerun the table check and the cross-check; README and docs
 
 ## 3. Archive
 

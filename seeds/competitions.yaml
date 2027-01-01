@@ -444,6 +444,11 @@
       wikipedia_source:
         - {title: "1926–27 Football League", revision: 1366135325}
       wikipedia_grids: [First Division]
+      wikipedia_corrections:
+        source: {title: "Футбольна ліга Англії 1926—1927", revision: 42439964, wiki: uk}
+        evidence: "RSSSF, https://www.rsssf.org/engpaul/FLA/1926-27.html; the season page's table"
+        matches:
+          - {home: Q9617, away: Q18747, was: "8–2", score: "2–2"}  # Arsenal v West Ham United
     - label: 1927-28
       start_year: 1927
       wikipedia_source:
@@ -590,6 +595,11 @@
       start_year: 1963
       wikipedia_source:
         - {title: "1963–64 Football League First Division", revision: 1362126092}
+      wikipedia_corrections:
+        source: {title: "1963–64 Liverpool F.C. season", revision: 1388262646}
+        evidence: "RSSSF home and away goals, https://www.rsssf.org/engpaul/FLA/1963-64.html; the season page's table"
+        matches:
+          - {home: Q19500, away: Q1130849, was: "1–2", score: "1–3"}  # Wolverhampton Wanderers v Liverpool
     - label: 1964-65
       start_year: 1964
       wikipedia_source:
@@ -606,6 +616,11 @@
       start_year: 1967
       wikipedia_source:
         - {title: "1967–68 Football League First Division", revision: 1349594752}
+      wikipedia_corrections:
+        source: {title: "1967–68 Manchester City F.C. season", revision: 1388258775}
+        evidence: "RSSSF home and away goals, https://www.rsssf.org/engpaul/FLA/1967-68.html; the season page's table"
+        matches:
+          - {home: Q50602, away: Q18708, was: "5–0", score: "5–1"}  # Manchester City v Fulham
     - label: 1968-69
       start_year: 1968
       wikipedia_source:
@@ -614,6 +629,11 @@
       start_year: 1969
       wikipedia_source:
         - {title: "1969–70 Football League First Division", revision: 1361204057}
+      wikipedia_corrections:
+        source: {title: "1969–70 Manchester United F.C. season", revision: 1388280343}
+        evidence: "RSSSF home and away goals, https://www.rsssf.org/engpaul/FLA/1969-70.html; the season page's table"
+        matches:
+          - {home: Q19498, away: Q18656, was: "1–2", score: "1–3"}  # Sheffield Wednesday v Manchester United
     - label: 1970-71
       start_year: 1970
       wikipedia_source:
@@ -3161,6 +3181,11 @@
       start_year: 1982
       wikipedia_source:
         - {title: "1982–83 French Division 1", revision: 1380096113}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1982/1983", revision: 111495018, wiki: ru}
+        evidence: "RSSSF's table (its grid gives 1–2), https://www.rsssf.org/tablesf/franfullhist.html; the season page's table"
+        matches:
+          - {home: Q19523, away: Q19512, was: "1–2", score: "1–3"}  # AS Nancy v FC Sochaux-Montbéliard
     - label: 1983-84
       start_year: 1983
       wikipedia_source:
