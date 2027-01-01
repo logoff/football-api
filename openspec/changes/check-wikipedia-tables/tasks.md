@@ -2,9 +2,9 @@
 
 ## 1. Table check
 
-- [ ] 1.1 `football_api.table_check` and `just table-check` (D1–D3)
-- [ ] 1.2 Tests
-- [ ] 1.3 `docs/table-check.md`
+- [x] 1.1 `football_api.table_check` and `just table-check` (D1–D3)
+- [x] 1.2 Tests
+- [x] 1.3 `docs/table-check.md`
 
 ## 2. Corrections
 
