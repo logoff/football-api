@@ -164,3 +164,31 @@ async def test_a_whole_name_first(
         hits = await search(client, "q=france&kind=team")
     assert [(h["name"], h["score"]) for h in hits[:2]] == [("France", 1.0), ("Racing Club de France", 1.0)]
     assert hits[0]["seasons"] < hits[1]["seasons"]
+
+
+async def test_an_undated_season_gives_the_years_of_its_label(
+    fresh_db: object, fixture_competitions: list[CompetitionSeed], fixture_teams: list[TeamSeed]
+) -> None:
+    """A season without dates counts the years its label gives: `1991-92` starts in 1991, ends in 1992."""
+    from football_api.api.app import create_app
+    from football_api.domain.enums import SeasonStatus
+    from football_api.sync import refresh_search, run_sync
+
+    await run_sync(competitions=fixture_competitions, teams=fixture_teams, refresh_sources=False)
+    async with get_sessionmaker()() as session, session.begin():
+        dated = (await session.scalars(select(Season))).first()
+        assert dated is not None
+        club = Team(name="Undated Rovers", country="GB-ENG", kind=TeamKind.CLUB)
+        session.add(club)
+        for label in ("1991-92", "1929"):
+            season = Season(
+                competition_id=dated.competition_id, label=label, status=SeasonStatus.COMPLETED,
+                scorers_coverage=dated.scorers_coverage, players_coverage=dated.players_coverage, source={},
+            )  # fmt: skip
+            session.add(season)
+            await session.flush()
+            session.add(TeamSeason(team_id=club.id, season_id=season.id))
+        await refresh_search(session)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=create_app()), base_url="http://test") as client:
+        [hit] = await search(client, "q=undated rovers&kind=team")
+    assert (hit["seasons"], hit["first_year"], hit["last_year"]) == (2, 1929, 1992)
