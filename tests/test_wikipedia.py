@@ -600,3 +600,13 @@ def test_scorers_come_from_the_copy_that_lists_them() -> None:
     [box] = merge_boxes([parse_match_boxes(bare), parse_match_boxes(scored)])
     assert box.goals == (BoxGoal(True, "Ann", 9, None, False, False),)
 
+
+
+def test_italian_and_portuguese_standings_columns() -> None:
+    it = _standings_html([("1", _club("Alpha"), "40", "30", "16", "8", "6", "50", "30")], header="Pos.|Squadra|Pt|G|V|N|P|GF|GS")
+    [[line]] = parse_standings(it, "it")
+    assert (line.points, line.played, line.won, line.drawn, line.lost, line.goals_for, line.goals_against) == (40, 30, 16, 8, 6, 50, 30)
+    pt = _standings_html([("2", _club("Beta"), "33", "26", "15", "3", "8", "48", "31")], header="Pos|Equipa|Pts|J|V|E|D|GM|GS")
+    [[line]] = parse_standings(pt, "pt")
+    assert (line.played, line.won, line.drawn, line.lost, line.goals_for) == (26, 15, 3, 8, 48)
+    assert parse_standings(it) == []  # English headers don't read an Italian table

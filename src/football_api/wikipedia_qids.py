@@ -18,7 +18,8 @@ from football_api.ingestion.wikis import Wikis
 from football_api.ingestion.wikipedia_season import RevisionStore, seeded_qids, team_keys
 from football_api.ingestion.wikipedia_squads import parse_squad_sections, squad_titles
 from football_api.ingestion.lineup_templates import linked_titles, parse_lineup_templates
-from football_api.ingestion.wikipedia import lineup_articles, parse_match_boxes
+from football_api.domain.enums import CompetitionFormat
+from football_api.ingestion.wikipedia import lineup_articles, parse_match_boxes, parse_standings
 from football_api.box_goals import box_titles
 from football_api.wikipedia_pins import read
 from football_api.cross_check import check_titles
@@ -38,6 +39,9 @@ async def run() -> int:
                 try:
                     if src.wikipedia_source:
                         await read(src, store, comp.format, seeded)
+                        if comp.format is CompetitionFormat.LEAGUE:  # the table check's tables (check-wikipedia-tables D1)
+                            for pin in src.wikipedia_source:
+                                await store.qids(pin, {line.team for t in parse_standings(await store.html(pin), pin.wiki) for line in t})
                         if src.lineups_wikipedia:  # the events check pairs their players by item (events-check-by-item D3)
                             for pin in src.wikipedia_source:
                                 await store.qids(pin, lineup_articles(parse_match_boxes(await store.html(pin))))

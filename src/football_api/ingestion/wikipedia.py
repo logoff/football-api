@@ -680,6 +680,23 @@ _STANDINGS_COLUMNS = {
     "w": "won", "d": "drawn", "l": "lost", "gf": "goals_for", "f": "goals_for", "ga": "goals_against",
     "a": "goals_against", "pts": "points",
 }  # fmt: skip
+# The same for other Wikipedias' tables (check-wikipedia-tables D1): their letters mean other things
+# (Italian `P` is lost and `G` played, Portuguese `D` lost), so each wiki has its own map.
+_LOCAL_STANDINGS_COLUMNS = {
+    "it": {
+        "pos": "position", "squadra": "team", "pt": "points", "punti": "points", "g": "played", "v": "won", "n": "drawn",
+        "p": "lost", "gf": "goals_for", "gs": "goals_against",
+    },
+    "pt": {
+        "pos": "position", "equipa": "team", "equipe": "team", "clube": "team", "time": "team", "pts": "points", "pg": "points",
+        "j": "played", "v": "won", "e": "drawn", "d": "lost", "gm": "goals_for", "gp": "goals_for", "gs": "goals_against",
+        "gc": "goals_against",
+    },
+    "es": {
+        "pos": "position", "equipo": "team", "club": "team", "pts": "points", "pj": "played", "pg": "won", "pe": "drawn",
+        "pp": "lost", "gf": "goals_for", "gc": "goals_against",
+    },
+}  # fmt: skip
 _INT = re.compile(r"^[−-]?\d+")
 
 
@@ -689,9 +706,11 @@ def _header_key(cell: Tag) -> str:
     return words[0].lower().rstrip(".") if words else ""
 
 
-def parse_standings(html: str) -> list[StandingsTable]:
-    """Every standings table in an article: tables whose header names `Team`, `Pld` and `Pts`.
-    Older tables have no `Pos` column; their row order is the position."""
+def parse_standings(html: str, wiki: str = "en") -> list[StandingsTable]:
+    """Every standings table in an article: tables whose header names `Team`, `Pld` and `Pts`, or
+    their equivalents in another Wikipedia's language. Older tables have no `Pos` column; their row
+    order is the position."""
+    columns = _LOCAL_STANDINGS_COLUMNS.get(wiki, _STANDINGS_COLUMNS)
     soup = BeautifulSoup(html, "html.parser")
     for note in soup.find_all("sup"):
         note.decompose()
@@ -700,7 +719,7 @@ def parse_standings(html: str) -> list[StandingsTable]:
         rows = [tr for tr in table.find_all("tr") if tr.find_parent("table") is table]
         if not rows:
             continue
-        header = [_STANDINGS_COLUMNS.get(_header_key(c)) for c in _cells(rows[0])]
+        header = [columns.get(_header_key(c)) for c in _cells(rows[0])]
         if not {"team", "played", "points"} <= set(header):
             continue
         lines: StandingsTable = []

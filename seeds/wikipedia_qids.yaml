@@ -457,6 +457,7 @@
 "APOEL FC": Q131378
 "ARC Oleiros": Q56351620
 "AS Aix": Q298188
+"AS Aix-en-Provence": Q298188
 "AS Aixoise": Q298188
 "AS Angoulême": Q1386860
 "AS Ararat Issy": Q3625681
@@ -8550,6 +8551,7 @@
 "Club Atlético River Plate": Q15799
 "Club Atlético River Plate (Montevideo)": Q980573
 "Club Atlético San Lorenzo de Almagro": Q218282
+"Club Atlético Sarmiento (Junín)": Q519966
 "Club Atlético Temperley": Q2778591
 "Club Atlético Tigre": Q80886
 "Club Atlético Vélez Sarsfield": Q215163
@@ -8661,6 +8663,7 @@
 "Clube de Futebol União de Coimbra": Q1601698
 "Clube de Futebol de Oliveira do Douro": Q109409436
 "Clube de Regatas Flamengo": Q17479
+"Clube de Regatas Vasco da Gama": Q5014111
 "Clube de Regatas do Flamengo": Q17479
 "Clydesdale F.C.": Q737876
 "Cláudio Caçapa": Q221141
@@ -11343,6 +11346,7 @@
 "Dunstable Town F.C.": Q5315710
 "Duque (footballer)": Q10264362
 "Durham City A.F.C.": Q2340967
+"Durham City F.C.": Q2340967
 "Durrant Brown": Q955166
 "Durval": Q1185500
 "Durval Junqueira Machado": Q11729447
@@ -12888,6 +12892,7 @@
 "Esmaël Gonçalves": Q3058076
 "Esmir Bajraktarević": Q108518721
 "Espanyol": Q8780
+"España Industrial": Q856083
 "España de Valencia": null
 "Español Arrabal": null
 "Espen Baardsen": Q2540333
@@ -14601,6 +14606,7 @@
 "Floyd Ayité": Q218730
 "Fluminense FC": Q80987
 "Fluminense Football Club": Q80987
+"Fluminense Futebol Clube": Q80987
 "Flávio Alex Valêncio": Q619573
 "Flávio Amado": Q362312
 "Flávio Conceição": Q350536
@@ -18576,6 +18582,7 @@
 "Holger Fach": Q683309
 "Holger Hieronymus": Q658025
 "Holger Osieck": Q505836
+"Holland Sport": Q2008976
 "Holstein Kiel": Q157828
 "Holstein Kiel (women)": Q1340724
 "Homam Ahmed": Q64364375
@@ -32249,6 +32256,7 @@
 "Newport County F.C.": Q18523
 "Newton (footballer, born 2000)": Q123925160
 "Newton Canegal": Q10336588
+"Newton Heath F.C.": Q18656
 "Newton Heath LYR F.C.": Q18656
 "Newtown A.F.C.": Q856474
 "Ney Avilés": Q2240395
@@ -36422,6 +36430,7 @@
 "Red Star Belgrade": Q173009
 "Red Star F.C.": Q522283
 "Red Star FC": Q522283
+"Red Star Olympique": Q522283
 "Red Star Saint-Ouen": Q522283
 "Reda Abdel-Aal": Q16145888
 "Reda Acimi": Q3318773
@@ -39307,6 +39316,7 @@
 "Santos Brito": null
 "Santos FC": Q80955
 "Santos Futebol Clube": Q80955
+"Santos Futebol Clube (São Paulo)": Q80955
 "Santos Iriarte": Q438513
 "Santos Urdinarán": Q438478
 "Santoña CF": Q2381267
@@ -41850,6 +41860,7 @@
 "Thalis Tsirimokos": Q12877802
 "Thalys (footballer)": Q130553298
 "Thames A.F.C.": Q2608562
+"Thames F.C.": Q2608562
 "Thamsanqa Mkhize": Q42902565
 "Thamsanqa Sangweni": Q7710067
 "Thanasis Dimopoulos": Q12877804
@@ -56952,6 +56963,7 @@
 "[es] Antón Arieta": Q1747791
 "[es] Arandina Club de Fútbol": Q2629403
 "[es] Arenas Club": Q641649
+"[es] Arenas Club de Getxo": Q641649
 "[es] Arenas de Getxo": Q641649
 "[es] Aridane Santana": Q16197402
 "[es] Ariel Ibagaza": Q314445
@@ -60232,6 +60244,12 @@
 "[fr] Évian Thonon-Gaillard Football Club": Q333838
 "[fr] Évreux Football Club 27": Q3592915
 "[fr] Óscar Trejo": Q167348
+"[it] 1. Fußball- und Sportverein Mainz 05": Q105254
+"[it] 1. Fußball-Club Kaiserslautern": Q8466
+"[it] 1. Fußball-Club Köln 01/07": Q104770
+"[it] 1. Fußball-Club Nürnberg Verein für Leibesübungen": Q15786
+"[it] 1. Fußball-Club Saarbrücken": Q157463
+"[it] 1. Fußballclub Lokomotive Leipzig": Q162317
 "[it] A.C. Carpi": Q610621
 "[it] A.C.R. Messina 1900": Q29390
 "[it] ACF Fiorentina": Q2052
@@ -60244,6 +60262,7 @@
 "[it] ACF Fiorentina 2010-2011": Q3600579
 "[it] ACF Fiorentina 2011-2012": Q3600580
 "[it] ACF Fiorentina 2012-2013": Q3600581
+"[it] Aachener Turn- und Sportverein Alemannia 1900": Q153535
 "[it] Abbondanzio Pagani": Q3603313
 "[it] Abderazzak Jadid": Q308110
 "[it] Abel Balbo": Q318387
@@ -60430,6 +60449,9 @@
 "[it] Amleto Frignani": Q2546696
 "[it] Amos Cardarelli": Q1540403
 "[it] Amos Mariani": Q1101754
+"[it] Amsterdamsche Football Club Ajax": Q81888
+"[it] Amsterdamsche Football Club Door Wilskracht Sterk": Q478766
+"[it] Amsterdamsche Sport Club De Volewijckers": null
 "[it] Ancona": Q3415
 "[it] Ancona Calcio 1992-1993": Q3615228
 "[it] Ancona Calcio 2003-2004": Q3615233
@@ -61204,10 +61226,12 @@
 "[it] Axel Konan": Q1386844
 "[it] Babú": Q2846138
 "[it] Balilla Lombardi": Q3633334
+"[it] Ballspielverein Borussia 09 Dortmund": Q41420
 "[it] Bari": Q3519
 "[it] Bartolomeo Di Michele": Q3635365
 "[it] Basilio Cabas": Q1489252
 "[it] Battista Festa": Q3636780
+"[it] Bayer 04 Leverkusen Fußball": Q104761
 "[it] Benedetto De Angelis": Q3638069
 "[it] Benedetto Stella": Q2895739
 "[it] Benevento Calcio": Q652516
@@ -61225,7 +61249,9 @@
 "[it] Biagio Catalano": Q1609034
 "[it] Biagio Pagano": Q3639351
 "[it] Biellese 1902": Q297416
+"[it] Blauw-Wit Amsterdam": null
 "[it] Blaž Slišković": Q559997
+"[it] Boavista Futebol Clube": Q219703
 "[it] Bogdan Pătrașcu": Q890441
 "[it] Bologna": Q1891
 "[it] Bologna Associazione Giuoco del Calcio 1934-1935": Q3641896
@@ -61302,7 +61328,10 @@
 "[it] Bologna Sezione Calcio 1933-1934": Q3641895
 "[it] Borislav Cvetković": Q893818
 "[it] Bortolo Mutti": Q1058939
+"[it] Borussia Verein für Leibesübungen 1900 Mönchengladbach": Q101959
+"[it] Borussia, Verein für Bewegungsspiele Neunkirchen": Q819382
 "[it] Branco (calciatore)": Q351827
+"[it] Braunschweiger Turn- und Sportverein Eintracht von 1895": Q154053
 "[it] Brescia": Q6221
 "[it] Brescia Calcio": Q6651
 "[it] Brescia Calcio 1980-1981": Q3644289
@@ -61552,6 +61581,11 @@
 "[it] Club Calcio Catania 1963-1964": Q3681488
 "[it] Club Calcio Catania 1964-1965": Q3681489
 "[it] Club Calcio Catania 1965-1966": Q3681490
+"[it] Club Desportivo de Tondela": Q1023227
+"[it] Club Sport Marítimo": Q216503
+"[it] Clube Desportivo Feirense": Q671042
+"[it] Clube Desportivo das Aves 1930": Q1023163
+"[it] Clube de Futebol Os Belenenses": Q216510
 "[it] Cláudio Ibrahim Vaz Leal": Q351827
 "[it] Como": Q1308
 "[it] Como 1907": Q1120838
@@ -61698,6 +61732,7 @@
 "[it] Denis Mendoza": Q3705447
 "[it] Derby di Roma": Q19390
 "[it] Derby di Torino": Q137523
+"[it] Deutscher Sportclub Arminia Bielefeld": Q105844
 "[it] Diego Aguirre": Q1220376
 "[it] Diego Armando Maradona": Q17515
 "[it] Diego Bonavina": Q1449021
@@ -61746,6 +61781,7 @@
 "[it] Duccio Innocenti": Q387816
 "[it] Duino Gorin": Q3716159
 "[it] Dunga": Q215890
+"[it] Düsseldorfer Turn- und Sportverein Fortuna 1895": Q151747
 "[it] Eddie Firmani": Q1282776
 "[it] Eddy Baggio": Q988373
 "[it] Eder Baù": Q513088
@@ -61769,6 +61805,7 @@
 "[it] Egidio Notaristefano": Q385154
 "[it] Egidio Salvi": Q3720396
 "[it] Egidio Turchi": Q3720407
+"[it] Eintracht Frankfurt": Q38245
 "[it] Eligio Nicolini": Q3722974
 "[it] Elio Bertoni": Q1408731
 "[it] Elio Bramanti": Q16551680
@@ -61998,6 +62035,7 @@
 "[it] Ferruccio Caceffo": Q1489626
 "[it] Ferruccio Mariani": Q3743797
 "[it] Ferruccio Mazzola": Q3743800
+"[it] Feyenoord Rotterdam": Q134241
 "[it] Fidelis Andria 2018": Q287695
 "[it] Filippo Antonelli Agomeri": Q986088
 "[it] Filippo Belardini": Q16268171
@@ -62052,6 +62090,7 @@
 "[it] Football Club Femminile Juventus 1985-1986": null
 "[it] Football Club Femminile Juventus 1991-1992": null
 "[it] Football Club Femminile Juventus 1992-1993": null
+"[it] Football Club Groningen": Q24711
 "[it] Football Club Gualdo": Q4647305
 "[it] Football Club Internazionale 1946-1947": Q3747676
 "[it] Football Club Internazionale 1947-1948": Q3747677
@@ -62129,7 +62168,9 @@
 "[it] Football Club Pro Vercelli 1892": Q8455
 "[it] Football Club Trapani 1905": Q2114224
 "[it] Football Club Valdagno": Q2253772
+"[it] Football Club Volendam": Q738060
 "[it] Forlì Football Club": Q3077308
+"[it] Fortuna Sittard": Q854167
 "[it] Fortunato Baldinotti": Q989009
 "[it] Fortunato Loddi": Q3748834
 "[it] Fortunato Torrisi": Q3748849
@@ -62239,6 +62280,14 @@
 "[it] Fulvio Francesconi": Q3754301
 "[it] Fulvio Simonini": Q3754325
 "[it] Fulvio Zuccheri": Q3754333
+"[it] Futebol Clube Paços de Ferreira": Q371136
+"[it] Futebol Clube do Porto": Q128446
+"[it] Fußball-Club 08 Homburg/Saar": Q137499
+"[it] Fußball-Club Bayern München": Q15789
+"[it] Fußball-Club Energie Cottbus": Q107818
+"[it] Fußball-Club Gelsenkirchen-Schalke 04": Q32494
+"[it] Fußball-Club St. Pauli von 1910": Q6463
+"[it] Fußballclub Hansa Rostock": Q142005
 "[it] Fábio Simplício": Q468656
 "[it] Gabriel Batistuta": Q170376
 "[it] Gabriel Omar Batistuta": Q170376
@@ -62696,6 +62745,7 @@
 "[it] Glauco Gilardoni": Q3771910
 "[it] Glenn Peter Strömberg": Q602845
 "[it] Glenn Strömberg": Q602845
+"[it] Go Ahead Eagles": Q749589
 "[it] Goran Pandev": Q238163
 "[it] Goran Tomić": Q1537849
 "[it] Goran Vlaović": Q444323
@@ -62709,6 +62759,8 @@
 "[it] Graziano Pellè": Q218680
 "[it] Gregorio Basilico": Q1318291
 "[it] Gregorio Mauro": Q3776522
+"[it] Grupo Desportivo Estoril Praia": Q634829
+"[it] Grupo Desportivo de Chaves": Q543467
 "[it] Gruppo Sportivo Femminile Verona 1979": null
 "[it] Gruppo Sportivo Motori Alimentatori Trasformatori Elettrici Roma": Q954970
 "[it] Grīgorīs Geōrgatos": Q2546619
@@ -62733,6 +62785,9 @@
 "[it] Gustavo Dezotti": Q974253
 "[it] Gustavo Giagnoni": Q3779958
 "[it] Gérson Caçapa": Q3104371
+"[it] Haaglandse Football Club Alles Door Oefening Den Haag": Q24904
+"[it] Hamburger Sport-Verein": Q51974
+"[it] Hannoverscher Sportverein von 1896": Q33748
 "[it] Hans Holmqvist": Q1580319
 "[it] Hans-Peter Briegel": Q437341
 "[it] Hansi Müller": Q62098
@@ -62747,8 +62802,10 @@
 "[it] Hellas Verona Football Club 2000-2001": Q3784648
 "[it] Hellas Verona Football Club 2001-2002": Q3784649
 "[it] Helmut Haller": Q57375
+"[it] Heracles Almelo": Q11961
 "[it] Herbert Prohaska": Q257492
 "[it] Hernán Crespo": Q160206
+"[it] Hertha Berliner Sport-Club": Q102720
 "[it] Hidetoshi Nakata": Q128725
 "[it] Hiroshi Nanami": Q1208375
 "[it] Horst Szymaniak": Q495297
@@ -62924,11 +62981,13 @@
 "[it] Jürgen Schütz": Q835362
 "[it] Karl-Heinz Rummenigge": Q152871
 "[it] Karl-Heinz Schnellinger": Q60435
+"[it] Karlsruher Sport-Club Mühlburg-Phönix": Q105853
 "[it] Kennet Andersson": Q352241
 "[it] Kewullay Conteh": Q1384568
 "[it] Klas Ingesson": Q442182
 "[it] Klaus Berggreen": Q556020
 "[it] Krasimir Čomakov": Q2267789
+"[it] Krefelder Fußball-Club Uerdingen 05": Q157464
 "[it] Kurt Christensen": Q1793449
 "[it] Kurt Hamrin": Q363766
 "[it] L'Aquila 1927": Q1570559
@@ -63114,6 +63173,7 @@
 "[it] Luvanor Donizete Borges": Q3840928
 "[it] Luís Oliveira": Q723383
 "[it] Luís Vinício": Q48955
+"[it] Maastrichtse Voetbal Vereniging": Q876568
 "[it] Manfredonia Calcio 1932": Q1100592
 "[it] Manlio Muccini": Q3844739
 "[it] Manrico Guerrieri": Q3844860
@@ -63390,6 +63450,7 @@
 "[it] Mauro Tassotti": Q312999
 "[it] Mauro Valentini (calciatore 1964)": Q3852944
 "[it] Mavillo Gheller": Q3852998
+"[it] Meidericher Spielverein Duisburg": Q154293
 "[it] Messina": Q13666
 "[it] Michael Laudrup": Q188720
 "[it] Michel Platini": Q4261
@@ -63490,6 +63551,7 @@
 "[it] Modena Football Club 2018": Q8408
 "[it] Mohamed Fofana (7 maggio 1985)": Q5217569
 "[it] Mohamed Kallon": Q466127
+"[it] Moreirense Futebol Clube": Q1346314
 "[it] Moreno Ferrario": Q459050
 "[it] Moreno Mannini": Q776677
 "[it] Moreno Morbiducci": Q3862938
@@ -63558,6 +63620,7 @@
 "[it] Nils Liedholm": Q312633
 "[it] Nino Malinverni": Q3564972
 "[it] Nocerina 1910": Q56387165
+"[it] Nooit Opgeven Altijd Doorzetten Aangenaam Door Vermaak En Nuttig Door Ontspanning Combinatie Breda": Q332642
 "[it] Novara": Q6046
 "[it] Novara Calcio": Q8416
 "[it] Novara Calcio 2011-2012": Q3879014
@@ -63571,6 +63634,7 @@
 "[it] Oberdan Biagioni": Q1443456
 "[it] Oberdan Ussello": Q3880485
 "[it] Odoacre Chierico": Q1614185
+"[it] Offenbacher Fußball-Club Kickers 1901": Q159936
 "[it] Oleksandr Zavarov": Q724533
 "[it] Oliver Bierhoff": Q152844
 "[it] Oliviero Di Stefano": Q3881864
@@ -63749,6 +63813,7 @@
 "[it] Pescara Calcio 1988-1989": Q3900669
 "[it] Pescara Calcio 1992-1993": Q3900671
 "[it] Philippe Mexès": Q1917
+"[it] Philips Sport Vereniging": Q11938
 "[it] Piacenza": Q13329
 "[it] Piacenza Calcio 1919": Q459794
 "[it] Piacenza Football Club 1993-1994": Q3901817
@@ -63834,6 +63899,7 @@
 "[it] Polisportiva Brescello": Q1122596
 "[it] Popoli Calcio": Q16529240
 "[it] Pordenone Calcio": Q257078
+"[it] Portimonense Sporting Clube": Q621120
 "[it] Potenza Calcio": Q2457991
 "[it] Preben Elkjær Larsen": Q167393
 "[it] Predrag Mijatović": Q237964
@@ -63935,6 +64001,7 @@
 "[it] Rino Ferrario": Q2623719
 "[it] Rino Gritti": Q3936094
 "[it] Rino Marchesi": Q2030432
+"[it] Rio Ave Futebol Clube": Q622432
 "[it] Riza Lushta": Q1328713
 "[it] Robbie Keane": Q184612
 "[it] Robert Acquafresca": Q380131
@@ -64030,6 +64097,7 @@
 "[it] Rosario Rampanti": Q3941379
 "[it] Rosario Sasso": Q3941381
 "[it] Rosolo Vailati": Q3941568
+"[it] Rot-Weiss Essen": Q155218
 "[it] Rovigo Calcio": Q2255709
 "[it] Ruben Buriani": Q977997
 "[it] Rubens Merighi": Q3942140
@@ -64047,6 +64115,7 @@
 "[it] Ruud Gullit": Q173972
 "[it] Ruud Krol": Q313180
 "[it] S.P.A.L. 2013": Q13385
+"[it] SC Rot-Weiß Oberhausen-Rhld. 1904": Q157020
 "[it] Saidu Adeshina": Q3461580
 "[it] Salernitana Sport 1998-1999": Q3945451
 "[it] Salvador Calvanese": Q3945881
@@ -64092,6 +64161,7 @@
 "[it] Savoia 1908": Q2158769
 "[it] Savona F.B.C. 1907": Q1681805
 "[it] Saša Bjelanović": Q1353985
+"[it] Schwimm- und Sportverein Ulm 1846 Fußball": Q14551982
 "[it] Sean Sogliano": Q3953577
 "[it] Sebastiano Alicata": Q909390
 "[it] Sebastiano Nela": Q978010
@@ -64335,7 +64405,24 @@
 "[it] Società Sportiva Virtus Lanciano 1924": Q99970434
 "[it] Sorrento Calcio 1945": Q1508747
 "[it] Souleymane Diamoutene": Q708409
+"[it] Sparta Rotterdam": Q209895
 "[it] Spezia Calcio": Q8615
+"[it] Spielvereinigung Unterhaching": Q158121
+"[it] Sport Club Fortuna Köln": Q310608
+"[it] Sport Lisboa e Benfica": Q131499
+"[it] Sport-Club Freiburg": Q106394
+"[it] Sport-Club Tasmania von 1900 Berlin": Q819332
+"[it] Sport-Verein Werder von 1899": Q51976
+"[it] Sportclub Enschede": Q1426276
+"[it] Sportclub Preußen 06 Münster": Q316865
+"[it] Sportgemeinschaft 09 Wattenscheid": Q524378
+"[it] Sportgemeinschaft Dynamo Dresden": Q141931
+"[it] Sporting Clube de Braga": Q75684
+"[it] Sporting Clube de Portugal": Q75729
+"[it] Sportliche Vereinigung Blau-Weiß 1890": Q819623
+"[it] Sportverein Darmstadt 1898": Q479351
+"[it] Sportverein Stuttgarter Kickers": Q170105
+"[it] Sportverein Waldhof Mannheim 07": Q170134
 "[it] Squadra Calcio FEDIT": Q3967344
 "[it] Srečko Katanec": Q177511
 "[it] Stanislao Bozzi": Q1465698
@@ -64391,6 +64478,7 @@
 "[it] Tarcisio Catanese": Q1609040
 "[it] Tavares de Silveira Amarildo": Q454934
 "[it] Tempi supplementari": Q186982
+"[it] Tennis Borussia Berlin": Q639560
 "[it] Teramo Calcio 1913": Q2524107
 "[it] Ternana Calcio 1974-1975": Q3984498
 "[it] Thomas Berthold": Q57433
@@ -64459,6 +64547,8 @@
 "[it] Trevor Francis": Q345221
 "[it] Tullio Gritti": Q4000325
 "[it] Tullio Oldani": Q4000335
+"[it] Turn- und Sportgemeinschaft 1899 Hoffenheim": Q22707
+"[it] Turn- und Sportverein München von 1860": Q131603
 "[it] U.S. Sambenedettese": Q1785447
 "[it] Ubaldo Biagetti": Q1409377
 "[it] Ubaldo Passalacqua": Q4002466
@@ -64742,6 +64832,9 @@
 "[it] Varese Football Club 1968-1969": Q4008715
 "[it] Venezia": Q641
 "[it] Venezia Football Club": Q501245
+"[it] Verein für Bewegungsspiele Stuttgart 1893": Q4512
+"[it] Verein für Leibesübungen Bochum 1848": Q105861
+"[it] Verein für Leibesübungen Wolfsburg": Q101859
 "[it] Verona": Q2028
 "[it] Verona Calcio Femminile 1996-1997": Q26330024
 "[it] Verona Football Club 1991-1992": Q4010163
@@ -64807,8 +64900,11 @@
 "[it] Vittorio Sentimenti": Q2262189
 "[it] Vittorio Tosto": Q330798
 "[it] Vittorio Zanetti (calciatore)": Q4015583
+"[it] Vitória Futebol Clube": Q208585
+"[it] Vitória Sport Clube": Q223450
 "[it] Vladimir Jugović": Q146119
 "[it] Vlado Šmit": Q4015887
+"[it] Voetbalvereniging Door Oefening Sterk": Q784572
 "[it] Václav Koloušek": Q656464
 "[it] Víctor Mareco": Q594865
 "[it] Víctor Muñoz": Q381780
@@ -64832,8 +64928,10 @@
 "[it] Walter Schachner": Q686910
 "[it] Walter Speggiorin": Q4018020
 "[it] Walter Zironi": Q4018046
+"[it] Willem II Tilburg": Q332664
 "[it] William Viali": Q683423
 "[it] Wim Kieft": Q350625
+"[it] Wuppertaler Sport-Verein": Q170157
 "[it] Youri Djorkaeff": Q217482
 "[it] Zbigniew Boniek": Q68039
 "[it] Zico": Q47526
@@ -72120,6 +72218,9 @@
 "[pt] Abel Ruiz": Q38103648
 "[pt] Abou Touré": null
 "[pt] Abraham Adelaja": null
+"[pt] Académica": Q243235
+"[pt] Académica de Coimbra": Q243235
+"[pt] Académico Futebol Clube": Q337429
 "[pt] Académico de Viseu": Q2410944
 "[pt] Académico de Viseu F.C.": Q2410944
 "[pt] Académico de Viseu FC": Q2410944
@@ -72158,6 +72259,7 @@
 "[pt] Amarante Futebol Clube": Q2841205
 "[pt] Amora F.C.": Q2843873
 "[pt] Amora FC": Q2843873
+"[pt] Amora Futebol Clube": Q2843873
 "[pt] Anadia F.C.": Q2845081
 "[pt] Anadia FC": Q2845081
 "[pt] Anadia Futebol Clube": Q2845081
@@ -72195,6 +72297,7 @@
 "[pt] Ançã FC": Q9623761
 "[pt] Arghus": Q4789546
 "[pt] Artur Moreira": null
+"[pt] Associação Académica de Coimbra - Organismo Autónomo de Futebol": Q243235
 "[pt] Associação Académica de Coimbra – O.A.F.": Q243235
 "[pt] Associação Académica de Coimbra – Organismo Autónomo de Futebol": Q243235
 "[pt] Associação Atlética Ponte Preta": Q219120
@@ -72223,6 +72326,7 @@
 "[pt] Betinho": Q382751
 "[pt] Boavista F.C.": Q219703
 "[pt] Boavista FC": Q219703
+"[pt] Boavista Futebol Clube": Q219703
 "[pt] Botafogo FR": Q80958
 "[pt] Botafogo de Futebol e Regatas": Q80958
 "[pt] Boubacar Diarra": null
@@ -72316,6 +72420,8 @@
 "[pt] CSD Câmara de Lobos": Q18484063
 "[pt] Caldas S.C.": Q2933726
 "[pt] Caldas SC": Q2933726
+"[pt] Caldas Sport Clube": Q2933726
+"[pt] Carcavelinhos Football Club": Q1035597
 "[pt] Carlinhos (footballer, born June 1994)": null
 "[pt] Carlos Barbosa": Q1757704
 "[pt] Carlos Daniel": Q9696991
@@ -72340,28 +72446,43 @@
 "[pt] Claudio Falcão": null
 "[pt] Claúdio Madureira": null
 "[pt] Clecildo Ladislau": null
+"[pt] Club Athletico Paranaense": Q506832
 "[pt] Club Desportivo Portalegrense": Q19608911
+"[pt] Club Football Estrela da Amadora": Q838134
 "[pt] Club Sintra Football": Q64821813
+"[pt] Club Sport Marítimo": Q216503
 "[pt] Club de Regatas Vasco da Gama": Q5014111
+"[pt] Clube Académico de Futebol": Q2410944
+"[pt] Clube Atlético Mineiro": Q270995
 "[pt] Clube Atlético de Macedo de Cavaleiros": Q2980324
 "[pt] Clube Caçadores das Taipas": Q18471280
 "[pt] Clube Desportivo 1º de Maio (Funchal)": null
+"[pt] Clube Desportivo Feirense": Q671042
+"[pt] Clube Desportivo Montijo": Q2980349
 "[pt] Clube Desportivo Nacional": Q216459
 "[pt] Clube Desportivo Pinhalnovense": Q2980334
 "[pt] Clube Desportivo Rabo de Peixe": Q5010128
+"[pt] Clube Desportivo Santa Clara": Q740637
 "[pt] Clube Desportivo Trofense": Q1023233
+"[pt] Clube Desportivo das Aves": Q1023163
+"[pt] Clube Desportivo de Tondela": Q1023227
 "[pt] Clube Desportivo dos Olivais e Moscavide": Q925147
 "[pt] Clube Futebol União": Q1762119
 "[pt] Clube Náutico Capibaribe": Q73971
 "[pt] Clube Olímpico do Montijo": Q9781481
 "[pt] Clube Oriental de Lisboa": Q2749186
 "[pt] Clube Recreativo de Ferreira de Aves": null
+"[pt] Clube Sport Marítimo": Q216503
 "[pt] Clube União Fabril": Q808788
 "[pt] Clube União Idanhense": Q106543363
 "[pt] Clube de Condeixa A.C.D.": null
 "[pt] Clube de Condeixa ACD": null
 "[pt] Clube de Condeixa Associação Cultural e Desportiva": Q98348094
 "[pt] Clube de Futebol \"Os Belenenses\"": Q216510
+"[pt] Clube de Futebol Estrela da Amadora": Q108457563
+"[pt] Clube de Futebol Os Belenenses": Q216510
+"[pt] Clube de Futebol Os Unidos": Q1023552
+"[pt] Clube de Futebol União": Q1762119
 "[pt] Clube de Futebol União de Coimbra": Q1601698
 "[pt] Clube de Futebol Vasco da Gama": Q11680774
 "[pt] Clube de Regatas do Flamengo": Q17479
@@ -72438,6 +72559,8 @@
 "[pt] Esmiraldo Silva": null
 "[pt] Esporte Clube Juventude": Q910453
 "[pt] Esporte Clube Vitória": Q274465
+"[pt] Estoril-Praia": Q634829
+"[pt] Estrela da Amadora": Q838134
 "[pt] Estrela de Vendas Novas": Q9169200
 "[pt] Eurico Neto": null
 "[pt] Evandro Brandão": Q523246
@@ -72511,10 +72634,19 @@
 "[pt] Franco Cervi": Q19341305
 "[pt] Fransérgio Barbosa": null
 "[pt] Fredrik Aursnes": Q20090180
+"[pt] Futebol Clube Barreirense": Q1386912
+"[pt] Futebol Clube Paços de Ferreira": Q371136
+"[pt] Futebol Clube Penafiel": Q1387471
 "[pt] Futebol Clube Tirsense": Q2955908
+"[pt] Futebol Clube de Alverca": Q1386850
+"[pt] Futebol Clube de Arouca": Q1386869
+"[pt] Futebol Clube de Famalicão": Q1387105
+"[pt] Futebol Clube de Felgueiras": Q1387110
 "[pt] Futebol Clube de Ferreiras": null
 "[pt] Futebol Clube de Oliveira do Hospital": Q3091245
 "[pt] Futebol Clube de Serpa": Q10286716
+"[pt] Futebol Clube de Vizela": Q1387855
+"[pt] Futebol Clube do Porto": Q128446
 "[pt] Fábio Abreu": Q20045762
 "[pt] Fábio Cardoso": Q5511325
 "[pt] Fábio Espinho": null
@@ -72573,7 +72705,9 @@
 "[pt] Geraldo Matsimbe": Q27881307
 "[pt] Gil Vicente F.C.": Q926438
 "[pt] Gil Vicente FC": Q926438
+"[pt] Gil Vicente Futebol Clube": Q926438
 "[pt] Gilberto Seidi": null
+"[pt] Ginásio Clube de Alcobaça": Q1164584
 "[pt] Ginásio Figueirense (C.Rodrigo)": null
 "[pt] Giovani Rosa": null
 "[pt] Goiás Esporte Clube": Q816779
@@ -72589,10 +72723,14 @@
 "[pt] Gonçalo Rodrigues": Q10290601
 "[pt] Gonçalo Silva": null
 "[pt] Graciosa F.C.": null
+"[pt] Grupo Desportivo Estoril Praia": Q634829
+"[pt] Grupo Desportivo Estoril-Praia": Q634829
+"[pt] Grupo Desportivo Fabril do Barreiro": Q808788
 "[pt] Grupo Desportivo O Coruchense": Q10291740
 "[pt] Grupo Desportivo Santa Cruz de Alvarenga": null
 "[pt] Grupo Desportivo das Fontinhas": Q108195431
 "[pt] Grupo Desportivo de Bragança": Q3118231
+"[pt] Grupo Desportivo de Chaves": Q543467
 "[pt] Grupo Desportivo de Monte do Trigo": null
 "[pt] Grupo Desportivo de Sesimbra": Q2474559
 "[pt] Grupo Recreativo Amigos da Paz": null
@@ -72747,6 +72885,7 @@
 "[pt] Leandro Silva (footballer, born 1995)": null
 "[pt] Leixões S.C.": Q623730
 "[pt] Leixões SC": Q623730
+"[pt] Leixões Sport Club": Q623730
 "[pt] Leonardo Acevedo": null
 "[pt] Leonardo Bolgado": null
 "[pt] Leonardo Lelo": null
@@ -72770,6 +72909,7 @@
 "[pt] Luisinho (footballer, born 1990)": null
 "[pt] Luizinho Silva": null
 "[pt] Lusitano FCV": null
+"[pt] Lusitano Futebol Clube": Q3267804
 "[pt] Lusitano G.C.": Q3267802
 "[pt] Lusitano GC": Q3267802
 "[pt] Lusitano Ginásio Clube": Q3267802
@@ -72818,6 +72958,7 @@
 "[pt] Mondinense Futebol Clube": Q10331803
 "[pt] Moreirense F.C.": Q1346314
 "[pt] Moreirense FC": Q1346314
+"[pt] Moreirense Futebol Clube": Q1346314
 "[pt] Morten Hjulmand": Q55761514
 "[pt] Mortágua F.C.": Q17520938
 "[pt] Mortágua FC": Q17520938
@@ -72830,6 +72971,7 @@
 "[pt] Márcio Madeira": null
 "[pt] Mário Costa": null
 "[pt] Nabil Ghilas": Q8314759
+"[pt] Nacional da Madeira": Q216459
 "[pt] Nelsinho (footballer, born 1979)": null
 "[pt] Nemanja Ćalasan": null
 "[pt] Nené (footballer, born 1995)": null
@@ -72848,10 +72990,12 @@
 "[pt] Nádson Alves Viana": null
 "[pt] Nélson Agra": null
 "[pt] Nélson Cunha": null
+"[pt] O Elvas Clube Alentejano de Desportos": Q3347784
 "[pt] Oday Dabbagh": Q58008560
 "[pt] Onyeka Lucky": null
 "[pt] Oriental Dragon F.C.": null
 "[pt] Oriental Dragon FC": Q98383485
+"[pt] Os Belenenses": Q216510
 "[pt] Osama Rashid": null
 "[pt] Otávio": Q1405
 "[pt] Otávio Edmilson da Silva Monteiro": Q3887042
@@ -72866,6 +73010,7 @@
 "[pt] Paulo Oliveira": Q10346733
 "[pt] Paulo Teles": null
 "[pt] Paulo Vasconcelos": null
+"[pt] Paços de Ferreira": Q946398
 "[pt] Pedrinho (footballer, born 1992)": null
 "[pt] Pedrinho (footballer, born April 1998)": null
 "[pt] Pedro Almeida": null
@@ -72900,6 +73045,7 @@
 "[pt] Platiny": null
 "[pt] Portimonense S.C.": Q621120
 "[pt] Portimonense SC": Q621120
+"[pt] Portimonense Sporting Clube": Q621120
 "[pt] Portuguesa de Desportos": Q204675
 "[pt] Prince Bonkat": null
 "[pt] R.D. Águeda": Q3422531
@@ -72918,6 +73064,7 @@
 "[pt] Real S.C.": Q3106966
 "[pt] Real SC": Q3106966
 "[pt] Rebordosa AC": Q7302168
+"[pt] Recreio Desportivo de Águeda": Q3422531
 "[pt] Redondense F.C.": null
 "[pt] Regis N'do": null
 "[pt] Renat Dadashov": null
@@ -72929,6 +73076,7 @@
 "[pt] Ricardo Valente": Q106547575
 "[pt] Rio Ave F.C.": Q622432
 "[pt] Rio Ave FC": Q622432
+"[pt] Rio Ave Futebol Clube": Q622432
 "[pt] Roberto Rodrigo": null
 "[pt] Robinho (footballer, born 1997)": null
 "[pt] Rochinha": Q112782113
@@ -73031,6 +73179,7 @@
 "[pt] Santos FC": Q80955
 "[pt] Santos Futebol Clube": Q80955
 "[pt] Sebastián Coates": Q311941
+"[pt] Seixal Futebol Clube": Q3477949
 "[pt] Sertanense F.C.": Q635326
 "[pt] Sertanense FC": Q635326
 "[pt] Shahriar Moghanlou": null
@@ -73048,6 +73197,7 @@
 "[pt] Sport Club Corinthians Paulista": Q35933
 "[pt] Sport Club Internacional": Q80845
 "[pt] Sport Club do Recife": Q219098
+"[pt] Sport Clube Beira Mar": Q688300
 "[pt] Sport Clube Beira-Mar": Q688300
 "[pt] Sport Clube Maria da Fonte": Q3493842
 "[pt] Sport Clube União Torreense": Q1853273
@@ -73056,17 +73206,23 @@
 "[pt] Sport Clube de Mirandela": Q3493849
 "[pt] Sport Comércio e Salgueiros": Q1754163
 "[pt] Sport Grupo Sacavenense": Q10373894
+"[pt] Sport Lisboa e Benfica": Q131499
+"[pt] Sport Lisboa e Elvas": Q3459709
 "[pt] Sport União Sintrense": Q3493858
 "[pt] Sporting CP": Q75729
+"[pt] Sporting Clube Campomaiorense": Q630227
 "[pt] Sporting Clube Farense": Q744353
 "[pt] Sporting Clube Ideal": Q10373914
 "[pt] Sporting Clube Olhanense": Q621259
 "[pt] Sporting Clube Paivense": null
 "[pt] Sporting Clube da Covilhã": Q1891367
+"[pt] Sporting Clube de Braga": Q75684
 "[pt] Sporting Clube de Coimbrões": Q10373925
 "[pt] Sporting Clube de Espinho": Q1936034
 "[pt] Sporting Clube de Pombal": Q3494103
+"[pt] Sporting Clube de Portugal": Q75729
 "[pt] Sporting Clube de São João de Ver": Q10373917
+"[pt] Sporting de Braga": Q75684
 "[pt] Stephen Eustáquio": Q35009041
 "[pt] Steven Vitória": Q3718823
 "[pt] Stevy Okitokandjo": null
@@ -73115,14 +73271,18 @@
 "[pt] USC Paredes": Q3551889
 "[pt] Ukra": Q466394
 "[pt] União Almeirim": Q10388035
+"[pt] União Desportiva Oliveirense": Q2061414
 "[pt] União Desportiva da Serra": Q3551880
 "[pt] União Desportiva de Leiria": Q211401
+"[pt] União Foot-Ball Lisboa": Q3551881
 "[pt] União Futebol Clube de Almeirim": Q10388035
 "[pt] União Futebol Comércio e Indústria": Q10388036
 "[pt] União Montemor": Q10291950
 "[pt] União S.C.": null
 "[pt] União Sport Clube Paredes": Q3551889
+"[pt] União de Leiria": Q211401
 "[pt] União de Santarém": Q3551888
+"[pt] União de Tomar": Q4475719
 "[pt] Uroš Račić": Q24084219
 "[pt] Valadares Gaia F.C.": Q18469955
 "[pt] Valadares Gaia FC": Q18469955
@@ -73130,6 +73290,7 @@
 "[pt] Valdu Té": null
 "[pt] Varzim S.C.": Q1429473
 "[pt] Varzim SC": Q1429473
+"[pt] Varzim Sport Club": Q1429473
 "[pt] Vasco Coelho": null
 "[pt] Vasco Costa": Q10389294
 "[pt] Vasco da Gama AC": Q10389354
@@ -73146,8 +73307,12 @@
 "[pt] Vitor Nery": null
 "[pt] Vitória F.C.": Q2528952
 "[pt] Vitória FC": Q2528952
+"[pt] Vitória Futebol Clube": Q208585
 "[pt] Vitória S.C.": Q223450
 "[pt] Vitória SC": Q223450
+"[pt] Vitória Sport Clube": Q223450
+"[pt] Vitória de Guimarães": Q223450
+"[pt] Vitória de Setúbal": Q208585
 "[pt] Vladan Danilović": null
 "[pt] Vladimir Forbs": null
 "[pt] Vladislav Shpitalny": null

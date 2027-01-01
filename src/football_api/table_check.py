@@ -114,7 +114,7 @@ async def page_table(pins: list[WikipediaPin], store: RevisionStore, seeded: dic
     """The lines of the first table on the pages whose clubs are the season's (D1); one club each side
     that isn't the other's is taken as the same club, linked otherwise there, as in the cross-check."""
     for pin in pins:
-        for table in parse_standings(await store.html(pin)):
+        for table in parse_standings(await store.html(pin), pin.wiki):
             try:
                 qid_of = await store.clubs(pin, {line.team for line in table})
             except (WikipediaSourceError, MissingTitlesError):  # a table linking titles the seed lacks isn't the season's
