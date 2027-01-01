@@ -1,0 +1,299 @@
+# A second Wikipedia's results grid for league seasons read from Wikipedia, read only by `just cross-check`
+# to compare scores (cross-check-wikipedia-seasons D1). Nothing here is synced.
+
+- competition: Q15804  # Serie A
+  wiki: en
+  layout: grids
+  seasons:
+    - {label: 1929-30, title: "1929–30 Serie A", revision: 1391233211}
+    - {label: 1930-31, title: "1930–31 Serie A", revision: 1391233220}
+    - {label: 1931-32, title: "1931–32 Serie A", revision: 1391233226}
+    - {label: 1932-33, title: "1932–33 Serie A", revision: 1391233233}
+    - {label: 1933-34, title: "1933–34 Serie A", revision: 1391233382}
+    - {label: 1934-35, title: "1934–35 Serie A", revision: 1391233390}
+    - {label: 1935-36, title: "1935–36 Serie A", revision: 1391233394}
+    - {label: 1936-37, title: "1936–37 Serie A", revision: 1391233399}
+    - {label: 1937-38, title: "1937–38 Serie A", revision: 1391233996}
+    - {label: 1938-39, title: "1938–39 Serie A", revision: 1391234102}
+    - {label: 1939-40, title: "1939–40 Serie A", revision: 1391234151}
+    - {label: 1940-41, title: "1940–41 Serie A", revision: 1391234232}
+    - {label: 1941-42, title: "1941–42 Serie A", revision: 1391234384}
+    - {label: 1942-43, title: "1942–43 Serie A", revision: 1391234400}
+    - {label: 1946-47, title: "1946–47 Serie A", revision: 1391234427}
+    - {label: 1947-48, title: "1947–48 Serie A", revision: 1391234505}
+    - {label: 1948-49, title: "1948–49 Serie A", revision: 1391234518}
+    - {label: 1949-50, title: "1949–50 Serie A", revision: 1391234548}
+    - {label: 1950-51, title: "1950–51 Serie A", revision: 1391234581}
+    - {label: 1951-52, title: "1951–52 Serie A", revision: 1391234586}
+    - {label: 1952-53, title: "1952–53 Serie A", revision: 1391234593}
+    - {label: 1953-54, title: "1953–54 Serie A", revision: 1391234608}
+    - {label: 1954-55, title: "1954–55 Serie A", revision: 1391234990}
+    - {label: 1955-56, title: "1955–56 Serie A", revision: 1391235153}
+    - {label: 1956-57, title: "1956–57 Serie A", revision: 1391235733}
+    - {label: 1957-58, title: "1957–58 Serie A", revision: 1391235776}
+    - {label: 1958-59, title: "1958–59 Serie A", revision: 1391235792}
+    - {label: 1959-60, title: "1959–60 Serie A", revision: 1391235843}
+    - {label: 1960-61, title: "1960–61 Serie A", revision: 1391235854}
+    - {label: 1961-62, title: "1961–62 Serie A", revision: 1391235539}
+    - {label: 1962-63, title: "1962–63 Serie A", revision: 1391236020}
+    - {label: 1963-64, title: "1963–64 Serie A", revision: 1391236091}
+    - {label: 1964-65, title: "1964–65 Serie A", revision: 1391236572}
+    - {label: 1965-66, title: "1965–66 Serie A", revision: 1391236651}
+    - {label: 1966-67, title: "1966–67 Serie A", revision: 1391236564}
+    - {label: 1967-68, title: "1967–68 Serie A", revision: 1391236703}
+    - {label: 1968-69, title: "1968–69 Serie A", revision: 1391233971}
+    - {label: 1969-70, title: "1969–70 Serie A", revision: 1391233967}
+    - {label: 1970-71, title: "1970–71 Serie A", revision: 1391233964}
+    - {label: 1971-72, title: "1971–72 Serie A", revision: 1391233955}
+    - {label: 1972-73, title: "1972–73 Serie A", revision: 1391233950}
+    - {label: 1973-74, title: "1973–74 Serie A", revision: 1391233946}
+    - {label: 1974-75, title: "1974–75 Serie A", revision: 1391233941}
+    - {label: 1975-76, title: "1975–76 Serie A", revision: 1391233937}
+    - {label: 1976-77, title: "1976–77 Serie A", revision: 1391233932}
+    - {label: 1977-78, title: "1977–78 Serie A", revision: 1391233927}
+    - {label: 1978-79, title: "1978–79 Serie A", revision: 1391233913}
+    - {label: 1979-80, title: "1979–80 Serie A", revision: 1391233910}
+    - {label: 1980-81, title: "1980–81 Serie A", revision: 1391233900}
+    - {label: 1981-82, title: "1981–82 Serie A", revision: 1391233869}
+    - {label: 1982-83, title: "1982–83 Serie A", revision: 1391233344}
+    - {label: 1983-84, title: "1983–84 Serie A", revision: 1391233315}
+    - {label: 1984-85, title: "1984–85 Serie A", revision: 1391233306}
+    - {label: 1985-86, title: "1985–86 Serie A", revision: 1391233299}
+    - {label: 1986-87, title: "1986–87 Serie A", revision: 1391233294}
+    - {label: 1987-88, title: "1987–88 Serie A", revision: 1391233284}
+    - {label: 1988-89, title: "1988–89 Serie A", revision: 1393755522}
+    - {label: 1989-90, title: "1989–90 Serie A", revision: 1391233255}
+    - {label: 1990-91, title: "1990–91 Serie A", revision: 1391233249}
+    - {label: 1991-92, title: "1991–92 Serie A", revision: 1391233082}
+    - {label: 1992-93, title: "1992–93 Serie A", revision: 1391233072}
+    - {label: 1993-94, title: "1993–94 Serie A", revision: 1391233062}
+    - {label: 1994-95, title: "1994–95 Serie A", revision: 1391232908}
+    - {label: 1995-96, title: "1995–96 Serie A", revision: 1393958534}
+    - {label: 1996-97, title: "1996–97 Serie A", revision: 1393325181}
+    - {label: 1997-98, title: "1997–98 Serie A", revision: 1392772036}
+    - {label: 1998-99, title: "1998–99 Serie A", revision: 1392526783}
+    - {label: 1999-00, title: "1999–2000 Serie A", revision: 1391232419}
+    - {label: 2000-01, title: "2000–01 Serie A", revision: 1391232396}
+    - {label: 2001-02, title: "2001–02 Serie A", revision: 1391232139}
+    - {label: 2002-03, title: "2002–03 Serie A", revision: 1391232323}
+    - {label: 2003-04, title: "2003–04 Serie A", revision: 1391231840}
+    - {label: 2004-05, title: "2004–05 Serie A", revision: 1391231471}
+    - {label: 2005-06, title: "2005–06 Serie A", revision: 1391232295}
+    - {label: 2006-07, title: "2006–07 Serie A", revision: 1391232498}
+    - {label: 2007-08, title: "2007–08 Serie A", revision: 1391234877}
+    - {label: 2008-09, title: "2008–09 Serie A", revision: 1391240925}
+    - {label: 2009-10, title: "2009–10 Serie A", revision: 1391254449}
+    - {label: 2010-11, title: "2010–11 Serie A", revision: 1391259279}
+    - {label: 2011-12, title: "2011–12 Serie A", revision: 1391262597}
+    - {label: 2012-13, title: "2012–13 Serie A", revision: 1393652734}
+
+- competition: Q82595  # Bundesliga
+  wiki: en
+  layout: grids
+  seasons:
+    - {label: 1963-64, title: "1963–64 Bundesliga", revision: 1391231029}
+    - {label: 1964-65, title: "1964–65 Bundesliga", revision: 1391231034}
+    - {label: 1965-66, title: "1965–66 Bundesliga", revision: 1391231039}
+    - {label: 1966-67, title: "1966–67 Bundesliga", revision: 1391231044}
+    - {label: 1967-68, title: "1967–68 Bundesliga", revision: 1391231049}
+    - {label: 1968-69, title: "1968–69 Bundesliga", revision: 1391231361}
+    - {label: 1969-70, title: "1969–70 Bundesliga", revision: 1391231392}
+    - {label: 1970-71, title: "1970–71 Bundesliga", revision: 1391231400}
+    - {label: 1971-72, title: "1971–72 Bundesliga", revision: 1391231404}
+    - {label: 1972-73, title: "1972–73 Bundesliga", revision: 1391231414}
+    - {label: 1973-74, title: "1973–74 Bundesliga", revision: 1391231426}
+    - {label: 1974-75, title: "1974–75 Bundesliga", revision: 1391231432}
+    - {label: 1975-76, title: "1975–76 Bundesliga", revision: 1391231441}
+    - {label: 1976-77, title: "1976–77 Bundesliga", revision: 1391231353}
+    - {label: 1977-78, title: "1977–78 Bundesliga", revision: 1391868146}
+    - {label: 1978-79, title: "1978–79 Bundesliga", revision: 1391231343}
+    - {label: 1979-80, title: "1979–80 Bundesliga", revision: 1391231338}
+    - {label: 1980-81, title: "1980–81 Bundesliga", revision: 1391231333}
+    - {label: 1981-82, title: "1981–82 Bundesliga", revision: 1391231330}
+    - {label: 1982-83, title: "1982–83 Bundesliga", revision: 1391231326}
+    - {label: 1983-84, title: "1983–84 Bundesliga", revision: 1391231320}
+    - {label: 1984-85, title: "1984–85 Bundesliga", revision: 1391231300}
+    - {label: 1985-86, title: "1985–86 Bundesliga", revision: 1392027732}
+    - {label: 1986-87, title: "1986–87 Bundesliga", revision: 1391231287}
+    - {label: 1987-88, title: "1987–88 Bundesliga", revision: 1391231278}
+    - {label: 1988-89, title: "1988–89 Bundesliga", revision: 1391231275}
+    - {label: 1989-90, title: "1989–90 Bundesliga", revision: 1391231269}
+    - {label: 1990-91, title: "1990–91 Bundesliga", revision: 1391231264}
+    - {label: 1991-92, title: "1991–92 Bundesliga", revision: 1391231260}
+    - {label: 1992-93, title: "1992–93 Bundesliga", revision: 1391231255}
+    - {label: 1993-94, title: "1993–94 Bundesliga", revision: 1391231249}
+    - {label: 1994-95, title: "1994–95 Bundesliga", revision: 1391231243}
+    - {label: 1995-96, title: "1995–96 Bundesliga", revision: 1391231237}
+    - {label: 1996-97, title: "1996–97 Bundesliga", revision: 1391231232}
+    - {label: 1997-98, title: "1997–98 Bundesliga", revision: 1391231226}
+    - {label: 1998-99, title: "1998–99 Bundesliga", revision: 1391231219}
+    - {label: 1999-00, title: "1999–2000 Bundesliga", revision: 1391231211}
+    - {label: 2000-01, title: "2000–01 Bundesliga", revision: 1391231201}
+    - {label: 2001-02, title: "2001–02 Bundesliga", revision: 1391231191}
+    - {label: 2002-03, title: "2002–03 Bundesliga", revision: 1391231184}
+    - {label: 2003-04, title: "2003–04 Bundesliga", revision: 1391231179}
+    - {label: 2004-05, title: "2004–05 Bundesliga", revision: 1391231315}
+    - {label: 2005-06, title: "2005–06 Bundesliga", revision: 1391232226}
+    - {label: 2006-07, title: "2006–07 Bundesliga", revision: 1391232554}
+    - {label: 2007-08, title: "2007–08 Bundesliga", revision: 1391234907}
+    - {label: 2008-09, title: "2008–09 Bundesliga", revision: 1391241246}
+    - {label: 2009-10, title: "2009–10 Bundesliga", revision: 1391254579}
+
+- competition: Q13394  # Ligue 1
+  wiki: ru
+  layout: numbered_grids
+  seasons:
+    - {label: 1933-34, title: "Чемпионат Франции по футболу 1933/1934", revision: 111569814}
+    - {label: 1934-35, title: "Чемпионат Франции по футболу 1934/1935", revision: 120009400}
+    - {label: 1935-36, title: "Чемпионат Франции по футболу 1935/1936", revision: 111569786}
+    - {label: 1936-37, title: "Чемпионат Франции по футболу 1936/1937", revision: 130273967}
+    - {label: 1937-38, title: "Чемпионат Франции по футболу 1937/1938", revision: 130273981}
+    - {label: 1938-39, title: "Чемпионат Франции по футболу 1938/1939", revision: 130273936}
+    - {label: 1945-46, title: "Чемпионат Франции по футболу 1945/1946", revision: 111570269}
+    - {label: 1946-47, title: "Чемпионат Франции по футболу 1946/1947", revision: 111570110}
+    - {label: 1947-48, title: "Чемпионат Франции по футболу 1947/1948", revision: 111570331}
+    - {label: 1948-49, title: "Чемпионат Франции по футболу 1948/1949", revision: 111570489}
+    - {label: 1949-50, title: "Чемпионат Франции по футболу 1949/1950", revision: 130273887}
+    - {label: 1950-51, title: "Чемпионат Франции по футболу 1950/1951", revision: 130273889}
+    - {label: 1951-52, title: "Чемпионат Франции по футболу 1951/1952", revision: 130273847}
+    - {label: 1952-53, title: "Чемпионат Франции по футболу 1952/1953", revision: 140390386}
+    - {label: 1953-54, title: "Чемпионат Франции по футболу 1953/1954", revision: 111570481}
+    - {label: 1954-55, title: "Чемпионат Франции по футболу 1954/1955", revision: 111570325}
+    - {label: 1955-56, title: "Чемпионат Франции по футболу 1955/1956", revision: 130273771}
+    - {label: 1956-57, title: "Чемпионат Франции по футболу 1956/1957", revision: 136309664}
+    - {label: 1957-58, title: "Чемпионат Франции по футболу 1957/1958", revision: 154363366}
+    - {label: 1958-59, title: "Чемпионат Франции по футболу 1958/1959", revision: 148962714}
+    - {label: 1959-60, title: "Чемпионат Франции по футболу 1959/1960", revision: 148962687}
+    - {label: 1960-61, title: "Чемпионат Франции по футболу 1960/1961", revision: 148962688}
+    - {label: 1961-62, title: "Чемпионат Франции по футболу 1961/1962", revision: 148962716}
+    - {label: 1962-63, title: "Чемпионат Франции по футболу 1962/1963", revision: 148962717}
+    - {label: 1963-64, title: "Чемпионат Франции по футболу 1963/1964", revision: 111601588}
+    - {label: 1964-65, title: "Чемпионат Франции по футболу 1964/1965", revision: 111565838}
+    - {label: 1965-66, title: "Чемпионат Франции по футболу 1965/1966", revision: 111566268}
+    - {label: 1966-67, title: "Чемпионат Франции по футболу 1966/1967", revision: 111570252}
+    - {label: 1967-68, title: "Чемпионат Франции по футболу 1967/1968", revision: 147978584}
+    - {label: 1968-69, title: "Чемпионат Франции по футболу 1968/1969", revision: 130253435}
+    - {label: 1969-70, title: "Чемпионат Франции по футболу 1969/1970", revision: 126539183}
+    - {label: 1970-71, title: "Чемпионат Франции по футболу 1970/1971", revision: 149474519}
+    - {label: 1971-72, title: "Чемпионат Франции по футболу 1971/1972", revision: 153838103}
+    - {label: 1972-73, title: "Чемпионат Франции по футболу 1972/1973", revision: 111565732}
+    - {label: 1973-74, title: "Чемпионат Франции по футболу 1973/1974", revision: 111565686}
+    - {label: 1974-75, title: "Чемпионат Франции по футболу 1974/1975", revision: 130253402}
+    - {label: 1975-76, title: "Чемпионат Франции по футболу 1975/1976", revision: 130253397}
+    - {label: 1976-77, title: "Чемпионат Франции по футболу 1976/1977", revision: 141883994}
+    - {label: 1977-78, title: "Чемпионат Франции по футболу 1977/1978", revision: 154104871}
+    - {label: 1978-79, title: "Чемпионат Франции по футболу 1978/1979", revision: 130253324}
+    - {label: 1979-80, title: "Чемпионат Франции по футболу 1979/1980", revision: 111489588}
+    - {label: 1980-81, title: "Чемпионат Франции по футболу 1980/1981", revision: 111491240}
+    - {label: 1981-82, title: "Чемпионат Франции по футболу 1981/1982", revision: 111529261}
+    - {label: 1982-83, title: "Чемпионат Франции по футболу 1982/1983", revision: 111495018}
+    - {label: 1983-84, title: "Чемпионат Франции по футболу 1983/1984", revision: 152256799}
+    - {label: 1984-85, title: "Чемпионат Франции по футболу 1984/1985", revision: 130253282}
+    - {label: 1985-86, title: "Чемпионат Франции по футболу 1985/1986", revision: 130253233}
+    - {label: 1986-87, title: "Чемпионат Франции по футболу 1986/1987", revision: 130253229}
+    - {label: 1987-88, title: "Чемпионат Франции по футболу 1987/1988", revision: 130253213}
+    - {label: 1988-89, title: "Чемпионат Франции по футболу 1988/1989", revision: 130266474}
+    - {label: 1989-90, title: "Чемпионат Франции по футболу 1989/1990", revision: 148268010}
+    - {label: 1990-91, title: "Чемпионат Франции по футболу 1990/1991", revision: 148268013}
+    - {label: 1991-92, title: "Чемпионат Франции по футболу 1991/1992", revision: 150560789}
+    - {label: 1992-93, title: "Чемпионат Франции по футболу 1992/1993", revision: 144967309}
+    - {label: 1993-94, title: "Чемпионат Франции по футболу 1993/1994", revision: 130253008}
+    - {label: 1994-95, title: "Чемпионат Франции по футболу 1994/1995", revision: 130252967}
+    - {label: 1995-96, title: "Чемпионат Франции по футболу 1995/1996", revision: 130252775}
+    - {label: 1996-97, title: "Чемпионат Франции по футболу 1996/1997", revision: 132259575}
+    - {label: 1997-98, title: "Чемпионат Франции по футболу 1997/1998", revision: 138537305}
+    - {label: 1998-99, title: "Чемпионат Франции по футболу 1998/1999", revision: 130239853}
+    - {label: 1999-00, title: "Чемпионат Франции по футболу 1999/2000", revision: 139285793}
+    - {label: 2000-01, title: "Чемпионат Франции по футболу 2000/2001", revision: 149922165}
+    - {label: 2001-02, title: "Чемпионат Франции по футболу 2001/2002", revision: 155282343}
+    - {label: 2002-03, title: "Чемпионат Франции по футболу 2002/2003", revision: 155282263}
+    - {label: 2003-04, title: "Чемпионат Франции по футболу 2003/2004", revision: 153378123}
+    - {label: 2004-05, title: "Чемпионат Франции по футболу 2004/2005", revision: 153365676}
+    - {label: 2005-06, title: "Чемпионат Франции по футболу 2005/2006", revision: 153365546}
+    - {label: 2006-07, title: "Чемпионат Франции по футболу 2006/2007", revision: 151679463}
+
+- competition: Q754839  # Football League First Division
+  wiki: uk
+  layout: grids
+  seasons:
+    - {label: 1893-94, title: "Футбольна ліга Англії 1893—1894", revision: 42302009}
+    - {label: 1894-95, title: "Футбольна ліга Англії 1894—1895", revision: 42355576}
+    - {label: 1895-96, title: "Футбольна ліга Англії 1895—1896", revision: 42362276}
+    - {label: 1896-97, title: "Футбольна ліга Англії 1896—1897", revision: 42368453}
+    - {label: 1897-98, title: "Футбольна ліга Англії 1897—1898", revision: 42378175}
+    - {label: 1898-99, title: "Футбольна ліга Англії 1898—1899", revision: 42383166}
+    - {label: 1899-00, title: "Футбольна ліга Англії 1899—1900", revision: 42389692}
+    - {label: 1900-01, title: "Футбольна ліга Англії 1900—1901", revision: 42397161}
+    - {label: 1901-02, title: "Футбольна ліга Англії 1901—1902", revision: 42402196}
+    - {label: 1902-03, title: "Футбольна ліга Англії 1902—1903", revision: 42410007}
+    - {label: 1903-04, title: "Футбольна ліга Англії 1903—1904", revision: 42416529}
+    - {label: 1904-05, title: "Футбольна ліга Англії 1904—1905", revision: 42422226}
+    - {label: 1905-06, title: "Футбольна ліга Англії 1905—1906", revision: 42427250}
+    - {label: 1906-07, title: "Футбольна ліга Англії 1906—1907", revision: 42433619}
+    - {label: 1907-08, title: "Футбольна ліга Англії 1907—1908", revision: 42433624}
+    - {label: 1908-09, title: "Футбольна ліга Англії 1908—1909", revision: 42433626}
+    - {label: 1909-10, title: "Футбольна ліга Англії 1909—1910", revision: 42433628}
+    - {label: 1910-11, title: "Футбольна ліга Англії 1910—1911", revision: 42433629}
+    - {label: 1911-12, title: "Футбольна ліга Англії 1911—1912", revision: 42433630}
+    - {label: 1912-13, title: "Футбольна ліга Англії 1912—1913", revision: 42433631}
+    - {label: 1913-14, title: "Футбольна ліга Англії 1913—1914", revision: 42433635}
+    - {label: 1914-15, title: "Футбольна ліга Англії 1914—1915", revision: 42433637}
+    - {label: 1919-20, title: "Футбольна ліга Англії 1919—1920", revision: 42433638}
+    - {label: 1920-21, title: "Футбольна ліга Англії 1920—1921", revision: 42433641}
+    - {label: 1921-22, title: "Футбольна ліга Англії 1921—1922", revision: 42439931}
+    - {label: 1922-23, title: "Футбольна ліга Англії 1922—1923", revision: 42439935}
+    - {label: 1923-24, title: "Футбольна ліга Англії 1923—1924", revision: 42439937}
+    - {label: 1924-25, title: "Футбольна ліга Англії 1924—1925", revision: 42439942}
+    - {label: 1925-26, title: "Футбольна ліга Англії 1925—1926", revision: 41821371}
+    - {label: 1926-27, title: "Футбольна ліга Англії 1926—1927", revision: 42439964}
+    - {label: 1927-28, title: "Футбольна ліга Англії 1927—1928", revision: 42439965}
+    - {label: 1928-29, title: "Футбольна ліга Англії 1928—1929", revision: 42439973}
+    - {label: 1929-30, title: "Футбольна ліга Англії 1929—1930", revision: 42439989}
+    - {label: 1930-31, title: "Футбольна ліга Англії 1930—1931", revision: 42439992}
+    - {label: 1931-32, title: "Футбольна ліга Англії 1931—1932", revision: 42439994}
+    - {label: 1932-33, title: "Футбольна ліга Англії 1932—1933", revision: 42443812}
+    - {label: 1933-34, title: "Футбольна ліга Англії 1933—1934", revision: 42443813}
+    - {label: 1934-35, title: "Футбольна ліга Англії 1934—1935", revision: 42443817}
+    - {label: 1935-36, title: "Футбольна ліга Англії 1935—1936", revision: 42443822}
+    - {label: 1936-37, title: "Футбольна ліга Англії 1936—1937", revision: 42443825}
+    - {label: 1937-38, title: "Футбольна ліга Англії 1937—1938", revision: 42443831}
+    - {label: 1938-39, title: "Футбольна ліга Англії 1938—1939", revision: 42443835}
+    - {label: 1946-47, title: "Футбольна ліга Англії 1946—1947", revision: 42452393}
+    - {label: 1947-48, title: "Футбольна ліга Англії 1947—1948", revision: 42452395}
+    - {label: 1948-49, title: "Футбольна ліга Англії 1948—1949", revision: 45405072}
+    - {label: 1949-50, title: "Футбольна ліга Англії 1949—1950", revision: 42452400}
+    - {label: 1950-51, title: "Футбольна ліга Англії 1950—1951", revision: 42452403}
+    - {label: 1951-52, title: "Футбольна ліга Англії 1951—1952", revision: 42452407}
+    - {label: 1952-53, title: "Футбольна ліга Англії 1952—1953", revision: 42452409}
+    - {label: 1953-54, title: "Футбольна ліга Англії 1953—1954", revision: 42452411}
+    - {label: 1954-55, title: "Футбольна ліга Англії 1954—1955", revision: 43923647}
+    - {label: 1955-56, title: "Футбольна ліга Англії 1955—1956", revision: 42459686}
+    - {label: 1956-57, title: "Футбольна ліга Англії 1956—1957", revision: 42459690}
+    - {label: 1957-58, title: "Футбольна ліга Англії 1957—1958", revision: 42459696}
+    - {label: 1958-59, title: "Футбольна ліга Англії 1958—1959", revision: 42459700}
+    - {label: 1959-60, title: "Футбольна ліга Англії 1959—1960", revision: 42459710}
+    - {label: 1977-78, title: "Футбольна ліга Англії 1977—1978", revision: 42470876}
+    - {label: 1978-79, title: "Футбольна ліга Англії 1978—1979", revision: 42470887}
+    - {label: 1979-80, title: "Футбольна ліга Англії 1979—1980", revision: 42470894}
+    - {label: 1980-81, title: "Футбольна ліга Англії 1980—1981", revision: 42470902}
+    - {label: 1981-82, title: "Футбольна ліга Англії 1981—1982", revision: 42470909}
+    - {label: 1982-83, title: "Футбольна ліга Англії 1982—1983", revision: 42470914}
+    - {label: 1983-84, title: "Футбольна ліга Англії 1983—1984", revision: 42470917}
+    - {label: 1984-85, title: "Футбольна ліга Англії 1984—1985", revision: 42470921}
+    - {label: 1985-86, title: "Футбольна ліга Англії 1985—1986", revision: 42470927}
+    - {label: 1986-87, title: "Футбольна ліга Англії 1986—1987", revision: 42479157}
+    - {label: 1987-88, title: "Футбольна ліга Англії 1987—1988", revision: 42479161}
+    - {label: 1988-89, title: "Футбольна ліга Англії 1988—1989", revision: 42479166}
+
+- competition: Q13394  # Ligue 1, the seasons Russian Wikipedia gives in another format
+  wiki: fr
+  layout: grids
+  seasons:
+    - {label: 1932-33, title: "Championnat de France de football 1932-1933", revision: 242549609}
+    - {label: 2007-08, title: "Championnat de France de football 2007-2008", revision: 241729083}
+    - {label: 2008-09, title: "Championnat de France de football 2008-2009", revision: 241139727}
+    - {label: 2009-10, title: "Championnat de France de football 2009-2010", revision: 242769278}
+    - {label: 2010-11, title: "Championnat de France de football 2010-2011", revision: 242050778}
+    - {label: 2011-12, title: "Championnat de France de football 2011-2012", revision: 241215848}
+    - {label: 2012-13, title: "Championnat de France de football 2012-2013", revision: 240713646}
+    - {label: 2013-14, title: "Championnat de France de football 2013-2014", revision: 234585767}
