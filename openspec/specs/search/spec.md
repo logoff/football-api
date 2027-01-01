@@ -48,7 +48,7 @@ A competition SHALL be found by its name. A team SHALL be found by its name and 
 
 ### Requirement: Hits and their order
 
-Each hit SHALL give `kind`, `id`, `name` (the entity's own name), `matched_name` (the name that matched), `score` (0 to 1, the closeness of the match), `country` (a competition's or team's country, a person's nationality), `seasons` (how many seasons the entity has in the data), `first_year` and `last_year`. An entity SHALL appear once per kind, scored by its best-matching name. Hits SHALL be ordered by `score`, then with a name equal to `q` (ignoring case and accents) first, then by `seasons`, highest first, then by `name` and `id`.
+Each hit SHALL give `kind`, `id`, `name` (the entity's own name), `matched_name` (the name that matched), `score` (0 to 1, the closeness of the match), `country` (a competition's or team's country, a person's nationality), `seasons` (how many seasons the entity has in the data), `first_year` and `last_year` (the year its first season starts and its last ends; a season without dates SHALL count the years its label gives, so `1991-92` starts in 1991 and ends in 1992). An entity SHALL appear once per kind, scored by its best-matching name. Hits SHALL be ordered by `score`, then with a name equal to `q` (ignoring case and accents) first, then by `seasons`, highest first, then by `name` and `id`.
 
 #### Scenario: More seasons first
 
