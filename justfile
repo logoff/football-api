@@ -74,6 +74,10 @@ lineup-pages *args:
 cross-check *qids:
     uv run python -m football_api.cross_check {{qids}}
 
+# Compare Wikipedia league seasons with the final tables on their own pages; report only
+table-check *qids:
+    uv run python -m football_api.table_check {{qids}}
+
 # Add to seeds/wikipedia_qids.yaml the titles the pinned Wikipedia revisions link and it lacks, with their current QIDs
 wikipedia-qids:
     uv run python -m football_api.wikipedia_qids
