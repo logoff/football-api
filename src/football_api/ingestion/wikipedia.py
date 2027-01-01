@@ -2404,9 +2404,10 @@ def russian_tip(tip: str) -> tuple[int | None, date]:
     return (int(m[1]) if m[1] else None), date(int(m[4]), _RU_MONTHS[m[3]], int(m[2]))
 
 
-def parse_dated_grids(html: str) -> list[DatedGrid]:
+def parse_dated_grids(html: str, dates: bool = True) -> list[DatedGrid]:
     """Every square results grid whose columns are numbered 1 to N, in any order, and whose rows link
-    their club, in page order. The Nth column is the Nth row's club."""
+    their club, in page order. The Nth column is the Nth row's club. Without `dates`, tooltips are
+    left unread, for a cross-check that compares scores only (cross-check-wikipedia-seasons D2)."""
     soup = BeautifulSoup(html, "html.parser")
     out: list[DatedGrid] = []
     for table in soup.find_all("table"):
@@ -2437,7 +2438,7 @@ def parse_dated_grids(html: str) -> list[DatedGrid]:
                 text = " ".join((tip if isinstance(tip, Tag) else cell).get_text(" ").split())
                 m = _RU_SCORE.match(text)
                 score = (int(m[1]), int(m[2])) if m else None
-                matchday, day = russian_tip(str(tip["title"])) if isinstance(tip, Tag) else (None, None)
+                matchday, day = russian_tip(str(tip["title"])) if dates and isinstance(tip, Tag) else (None, None)
                 cells.append(DatedGridCell(i, j, score, matchday, day, text))
         out.append(DatedGrid(cast(list[str], titles), [_row_name(r[0]) for r in body], cells))
     return out

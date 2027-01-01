@@ -70,6 +70,10 @@ goal-pages *args:
 lineup-pages *args:
     uv run python -m football_api.lineup_pages {{args}}
 
+# Compare league seasons read from Wikipedia with a second Wikipedia's grids (seeds/cross_checks.yaml); report only
+cross-check *qids:
+    uv run python -m football_api.cross_check {{qids}}
+
 # Add to seeds/wikipedia_qids.yaml the titles the pinned Wikipedia revisions link and it lacks, with their current QIDs
 wikipedia-qids:
     uv run python -m football_api.wikipedia_qids

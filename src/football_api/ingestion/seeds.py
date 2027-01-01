@@ -668,6 +668,35 @@ def _load(path: Path) -> object:
         return yaml.safe_load(fh)
 
 
+class CrossCheckSeason(_Seed):
+    """One season's page in a second Wikipedia (cross-check-wikipedia-seasons D1)."""
+
+    label: str = Field(description="The season's label, as in competitions.yaml")
+    title: str
+    revision: int
+    qids: dict[str, str] | None = Field(default=None, min_length=1, description="QIDs for titles the grid links otherwise, as `wikipedia_qids`")
+
+
+class CrossCheck(_Seed):
+    """A second Wikipedia's results grids for a league's seasons, read only to compare their scores
+    with the stored ones (cross-check-wikipedia-seasons D1, D2)."""
+
+    competition: str = Field(pattern=r"^Q\d+$", description="The competition's Wikidata QID")
+    wiki: str = Field(pattern=r"^[a-z]{2,3}$")
+    layout: Literal["grids", "numbered_grids"] = Field(
+        description="`grids`, rows and columns linking their clubs; `numbered_grids`, columns numbered 1 to N in row order"
+    )
+    seasons: list[CrossCheckSeason] = Field(min_length=1)
+
+    def pin(self, season: CrossCheckSeason) -> WikipediaPin:
+        return WikipediaPin(title=season.title, revision=season.revision, wiki=self.wiki)
+
+
+def load_cross_checks(path: Path | None = None) -> list[CrossCheck]:
+    file = path or get_settings().seeds_dir / "cross_checks.yaml"
+    return TypeAdapter(list[CrossCheck]).validate_python(_load(file) or []) if file.exists() else []
+
+
 def load_competitions(path: Path | None = None) -> list[CompetitionSeed]:
     data = _load(path or get_settings().seeds_dir / "competitions.yaml")
     competitions = TypeAdapter(list[CompetitionSeed]).validate_python(data)
