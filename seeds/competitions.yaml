@@ -799,6 +799,11 @@
         tz: Europe/Madrid
         source:
           - {title: "Чемпионат Испании по футболу 1934/1935", revision: 156626366, wiki: ru}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Испании по футболу 1934/1935", revision: 156626366, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tabless/spanhist2839.html"
+        matches:
+          - {home: Q7156, away: Q10333, was: "5–2", score: "3–2"}  # FC Barcelona v Valencia CF
     - label: 1935-36
       start_year: 1935
       wikipedia_source:
@@ -817,6 +822,12 @@
         tz: Europe/Madrid
         source:
           - {title: "Чемпионат Испании по футболу 1939/1940", revision: 156626368, wiki: ru}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Испании по футболу 1939/1940", revision: 156626368, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tabless/spanhist2839.html"
+        matches:
+          - {home: Q8749, away: Q10329, was: "3–3", score: "2–0"}  # Celta de Vigo v Sevilla FC
+          - {home: Q8749, away: Q10333, was: "2–1", score: "3–2"}  # Celta de Vigo v Valencia CF
     - label: 1940-41
       start_year: 1940
       wikipedia_source:
@@ -862,6 +873,11 @@
         tz: Europe/Madrid
         source:
           - {title: "Чемпионат Испании по футболу 1944/1945", revision: 156626374, wiki: ru}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Испании по футболу 1944/1945", revision: 156626374, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tabless/spanhist3949.html"
+        matches:
+          - {home: Q12278, away: Q16549751, was: "2–2", score: "2–0"}  # Real Gijón v Atlético Aviación
     - label: 1945-46
       start_year: 1945
       wikipedia_source:
@@ -871,6 +887,14 @@
         tz: Europe/Madrid
         source:
           - {title: "Чемпионат Испании по футболу 1945/1946", revision: 156626375, wiki: ru}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Испании по футболу 1945/1946", revision: 156626375, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tabless/spanhist3949.html"
+        matches:
+          - {home: Q16549751, away: Q10329, was: "2–1", score: "1–1"}  # Atlético Aviación v Sevilla FC
+          - {home: Q8687, away: Q16549751, was: "1–2", score: "0–2"}  # Atlético Bilbao v Atlético Aviación
+          - {home: Q8687, away: Q7156, was: "2–0", score: "2–1"}  # Atlético Bilbao v FC Barcelona
+          - {home: Q837238, away: Q743557, was: "3–1", score: "1–1"}  # CD Alcoyano v CD Castellón
     - label: 1946-47
       start_year: 1946
       wikipedia_source:
@@ -889,6 +913,11 @@
         tz: Europe/Madrid
         source:
           - {title: "Чемпионат Испании по футболу 1947/1948", revision: 156626377, wiki: ru}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Испании по футболу 1947/1948", revision: 156626377, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tabless/spanhist3949.html"
+        matches:
+          - {home: Q8749, away: Q12260, was: "1–1", score: "2–0"}  # Celta de Vigo v CE Sabadell CF
     - label: 1948-49
       start_year: 1948
       wikipedia_source:
@@ -917,6 +946,12 @@
         tz: Europe/Madrid
         source:
           - {title: "Чемпионат Испании по футболу 1950/1951", revision: 156626381, wiki: ru}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Испании по футболу 1950/1951", revision: 156626381, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tabless/spanhist4959.html"
+        matches:
+          - {home: Q16549751, away: Q10333, was: "3–1", score: "3–2"}  # Atlético Madrid v Valencia CF
+          - {home: Q8780, away: Q12236, was: "2–0", score: "2–1"}  # RCD Espanyol v Racing de Santander
     - label: 1951-52
       start_year: 1951
       wikipedia_grids: [Results]  # not the relegation group, which Segunda clubs played
@@ -938,6 +973,12 @@
         tz: Europe/Madrid
         source:
           - {title: "Чемпионат Испании по футболу 1952/1953", revision: 156626383, wiki: ru}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Испании по футболу 1952/1953", revision: 156626383, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tabless/spanhist4959.html"
+        matches:
+          - {home: Q8687, away: Q12236, was: "5–2", score: "5–0"}  # Atlético Bilbao v Racing de Santander
+          - {home: Q10319, away: Q10329, was: "4–0", score: "0–4"}  # Real Valladolid v Sevilla FC
     - label: 1953-54
       start_year: 1953
       wikipedia_grids: [Results]  # not the relegation group, which Segunda clubs played
@@ -948,6 +989,11 @@
         tz: Europe/Madrid
         source:
           - {title: "Чемпионат Испании по футболу 1953/1954", revision: 156626385, wiki: ru}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Испании по футболу 1953/1954", revision: 156626385, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tabless/spanhist4959.html"
+        matches:
+          - {home: Q837183, away: Q8780, was: "4–0", score: "3–0"}  # Real Jaén v RCD Espanyol
     - label: 1954-55
       start_year: 1954
       wikipedia_grids: [Results]  # not the relegation group, which Segunda clubs played
@@ -958,6 +1004,11 @@
         tz: Europe/Madrid
         source:
           - {title: "Чемпионат Испании по футболу 1954/1955", revision: 156626386, wiki: ru}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Испании по футболу 1954/1955", revision: 156626386, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tabless/spanhist4959.html"
+        matches:
+          - {home: Q124518, away: Q223620, was: "2–1", score: "2–0"}  # CD Málaga v Deportivo Alavés
     - label: 1955-56
       start_year: 1955
       wikipedia_grids: [Results]  # not the relegation group, which Segunda clubs played
@@ -968,6 +1019,11 @@
         tz: Europe/Madrid
         source:
           - {title: "Чемпионат Испании по футболу 1955/1956", revision: 156626387, wiki: ru}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Испании по футболу 1955/1956", revision: 156626387, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tabless/spanhist4959.html"
+        matches:
+          - {home: Q582342, away: Q8687, was: "2–3", score: "1–3"}  # Cultural y Deportiva Leonesa v Atlético Bilbao
     - label: 1956-57
       start_year: 1956
       wikipedia_source:
@@ -1013,6 +1069,11 @@
         tz: Europe/Madrid
         source:
           - {title: "Чемпионат Испании по футболу 1960/1961", revision: 156626392, wiki: ru}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Испании по футболу 1960/1961", revision: 156626392, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tabless/spanhist5969.html"
+        matches:
+          - {home: Q8723, away: Q16549751, was: "0–0", score: "1–0"}  # Real Betis v Atlético Madrid
     - label: 1961-62
       start_year: 1961
       wikipedia_source:
@@ -1022,6 +1083,12 @@
         tz: Europe/Madrid
         source:
           - {title: "Чемпионат Испании по футболу 1961/1962", revision: 156626394, wiki: ru}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Испании по футболу 1961/1962", revision: 156626394, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tabless/spanhist5969.html"
+        matches:
+          - {home: Q12236, away: Q216661, was: "0–0", score: "2–1"}  # Racing de Santander v CD Tenerife
+          - {home: Q12236, away: Q10333, was: "4–1", score: "3–2"}  # Racing de Santander v Valencia CF
     - label: 1962-63
       start_year: 1962
       wikipedia_source:
@@ -1371,6 +1438,12 @@
         tz: Europe/Madrid
         source:
           - {title: "Чемпионат Испании по футболу 1999/2000", revision: 156626446, wiki: ru}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Испании по футболу 1999/2000", revision: 156626446, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tabless/span00.html"
+        matches:
+          - {home: Q223620, away: Q7156, was: "2–3", score: "2–1"}  # Deportivo Alavés v FC Barcelona
+          - {home: Q10315, away: Q8780, was: "1–3", score: "1–0"}  # Real Sociedad v RCD Espanyol
     - label: 2000-01
       start_year: 2000
       wikipedia_source:
@@ -2104,6 +2177,11 @@
       wikipedia_layout: paired_lists
       wikipedia_source:
         - {title: "Serie A 1930-1931", revision: 152261876, wiki: it}
+      wikipedia_corrections:
+        source: {title: "1930–31 Serie A", revision: 1391233220, wiki: en}
+        evidence: "RSSSF, https://www.rsssf.org/tablesi/ital31.html"
+        matches:
+          - {home: Q289289, away: Q2609, was: "0–2", score: "0–1"}  # Legnano v Lazio
     - label: 1931-32
       start_year: 1931
       wikipedia_layout: paired_lists
@@ -2205,6 +2283,12 @@
       wikipedia_layout: paired_lists
       wikipedia_source:
         - {title: "Serie A 1950-1951", revision: 153777690, wiki: it}
+      wikipedia_corrections:
+        source: {title: "1950–51 Serie A", revision: 1391234581, wiki: en}
+        evidence: "RSSSF, https://www.rsssf.org/tablesi/ital51.html"
+        matches:
+          - {home: Q1422, away: Q2768, was: "4–1", score: "5–1"}  # Juventus v Torino
+          - {home: Q2768, away: Q1422, was: "1–5", score: "1–4"}  # Torino v Juventus
     - label: 1951-52
       start_year: 1951
       wikipedia_layout: paired_lists
@@ -2267,6 +2351,12 @@
       wikipedia_row_qids: {"Lanerossi Vicenza": Q8643}
       wikipedia_source:
         - {title: "Serie A 1960-1961", revision: 153587964, wiki: it}
+      wikipedia_corrections:
+        source: {title: "1960–61 Serie A", revision: 1391235854, wiki: en}
+        evidence: "RSSSF, https://www.rsssf.org/tablesi/ital61.html"
+        matches:
+          - {home: Q631, away: Q1543, was: "1–0", score: "1–2"}  # Inter v Milan
+          - {home: Q1543, away: Q631, was: "2–1", score: "0–1"}  # Milan v Inter
     - label: 1961-62
       start_year: 1961
       wikipedia_layout: paired_lists
@@ -2751,6 +2841,12 @@
       start_year: 1934
       wikipedia_source:
         - {title: "1934–35 French Division 1", revision: 1321052571}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1934/1935", revision: 120009400, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q982889, away: Q590144, was: "5–3", score: "5–1"}  # RC Paris v FC Antibes
+          - {home: Q982889, away: Q1757655, was: "6–1", score: "6–3"}  # RC Paris v Olympique Alès
     - label: 1935-36
       start_year: 1935
       wikipedia_source:
@@ -2763,26 +2859,100 @@
       start_year: 1937
       wikipedia_source:
         - {title: "1937–38 French Division 1", revision: 1317940516}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1937/1938", revision: 130273981, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q298267, away: Q1514915, was: "0–0", score: "1–1"}  # AS Cannes v SC Fives
+          - {home: Q1383478, away: Q1271664, was: "1–2", score: "0–1"}  # Excelsior AC Roubaix v RC Roubaix
+          - {home: Q1383478, away: Q212269, was: "5–0", score: "4–0"}  # Excelsior AC Roubaix v Valenciennes FC
+          - {home: Q1271664, away: Q1383478, was: "1–0", score: "2–1"}  # RC Roubaix v Excelsior AC Roubaix
+          - {home: Q1514915, away: Q298267, was: "2–2", score: "1–1"}  # SC Fives v AS Cannes
+          - {home: Q212269, away: Q1383478, was: "1–0", score: "1–1"}  # Valenciennes FC v Excelsior AC Roubaix
     - label: 1938-39
       start_year: 1938
       wikipedia_source:
         - {title: "1938–39 French Division 1", revision: 1338013333}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1938/1939", revision: 130273936, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q19521, away: Q328658, was: "4–2", score: "0–0"}  # AS Saint-Étienne v Le Havre AC
+          - {home: Q867320, away: Q1514915, was: "1–3", score: "2–3"}  # FC Rouen v SC Fives
+          - {home: Q940001, away: Q1383478, was: "2–0", score: "4–2"}  # FC Sète v Excelsior AC Roubaix
+          - {home: Q940001, away: Q221525, was: "5–0", score: "6–3"}  # FC Sète v FC Metz
+          - {home: Q940001, away: Q867320, was: "2–1", score: "2–0"}  # FC Sète v FC Rouen
+          - {home: Q940001, away: Q19512, was: "2–0", score: "2–1"}  # FC Sète v FC Sochaux-Montbéliard
+          - {home: Q940001, away: Q328658, was: "2–2", score: "3–2"}  # FC Sète v Le Havre AC
+          - {home: Q940001, away: Q2338486, was: "1–2", score: "2–2"}  # FC Sète v Olympique Lillois
+          - {home: Q940001, away: Q132885, was: "6–3", score: "1–2"}  # FC Sète v Olympique de Marseille
+          - {home: Q940001, away: Q982889, was: "3–1", score: "5–0"}  # FC Sète v RC Paris
+          - {home: Q940001, away: Q1271664, was: "2–0", score: "3–1"}  # FC Sète v RC Roubaix
+          - {home: Q940001, away: Q1514915, was: "3–2", score: "2–0"}  # FC Sète v SC Fives
+          - {home: Q328658, away: Q19521, was: "0–0", score: "2–4"}  # Le Havre AC v AS Saint-Étienne
+          - {home: Q2338486, away: Q298267, was: "4–3", score: "0–0"}  # Olympique Lillois v AS Cannes
+          - {home: Q2338486, away: Q19521, was: "1–0", score: "3–1"}  # Olympique Lillois v AS Saint-Étienne
+          - {home: Q2338486, away: Q1383478, was: "1–2", score: "4–3"}  # Olympique Lillois v Excelsior AC Roubaix
+          - {home: Q2338486, away: Q221525, was: "0–2", score: "3–2"}  # Olympique Lillois v FC Metz
+          - {home: Q2338486, away: Q867320, was: "3–1", score: "5–3"}  # Olympique Lillois v FC Rouen
+          - {home: Q2338486, away: Q19512, was: "0–1", score: "2–0"}  # Olympique Lillois v FC Sochaux-Montbéliard
+          - {home: Q2338486, away: Q940001, was: "2–0", score: "1–0"}  # Olympique Lillois v FC Sète
+          - {home: Q2338486, away: Q328658, was: "2–0", score: "1–0"}  # Olympique Lillois v Le Havre AC
+          - {home: Q2338486, away: Q132885, was: "3–2", score: "0–1"}  # Olympique Lillois v Olympique de Marseille
+          - {home: Q2338486, away: Q191843, was: "0–1", score: "2–0"}  # Olympique Lillois v RC Lens
+          - {home: Q2338486, away: Q982889, was: "2–1", score: "0–2"}  # Olympique Lillois v RC Paris
+          - {home: Q2338486, away: Q1271664, was: "5–3", score: "2–1"}  # Olympique Lillois v RC Roubaix
+          - {home: Q2338486, away: Q1514915, was: "1–0", score: "1–2"}  # Olympique Lillois v SC Fives
+          - {home: Q191843, away: Q19521, was: "1–2", score: "1–0"}  # RC Lens v AS Saint-Étienne
+          - {home: Q191843, away: Q221525, was: "1–1", score: "2–1"}  # RC Lens v FC Metz
+          - {home: Q191843, away: Q867320, was: "1–0", score: "0–2"}  # RC Lens v FC Rouen
+          - {home: Q191843, away: Q19512, was: "1–1", score: "2–2"}  # RC Lens v FC Sochaux-Montbéliard
+          - {home: Q191843, away: Q940001, was: "2–2", score: "1–2"}  # RC Lens v FC Sète
+          - {home: Q191843, away: Q328658, was: "3–1", score: "4–2"}  # RC Lens v Le Havre AC
+          - {home: Q191843, away: Q2338486, was: "2–3", score: "3–1"}  # RC Lens v Olympique Lillois
+          - {home: Q191843, away: Q132885, was: "2–1", score: "2–3"}  # RC Lens v Olympique de Marseille
+          - {home: Q191843, away: Q982889, was: "3–1", score: "1–1"}  # RC Lens v RC Paris
+          - {home: Q191843, away: Q1271664, was: "0–2", score: "3–1"}  # RC Lens v RC Roubaix
+          - {home: Q191843, away: Q1514915, was: "4–2", score: "1–0"}  # RC Lens v SC Fives
     - label: 1945-46
       start_year: 1945
       wikipedia_source:
         - {title: "1945–46 French Division 1", revision: 1347136215}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1945/1946", revision: 111570269, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q126334, away: Q867320, was: "1–1", score: "0–1"}  # RC Strasbourg v FC Rouen
     - label: 1946-47
       start_year: 1946
       wikipedia_source:
         - {title: "1946–47 French Division 1", revision: 1317940502}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1946/1947", revision: 111570110, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q1474354, away: Q208228, was: "3–2", score: "2–2"}  # Stade Français (association football) v Stade de Reims
     - label: 1947-48
       start_year: 1947
       wikipedia_source:
         - {title: "1947–48 French Division 1", revision: 1368019412}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1947/1948", revision: 111570331, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q982889, away: Q1474354, was: "1–5", score: "5–1"}  # RC Paris v Stade Français (association football)
+          - {home: Q1474354, away: Q982889, was: "0–1", score: "1–0"}  # Stade Français (association football) v RC Paris
     - label: 1948-49
       start_year: 1948
       wikipedia_source:
         - {title: "1948–49 French Division 1", revision: 1367074622}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1948/1949", revision: 111570489, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q19521, away: Q940001, was: "0–1", score: "0–0"}  # AS Saint-Étienne v FC Sète
+          - {home: Q208228, away: Q126334, was: "2–0", score: "3–0"}  # Stade de Reims v RC Strasbourg
+          - {home: Q208228, away: Q2422417, was: "3–0", score: "2–0"}  # Stade de Reims v Toulouse FC (1937)
     - label: 1949-50
       start_year: 1949
       wikipedia_source:
@@ -2811,10 +2981,20 @@
       start_year: 1955
       wikipedia_source:
         - {title: "1955–56 French Division 1", revision: 1374368907}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1955/1956", revision: 130273771, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q1387406, away: Q221525, was: "1–3", score: "1–2"}  # FC Nancy v FC Metz
     - label: 1956-57
       start_year: 1956
       wikipedia_source:
         - {title: "1956–57 French Division 1", revision: 1376621844}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1956/1957", revision: 136309664, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q1387406, away: Q704, was: "0–2", score: "2–2"}  # FC Nancy v Olympique Lyonnais
     - label: 1957-58
       start_year: 1957
       wikipedia_source:
@@ -2827,10 +3007,20 @@
       start_year: 1959
       wikipedia_source:
         - {title: "1959–60 French Division 1", revision: 1367074959}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1959/1960", revision: 148962687, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q212269, away: Q19509, was: "2–0", score: "3–0"}  # Valenciennes FC v Stade Rennais F.C.
     - label: 1960-61
       start_year: 1960
       wikipedia_source:
         - {title: "1960–61 French Division 1", revision: 1372120028}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1960/1961", revision: 148962688, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q845137, away: Q2422417, was: "1–1", score: "1–0"}  # Angers SCO v Toulouse FC (1937)
     - label: 1961-62
       start_year: 1961
       wikipedia_source:
@@ -2843,6 +3033,12 @@
       start_year: 1963
       wikipedia_source:
         - {title: "1963–64 French Division 1", revision: 1367075112}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1963/1964", revision: 111601588, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q845137, away: Q212269, was: "2–2", score: "3–2"}  # Angers SCO v Valenciennes FC
+          - {home: Q704, away: Q19509, was: "4–2", score: "4–1"}  # Olympique Lyonnais v Stade Rennais F.C.
     - label: 1964-65
       start_year: 1964
       wikipedia_source:
@@ -2863,10 +3059,21 @@
       start_year: 1968
       wikipedia_source:
         - {title: "1968–69 French Division 1", revision: 1331653582}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1968/1969", revision: 130253435, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q608988, away: Q208399, was: "5–1", score: "0–0"}  # CS Sedan Ardennes v SC Bastia
+          - {home: Q208399, away: Q608988, was: "0–0", score: "1–5"}  # SC Bastia v CS Sedan Ardennes
     - label: 1969-70
       start_year: 1969
       wikipedia_source:
         - {title: "1969–70 French Division 1", revision: 1386051095}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1969/1970", revision: 126539183, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q192071, away: Q270051, was: "5–0", score: "6–0"}  # FC Nantes v AC Ajaccio
     - label: 1970-71
       start_year: 1970
       wikipedia_source:
@@ -2895,14 +3102,49 @@
       start_year: 1976
       wikipedia_source:
         - {title: "1976–77 French Division 1", revision: 1368059899}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1976/1977", revision: 141883994, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q19516, away: Q760736, was: "3–2", score: "3–3"}  # Lille OSC v Stade Lavallois
     - label: 1977-78
       start_year: 1977
       wikipedia_source:
         - {title: "1977–78 French Division 1", revision: 1370874302}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1977/1978", revision: 154104871, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q172476, away: Q185163, was: "3–5", score: "0–1"}  # FC Girondins de Bordeaux v OGC Nice
+          - {home: Q221525, away: Q132885, was: "0–2", score: "0–4"}  # FC Metz v Olympique de Marseille
+          - {home: Q867320, away: Q132885, was: "0–2", score: "1–4"}  # FC Rouen v Olympique de Marseille
+          - {home: Q19512, away: Q221525, was: "4–0", score: "3–0"}  # FC Sochaux-Montbéliard v FC Metz
+          - {home: Q19512, away: Q501693, was: "5–2", score: "6–2"}  # FC Sochaux-Montbéliard v Troyes AC
+          - {home: Q185163, away: Q172476, was: "1–0", score: "5–3"}  # OGC Nice v FC Girondins de Bordeaux
+          - {home: Q704, away: Q483020, was: "2–3", score: "3–2"}  # Olympique Lyonnais v Paris Saint-Germain F.C.
+          - {home: Q704, away: Q212269, was: "1–2", score: "0–1"}  # Olympique Lyonnais v Valenciennes FC
+          - {home: Q132885, away: Q221525, was: "4–0", score: "2–0"}  # Olympique de Marseille v FC Metz
+          - {home: Q132885, away: Q867320, was: "4–1", score: "2–0"}  # Olympique de Marseille v FC Rouen
+          - {home: Q483020, away: Q221525, was: "2–0", score: "3–0"}  # Paris Saint-Germain F.C. v FC Metz
+          - {home: Q483020, away: Q704, was: "2–3", score: "3–2"}  # Paris Saint-Germain F.C. v Olympique Lyonnais
+          - {home: Q483020, away: Q501693, was: "8–2", score: "7–2"}  # Paris Saint-Germain F.C. v Troyes AC
+          - {home: Q212269, away: Q704, was: "1–0", score: "2–1"}  # Valenciennes FC v Olympique Lyonnais
     - label: 1978-79
       start_year: 1978
       wikipedia_source:
         - {title: "1978–79 French Division 1", revision: 1373897412}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1978/1979", revision: 130253324, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q180305, away: Q704, was: "0–1", score: "0–0"}  # AS Monaco FC v Olympique Lyonnais
+          - {home: Q704, away: Q180305, was: "0–0", score: "1–0"}  # Olympique Lyonnais v AS Monaco FC
+          - {home: Q132885, away: Q208228, was: "0–0", score: "1–0"}  # Olympique de Marseille v Stade de Reims
+          - {home: Q1051013, away: Q208228, was: "2–1", score: "2–0"}  # Paris FC v Stade de Reims
+          - {home: Q483020, away: Q760736, was: "1–2", score: "3–2"}  # Paris Saint-Germain F.C. v Stade Lavallois
+          - {home: Q760736, away: Q483020, was: "2–3", score: "2–1"}  # Stade Lavallois v Paris Saint-Germain F.C.
+          - {home: Q208228, away: Q132885, was: "0–1", score: "0–0"}  # Stade de Reims v Olympique de Marseille
+          - {home: Q208228, away: Q1051013, was: "0–2", score: "1–2"}  # Stade de Reims v Paris FC
     - label: 1979-80
       start_year: 1979
       wikipedia_source:
@@ -2931,6 +3173,12 @@
       start_year: 1985
       wikipedia_source:
         - {title: "1985–86 French Division 1", revision: 1376526535}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1985/1986", revision: 130253233, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/franfullhist.html"
+        matches:
+          - {home: Q180305, away: Q19512, was: "1–0", score: "1–1"}  # AS Monaco FC v FC Sochaux-Montbéliard
+          - {home: Q19516, away: Q192071, was: "0–0", score: "0–1"}  # Lille OSC v FC Nantes
     - label: 1986-87
       start_year: 1986
       wikipedia_source:
@@ -2983,6 +3231,11 @@
       start_year: 1998
       wikipedia_source:
         - {title: "1998–99 French Division 1", revision: 1377046943}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 1998/1999", revision: 130239853, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/fran99.html"
+        matches:
+          - {home: Q19513, away: Q19509, was: "4–2", score: "3–1"}  # Montpellier HSC v Stade Rennais F.C.
     - label: 1999-00
       start_year: 1999
       wikipedia_source:
@@ -3015,10 +3268,26 @@
       start_year: 2006
       wikipedia_source:
         - {title: "2006–07 Ligue 1", revision: 1370960702}
+      wikipedia_corrections:
+        source: {title: "Чемпионат Франции по футболу 2006/2007", revision: 151679463, wiki: ru}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/fran07.html"
+        matches:
+          - {home: Q180305, away: Q19523, was: "2–1", score: "2–0"}  # AS Monaco FC v AS Nancy
+          - {home: Q180305, away: Q704, was: "2–0", score: "1–0"}  # AS Monaco FC v Olympique Lyonnais
+          - {home: Q608988, away: Q483020, was: "1–0", score: "2–0"}  # CS Sedan Ardennes v Paris Saint-Germain F.C.
+          - {home: Q132885, away: Q19516, was: "4–0", score: "4–1"}  # Olympique de Marseille v Lille OSC
+          - {home: Q19509, away: Q191843, was: "0–0", score: "1–0"}  # Stade Rennais F.C. v RC Lens
     - label: 2007-08
       start_year: 2007
       wikipedia_source:
         - {title: "2007–08 Ligue 1", revision: 1389449822}
+      wikipedia_corrections:
+        source: {title: "Championnat de France de football 2007-2008", revision: 241729083, wiki: fr}
+        evidence: "RSSSF, https://www.rsssf.org/tablesf/fran08.html"
+        matches:
+          - {home: Q182876, away: Q704, was: "1–2", score: "1–3"}  # AJ Auxerre v Olympique Lyonnais
+          - {home: Q126334, away: Q19523, was: "0–1", score: "0–0"}  # RC Strasbourg Alsace v AS Nancy
+          - {home: Q212269, away: Q185163, was: "0–2", score: "1–2"}  # Valenciennes FC v OGC Nice
     - label: 2008-09
       start_year: 2008
       wikipedia_source:
