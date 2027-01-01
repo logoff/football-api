@@ -2,9 +2,9 @@
 
 ## 1. Corrections
 
-- [ ] 1.1 `wikipedia_corrections` and its checks (D1)
-- [ ] 1.2 The page among the season's pins (D2)
-- [ ] 1.3 Tests
+- [x] 1.1 `wikipedia_corrections` and its checks (D1)
+- [x] 1.2 The page among the season's pins (D2)
+- [x] 1.3 Tests
 
 ## 2. Seasons
 

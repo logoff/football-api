@@ -136,7 +136,7 @@ WIKIPEDIA_OPTIONS = (
     "wikipedia_redated",
     "wikipedia_readmitted",
     "wikipedia_eliminated",
-    "wikipedia_row_qids", "wikipedia_partial_grid", "wikipedia_layout", "wikipedia_dates",
+    "wikipedia_row_qids", "wikipedia_partial_grid", "wikipedia_layout", "wikipedia_dates", "wikipedia_corrections",
 )
 # Season options left out of the season fingerprint while unset, so adding one doesn't change every season's.
 OPTIONAL_FIELDS = (*WIKIPEDIA_OPTIONS, "rounds", "goals", "goals_wikipedia", "lineups_wikipedia")
@@ -202,6 +202,31 @@ class DatesSource(_Seed):
         default=None, min_length=1, description="As the season's `wikipedia_row_qids`, for the names this page shows"
     )
     tz: str = Field(default="UTC", description="IANA zone of the page's kickoff times")
+
+
+_SCORE_TEXT = r"^\d+–\d+$"
+
+
+class ScoreCorrection(_Seed):
+    """One match whose stored score the corrections' page gives otherwise (settle-wikipedia-differences D1)."""
+
+    home: str = Field(pattern=r"^Q\d+$", description="The home club's Wikidata QID, as stored")
+    away: str = Field(pattern=r"^Q\d+$", description="The away club's Wikidata QID, as stored")
+    was: str = Field(pattern=_SCORE_TEXT, description="The score the season's pages give, `1–0`: the correction applies only to it")
+    score: str = Field(pattern=_SCORE_TEXT, description="The score the corrections' page gives, `1–2`")
+
+    def goals(self, text: str) -> tuple[int, int]:
+        home, away = text.split("–")
+        return int(home), int(away)
+
+
+class Corrections(_Seed):
+    """Scores a second Wikipedia gives otherwise, where a third source sides with it
+    (settle-wikipedia-differences D1, D2). The season credits the page."""
+
+    source: WikipediaPin = Field(description="The page whose scores these are, pinned to a revision")
+    evidence: str = Field(min_length=1, description="The third source that sides with the page, such as an RSSSF page")
+    matches: list[ScoreCorrection] = Field(min_length=1)
 
 
 class SeasonSource(_Seed):
@@ -318,6 +343,11 @@ class SeasonSource(_Seed):
         "box per match under its matchday's heading (eredivisie-from-dutch-wikipedia D1)",
     )
 
+    wikipedia_corrections: Corrections | None = Field(
+        default=None,
+        description="Scores of a league season read from results grids that another Wikipedia page gives "
+        "otherwise and a third source confirms (settle-wikipedia-differences D1)",
+    )
     wikipedia_dates: DatesSource | None = Field(
         default=None,
         description="Another page whose dates and matchdays a league season read from results grids takes, each "
