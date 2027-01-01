@@ -11,7 +11,7 @@ import argparse
 import asyncio
 import sys
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping, Sequence
 from contextlib import AsyncExitStack
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -19,7 +19,7 @@ from pathlib import Path
 from football_api.cross_check import alternate
 from football_api.domain.enums import CompetitionFormat, MatchStatus
 from football_api.infra.settings import get_settings
-from football_api.ingestion.seeds import CompetitionSeed, CrossCheck, SeasonSource, WikipediaPin, load_competitions, load_cross_checks, load_teams
+from football_api.ingestion.seeds import AwardedWinner, CompetitionSeed, CrossCheck, SeasonSource, WikipediaPin, load_competitions, load_cross_checks, load_standings, load_teams
 from football_api.ingestion.title_qids import MissingTitlesError, load_title_qids
 from football_api.ingestion.wikipedia import parse_standings
 from football_api.ingestion.wikipedia_season import RevisionStore, WikipediaSourceError, read_dated_grids, seeded_qids, team_keys
@@ -34,23 +34,28 @@ Line = tuple[int, int, int, int, int, int]  # played, won, drawn, lost, goals fo
 MAX_GOALS = 12  # the most goals a side is tried with when looking for the score that explains a difference
 
 
-def lines_of(results: Iterable[Result]) -> dict[str, Line]:
-    """Each club's line from its results."""
+def lines_of(results: Iterable[Result], winners: Mapping[Fixture, str] | None = None) -> dict[str, Line]:
+    """Each club's line from its results; a level score in `winners` counts as a win for the club it
+    names, as the standings count an awarded match (`awards` in seeds/standings.yaml)."""
     t: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0, 0, 0, 0])
     for home, away, (h, a) in results:
+        winner = (winners or {}).get((home, away)) if h == a else None
         for club, scored, conceded in ((home, h, a), (away, a, h)):
             row = t[club]
             row[0] += 1
-            row[1 if scored > conceded else 2 if scored == conceded else 3] += 1
+            if winner is not None:
+                row[1 if winner == club else 3] += 1
+            else:
+                row[1 if scored > conceded else 2 if scored == conceded else 3] += 1
             row[4] += scored
             row[5] += conceded
     return {club: (r[0], r[1], r[2], r[3], r[4], r[5]) for club, r in t.items()}
 
 
-def explanations(results: list[Result], table: dict[str, Line]) -> list[tuple[Fixture, Score, Score]]:
+def explanations(results: list[Result], table: dict[str, Line], winners: Mapping[Fixture, str] | None = None) -> list[tuple[Fixture, Score, Score]]:
     """Every single score change, in a match between two clubs whose lines differ, that makes every
     differing club's line agree with the table (D2): (fixture, stored score, score)."""
-    ours = lines_of(results)
+    ours = lines_of(results, winners)
     bad = {club for club, line in table.items() if ours.get(club) != line}
     if not 1 <= len(bad) <= 2:
         return []
@@ -62,7 +67,7 @@ def explanations(results: list[Result], table: dict[str, Line]) -> list[tuple[Fi
         for h in range(MAX_GOALS + 1):
             for a in range(MAX_GOALS + 1):
                 if (h, a) != score:
-                    changed = lines_of([*rest, (home, away, (h, a))])
+                    changed = lines_of([*rest, (home, away, (h, a))], winners)
                     if all(changed[c] == table[c] for c in bad):
                         out.append(((home, away), score, (h, a)))
     return out
@@ -151,14 +156,24 @@ async def second_pages(
 
 
 async def check_season(
-    comp: CompetitionSeed, src: SeasonSource, store: RevisionStore, seeded: dict[str, str], checks: list[CrossCheck]
+    comp: CompetitionSeed,
+    src: SeasonSource,
+    store: RevisionStore,
+    seeded: dict[str, str],
+    checks: list[CrossCheck],
+    awards: Sequence[AwardedWinner] = (),
 ) -> Report:
     """The season's lines against its page's table; raises WikipediaSourceError when it has none."""
     season = await read(src, store, comp.format, seeded)
     results: list[Result] = [
         (m.home, m.away, (m.score.home, m.score.away)) for m in season.matches if m.score is not None and m.status is not MatchStatus.CANCELLED
     ]
-    ours = lines_of(results)
+    def club(qid: str) -> str:
+        return seeded.get(qid, qid)
+
+    winners = {(club(w.home), club(w.away)): club(w.home if w.winner == "home" else w.away)
+               for w in awards if w.competition == comp.wikidata and w.season == src.label}  # fmt: skip
+    ours = lines_of(results, winners)
     clubs = {m.home for m in season.matches} | {m.away for m in season.matches}
     table = await page_table(season_pins(comp, src, checks), store, seeded, clubs)
     if table is None:
@@ -166,7 +181,7 @@ async def check_season(
     report = Report(src.label, ours, table, season.clubs)
     if not report.differing:
         return report
-    report.explained = explanations(results, table)
+    report.explained = explanations(results, table, winners)
     bad = set(report.differing)
     try:
         pages = await second_pages(comp, src, store, seeded, checks, clubs)
@@ -175,7 +190,7 @@ async def check_season(
         pages = []
     for name, scores in pages:
         alt = [(h, a, scores.get((h, a), s)) for h, a, s in results]
-        lines = lines_of(alt)
+        lines = lines_of(alt, winners)
         otherwise = [((h, a), s, scores[(h, a)]) for h, a, s in results if (h, a) in scores and scores[(h, a)] != s and {h, a} & bad]
         report.second.append(SecondPage(name, all(lines.get(c) == line for c, line in table.items()), otherwise))
     return report
@@ -211,6 +226,7 @@ async def run(qids: list[str], report_path: Path | None = None) -> int:
     teams = load_teams()
     seeded = seeded_qids(teams)
     checks = load_cross_checks()
+    awards = load_standings().awards
     failed = 0
     doc: list[str] = [_HEADER]
     async with AsyncExitStack() as stack:
@@ -227,7 +243,7 @@ async def run(qids: list[str], report_path: Path | None = None) -> int:
             missing: list[str] = []
             for src in seasons:
                 try:
-                    r = await check_season(comp, src, store, seeded, checks)
+                    r = await check_season(comp, src, store, seeded, checks, awards)
                 except WikipediaSourceError as exc:
                     failed += 1
                     print(f"# {comp.name} {src.label}: not compared ({exc})", file=sys.stderr)

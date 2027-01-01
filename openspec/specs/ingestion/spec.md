@@ -2242,7 +2242,7 @@ A correction whose clubs give no match, or more than one, or whose match isn't s
 
 ### Requirement: Check against the season's own table
 
-`just table-check` SHALL read each Wikipedia league season as the sync reads it and compare each club's played, won, drawn, lost, goals for and goals against with its row in the final table of the same clubs on the season's pinned pages. For each season that differs it SHALL list the differing clubs and every single score change, between two of them, that makes them all agree. It SHALL store and change nothing.
+`just table-check` SHALL read each Wikipedia league season as the sync reads it and compare each club's played, won, drawn, lost, goals for and goals against with its row in the final table of the same clubs on the season's pinned pages, counting a level score that `seeds/standings.yaml` awards to one club as that club's win, as the standings do. For each season that differs it SHALL list the differing clubs and every single score change, between two of them, that makes them all agree. It SHALL store and change nothing.
 
 #### Scenario: A cell one goal out
 
