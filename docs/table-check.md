@@ -12,7 +12,7 @@ second page the seeds pin for the season says.
 
 ## La Liga
 
-79 of 81 seasons compared with their pages' tables, 69 agree.
+79 of 81 seasons compared with their pages' tables, 70 agree.
 
 Not compared, no table of the season's clubs: 1929, 1929-30.
 
@@ -111,13 +111,6 @@ Not compared, no table of the season's clubs: 1929, 1929-30.
 | Club         | Stored               | Table                |
 | ------------ | -------------------- | -------------------- |
 | RCD Espanyol | P38 W14 D8 L16 46–44 | P38 W15 D7 L16 46–44 |
-
-### 2003-04
-
-| Club            | Stored                | Table                 |
-| --------------- | --------------------- | --------------------- |
-| Athletic Bilbao | P38 W15 D11 L12 51–47 | P38 W15 D11 L12 53–49 |
-| Atlético Madrid | P38 W15 D10 L13 53–55 | P38 W15 D10 L13 51–53 |
 
 ## Bundesliga
 

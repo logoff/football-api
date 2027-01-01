@@ -1480,6 +1480,12 @@
       start_year: 2003
       wikipedia_source:
         - {title: "2003–04 La Liga", revision: 1377712299}
+      wikipedia_corrections:
+        source: {title: "Primera División de España 2003-04", revision: 170474256, wiki: es}
+        evidence: "RSSSF, https://www.rsssf.org/tabless/span04.html; the season page's table"
+        matches:  # the English grid has Zaragoza's two cells swapped
+          - {home: Q10308, away: Q8687, was: "0–0", score: "2–2"}  # Real Zaragoza v Athletic Club
+          - {home: Q10308, away: Q8701, was: "2–2", score: "0–0"}  # Real Zaragoza v Atlético Madrid
     - label: 2004-05
       start_year: 2004
       wikipedia_source:
