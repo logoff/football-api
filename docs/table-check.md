@@ -12,9 +12,37 @@ second page the seeds pin for the season says.
 
 ## La Liga
 
-79 of 81 seasons compared with their pages' tables, 70 agree.
+81 of 81 seasons compared with their pages' tables, 70 agree.
 
-Not compared, no table of the season's clubs: 1929, 1929-30.
+### 1929
+
+| Club                 | Stored              | Table              |
+| -------------------- | ------------------- | ------------------ |
+| Arenas de Guecho     | P18 W8 D3 L7 32–39  | P18 W0 D0 L0 32–39 |
+| Athletic Club        | P18 W8 D4 L6 43–33  | P18 W0 D0 L0 43–33 |
+| Athletic de Madrid   | P18 W8 D2 L8 43–41  | P18 W0 D0 L0 43–41 |
+| C. D. Europa         | P18 W6 D4 L8 45–49  | P18 W0 D0 L0 45–49 |
+| F. C. Barcelona      | P18 W11 D3 L4 37–23 | P18 W0 D0 L0 37–23 |
+| R. C. D. Español     | P18 W7 D4 L7 32–38  | P18 W0 D0 L0 32–38 |
+| R. U. C. Irún        | P18 W5 D2 L11 40–42 | P18 W0 D0 L0 40–42 |
+| Real Madrid F. C.    | P18 W11 D1 L6 40–27 | P18 W0 D0 L0 40–27 |
+| Real Santander R. C. | P18 W3 D3 L12 25–50 | P18 W0 D0 L0 25–50 |
+| Real Sociedad        | P18 W8 D4 L6 46–41  | P18 W0 D0 L0 46–41 |
+
+### 1929-30
+
+| Club                 | Stored              | Table              |
+| -------------------- | ------------------- | ------------------ |
+| Arenas de Guecho     | P18 W9 D2 L7 51–40  | P18 W0 D0 L0 51–40 |
+| Athletic Club        | P18 W12 D6 L0 63–28 | P18 W0 D0 L0 63–28 |
+| Athletic de Madrid   | P18 W5 D2 L11 32–50 | P18 W0 D0 L0 32–50 |
+| C. D. Europa         | P18 W6 D1 L11 29–44 | P18 W0 D0 L0 29–44 |
+| F. C. Barcelona      | P18 W11 D1 L6 46–36 | P18 W0 D0 L0 46–36 |
+| R. C. D. Español     | P18 W9 D2 L7 40–33  | P18 W0 D0 L0 40–33 |
+| R. U. C. Irún        | P18 W6 D5 L7 48–52  | P18 W0 D0 L0 48–52 |
+| Real Madrid F. C.    | P18 W7 D3 L8 45–42  | P18 W0 D0 L0 45–42 |
+| Real Santander R. C. | P18 W7 D0 L11 32–58 | P18 W0 D0 L0 32–58 |
+| Real Sociedad        | P18 W5 D4 L9 34–37  | P18 W0 D0 L0 34–37 |
 
 ### 1930-31
 
@@ -114,24 +142,53 @@ Not compared, no table of the season's clubs: 1929, 1929-30.
 
 ## Bundesliga
 
-44 of 47 seasons compared with their pages' tables, 43 agree.
+47 of 47 seasons compared with their pages' tables, 44 agree.
 
-Not compared, no table of the season's clubs: 1986-87, 1993-94, 1999-00.
+### 1971-72
 
-### 1979-80
+| Club              | Stored              | Table             |
+| ----------------- | ------------------- | ----------------- |
+| Arminia Bielefeld | P34 W6 D7 L21 41–75 | P34 W6 D7 L21 0–0 |
 
-| Club           | Stored               | Table                |
-| -------------- | -------------------- | -------------------- |
-| Kaiserslautern | P34 W18 D5 L11 75–53 | P34 W17 D7 L10 75–53 |
-| Stoccarda      | P34 W17 D7 L10 75–53 | P34 W18 D5 L11 75–53 |
+- The en cross-check does not add up: no other score for these clubs.
 
+### 2008-09
+
+| Club                | Stored                | Table                |
+| ------------------- | --------------------- | -------------------- |
+| Amburgo             | P34 W19 D4 L11 49–47  | P34 W19 D0 L4 49–47  |
+| Arminia Bielefeld   | P34 W4 D16 L14 29–56  | P34 W4 D0 L16 29–56  |
+| Bayer Leverkusen    | P34 W14 D7 L13 59–46  | P34 W14 D0 L7 59–46  |
+| Bayern Monaco       | P34 W20 D7 L7 71–42   | P34 W20 D0 L7 71–42  |
+| Bochum              | P34 W7 D11 L16 39–55  | P34 W7 D0 L11 39–55  |
+| Borussia Dortmund   | P34 W15 D14 L5 60–37  | P34 W15 D0 L14 60–37 |
+| Borussia M'gladbach | P34 W8 D7 L19 39–62   | P34 W8 D0 L7 39–62   |
+| Colonia             | P34 W11 D6 L17 35–50  | P34 W11 D0 L6 35–50  |
+| E. Francoforte      | P34 W8 D9 L17 39–60   | P34 W8 D0 L9 39–60   |
+| Energie Cottbus     | P34 W8 D6 L20 30–57   | P34 W8 D0 L6 30–57   |
+| Hannover 96         | P34 W10 D10 L14 49–69 | P34 W10 D0 L10 49–69 |
+| Hertha Berlino      | P34 W19 D6 L9 48–41   | P34 W19 D0 L6 48–41  |
+| Hoffenheim          | P34 W15 D10 L9 63–49  | P34 W15 D0 L10 63–49 |
+| Karlsruhe           | P34 W8 D5 L21 30–54   | P34 W8 D0 L5 30–54   |
+| Schalke 04          | P34 W14 D8 L12 47–35  | P34 W14 D0 L8 47–35  |
+| Stoccarda           | P34 W19 D7 L8 63–43   | P34 W19 D0 L7 63–43  |
+| Werder Brema        | P34 W12 D9 L13 64–50  | P34 W12 D0 L9 64–50  |
+| Wolfsburg           | P34 W21 D6 L7 80–41   | P34 W21 D0 L6 80–41  |
+
+- The en cross-check does not add up: no other score for these clubs.
+
+### 2009-10
+
+| Club       | Stored              | Table               |
+| ---------- | ------------------- | ------------------- |
+| Norimberga | P34 W8 D7 L19 32–58 | P34 W8 D7 L19 33–59 |
+
+- One score explains it: Norimberga v Schalke 04 1–2 → 2–3; E. Francoforte v Norimberga 1–1 → 2–2; Norimberga v Hannover 96 0–2 → 1–3; Stoccarda v Norimberga 0–0 → 1–1; Norimberga v Borussia M'gladbach 1–0 → 2–1; Bayern Monaco v Norimberga 2–1 → 3–2; Norimberga v Bochum 0–1 → 1–2; Bayer Leverkusen v Norimberga 4–0 → 5–1; Norimberga v Hertha Berlino 3–0 → 4–1; Hoffenheim v Norimberga 3–0 → 4–1; Norimberga v Werder Brema 2–2 → 3–3; Magonza v Norimberga 1–0 → 2–1; Wolfsburg v Norimberga 2–3 → 3–4; Norimberga v Friburgo 0–1 → 1–2; Borussia Dortmund v Norimberga 4–0 → 5–1; Norimberga v Amburgo 0–4 → 1–5; Colonia v Norimberga 3–0 → 4–1; Schalke 04 v Norimberga 1–0 → 2–1; Norimberga v E. Francoforte 1–1 → 2–2; Hannover 96 v Norimberga 1–3 → 2–4; Norimberga v Stoccarda 1–2 → 2–3; Borussia M'gladbach v Norimberga 2–1 → 3–2; Norimberga v Bayern Monaco 1–1 → 2–2; Bochum v Norimberga 0–0 → 1–1; Norimberga v Bayer Leverkusen 3–2 → 4–3; Hertha Berlino v Norimberga 1–2 → 2–3; Norimberga v Hoffenheim 0–0 → 1–1; Werder Brema v Norimberga 4–2 → 5–3; Norimberga v Magonza 2–0 → 3–1; Norimberga v Wolfsburg 0–2 → 1–3; Friburgo v Norimberga 2–1 → 3–2; Norimberga v Borussia Dortmund 2–3 → 3–4; Amburgo v Norimberga 4–0 → 5–1; Norimberga v Colonia 1–0 → 2–1.
 - The en cross-check does not add up: no other score for these clubs.
 
 ## Serie A
 
-63 of 81 seasons compared with their pages' tables, 60 agree.
-
-Not compared, no table of the season's clubs: 1929-30, 1939-40, 1940-41, 1941-42, 1942-43, 1946-47, 1949-50, 1961-62, 1962-63, 1964-65, 1966-67, 1978-79, 1979-80, 1980-81, 1981-82, 1999-00, 2000-01, 2008-09.
+81 of 81 seasons compared with their pages' tables, 80 agree.
 
 ### 1930-31
 
@@ -143,27 +200,11 @@ Not compared, no table of the season's clubs: 1929-30, 1939-40, 1940-41, 1941-42
 - One score explains it: Legnano v Lazio 0–1 → 0–2; Lazio v Legnano 4–0 → 5–0.
 - The en cross-check does not add up: no other score for these clubs.
 
-### 1948-49
-
-| Club    | Stored               | Table                |
-| ------- | -------------------- | -------------------- |
-| Bologna | P38 W12 D17 L9 53–46 | P38 W11 D18 L9 53–46 |
-
-- The en cross-check does not add up: no other score for these clubs.
-
-### 1993-94
-
-| Club      | Stored               | Table                |
-| --------- | -------------------- | -------------------- |
-| Cremonese | P34 W9 D14 L11 41–41 | P34 W8 D16 L10 41–41 |
-
-- The en cross-check does not add up: no other score for these clubs.
-
 ## Ligue 1
 
-73 of 76 seasons compared with their pages' tables, 61 agree.
+75 of 76 seasons compared with their pages' tables, 63 agree.
 
-Not compared, no table of the season's clubs: 1932-33, 1947-48, 1967-68.
+Not compared, no table of the season's clubs: 1932-33.
 
 ### 1937-38
 
@@ -281,9 +322,9 @@ Not compared, no table of the season's clubs: 1932-33, 1947-48, 1967-68.
 
 ## Eredivisie
 
-12 of 62 seasons compared with their pages' tables, 8 agree.
+14 of 62 seasons compared with their pages' tables, 10 agree.
 
-Not compared, no table of the season's clubs: 1956-57, 1957-58, 1958-59, 1959-60, 1960-61, 1962-63, 1963-64, 1964-65, 1965-66, 1966-67, 1967-68, 1968-69, 1969-70, 1970-71, 1971-72, 1972-73, 1973-74, 1976-77, 1977-78, 1978-79, 1979-80, 1980-81, 1981-82, 1982-83, 1983-84, 1984-85, 1985-86, 1986-87, 1987-88, 1988-89, 1989-90, 1990-91, 1991-92, 1992-93, 1993-94, 1999-00, 2002-03, 2003-04, 2004-05, 2007-08, 2008-09, 2009-10, 2010-11, 2011-12, 2012-13, 2013-14, 2014-15, 2015-16, 2016-17, 2017-18.
+Not compared, no table of the season's clubs: 1956-57, 1957-58, 1958-59, 1959-60, 1960-61, 1962-63, 1963-64, 1964-65, 1965-66, 1966-67, 1967-68, 1968-69, 1971-72, 1972-73, 1973-74, 1976-77, 1977-78, 1978-79, 1979-80, 1980-81, 1981-82, 1982-83, 1983-84, 1984-85, 1985-86, 1986-87, 1987-88, 1988-89, 1989-90, 1990-91, 1991-92, 1992-93, 1993-94, 1999-00, 2002-03, 2003-04, 2004-05, 2007-08, 2008-09, 2009-10, 2010-11, 2011-12, 2012-13, 2013-14, 2014-15, 2015-16, 2016-17, 2017-18.
 
 ### 1995-96
 
@@ -344,9 +385,67 @@ Not compared, no table of the season's clubs: 1956-57, 1957-58, 1958-59, 1959-60
 
 ## Primeira Liga
 
-19 of 84 seasons compared with their pages' tables, 14 agree.
+81 of 84 seasons compared with their pages' tables, 63 agree.
 
-Not compared, no table of the season's clubs: 1934-35, 1935-36, 1936-37, 1937-38, 1938-39, 1939-40, 1940-41, 1941-42, 1942-43, 1943-44, 1944-45, 1945-46, 1946-47, 1947-48, 1948-49, 1949-50, 1950-51, 1951-52, 1952-53, 1953-54, 1955-56, 1956-57, 1957-58, 1958-59, 1959-60, 1961-62, 1962-63, 1963-64, 1964-65, 1965-66, 1966-67, 1967-68, 1968-69, 1969-70, 1970-71, 1971-72, 1972-73, 1973-74, 1974-75, 1980-81, 1981-82, 1982-83, 1983-84, 1984-85, 1985-86, 1987-88, 1989-90, 1991-92, 1993-94, 1994-95, 1995-96, 1996-97, 1997-98, 1998-99, 1999-00, 2000-01, 2002-03, 2004-05, 2011-12, 2012-13, 2013-14, 2014-15, 2015-16, 2016-17, 2017-18.
+Not compared, no table of the season's clubs: 1959-60, 2013-14, 2014-15.
+
+### 1943-44
+
+| Club      | Stored              | Table               |
+| --------- | ------------------- | ------------------- |
+| Olhanense | P18 W10 D3 L5 46–36 | P18 W10 D2 L6 65–34 |
+| Porto     | P18 W10 D2 L6 65–34 | P18 W10 D3 L5 46–36 |
+
+### 1949-50
+
+| Club    | Stored              | Table               |
+| ------- | ------------------- | ------------------- |
+| Estoril | P26 W7 D7 L12 50–59 | P26 W7 D7 L12 45–59 |
+
+- One score explains it: Estoril v Lusitano VRSA 10–0 → 5–0.
+
+### 1953-54
+
+| Club     | Stored              | Table               |
+| -------- | ------------------- | ------------------- |
+| Atlético | P26 W10 D8 L8 49–43 | P26 W10 D8 L8 43–39 |
+
+### 1961-62
+
+| Club       | Stored              | Table               |
+| ---------- | ------------------- | ------------------- |
+| Salgueiros | P26 W2 D3 L21 17–87 | P26 W2 D3 L21 17–81 |
+
+- One score explains it: Benfica v Salgueiros 8–1 → 2–1; Atlético v Salgueiros 7–0 → 1–0; Académica v Salgueiros 8–1 → 2–1.
+
+### 1964-65
+
+| Club              | Stored              | Table               |
+| ----------------- | ------------------- | ------------------- |
+| CUF               | P26 W15 D5 L6 48–29 | P26 W15 D5 L6 49–29 |
+| Vitória Guimarães | P26 W12 D5 L9 44–35 | P26 W12 D5 L9 44–36 |
+
+- One score explains it: CUF v Vitória Guimarães 3–1 → 4–1; Vitória Guimarães v CUF 1–2 → 1–3.
+
+### 1968-69
+
+| Club | Stored              | Table               |
+| ---- | ------------------- | ------------------- |
+| CUF  | P26 W8 D11 L7 32–30 | P26 W8 D11 L7 32–20 |
+
+### 1974-75
+
+| Club     | Stored               | Table                |
+| -------- | -------------------- | -------------------- |
+| Atlético | P30 W10 D6 L14 38–69 | P30 W10 D9 L11 29–42 |
+
+### 1983-84
+
+| Club    | Stored              | Table               |
+| ------- | ------------------- | ------------------- |
+| Estoril | P30 W6 D9 L15 22–51 | P30 W6 D9 L15 33–51 |
+
+- One score explains it: Estoril v SC Braga 1–0 → 12–0; Estoril v Portimonense 1–0 → 12–0; Estoril v Salgueiros 1–0 → 12–0; Estoril v Penafiel 1–0 → 12–0.
 
 ### 1986-87
 
@@ -372,6 +471,31 @@ Not compared, no table of the season's clubs: 1934-35, 1935-36, 1936-37, 1937-38
 
 - One score explains it: S.C. Espinho v FC Porto 1–4 → 1–2; F.C. Famalicão v FC Porto 0–3 → 0–1; Gil Vicente F.C. v FC Porto 0–3 → 0–1; FC Porto v C.F. Os Belenenses 3–0 → 1–0; FC Porto v S.C. Farense 3–0 → 1–0; FC Porto v Gil Vicente F.C. 4–1 → 2–1; FC Porto v S.C. Salgueiros 4–1 → 2–1; S.C. Salgueiros v FC Porto 0–3 → 0–1.
 
+### 1995-96
+
+| Club               | Stored               | Table                |
+| ------------------ | -------------------- | -------------------- |
+| Benfica            | P34 W22 D7 L5 57–27  | P34 W22 D7 L5 51–27  |
+| Estrela da Amadora | P34 W7 D14 L13 35–50 | P34 W7 D14 L13 53–50 |
+| SC Braga           | P34 W12 D9 L13 44–47 | P34 W12 D9 L14 44–47 |
+
+### 1997-98
+
+| Club               | Stored               | Table                |
+| ------------------ | -------------------- | -------------------- |
+| Vitória de Setúbal | P34 W10 D7 L17 38–43 | P34 W10 D7 L17 38–42 |
+
+- One score explains it: Benfica v Vitória de Setúbal 2–0 → 1–0; Rio Ave v Vitória de Setúbal 3–0 → 2–0; Leça v Vitória de Setúbal 1–3 → 0–3; Vitória de Setúbal v Estrela da Amadora 2–1 → 2–0; Vitória de Setúbal v Salgueiros 1–3 → 1–2; Vitória de Setúbal v Sporting de Braga 5–1 → 5–0; Vitória de Setúbal v Campomaiorense 2–1 → 2–0; Vitória de Setúbal v Leça 2–1 → 2–0; Vitória de Setúbal v Farense 4–1 → 4–0; Farense v Vitória de Setúbal 2–0 → 1–0; Académica v Vitória de Setúbal 2–0 → 1–0; Desportivo de Chaves v Vitória de Setúbal 1–3 → 0–3.
+
+### 2000-01
+
+| Club               | Stored               | Table                |
+| ------------------ | -------------------- | -------------------- |
+| Estrela da Amadora | P34 W4 D7 L23 31–57  | P34 W4 D7 L23 30–57  |
+| Marítimo           | P34 W12 D7 L15 34–38 | P34 W12 D7 L15 34–37 |
+
+- One score explains it: Marítimo v Estrela da Amadora 2–1 → 2–0.
+
 ### 2003-04
 
 | Club         | Stored               | Table                |
@@ -390,11 +514,43 @@ Not compared, no table of the season's clubs: 1934-35, 1935-36, 1936-37, 1937-38
 
 - One score explains it: Associação Naval 1º de Maio v S.C. Braga 1–1 → 0–3; S.C. Braga v Associação Naval 1º de Maio 1–1 → 3–0.
 
+### 2011-12
+
+| Club        | Stored               | Table                |
+| ----------- | -------------------- | -------------------- |
+| Gil Vicente | P30 W8 D10 L12 31–42 | P30 W7 D10 L12 31–42 |
+
+### 2012-13
+
+| Club     | Stored               | Table                |
+| -------- | -------------------- | -------------------- |
+| Marítimo | P30 W9 D12 L9 34–44  | P30 W9 D11 L10 34–45 |
+| Nacional | P30 W10 D8 L12 44–51 | P30 W11 D7 L12 45–51 |
+
+- One score explains it: Nacional v Marítimo 1–1 → 2–1.
+
 ## Campeonato Brasileiro Série A
 
-11 of 14 seasons compared with their pages' tables, 4 agree.
+13 of 14 seasons compared with their pages' tables, 4 agree.
 
-Not compared, no table of the season's clubs: 2003, 2005, 2008.
+Not compared, no table of the season's clubs: 2005.
+
+### 2003
+
+| Club                              | Stored                | Table                 |
+| --------------------------------- | --------------------- | --------------------- |
+| Associação Desportiva São Caetano | P46 W19 D14 L13 54–37 | P46 W19 D14 L13 53–37 |
+| Club Athletico Paranaense         | P46 W18 D9 L19 71–73  | P46 W17 D10 L19 67–72 |
+| Club de Regatas Vasco da Gama     | P46 W13 D15 L18 58–70 | P46 W13 D15 L18 57–69 |
+| Esporte Clube Juventude           | P46 W12 D14 L20 56–71 | P46 W12 D14 L20 55–70 |
+| Esporte Clube Vitória             | P46 W15 D11 L20 51–65 | P46 W15 D11 L20 50–64 |
+| Figueirense Futebol Clube         | P46 W17 D14 L15 63–53 | P46 W17 D14 L15 62–54 |
+| Fluminense Football Club          | P46 W13 D10 L23 53–81 | P46 W13 D11 L22 52–77 |
+| Fortaleza Esporte Clube           | P46 W12 D13 L21 58–75 | P46 W12 D13 L21 58–74 |
+| Guarani Futebol Clube             | P46 W17 D10 L19 63–73 | P46 W17 D10 L19 64–72 |
+| Paraná Clube                      | P46 W18 D11 L17 84–74 | P46 W18 D11 L17 85–75 |
+| Santos Futebol Clube              | P46 W25 D12 L9 93–59  | P46 W25 D12 L9 93–60  |
+| São Paulo Futebol Clube           | P46 W22 D12 L12 80–67 | P46 W22 D12 L12 81–67 |
 
 ### 2006
 
@@ -418,6 +574,13 @@ Not compared, no table of the season's clubs: 2003, 2005, 2008.
 | Paraná Clube                  | P38 W11 D7 L20 41–65  | P38 W11 D8 L19 42–64  |
 | Sport Club Internacional      | P38 W15 D9 L14 50–44  | P38 W15 D9 L14 49–44  |
 | Sport Club do Recife          | P38 W14 D8 L16 53–55  | P38 W14 D9 L15 54–55  |
+
+### 2008
+
+| Club        | Stored                | Table                 |
+| ----------- | --------------------- | --------------------- |
+| Figueirense | P38 W11 D11 L16 49–73 | P38 W11 D11 L16 49–72 |
+| Ipatinga    | P38 W9 D8 L21 37–67   | P38 W9 D8 L21 37–66   |
 
 ### 2009
 
@@ -465,6 +628,48 @@ Not compared, no table of the season's clubs: 2003, 2005, 2008.
 
 ## Argentine Primera División
 
-0 of 13 seasons compared with their pages' tables, 0 agree.
+13 of 13 seasons compared with their pages' tables, 8 agree.
 
-Not compared, no table of the season's clubs: 1961, 1973 Metropolitano, 1975 Metropolitano, 1977 Metropolitano, 1978 Metropolitano, 1981 Metropolitano, 1982 Metropolitano, 1983 Metropolitano, 1984 Metropolitano, 2014, 2015, 2016-17, 2017-18.
+### 1973 Metropolitano
+
+| Club         | Stored               | Table                |
+| ------------ | -------------------- | -------------------- |
+| Boca Juniors | P32 W18 D6 L8 68–37  | P32 W18 D6 L8 69–37  |
+| Estudiantes  | P32 W12 D9 L11 51–46 | P32 W12 D9 L11 51–47 |
+
+- One score explains it: Boca Juniors v Estudiantes 2–1 → 3–1.
+
+### 1975 Metropolitano
+
+| Club        | Stored               | Table                |
+| ----------- | -------------------- | -------------------- |
+| Banfield    | P38 W7 D14 L17 56–73 | P38 W7 D14 L17 57–73 |
+| River Plate | P38 W23 D9 L6 72–37  | P38 W23 D9 L6 72–38  |
+
+- One score explains it: Banfield v River Plate 0–2 → 1–2.
+
+### 1983 Metropolitano
+
+| Club               | Stored               | Table                |
+| ------------------ | -------------------- | -------------------- |
+| Ferro Carril Oeste | P36 W16 D14 L6 43–27 | P36 W16 D14 L6 44–27 |
+| San Lorenzo        | P36 W20 D7 L9 69–42  | P36 W20 D7 L9 69–43  |
+
+- One score explains it: Ferro Carril Oeste v San Lorenzo 1–0 → 2–0; San Lorenzo v Ferro Carril Oeste 2–0 → 2–1.
+
+### 1984 Metropolitano
+
+| Club               | Stored                | Table                 |
+| ------------------ | --------------------- | --------------------- |
+| Argentinos Juniors | P36 W20 D11 L5 69–36  | P36 W20 D11 L5 69–33  |
+| Chacarita Juniors  | P36 W11 D12 L13 30–37 | P36 W11 D12 L13 30–36 |
+| Rosario Central    | P36 W7 D11 L18 28–41  | P36 W7 D11 L18 27–41  |
+
+### 2015
+
+| Club               | Stored               | Table                 |
+| ------------------ | -------------------- | --------------------- |
+| Arsenal de Sarandí | P30 W6 D6 L18 22–45  | P30 W7 D6 L17 25–44   |
+| Newell's Old Boys  | P30 W11 D10 L9 28–27 | P30 W10 D10 L10 27–30 |
+
+- One score explains it: Arsenal de Sarandí v Newell's Old Boys 0–1 → 3–0.
