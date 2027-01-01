@@ -26,7 +26,7 @@ Where the seeds pin a second page for the season (`seeds/cross_checks.yaml`, or 
 
 ### D4. Which ones to correct
 
-A difference is corrected, with `wikipedia_corrections` naming the second page, when that page's scores add up to the table and RSSSF gives the same score, or its grid and table disagree and its table agrees. Otherwise the stored score stays and the report keeps it.
+A difference is corrected, with `wikipedia_corrections` naming the second page, when that page's scores add up to the table and RSSSF gives the same score, or its grid and table disagree and its table agrees. Where no pinned page does, an English article on one of the two clubs' season can be that page: when RSSSF's home and away goals point at one of the matches the check lists, and the club's match list gives the score that adds up. Otherwise the stored score stays and the report keeps it.
 
 ## Risks / Trade-offs
 

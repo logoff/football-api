@@ -8,44 +8,7 @@ second page the seeds pin for the season says.
 
 ## Football League First Division
 
-88 of 88 seasons compared with their pages' tables, 84 agree.
-
-### 1926-27
-
-| Club                 | Stored               | Table                |
-| -------------------- | -------------------- | -------------------- |
-| Arsenal F.C.         | P42 W18 D8 L16 83–86 | P42 W17 D9 L16 77–86 |
-| West Ham United F.C. | P42 W19 D7 L16 86–76 | P42 W19 D8 L15 86–70 |
-
-- One score explains it: Arsenal F.C. v West Ham United F.C. 8–2 → 2–2.
-- The uk cross-check adds up to the table: Arsenal F.C. v West Ham United F.C. 8–2, there 2–2.
-
-### 1963-64
-
-| Club                         | Stored                | Table                 |
-| ---------------------------- | --------------------- | --------------------- |
-| Liverpool F.C.               | P42 W26 D5 L11 91–45  | P42 W26 D5 L11 92–45  |
-| Wolverhampton Wanderers F.C. | P42 W12 D15 L15 70–79 | P42 W12 D15 L15 70–80 |
-
-- One score explains it: Liverpool F.C. v Wolverhampton Wanderers F.C. 6–0 → 7–0; Wolverhampton Wanderers F.C. v Liverpool F.C. 1–2 → 1–3.
-
-### 1967-68
-
-| Club                 | Stored               | Table                |
-| -------------------- | -------------------- | -------------------- |
-| Fulham F.C.          | P42 W10 D7 L25 55–98 | P42 W10 D7 L25 56–98 |
-| Manchester City F.C. | P42 W26 D6 L10 86–42 | P42 W26 D6 L10 86–43 |
-
-- One score explains it: Fulham F.C. v Manchester City F.C. 2–4 → 3–4; Manchester City F.C. v Fulham F.C. 5–0 → 5–1.
-
-### 1969-70
-
-| Club                     | Stored                | Table                 |
-| ------------------------ | --------------------- | --------------------- |
-| Manchester United F.C.   | P42 W14 D17 L11 65–61 | P42 W14 D17 L11 66–61 |
-| Sheffield Wednesday F.C. | P42 W8 D9 L25 40–70   | P42 W8 D9 L25 40–71   |
-
-- One score explains it: Sheffield Wednesday F.C. v Manchester United F.C. 1–2 → 1–3.
+88 of 88 seasons compared with their pages' tables, 88 agree.
 
 ## La Liga
 
@@ -205,7 +168,7 @@ Not compared, no table of the season's clubs: 1929-30, 1939-40, 1940-41, 1941-42
 
 ## Ligue 1
 
-73 of 76 seasons compared with their pages' tables, 57 agree.
+73 of 76 seasons compared with their pages' tables, 58 agree.
 
 Not compared, no table of the season's clubs: 1932-33, 1947-48, 1967-68.
 
@@ -285,16 +248,6 @@ Not compared, no table of the season's clubs: 1932-33, 1947-48, 1967-68.
 
 - One score explains it: FC Sochaux-Montbéliard v RC Lens 3–0 → 2–0.
 - The ru cross-check does not add up: no other score for these clubs.
-
-### 1982-83
-
-| Club                   | Stored               | Table                |
-| ---------------------- | -------------------- | -------------------- |
-| AS Nancy               | P38 W17 D7 L14 74–60 | P38 W17 D7 L14 74–61 |
-| FC Sochaux-Montbéliard | P38 W9 D17 L12 51–53 | P38 W9 D17 L12 52–53 |
-
-- One score explains it: AS Nancy v FC Sochaux-Montbéliard 1–2 → 1–3.
-- The ru cross-check adds up to the table: AS Nancy v FC Sochaux-Montbéliard 1–2, there 1–3.
 
 ### 1984-85
 
